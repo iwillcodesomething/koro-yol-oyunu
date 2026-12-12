@@ -117,8 +117,7 @@ p {
 .tabela {
   position: relative;
   border-radius: 14px;
-  padding: 10px 12px 8px;
-  margin-right: 76px;
+  padding: 10px 12px 6px;
   background: #07060f;
   border: 3px solid #2a2440;
   box-shadow:
@@ -145,15 +144,19 @@ p {
   flex: 1;
   min-width: 0;
   font-family: var(--tabela-font);
-  font-size: clamp(17px, 5.6vw, 26px);
+  font-size: clamp(16px, 5vw, 24px);
+  line-height: 1.15;
   letter-spacing: 0.02em;
   color: var(--led);
   text-shadow:
     0 0 6px rgba(255, 178, 26, 0.85),
     0 0 18px rgba(255, 140, 0, 0.45);
-  white-space: nowrap;
+  /* Uzun durak adları iki satıra iner, kesilmez. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .tabela-metin {
@@ -197,9 +200,10 @@ p {
 
 .tabela-alt {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 4px 0;
+  padding: 6px 0 0 4px;
   font-size: 13px;
   color: var(--yazi-soluk);
 }
@@ -225,21 +229,17 @@ p {
 }
 
 .ust-dugmeler {
-  position: absolute;
-  top: calc(env(safe-area-inset-top) + 18px);
-  right: 14px;
   display: flex;
-  gap: 4px;
-  z-index: 3;
+  gap: 6px;
 }
 
 .kucuk-dugme {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  border: 2px solid #2a2440;
-  background: #07060f;
-  font-size: 15px;
+  border: 1px solid #2a2440;
+  background: transparent;
+  font-size: 14px;
   line-height: 1;
 }
 
@@ -1406,7 +1406,7 @@ p {
 
 .ayarlar {
   position: absolute;
-  top: calc(env(safe-area-inset-top) + 58px);
+  top: calc(env(safe-area-inset-top) + 110px);
   right: 14px;
   left: 14px;
   z-index: 5;

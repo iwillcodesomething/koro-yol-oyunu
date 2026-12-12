@@ -15,7 +15,7 @@
     "id": "k-003",
     "soru": "Şefin yerine geçse koroyu ilk gün dağıtacak kişi?",
     "rozet": "Darbeci Şef",
-    "destan": "{ad} batonu kaptı ve ilk emri verdi: \"Herkes eve!\""
+    "destan": "{ad} batonu kaptı ve ilk emri verdi: “Herkes eve!”"
   },
   {
     "id": "k-004",
@@ -87,7 +87,7 @@
     "id": "k-015",
     "soru": "Gezinin belgeselini çekip YouTube'a koyacak kişi?",
     "rozet": "Belgeselci",
-    "destan": "{ad} bütün geziyi çekti; belgeselin adı \"Bitmeyen Mola\" oldu."
+    "destan": "{ad} bütün geziyi çekti; belgeselin adı “Bitmeyen Mola” oldu."
   },
   {
     "id": "k-016",
@@ -103,9 +103,9 @@
   },
   {
     "id": "k-018",
-    "soru": "Yol boyunca \"Varmadık mı?\" diye soracak kişi?",
+    "soru": "Yol boyunca “Varmadık mı?” diye soracak kişi?",
     "rozet": "Varmadık mı?",
-    "destan": "{ad} on yedinci kez \"Varmadık mı?\" diye sordu. Varmamıştık."
+    "destan": "{ad} on yedinci kez “Varmadık mı?” diye sordu. Varmamıştık."
   },
   {
     "id": "k-019",
@@ -177,7 +177,7 @@
     "id": "k-030",
     "soru": "Şefe notanın yanlış olduğunu söyleyecek kişi?",
     "rozet": "Asi Nota",
-    "destan": "{ad} şefe \"Hocam bu nota yanlış\" dedi. Prova on saniye dondu."
+    "destan": "{ad} şefe “Hocam bu nota yanlış” dedi. Prova on saniye dondu."
   },
   {
     "id": "k-031",
@@ -259,7 +259,7 @@
   },
   {
     "id": "k-044",
-    "soru": "Sabah herkese ilk \"Günaydın\" mesajını atacak kişi?",
+    "soru": "Sabah herkese ilk “Günaydın” mesajını atacak kişi?",
     "rozet": "Günaydın Postacısı",
     "destan": "Sabah altıda {ad} çiçekli bir günaydın attı, kırk kişi uyandı."
   },
@@ -321,7 +321,7 @@
     "id": "k-054",
     "soru": "Uykusunda şarkı söyleyecek kişi?",
     "rozet": "Uykuda Solo",
-    "destan": "{ad} uykusunda solo attı, uyanınca \"Ben mi?\" dedi."
+    "destan": "{ad} uykusunda solo attı, uyanınca “Ben mi?” dedi."
   },
   {
     "id": "k-055",
@@ -403,9 +403,9 @@
   },
   {
     "id": "k-068",
-    "soru": "Gezide en çok \"Ben demiştim\" diyecek kişi?",
+    "soru": "Gezide en çok “Ben demiştim” diyecek kişi?",
     "rozet": "Ben Demiştim",
-    "destan": "{ad} yedi kez \"Ben demiştim\" dedi. Her seferinde de demişti."
+    "destan": "{ad} yedi kez “Ben demiştim” dedi. Her seferinde de demişti."
   },
   {
     "id": "k-069",
@@ -435,7 +435,7 @@
     "id": "k-073",
     "soru": "Şoförden mikrofonu isteyip anons yapacak kişi?",
     "rozet": "Gönüllü Muavin",
-    "destan": "{ad} anons yaptı: \"Sol tarafımızda inekler, sağ tarafımızda yine inekler.\""
+    "destan": "{ad} anons yaptı: “Sol tarafımızda inekler, sağ tarafımızda yine inekler.”"
   },
   {
     "id": "k-074",
@@ -453,13 +453,13 @@
     "id": "k-076",
     "soru": "Gezi için yeni bir dans icat edecek kişi?",
     "rozet": "Dans Mucidi",
-    "destan": "{ad} mola yerinde yeni bir dans icat etti, adı \"Gerede Sallanması\"."
+    "destan": "{ad} mola yerinde yeni bir dans icat etti, adı “Gerede Sallanması”."
   },
   {
     "id": "k-077",
     "soru": "Gezide herkesin annesi gibi davranacak kişi?",
     "rozet": "Gezi Annesi",
-    "destan": "{ad} herkese \"Üşüdün mü, yedin mi?\" diye sordu, şefe bile hırka verdi."
+    "destan": "{ad} herkese “Üşüdün mü, yedin mi?” diye sordu, şefe bile hırka verdi."
   },
   {
     "id": "k-078",
@@ -477,7 +477,7 @@
     "id": "k-080",
     "soru": "Bir gün bu koronun hikâyesini kitap yapacak kişi?",
     "rozet": "Yazar",
-    "destan": "{ad} bu geziyi kitap yaptı, kitabın adı \"Molada Kalanlar\"."
+    "destan": "{ad} bu geziyi kitap yaptı, kitabın adı “Molada Kalanlar”."
   },
   {
     "id": "k-081",

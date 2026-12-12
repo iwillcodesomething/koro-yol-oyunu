@@ -71,7 +71,9 @@ sayfa.on("console", (m) => {
 });
 
 let sira = 0;
+const TUR_DOSYA: Record<string, string> = { "Boşluğu doldur": "doldur", "Kim yapar?": "kimyapar", "Kim yazdı?": "kimyazdi" };
 const goruntu = async (ad: string) => {
+  ad = ad.replace(/Boşluğu doldur|Kim yapar\?|Kim yazdı\?/g, (t) => TUR_DOSYA[t] ?? t).replace(/[^a-z0-9-]/gi, "_");
   sira += 1;
   const dosya = `${String(sira).padStart(2, "0")}-${ad}`;
   await sayfa.screenshot({ path: join(CIKTI, `${dosya}.png`), fullPage: true });
@@ -87,6 +89,7 @@ const CEVAPLAR = ["Muavinin gizli playlisti", "Şoförün annesi", "Kayıp mola 
 try {
   await sayfa.goto(`${sunucu.url}/?oda=${kod}`);
   if (await sayfa.getByText("Bu telefonda oda aç").count()) hata("Telefondan açılan sayfa uygulama gibi davranıyor");
+  await sayfa.waitForTimeout(800);
   await goruntu("giris");
   await sayfa.getByPlaceholder("Adın ya da lakabın").fill("Tülay");
   await sayfa.getByRole("button", { name: "Otobüse bin" }).click();
@@ -96,6 +99,7 @@ try {
   await sayfa.reload();
   await sayfa.locator(".oyuncu.ben", { hasText: "Tülay" }).waitFor({ timeout: 5_000 });
   console.log("✓ Sayfa yenilenince aynı odaya geri döndü.");
+  await sayfa.waitForTimeout(800);
   await goruntu("lobi");
 
   const y = await host.istek("oyun:baslat");
@@ -135,19 +139,18 @@ try {
         yapilan.add(anahtar);
       }
     } else if (faz === "oyla") {
-      await sayfa.waitForTimeout(500);
+      await sayfa.waitForTimeout(700);
+      // Oylama ekranının görüntüsü oy vermeden önce: son oy gelince sonuç hemen açılır.
+      if (!turler.has(`oyla:${tur}`)) await goruntu(`oyla-${tur}`);
+      turler.add(`oyla:${tur}`);
       const secenek = sayfa.locator(".cevap-bileti, .kisi-dugme").first();
       if (await secenek.count()) {
         await secenek.click();
-        await sayfa.locator(".damga").first().waitFor({ timeout: 3_000 });
-        await sayfa.waitForTimeout(350);
         oySayisi += 1;
       }
-      if (!turler.has(`oyla:${tur}`)) await goruntu(`oyla-${tur}`);
-      turler.add(`oyla:${tur}`);
       yapilan.add(anahtar);
     } else if (faz === "sonuc") {
-      await sayfa.waitForTimeout(2_200);
+      await sayfa.waitForTimeout(2_600);
       if (!turler.has(`sonuc:${tur}`)) await goruntu(`sonuc-${tur}`);
       turler.add(`sonuc:${tur}`);
       yapilan.add(anahtar);

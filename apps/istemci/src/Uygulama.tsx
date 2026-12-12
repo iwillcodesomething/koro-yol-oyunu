@@ -82,23 +82,29 @@ export function Uygulama() {
       <Tabela
         sag={oyunda || g?.faz === "kadro" ? <Sayac kalanMs={g.kalanMs} alinma={alinma} sesli={g.faz !== "sonuc"} /> : undefined}
         alt={
-          oyunda && g.tur ? (
-            <>
-              <span>Durak {g.tur.no}/{g.tur.toplam}</span>
-              {g.tur.ikiKat && <span className="iki-kat">Son durak, puanlar iki kat</span>}
-            </>
-          ) : undefined
+          <>
+            <span className="tabela-bilgi">
+              {oyunda && g.tur ? (
+                <>
+                  Durak {g.tur.no}/{g.tur.toplam}
+                  {g.tur.ikiKat && <span className="iki-kat"> · iki kat puan</span>}
+                </>
+              ) : g?.faz === "lobi" ? (
+                `${g.oyuncular.length} yolcu`
+              ) : null}
+            </span>
+            <span className="ust-dugmeler">
+              <button className="kucuk-dugme" aria-label={sesAcik ? "Sesi kapat" : "Sesi aç"} onClick={sesDegistir}>
+                {sesAcik ? "🔊" : "🔇"}
+              </button>
+              <button className="kucuk-dugme" aria-label="Ayarlar" onClick={() => setAyarAcik((x) => !x)}>⚙️</button>
+            </span>
+          </>
         }
       >
         <span key={tabelaYazisi(g)} className="tabela-metin">{tabelaYazisi(g)}</span>
       </Tabela>
       {oyunda && <SureSeridi kalanMs={g.kalanMs} sureMs={g.sureMs} alinma={alinma} />}
-      <div className="ust-dugmeler">
-        <button className="kucuk-dugme" aria-label={sesAcik ? "Sesi kapat" : "Sesi aç"} onClick={sesDegistir}>
-          {sesAcik ? "🔊" : "🔇"}
-        </button>
-        <button className="kucuk-dugme" aria-label="Ayarlar" onClick={() => setAyarAcik((x) => !x)}>⚙️</button>
-      </div>
       {ayarAcik && <Ayarlar kapat={() => setAyarAcik(false)} />}
       {!oda.bagli && soket.tasimaVar && (
         <div className="serit uyari" role="status">
