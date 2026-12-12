@@ -7,12 +7,12 @@ import { HafifSoket, YEREL_WS_YOLU, type OdaGorunumu, type Tasima, type Yanit } 
 import { io } from "socket.io-client";
 
 export interface OtomatikSecenekler {
-  /** true ise hiçbir şeye basmaz: süre dolunca sunucu onun yerine seçer. */
+  /** true ise hiçbir şeye basmaz: süre dolunca oyun onsuz devam eder. */
   pasif?: boolean;
   /** Seçimleri belirlemek için 0–1 arası sayı veren fonksiyon. */
   rastgele?: () => number;
-  /** Host olarak "Devam" demeden önce beklenecek süre. */
-  devamGecikmeMs?: number;
+  /** Cevap yazmadan önce beklenecek süre. */
+  gecikmeMs?: number;
   /** Var olan bir oyuncunun kimliğiyle geri dönmek için. */
   oyuncuId?: string;
   /** "yerel": telefondaki sunucunun düz WebSocket protokolü. */
@@ -25,7 +25,8 @@ export class OtomatikOyuncu {
   readonly oyuncuId: string;
   readonly soket: Tasima;
   son?: OdaGorunumu;
-  readonly bolumler = new Map<number, string>();
+  /** Görülen tur sonuçları (tur numarasına göre). */
+  readonly sonuclar = new Map<number, NonNullable<OdaGorunumu["tur"]>>();
   readonly bildirimler: string[] = [];
   private readonly yapilanlar = new Set<string>();
   private dinleyiciler: Array<(g: OdaGorunumu) => void> = [];
@@ -42,7 +43,7 @@ export class OtomatikOyuncu {
         : (io(url, { transports: ["websocket"], forceNew: true, reconnection: false }) as unknown as Tasima));
     this.soket.on("durum", (g: OdaGorunumu) => {
       this.son = g;
-      if (g.sonBolum) this.bolumler.set(g.sonBolum.tur, g.sonBolum.metin);
+      if (g.faz === "sonuc" && g.tur?.sonuc) this.sonuclar.set(g.tur.no, g.tur);
       this.tepkiVer(g);
       for (const d of this.dinleyiciler) d(g);
     });
@@ -114,24 +115,28 @@ export class OtomatikOyuncu {
   }
 
   private tepkiVer(g: OdaGorunumu): void {
-    if (this.secenekler.pasif) return;
+    if (this.secenekler.pasif || !g.tur) return;
     const rastgele = this.secenekler.rastgele ?? Math.random;
-    const tur = g.sahne?.tur ?? 0;
-    if (g.faz === "tanisma") {
-      this.birKez(`hazir:${g.kod}`, () => this.gonder("oyun:hazir"));
-    } else if (g.faz === "secim" && g.ben.el && !g.ben.secim) {
-      this.birKez(`hamle:${tur}`, () => {
-        const el = g.ben.el!;
-        const kart = el[Math.floor(rastgele() * el.length)]!;
-        const adaylar = g.oyuncular.filter((o) => o.id !== g.ben.id);
-        const hedef = adaylar[Math.floor(rastgele() * adaylar.length)]!;
-        void this.istek("oyun:hamle", { kartId: kart.id, hedefId: hedef.id }).then((y) => {
-          if (!y.tamam) this.bildirimler.push(`hamle reddedildi: ${y.hata}`);
-        });
+    const tur = g.tur;
+    const gecikme = this.secenekler.gecikmeMs ?? 10;
+    if (g.faz === "yaz" && !tur.benimCevabim) {
+      this.birKez(`yaz:${g.kod}:${tur.no}`, () => {
+        setTimeout(() => {
+          const metin = `${this.ad} der ki ${Math.floor(rastgele() * 1000)}`;
+          void this.istek("oyun:cevap", { metin }).then((y) => {
+            if (!y.tamam) this.bildirimler.push(`cevap reddedildi: ${y.hata}`);
+          });
+        }, gecikme);
       });
-    } else if (g.faz === "hikaye" && g.ben.host) {
-      this.birKez(`devam:${tur}`, () => {
-        setTimeout(() => this.gonder("oyun:devam"), this.secenekler.devamGecikmeMs ?? 20);
+    } else if (g.faz === "oyla" && !tur.benimOyum && tur.secenekler?.length) {
+      this.birKez(`oy:${g.kod}:${tur.no}`, () => {
+        const s = tur.secenekler!;
+        const secim = s[Math.floor(rastgele() * s.length)]!;
+        setTimeout(() => {
+          void this.istek("oyun:oy", { secim: secim.id }).then((y) => {
+            if (!y.tamam) this.bildirimler.push(`oy reddedildi: ${y.hata}`);
+          });
+        }, gecikme);
       });
     }
   }

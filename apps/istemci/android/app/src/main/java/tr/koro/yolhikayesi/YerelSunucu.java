@@ -138,6 +138,8 @@ public class YerelSunucu extends NanoWSD {
         if (k.endsWith(".jpg") || k.endsWith(".jpeg")) return "image/jpeg";
         if (k.endsWith(".json")) return "application/json; charset=utf-8";
         if (k.endsWith(".ico")) return "image/x-icon";
+        if (k.endsWith(".woff2")) return "font/woff2";
+        if (k.endsWith(".woff")) return "font/woff";
         return "application/octet-stream";
     }
 

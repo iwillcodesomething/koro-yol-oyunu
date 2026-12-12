@@ -2,18 +2,20 @@
  * content/ klasörünü diskten okur ve denetler. Yalnızca Node ortamında kullanılır.
  *
  * Beklenen yapı:
- *   content/karakterler/arketipler.json      Arketip[]
- *   content/karakterler/tuhafliklar.json     Tuhaflik[]
- *   content/karakterler/gizli-hedefler.json  GizliHedef[]
- *   content/eylemler.json                    Eylem[]
- *   content/sozluk.json                      { havuzAdi: string[] }
- *   content/senaryolar/*.json                Senaryo (her dosya bir senaryo)
+ *   content/doldur.json         DoldurSorusu[]
+ *   content/kim-yapar.json      KimYaparSorusu[]
+ *   content/kim-yazdi.json      KimYazdiSorusu[]
+ *   content/yol.json            { duraklar, acilislar, kapanislar, itiraflar }
+ *   content/unvanlar.json       string[]
+ *   content/emojiler.json       string[]
+ *   content/bot-cevaplari.json  string[]
  */
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { icerikDenetle, type DenetimSonucu } from "../icerik/denetle";
-import type { Icerik } from "../icerik/sema";
+import { hamIcerikBirlestir, icerikDenetle, type DenetimSonucu, type Icerik } from "../icerik";
+
+export { hamIcerikBirlestir };
 
 function jsonOku(yol: string): unknown {
   try {
@@ -24,19 +26,15 @@ function jsonOku(yol: string): unknown {
 }
 
 export function hamIcerikOku(dizin: string): unknown {
-  const senaryoDizini = join(dizin, "senaryolar");
-  const senaryolar = readdirSync(senaryoDizini)
-    .filter((d) => d.endsWith(".json"))
-    .sort()
-    .map((d) => jsonOku(join(senaryoDizini, d)));
-  return {
-    arketipler: jsonOku(join(dizin, "karakterler", "arketipler.json")),
-    tuhafliklar: jsonOku(join(dizin, "karakterler", "tuhafliklar.json")),
-    gizliHedefler: jsonOku(join(dizin, "karakterler", "gizli-hedefler.json")),
-    eylemler: jsonOku(join(dizin, "eylemler.json")),
-    sozluk: jsonOku(join(dizin, "sozluk.json")),
-    senaryolar,
-  };
+  return hamIcerikBirlestir({
+    doldur: jsonOku(join(dizin, "doldur.json")),
+    kimYapar: jsonOku(join(dizin, "kim-yapar.json")),
+    kimYazdi: jsonOku(join(dizin, "kim-yazdi.json")),
+    yol: jsonOku(join(dizin, "yol.json")),
+    unvanlar: jsonOku(join(dizin, "unvanlar.json")),
+    emojiler: jsonOku(join(dizin, "emojiler.json")),
+    botCevaplari: jsonOku(join(dizin, "bot-cevaplari.json")),
+  });
 }
 
 export function icerikDizininiBul(baslangic?: string): string {
@@ -44,7 +42,7 @@ export function icerikDizininiBul(baslangic?: string): string {
   let d = baslangic ?? dirname(fileURLToPath(import.meta.url));
   for (let i = 0; i < 8; i++) {
     const aday = join(d, "content");
-    if (existsSync(join(aday, "eylemler.json"))) return aday;
+    if (existsSync(join(aday, "doldur.json"))) return aday;
     const ust = dirname(d);
     if (ust === d) break;
     d = ust;

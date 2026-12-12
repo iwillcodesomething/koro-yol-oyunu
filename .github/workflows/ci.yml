@@ -38,6 +38,13 @@ jobs:
         run: pnpm bot:yerel
       - name: Tarayıcıyla telefondaki odaya katılma (uçtan uca)
         run: pnpm tarayici
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekran-goruntuleri
+          path: ekran-goruntuleri/
+          if-no-files-found: ignore
 
   docker:
     runs-on: ubuntu-latest

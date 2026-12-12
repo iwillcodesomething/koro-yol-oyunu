@@ -1,115 +1,118 @@
-import { EN_AZ_OYUNCU, type OdaGorunumu } from "@yol/protokol";
+import { EN_AZ_OYUNCU, EN_AZ_TUR, EN_COK_TUR, type OdaGorunumu } from "@yol/protokol";
 import { useState } from "react";
 import { odadanAyril, soket } from "../baglanti";
+import { OyuncuRozeti } from "../bilesenler/Oyuncu";
 import { QrKod } from "../bilesenler/QrKod";
+import { ses } from "../ses";
 import { webAdresi } from "../sunucu-adresi";
 import { useYerelOda } from "../yerel-durum";
 
 export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
-  const [hata, setHata] = useState<string>();
+  const [mesaj, setMesaj] = useState<string>();
   const host = g.ben.host;
-  const yeterli = g.oyuncular.length >= EN_AZ_OYUNCU;
+  const eksik = Math.max(0, EN_AZ_OYUNCU - g.oyuncular.length);
   const yerel = useYerelOda();
   const yerelAdresler = yerel ? yerel.adresler.map((a) => `${a}:${yerel.port}`) : [];
-  const baglanti = yerel
-    ? yerelAdresler[0] && `http://${yerelAdresler[0]}/?oda=${g.kod}`
-    : `${webAdresi()}/?oda=${g.kod}`;
+  const baglanti = yerel ? yerelAdresler[0] && `http://${yerelAdresler[0]}/?oda=${g.kod}` : `${webAdresi()}/?oda=${g.kod}`;
+  const botlar = g.oyuncular.filter((o) => o.bot).length;
 
   const paylas = async () => {
     if (!baglanti) return;
-    const metin = `Yol Hikâyesi'ne gel! Oda kodu: ${g.kod}`;
-    if (navigator.share) {
-      await navigator.share({ title: "Yol Hikâyesi", text: metin, url: baglanti }).catch(() => {});
-    } else {
+    ses.tik();
+    const metin = `Otobüse bin! Oda kodu ${g.kod}`;
+    if (navigator.share) await navigator.share({ title: "Yol Hikâyesi", text: metin, url: baglanti }).catch(() => {});
+    else {
       await navigator.clipboard?.writeText(`${metin}\n${baglanti}`).catch(() => {});
-      setHata("Bağlantı kopyalandı");
+      setMesaj("Bağlantı kopyalandı");
     }
+  };
+
+  const emit = (f: () => void) => () => {
+    ses.tik();
+    f();
   };
 
   return (
     <div className="lobi">
-      <section className="kart oda-kodu">
-        <span className="etiket">Oda kodu</span>
-        <strong className="kod">{g.kod}</strong>
-        {yerel ? (
-          baglanti ? (
+      {host && (
+        <section className="bilet qr-bileti">
+          {baglanti ? (
             <>
-              <QrKod metin={baglanti} />
-              <p className="ipucu">
-                Arkadaşların önce bu telefonun hotspot'una (ya da aynı Wi-Fi'a) bağlansın, sonra QR kodu kamerayla okutsun.
-                Uygulama gerekmez, tarayıcı yeter.
+              <QrKod metin={baglanti} boyut={260} />
+              <p className="qr-not">
+                {yerel ? "Hotspot'a bağlan, kamerayla okut. Uygulama gerekmez." : "Kamerayla okut ya da kodu yaz."}
               </p>
-              <p className="ipucu">Adres: <strong>{yerelAdresler.join("  ·  ")}</strong></p>
-              <p className="ipucu">Oyun boyunca bu ekranı açık tut; uygulamayı kapatırsan oda kapanır.</p>
+              {yerel ? (
+                <p className="adres">{yerelAdresler.join("   ")}</p>
+              ) : (
+                <button className="dugme ikincil" onClick={() => void paylas()}>Bağlantıyı paylaş</button>
+              )}
             </>
           ) : (
-            <p className="ipucu">
-              Telefonun bir ağa bağlı değil. Hotspot'u ya da Wi-Fi'ı aç; adres ve QR kod birkaç saniye içinde burada görünür.
-            </p>
-          )
-        ) : (
-          <>
-            <button className="dugme ikincil" onClick={() => void paylas()}>Bağlantıyı paylaş</button>
-            <p className="ipucu">Uygulaması olmayanlar tarayıcıdan katılabilir: {webAdresi().replace(/^https?:\/\//, "")}</p>
-          </>
-        )}
-      </section>
+            <p className="qr-not">Hotspot'u ya da Wi-Fi'ı aç. QR kod birkaç saniyede burada belirir.</p>
+          )}
+        </section>
+      )}
 
-      <section className="kart">
-        <h2>Oyuncular ({g.oyuncular.length})</h2>
-        <ul className="oyuncu-listesi">
+      <section className="yolcular">
+        <h2>
+          Yolcular <span className="sayi">{g.oyuncular.length}</span>
+        </h2>
+        <div className="yolcu-listesi">
           {g.oyuncular.map((o) => (
-            <li key={o.id} className={o.bagli ? "" : "soluk"}>
-              <span>{o.bot ? "🤖" : o.host ? "👑" : "🙂"}</span>
-              <span className="ad">{o.ad}{o.id === g.ben.id ? " (sen)" : ""}</span>
-              {!o.bagli && <span className="rozet">bağlantı yok</span>}
-            </li>
+            <OyuncuRozeti key={o.id} o={o} ben={o.id === g.ben.id} ek={o.host ? <span className="tac" aria-label="oda sahibi">👑</span> : undefined} />
           ))}
-        </ul>
-        {!yeterli && <p className="ipucu">Başlamak için en az {EN_AZ_OYUNCU} oyuncu gerekiyor. Oda sahibi bot ekleyebilir.</p>}
+        </div>
+        {eksik > 0 && <p className="not">{eksik} yolcu daha lazım. Yoksa bot ekle.</p>}
       </section>
 
       {host ? (
-        <section className="kart">
-          <h2>Ayarlar</h2>
-          <div className="satir">
-            <span>Tur sayısı</span>
+        <section className="kontrol">
+          <div className="ayar-sira">
+            <span>Durak sayısı</span>
             <div className="adim">
-              <button aria-label="Turu azalt" onClick={() => soket.emit("oda:ayar", { turSayisi: g.ayarlar.turSayisi - 1 })}>−</button>
+              <button aria-label="Durağı azalt" disabled={g.ayarlar.turSayisi <= EN_AZ_TUR} onClick={emit(() => soket.emit("oda:ayar", { turSayisi: g.ayarlar.turSayisi - 1 }))}>−</button>
               <strong>{g.ayarlar.turSayisi}</strong>
-              <button aria-label="Turu artır" onClick={() => soket.emit("oda:ayar", { turSayisi: g.ayarlar.turSayisi + 1 })}>+</button>
+              <button aria-label="Durağı artır" disabled={g.ayarlar.turSayisi >= EN_COK_TUR} onClick={emit(() => soket.emit("oda:ayar", { turSayisi: g.ayarlar.turSayisi + 1 }))}>+</button>
             </div>
           </div>
-          <div className="satir">
-            <span>Botlar</span>
+          <div className="ayar-sira">
+            <span>Bot</span>
             <div className="adim">
-              <button aria-label="Bot çıkar" onClick={() => soket.emit("oda:botCikar")}>−</button>
-              <strong>{g.oyuncular.filter((o) => o.bot).length}</strong>
-              <button aria-label="Bot ekle" onClick={() => soket.emit("oda:botEkle")}>+</button>
+              <button aria-label="Bot çıkar" disabled={botlar === 0} onClick={emit(() => soket.emit("oda:botCikar"))}>−</button>
+              <strong>{botlar}</strong>
+              <button aria-label="Bot ekle" onClick={emit(() => soket.emit("oda:botEkle"))}>+</button>
             </div>
           </div>
           <button
-            className="dugme buyuk"
-            disabled={!yeterli}
-            onClick={() => soket.emit("oyun:baslat", (y) => !y.tamam && setHata(y.hata))}
+            className="dugme ana genis buyuk"
+            disabled={eksik > 0}
+            onClick={() =>
+              soket.emit("oyun:baslat", (y) => {
+                if (!y.tamam) {
+                  ses.hata();
+                  setMesaj(y.hata);
+                }
+              })
+            }
           >
-            Oyunu başlat
+            Yola çık
           </button>
         </section>
       ) : (
-        <p className="bekleme">Oda sahibinin oyunu başlatması bekleniyor… ({g.ayarlar.turSayisi} tur)</p>
+        <p className="bekleme">Oda sahibi yola çıkınca başlıyoruz. Bu el {g.ayarlar.turSayisi} durak.</p>
       )}
 
-      {hata && <p className="ipucu">{hata}</p>}
+      {mesaj && <p className="not">{mesaj}</p>}
 
       <button
-        className="dugme metin"
+        className="dugme sade"
         onClick={() => {
           odadanAyril();
           cikis();
         }}
       >
-        Odadan ayrıl
+        Odadan in
       </button>
     </div>
   );

@@ -241,8 +241,3 @@ export function useOda(): OdaDurumu {
     sifirla: () => setGorunum(undefined),
   };
 }
-
-export function titret(ms = 15) {
-  if (localStorage.getItem("yol-titresim") === "kapali") return;
-  navigator.vibrate?.(ms);
-}

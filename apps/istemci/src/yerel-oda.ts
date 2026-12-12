@@ -5,14 +5,16 @@
  * Bu modül yalnızca uygulamada, oda açılırken yüklenir (ayrı parça).
  */
 import { registerPlugin } from "@capacitor/core";
-import { icerikDenetle } from "@yol/motor";
+import { hamIcerikBirlestir, icerikDenetle } from "@yol/motor";
 import { metinKoprusu, OdaYoneticisi } from "@yol/oda";
 import { BellekTasima } from "@yol/protokol";
-import arketipler from "../../../content/karakterler/arketipler.json";
-import gizliHedefler from "../../../content/karakterler/gizli-hedefler.json";
-import tuhafliklar from "../../../content/karakterler/tuhafliklar.json";
-import eylemler from "../../../content/eylemler.json";
-import sozluk from "../../../content/sozluk.json";
+import doldur from "../../../content/doldur.json";
+import kimYapar from "../../../content/kim-yapar.json";
+import kimYazdi from "../../../content/kim-yazdi.json";
+import yol from "../../../content/yol.json";
+import unvanlar from "../../../content/unvanlar.json";
+import emojiler from "../../../content/emojiler.json";
+import botCevaplari from "../../../content/bot-cevaplari.json";
 import { odayiUnut, soket } from "./baglanti";
 import { yerelOdaGuncelle } from "./yerel-durum";
 
@@ -35,14 +37,9 @@ interface YerelSunucuEklentisi {
 
 const YerelSunucu = registerPlugin<YerelSunucuEklentisi>("YerelSunucu");
 
-const senaryoDosyalari = import.meta.glob("../../../content/senaryolar/*.json", { eager: true, import: "default" });
-
 function icerikOlustur() {
-  // Sunucudaki yükleyiciyle aynı sıra ve denetim (packages/motor/src/node/yukleyici.ts).
-  const senaryolar = Object.keys(senaryoDosyalari)
-    .sort()
-    .map((k) => senaryoDosyalari[k]);
-  const sonuc = icerikDenetle({ arketipler, tuhafliklar, gizliHedefler, eylemler, sozluk, senaryolar });
+  // Sunucudaki yükleyiciyle aynı birleştirme ve denetim (packages/motor/src/node/yukleyici.ts).
+  const sonuc = icerikDenetle(hamIcerikBirlestir({ doldur, kimYapar, kimYazdi, yol, unvanlar, emojiler, botCevaplari }));
   if (!sonuc.icerik) throw new Error(`İçerik geçersiz: ${sonuc.hatalar.slice(0, 3).join("; ")}`);
   return sonuc.icerik;
 }

@@ -17,7 +17,7 @@ afterEach(async () => {
   sunucu = undefined;
 });
 
-const SURELER = { tanismaMs: 300, secimMs: 400, botGecikmeMs: 10 };
+const SURELER = { kadroMs: 50, yazMs: 400, oylaMs: 300, sonucMs: 50, botGecikmeMs: 10 };
 
 describe("telefondaki yerel sunucu protokolü", () => {
   it("oda sahibi bellekten, diğerleri WebSocket'ten bağlanıp oyunu bitirir", async () => {
@@ -33,11 +33,11 @@ describe("telefondaki yerel sunucu protokolü", () => {
     host.gonder("oda:ayar", { turSayisi: 4 });
     await host.bekle((g) => g.oyuncular.length === 4 && g.ayarlar.turSayisi === 4);
     expect((await host.istek("oyun:baslat")).tamam).toBe(true);
-    const sonlar = await Promise.all(istemciler.map((o) => o.bekle((g) => g.faz === "bitti")));
-    const sonuc = sonlar[0]!.sonuc!;
-    expect(sonuc.siralama).toHaveLength(4);
-    expect(sonuc.hikaye.map((p) => p.metin).join("\n")).not.toMatch(/[#{}]/);
-    for (const s of sonlar) expect(s.sonuc!.final).toBe(sonuc.final);
+    const sonlar = await Promise.all(istemciler.map((o) => o.bekle((g) => g.faz === "final")));
+    const final = sonlar[0]!.final!;
+    expect(final.siralama).toHaveLength(4);
+    expect(final.destan.join("\n")).not.toMatch(/\{ad\}|\{cevap\}|___/);
+    for (const s of sonlar) expect(s.final!.destan).toEqual(final.destan);
   });
 
   it("bağlantısı kopan tarayıcı aynı kimlikle kendiliğinden geri döner", async () => {

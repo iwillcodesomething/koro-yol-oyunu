@@ -1,0 +1,506 @@
+[
+  {
+    "id": "k-001",
+    "soru": "Mola yerinde otobüsü kaçıracak kişi?",
+    "rozet": "Kayıp Yolcu",
+    "destan": "{ad} molada simit alırken otobüs çoktan Bolu'yu geçmişti."
+  },
+  {
+    "id": "k-002",
+    "soru": "Konserin en sessiz yerinde kıkırdamaya başlayacak kişi?",
+    "rozet": "Gülme Krizi",
+    "destan": "En sessiz ölçüde {ad} kıkırdadı, bütün salon onunla güldü."
+  },
+  {
+    "id": "k-003",
+    "soru": "Şefin yerine geçse koroyu ilk gün dağıtacak kişi?",
+    "rozet": "Darbeci Şef",
+    "destan": "{ad} batonu kaptı ve ilk emri verdi: \"Herkes eve!\""
+  },
+  {
+    "id": "k-004",
+    "soru": "Otobüs daha kalkmadan uyuyacak kişi?",
+    "rozet": "Uyku Şampiyonu",
+    "destan": "{ad} otobüs kalkmadan horlamaya başladı, Gerede'de uyandı."
+  },
+  {
+    "id": "k-005",
+    "soru": "Otelde yanlış odaya girecek kişi?",
+    "rozet": "Kapı Avcısı",
+    "destan": "{ad} gece yanlış odaya girdi, sabah o odanın kahvaltısına da katıldı."
+  },
+  {
+    "id": "k-006",
+    "soru": "Notaları evde unutacak kişi?",
+    "rozet": "Hafıza Kartı",
+    "destan": "{ad} notaları evde unuttu, şarkıyı mırıldanarak kurtardı."
+  },
+  {
+    "id": "k-007",
+    "soru": "İkinci saatte muavinle kanka olacak kişi?",
+    "rozet": "Muavinin Kankası",
+    "destan": "{ad} ikinci saatte muavinle birlikte kolonya dağıtıyordu."
+  },
+  {
+    "id": "k-008",
+    "soru": "Şoföre yol tarif etmeye kalkacak kişi?",
+    "rozet": "Yardımcı Pilot",
+    "destan": "{ad} şoföre yol tarif etti. Hâlâ Afyon'da dönüp duruyoruz."
+  },
+  {
+    "id": "k-009",
+    "soru": "Konser ceketini ters giyip sahneye çıkacak kişi?",
+    "rozet": "Ters Ceket",
+    "destan": "{ad} sahneye ceketi ters giyip çıktı, ertesi gün herkes öyle giydi."
+  },
+  {
+    "id": "k-010",
+    "soru": "Molada en çok para harcayacak kişi?",
+    "rozet": "Mola Patronu",
+    "destan": "{ad} molada üç tost, iki ayran ve dev bir magnet aldı."
+  },
+  {
+    "id": "k-011",
+    "soru": "Otobüs mikrofonunu kapıp stand-up yapacak kişi?",
+    "rozet": "Mikrofon Korsanı",
+    "destan": "{ad} mikrofonu kaptı, kırk dakika stand-up attı, muavin ağladı."
+  },
+  {
+    "id": "k-012",
+    "soru": "Grup fotoğrafında gözü kapalı çıkacak kişi?",
+    "rozet": "Göz Kırpan",
+    "destan": "Yüz fotoğraf çekildi, {ad} yüzünde de gözünü kapatmıştı."
+  },
+  {
+    "id": "k-013",
+    "soru": "Gece otelde gizli parti düzenleyecek kişi?",
+    "rozet": "Gece Kuşu",
+    "destan": "{ad} gece yarısı koridorda parti kurdu, resepsiyon da katıldı."
+  },
+  {
+    "id": "k-014",
+    "soru": "Herkesten bir ölçü önce şarkıya girecek kişi?",
+    "rozet": "Erken Giriş",
+    "destan": "{ad} herkesten bir ölçü önce girdi, cesaretine ayrıca alkış geldi."
+  },
+  {
+    "id": "k-015",
+    "soru": "Gezinin belgeselini çekip YouTube'a koyacak kişi?",
+    "rozet": "Belgeselci",
+    "destan": "{ad} bütün geziyi çekti; belgeselin adı \"Bitmeyen Mola\" oldu."
+  },
+  {
+    "id": "k-016",
+    "soru": "Otobüsteki tek prizi altı saat bırakmayacak kişi?",
+    "rozet": "Priz Bekçisi",
+    "destan": "{ad} tek prizi işgal etti, şarjı biten herkes ona boyun eğdi."
+  },
+  {
+    "id": "k-017",
+    "soru": "Gruba dört dakikalık sesli mesaj atacak kişi?",
+    "rozet": "Sesli Mesaj Kralı",
+    "destan": "{ad} dört dakikalık sesli mesaj attı, kimse dinlemedi ama herkes kalp bıraktı."
+  },
+  {
+    "id": "k-018",
+    "soru": "Yol boyunca \"Varmadık mı?\" diye soracak kişi?",
+    "rozet": "Varmadık mı?",
+    "destan": "{ad} on yedinci kez \"Varmadık mı?\" diye sordu. Varmamıştık."
+  },
+  {
+    "id": "k-019",
+    "soru": "Alarmı beş kez erteleyip kahvaltıyı kaçıracak kişi?",
+    "rozet": "Erteleme Ustası",
+    "destan": "{ad} alarmı beş kez erteledi, kahvaltıdan sadece bir zeytin kurtardı."
+  },
+  {
+    "id": "k-020",
+    "soru": "Otobüse gizlice bir sokak kedisi sokacak kişi?",
+    "rozet": "Kaçak Yolcu",
+    "destan": "{ad} otobüse bir kedi soktu, kedinin adı da Si Bemol oldu."
+  },
+  {
+    "id": "k-021",
+    "soru": "Yolda gördüğü her köpeğe isim koyacak kişi?",
+    "rozet": "Hav Hav Elçisi",
+    "destan": "{ad} yol boyunca gördüğü kırk köpeğe isim koydu, hepsini hatırlıyor."
+  },
+  {
+    "id": "k-022",
+    "soru": "Valize bütün evi sığdıracak kişi?",
+    "rozet": "Valiz Ustası",
+    "destan": "{ad} valizini açtı, içinden bir ev daha çıktı."
+  },
+  {
+    "id": "k-023",
+    "soru": "Otobüste kendi çay ocağını kuracak kişi?",
+    "rozet": "Seyyar Çaycı",
+    "destan": "{ad} termosu açtı, otobüsün arkası çay bahçesine döndü."
+  },
+  {
+    "id": "k-024",
+    "soru": "Şarkı sözlerini kafasından uyduracak kişi?",
+    "rozet": "Söz Uydurucu",
+    "destan": "{ad} sözleri unuttu, kendi uydurduğu sözler orijinalden güzel oldu."
+  },
+  {
+    "id": "k-025",
+    "soru": "Molada tanımadığı bir aileyle kahvaltı edecek kişi?",
+    "rozet": "Herkesin Misafiri",
+    "destan": "{ad} molada yabancı bir ailenin sofrasına oturdu, düğüne bile çağrıldı."
+  },
+  {
+    "id": "k-026",
+    "soru": "Gezinin dedikodusunu herkesten önce duyacak kişi?",
+    "rozet": "Haber Ajansı",
+    "destan": "Dedikodu daha yaşanmadan {ad} haberi gruba geçmişti."
+  },
+  {
+    "id": "k-027",
+    "soru": "Konserden sonra imza dağıtmaya başlayacak kişi?",
+    "rozet": "Yıldız Adayı",
+    "destan": "{ad} konser çıkışında imza dağıttı, iki kişi gerçekten aldı."
+  },
+  {
+    "id": "k-028",
+    "soru": "Otobüs bozulsa motoru tamir etmeye kalkacak kişi?",
+    "rozet": "Usta Başı",
+    "destan": "{ad} kaputu açtı, iki kabloyu değiştirdi, korna çalışmaz oldu."
+  },
+  {
+    "id": "k-029",
+    "soru": "Kahvaltıda bütün simitleri bitirecek kişi?",
+    "rozet": "Simit Canavarı",
+    "destan": "Kahvaltıda tek simit kalmadı. Suçlu {ad}, ağzı dolu çay içiyordu."
+  },
+  {
+    "id": "k-030",
+    "soru": "Şefe notanın yanlış olduğunu söyleyecek kişi?",
+    "rozet": "Asi Nota",
+    "destan": "{ad} şefe \"Hocam bu nota yanlış\" dedi. Prova on saniye dondu."
+  },
+  {
+    "id": "k-031",
+    "soru": "Gezi boyunca en çok selfie çekecek kişi?",
+    "rozet": "Selfie Sultanı",
+    "destan": "{ad} gezi boyunca bin iki yüz selfie çekti, manzara hiçbirinde yok."
+  },
+  {
+    "id": "k-032",
+    "soru": "Herkese lakap takacak kişi?",
+    "rozet": "Lakap Fabrikası",
+    "destan": "{ad} herkese lakap taktı, şefin lakabı artık resmî unvanı."
+  },
+  {
+    "id": "k-033",
+    "soru": "En kötü espriyi en yüksek sesle yapacak kişi?",
+    "rozet": "Espri Bombası",
+    "destan": "{ad} öyle bir espri yaptı ki şoför bile frene bastı."
+  },
+  {
+    "id": "k-034",
+    "soru": "Gece yarısı acıkıp herkesi uyandıracak kişi?",
+    "rozet": "Gece Atıştırmacısı",
+    "destan": "Gece üçte {ad} cips paketini açtı, bütün otobüs uyandı."
+  },
+  {
+    "id": "k-035",
+    "soru": "Molada inip akşama muhtar seçilecek kişi?",
+    "rozet": "Muhtar Adayı",
+    "destan": "{ad} molada indi, akşama kasabanın muhtarı seçilmişti."
+  },
+  {
+    "id": "k-036",
+    "soru": "Kaybolan valizi dedektif gibi bulacak kişi?",
+    "rozet": "Dedektif",
+    "destan": "{ad} kayıp valizi üç ipucu ve bir simitçi sayesinde buldu."
+  },
+  {
+    "id": "k-037",
+    "soru": "Yirmi yıl sonra bu koronun şefi olacak kişi?",
+    "rozet": "Geleceğin Şefi",
+    "destan": "Yirmi yıl sonra {ad} koronun şefi oldu, ilk işi molaları uzatmak oldu."
+  },
+  {
+    "id": "k-038",
+    "soru": "Aynı fıkrayı bu gezide üçüncü kez anlatacak kişi?",
+    "rozet": "Tekrar Tuşu",
+    "destan": "{ad} aynı fıkrayı üçüncü kez anlattı, bu sefer biz de bitirdik."
+  },
+  {
+    "id": "k-039",
+    "soru": "Klima yüzünden şoförle savaşa girecek kişi?",
+    "rozet": "Klima Savaşçısı",
+    "destan": "{ad} klima için şoförle pazarlık etti, sonuç: pencere açık."
+  },
+  {
+    "id": "k-040",
+    "soru": "Herkese kolonya dağıtma görevini kapacak kişi?",
+    "rozet": "Kolonya Bakanı",
+    "destan": "{ad} kolonya şişesini kaptı, otobüs limon bahçesine döndü."
+  },
+  {
+    "id": "k-041",
+    "soru": "Kitap okuyormuş gibi yapıp uyuyacak kişi?",
+    "rozet": "Gizli Uyuyan",
+    "destan": "{ad} kitabını açtı, ikinci sayfada horlamaya başladı."
+  },
+  {
+    "id": "k-042",
+    "soru": "Gece otobüste herkesi şarkıya kaldıracak kişi?",
+    "rozet": "Gece Solisti",
+    "destan": "Gece yarısı {ad} bir türkü açtı, bütün otobüs koro oldu."
+  },
+  {
+    "id": "k-043",
+    "soru": "Kasiyerle hayat hikâyesini paylaşacak kişi?",
+    "rozet": "Sohbet Makinesi",
+    "destan": "{ad} kasiyere hayatını anlattı, kasiyer de ona bir tost ısmarladı."
+  },
+  {
+    "id": "k-044",
+    "soru": "Sabah herkese ilk \"Günaydın\" mesajını atacak kişi?",
+    "rozet": "Günaydın Postacısı",
+    "destan": "Sabah altıda {ad} çiçekli bir günaydın attı, kırk kişi uyandı."
+  },
+  {
+    "id": "k-045",
+    "soru": "Tek başına dört sesli harmoni yapmaya çalışacak kişi?",
+    "rozet": "Tek Kişilik Koro",
+    "destan": "{ad} dört sesi birden söylemeye çalıştı, ortaya yeni bir tür çıktı."
+  },
+  {
+    "id": "k-046",
+    "soru": "Yanlışlıkla başka bir koronun otobüsüne binecek kişi?",
+    "rozet": "Yanlış Otobüs",
+    "destan": "{ad} yanlış otobüse bindi, o koroyla da konsere çıktı."
+  },
+  {
+    "id": "k-047",
+    "soru": "Konser videosunu dikey çekecek kişi?",
+    "rozet": "Dikey Kameraman",
+    "destan": "{ad} konseri dikey çekti, videoda sadece şefin kafası var."
+  },
+  {
+    "id": "k-048",
+    "soru": "Bir gün koroyu bırakıp rock grubu kuracak kişi?",
+    "rozet": "Rock Yıldızı",
+    "destan": "{ad} rock grubu kurdu, ilk şarkısı bizim ısınma egzersizi."
+  },
+  {
+    "id": "k-049",
+    "soru": "Şarkının tam ortasında esneyecek kişi?",
+    "rozet": "Esneme Solisti",
+    "destan": "{ad} şarkının ortasında esnedi, şef bunu solo sandı."
+  },
+  {
+    "id": "k-050",
+    "soru": "Gezinin planını tablo programında yapacak kişi?",
+    "rozet": "Tablo Bakanı",
+    "destan": "{ad} geziyi on iki sekmeli bir tabloya döktü, renk kodu bile vardı."
+  },
+  {
+    "id": "k-051",
+    "soru": "Herkesin doğum gününü ezbere bilen kişi?",
+    "rozet": "Canlı Takvim",
+    "destan": "{ad} kırk kişinin doğum gününü saydı, şefinkini şef bile bilmiyordu."
+  },
+  {
+    "id": "k-052",
+    "soru": "Otobüse bir market dolusu atıştırmalık getirecek kişi?",
+    "rozet": "Seyyar Market",
+    "destan": "{ad} çantasını açtı; cips, lokum, kuruyemiş ve bir karpuz."
+  },
+  {
+    "id": "k-053",
+    "soru": "Şefi en iyi taklit edecek kişi?",
+    "rozet": "Taklit Ustası",
+    "destan": "{ad} şefi taklit etti, şef bile bir an kendini sorguladı."
+  },
+  {
+    "id": "k-054",
+    "soru": "Uykusunda şarkı söyleyecek kişi?",
+    "rozet": "Uykuda Solo",
+    "destan": "{ad} uykusunda solo attı, uyanınca \"Ben mi?\" dedi."
+  },
+  {
+    "id": "k-055",
+    "soru": "Kulis büfesinde atıştırırken yakalanacak kişi?",
+    "rozet": "Kulis Kemiricisi",
+    "destan": "{ad} kuliste ağzı börekle yakalandı, sahneye öyle çıktı."
+  },
+  {
+    "id": "k-056",
+    "soru": "Gezi bitmeden bir sonraki geziyi planlayacak kişi?",
+    "rozet": "Gezi Bağımlısı",
+    "destan": "Dönüş yolunda {ad} gelecek yılın rotasını çıkarmıştı."
+  },
+  {
+    "id": "k-057",
+    "soru": "Telefonu en garip zil sesiyle çalacak kişi?",
+    "rozet": "Zil Sesi Felaketi",
+    "destan": "Sessiz kısımda bir telefon horoz sesiyle öttü. Sahibi {ad} çıktı."
+  },
+  {
+    "id": "k-058",
+    "soru": "Herkesin adını karıştıracak kişi?",
+    "rozet": "İsim Karıştırıcı",
+    "destan": "{ad} herkese başka isimle seslendi, sonunda kendi adını da karıştırdı."
+  },
+  {
+    "id": "k-059",
+    "soru": "Mola yerinden en büyük magneti alacak kişi?",
+    "rozet": "Magnet Koleksiyoncusu",
+    "destan": "{ad} buzdolabı büyüklüğünde bir magnet aldı, bagaja zor sığdı."
+  },
+  {
+    "id": "k-060",
+    "soru": "Otobüsün en arka koltuğunu ele geçirecek kişi?",
+    "rozet": "Arka Koltuk Lideri",
+    "destan": "{ad} arka koltuğu ele geçirdi ve bağımsızlığını ilan etti."
+  },
+  {
+    "id": "k-061",
+    "soru": "Kayıp eşyasını şoförün koltuğunun altında bulacak kişi?",
+    "rozet": "Koltuk Altı Kâşifi",
+    "destan": "{ad} kaybettiği kulaklığı şoförün koltuğunun altında buldu, yanında üç de simit."
+  },
+  {
+    "id": "k-062",
+    "soru": "Gece otobüs camından yıldız sayacak kişi?",
+    "rozet": "Yıldız Sayan",
+    "destan": "{ad} gece yıldız saydı, dört yüzde uyudu."
+  },
+  {
+    "id": "k-063",
+    "soru": "Sahne korkusundan perdenin arkasına saklanacak kişi?",
+    "rozet": "Perde Arkası",
+    "destan": "{ad} perdenin arkasından söyledi, en net ses ondan geldi."
+  },
+  {
+    "id": "k-064",
+    "soru": "Molada köpeklerle çay içecek kişi?",
+    "rozet": "Köpek Sohbetçisi",
+    "destan": "{ad} molada üç köpekle çay içti, köpekler simit istedi."
+  },
+  {
+    "id": "k-065",
+    "soru": "Bir kasabada yanlışlıkla düğüne katılacak kişi?",
+    "rozet": "Düğün Konuğu",
+    "destan": "{ad} yanlış kapıdan girdi, kendini halayın başında buldu."
+  },
+  {
+    "id": "k-066",
+    "soru": "Şefin bakışından en çok korkacak kişi?",
+    "rozet": "Bakış Kurbanı",
+    "destan": "Şef sadece baktı. {ad} üç nota birden düzeltti."
+  },
+  {
+    "id": "k-067",
+    "soru": "Otobüste herkese masal anlatacak kişi?",
+    "rozet": "Masalcı",
+    "destan": "{ad} masal anlattı, şoför dahil herkes uyudu. Neyse ki otobüs duruyordu."
+  },
+  {
+    "id": "k-068",
+    "soru": "Gezide en çok \"Ben demiştim\" diyecek kişi?",
+    "rozet": "Ben Demiştim",
+    "destan": "{ad} yedi kez \"Ben demiştim\" dedi. Her seferinde de demişti."
+  },
+  {
+    "id": "k-069",
+    "soru": "Ritim tutarken herkesi şaşırtacak kişi?",
+    "rozet": "Ritim Kaçağı",
+    "destan": "{ad} ritim tuttu, bütün koro başka bir şarkıya geçti."
+  },
+  {
+    "id": "k-070",
+    "soru": "Konser salonunda kaybolacak kişi?",
+    "rozet": "Labirent Kurbanı",
+    "destan": "{ad} salonda kayboldu, sahneye seyirci kapısından girdi."
+  },
+  {
+    "id": "k-071",
+    "soru": "Bütün geziyi tek bir şarkıyı mırıldanarak geçirecek kişi?",
+    "rozet": "Mırıltı Uzmanı",
+    "destan": "{ad} altı saat aynı şarkıyı mırıldandı, şimdi hepimizin aklında."
+  },
+  {
+    "id": "k-072",
+    "soru": "Otobüste ayakkabısını çıkaracak ilk kişi?",
+    "rozet": "Rahat Yolcu",
+    "destan": "{ad} ayakkabılarını çıkardı, otobüs bir anda ev sıcaklığına geçti."
+  },
+  {
+    "id": "k-073",
+    "soru": "Şoförden mikrofonu isteyip anons yapacak kişi?",
+    "rozet": "Gönüllü Muavin",
+    "destan": "{ad} anons yaptı: \"Sol tarafımızda inekler, sağ tarafımızda yine inekler.\""
+  },
+  {
+    "id": "k-074",
+    "soru": "Herkesi grup fotoğrafı için yirmi dakika dizecek kişi?",
+    "rozet": "Fotoğraf Komutanı",
+    "destan": "{ad} yirmi dakika boyunca bizi dizdi, fotoğrafı çekerken pil bitti."
+  },
+  {
+    "id": "k-075",
+    "soru": "Sahnede bir şey düşürüp en havalı şekilde toplayacak kişi?",
+    "rozet": "Havalı Kurtarış",
+    "destan": "{ad} sahnede notasını düşürdü, eğilip alışı koreografi sanıldı."
+  },
+  {
+    "id": "k-076",
+    "soru": "Gezi için yeni bir dans icat edecek kişi?",
+    "rozet": "Dans Mucidi",
+    "destan": "{ad} mola yerinde yeni bir dans icat etti, adı \"Gerede Sallanması\"."
+  },
+  {
+    "id": "k-077",
+    "soru": "Gezide herkesin annesi gibi davranacak kişi?",
+    "rozet": "Gezi Annesi",
+    "destan": "{ad} herkese \"Üşüdün mü, yedin mi?\" diye sordu, şefe bile hırka verdi."
+  },
+  {
+    "id": "k-078",
+    "soru": "Telefonunu otelde unutup bütün gün huzur bulacak kişi?",
+    "rozet": "Dijital Detoks",
+    "destan": "{ad} telefonu otelde unuttu, gezinin en mutlu insanı oldu."
+  },
+  {
+    "id": "k-079",
+    "soru": "Seyircideki bebeği şarkıyla uyutacak kişi?",
+    "rozet": "Ninni Ustası",
+    "destan": "{ad} bir nota söyledi, ön sıradaki bebek mışıl mışıl uyudu."
+  },
+  {
+    "id": "k-080",
+    "soru": "Bir gün bu koronun hikâyesini kitap yapacak kişi?",
+    "rozet": "Yazar",
+    "destan": "{ad} bu geziyi kitap yaptı, kitabın adı \"Molada Kalanlar\"."
+  },
+  {
+    "id": "k-081",
+    "soru": "Gezinin en çok fotoğrafını çekip hiçbirini paylaşmayacak kişi?",
+    "rozet": "Arşiv Bekçisi",
+    "destan": "{ad} iki bin fotoğraf çekti, biz hâlâ birini bekliyoruz."
+  },
+  {
+    "id": "k-082",
+    "soru": "Prova sırasında gizlice çekirdek çitleyecek kişi?",
+    "rozet": "Çekirdekçi",
+    "destan": "{ad} provada çekirdek çitledi, ritim tam o sesle tutuldu."
+  },
+  {
+    "id": "k-083",
+    "soru": "Şefin şakalarına en yüksek sesle gülecek kişi?",
+    "rozet": "Şefin Gözdesi",
+    "destan": "Şef espri yaptı, sadece {ad} güldü, ama çok güldü."
+  },
+  {
+    "id": "k-084",
+    "soru": "Yolda kendi radyo programını yapacak kişi?",
+    "rozet": "Otobüs DJ'i",
+    "destan": "{ad} otobüs radyosunu kurdu, ilk konuğu şoför oldu."
+  }
+]

@@ -23,7 +23,7 @@ async function baslat() {
     icerik,
     port: 0,
     sessiz: true,
-    sureler: { tanismaMs: 300, secimMs: 400, botGecikmeMs: 10 },
+    sureler: { kadroMs: 50, yazMs: 400, oylaMs: 300, sonucMs: 50, botGecikmeMs: 10 },
   });
   return `http://localhost:${sunucu.port}`;
 }
@@ -56,7 +56,7 @@ describe("oda", () => {
     expect(y.tamam).toBe(false);
   });
 
-  it("aynı ada numara ekler, 4 kişiden az başlatmaz", async () => {
+  it("aynı ada numara ekler, 3 kişiden az başlatmaz", async () => {
     const url = await baslat();
     const host = oyuncu(url, "Ayşe");
     const kod = await host.olustur();
@@ -95,16 +95,16 @@ describe("oda", () => {
     await host.bekle((g) => g.oyuncular.length === 4 && g.ayarlar.turSayisi === 4);
     expect((await host.istek("oyun:baslat")).tamam).toBe(true);
 
-    const sonlar = await Promise.all([host, ...digerleri].map((o) => o.bekle((g) => g.faz === "bitti")));
-    const sonuc = sonlar[0]!.sonuc!;
-    expect(sonuc.siralama).toHaveLength(4);
-    expect(sonuc.hikaye.filter((p) => p.tip === "bolum")).toHaveLength(4);
-    const metin = sonuc.hikaye.map((p) => p.metin).join("\n");
-    expect(metin).not.toMatch(/[#{}]/);
-    expect(metin).toContain("Deniz");
-    // Herkes aynı hikâyeyi görür; gizli hedefler ise yalnızca sahibine gösterilir.
-    for (const s of sonlar) expect(s.sonuc!.final).toBe(sonuc.final);
-    expect(host.son!.oyuncular.every((o) => !("gizliHedef" in (o.karakter ?? {})))).toBe(true);
+    const sonlar = await Promise.all([host, ...digerleri].map((o) => o.bekle((g) => g.faz === "final")));
+    const final = sonlar[0]!.final!;
+    expect(final.siralama).toHaveLength(4);
+    const metin = final.destan.join("\n");
+    expect(metin).not.toMatch(/\{ad\}|\{cevap\}|___/);
+    expect(final.destan.length).toBeGreaterThanOrEqual(3);
+    // Herkes aynı destanı görür.
+    for (const s of sonlar) expect(s.final!.destan).toEqual(final.destan);
+    for (const o of [host, ...digerleri]) expect(o.bildirimler.filter((b) => b.includes("reddedildi"))).toEqual([]);
+    expect(host.sonuclar.size).toBeGreaterThanOrEqual(3);
   });
 
   it("botlarla doldurulan oda oynanır ve lobiye dönülebilir", async () => {
@@ -116,7 +116,7 @@ describe("oda", () => {
     host.gonder("oda:ayar", { turSayisi: 4 });
     await host.bekle((g) => g.ayarlar.turSayisi === 4);
     expect((await host.istek("oyun:baslat")).tamam).toBe(true);
-    await host.bekle((g) => g.faz === "bitti");
+    await host.bekle((g) => g.faz === "final");
     host.gonder("oyun:lobiyeDon");
     const g = await host.bekle((g) => g.faz === "lobi");
     expect(g.oyuncular.every((o) => o.puan === 0)).toBe(true);

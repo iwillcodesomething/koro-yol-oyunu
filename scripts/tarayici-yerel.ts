@@ -1,7 +1,8 @@
 /**
  * Tarayıcıyla uçtan uca deneme: "oda sahibinin telefonu" burada Node'da taklit edilir
  * (istemci dosyalarını sunar + /ws), gerçek bir Chrome sayfası QR bağlantısını açar,
- * odaya katılır, sayfayı yeniler ve oyunu sonuna kadar izler.
+ * odaya katılır, sayfayı yeniler ve bir oyunu baştan sona gerçekten oynar (cevap yazar, oy verir).
+ * Her ekranın görüntüsü ekran-goruntuleri/ klasörüne kaydedilir (CI bunları yükler).
  *
  *   pnpm --filter @yol/istemci build && pnpm tarayici
  *   CHROME_YOLU=/yol/chrome pnpm tarayici
@@ -9,7 +10,7 @@
  * Chrome yoksa (ör. internetsiz geliştirme makinesi) uyarı verip atlar; CI'da her zaman çalışır.
  */
 import { execSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { icerikYukle } from "@yol/motor/node";
 import { chromium } from "playwright-core";
@@ -42,11 +43,19 @@ if (!chrome) {
   process.exit(process.env.CI ? 1 : 0);
 }
 
-const sunucu = await yerelSunucuBaslat(icerikYukle(), { tanismaMs: 3_000, secimMs: 3_000, botGecikmeMs: 50 }, { statikDizin: dist });
-const host = new OtomatikOyuncu("", "Oda Sahibi", { ozelTasima: sunucu.bellekTasima(), devamGecikmeMs: 300 });
+const CIKTI = join(process.cwd(), "ekran-goruntuleri");
+mkdirSync(CIKTI, { recursive: true });
+
+const sunucu = await yerelSunucuBaslat(
+  icerikYukle(),
+  { kadroMs: 2_500, yazMs: 8_000, oylaMs: 6_000, sonucMs: 3_000, botGecikmeMs: 50 },
+  { statikDizin: dist },
+);
+const host = new OtomatikOyuncu("", "Oda Sahibi", { ozelTasima: sunucu.bellekTasima(), gecikmeMs: 300 });
 await host.baglan();
 const kod = await host.olustur();
-const arkadaslar = ["Ali", "Veli"].map((ad) => new OtomatikOyuncu(sunucu.url, ad, { tasima: "yerel" }));
+host.gonder("oda:ayar", { turSayisi: 4 });
+const arkadaslar = ["Ali", "Veli"].map((ad) => new OtomatikOyuncu(sunucu.url, ad, { tasima: "yerel", gecikmeMs: 300 }));
 for (const a of arkadaslar) {
   await a.baglan();
   const y = await a.katil(kod);
@@ -54,35 +63,107 @@ for (const a of arkadaslar) {
 }
 
 const tarayici = await chromium.launch({ executablePath: chrome, args: ["--no-sandbox"] });
-const sayfa = await tarayici.newPage({ viewport: { width: 390, height: 844 } });
+const sayfa = await tarayici.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 const sayfaHatalari: string[] = [];
 sayfa.on("pageerror", (e) => sayfaHatalari.push(String(e)));
 sayfa.on("console", (m) => {
   if (m.type() === "error") sayfaHatalari.push(m.text());
 });
 
+let sira = 0;
+const goruntu = async (ad: string) => {
+  sira += 1;
+  await sayfa.screenshot({ path: join(CIKTI, `${String(sira).padStart(2, "0")}-${ad}.png`), fullPage: true });
+};
+
+const CEVAPLAR = ["Muavinin gizli playlisti", "Şoförün annesi", "Kayıp mola tostu", "Alto partisi", "Gece 3 korosu"];
+
 try {
   await sayfa.goto(`${sunucu.url}/?oda=${kod}`);
   if (await sayfa.getByText("Bu telefonda oda aç").count()) hata("Telefondan açılan sayfa uygulama gibi davranıyor");
-  await sayfa.getByPlaceholder("Örn. Ayşe").fill("Tülay");
-  await sayfa.getByRole("button", { name: "Katıl" }).click();
-  await sayfa.getByText("Tülay (sen)").waitFor({ timeout: 5_000 });
+  await goruntu("giris");
+  await sayfa.getByPlaceholder("Adın ya da lakabın").fill("Tülay");
+  await sayfa.getByRole("button", { name: "Otobüse bin" }).click();
+  await sayfa.locator(".oyuncu.ben", { hasText: "Tülay" }).waitFor({ timeout: 5_000 });
   console.log(`✓ Tarayıcı QR bağlantısıyla odaya katıldı (${host.son?.oyuncular.length} oyuncu).`);
 
   await sayfa.reload();
-  await sayfa.getByText("Tülay (sen)").waitFor({ timeout: 5_000 });
+  await sayfa.locator(".oyuncu.ben", { hasText: "Tülay" }).waitFor({ timeout: 5_000 });
   console.log("✓ Sayfa yenilenince aynı odaya geri döndü.");
+  await goruntu("lobi");
 
   const y = await host.istek("oyun:baslat");
   if (!y.tamam) hata(`Oyun başlamadı: ${y.hata}`);
-  await sayfa.getByText("Yol arkadaşların").waitFor({ timeout: 10_000 });
-  console.log("✓ Oyun başladı, tarayıcı karakterini gördü.");
-  await host.bekle((g) => g.faz === "bitti", 120_000);
-  await sayfa.getByText("Hikâyeyi paylaş").waitFor({ timeout: 10_000 }).catch(async () => {
-    await sayfa.screenshot({ path: "tarayici-hata.png" });
-    hata("Tarayıcıda sonuç ekranı görünmedi (tarayici-hata.png)");
+  await sayfa.locator(".kadro .unvan").waitFor({ timeout: 10_000 });
+  await sayfa.waitForTimeout(900);
+  await goruntu("kadro");
+  console.log("✓ Oyun başladı, tarayıcı unvanını gördü.");
+
+  // Oyunu tarayıcıdaki oyuncu olarak oyna: her fazda ne yapılacaksa yap.
+  const yapilan = new Set<string>();
+  const turler = new Set<string>();
+  let cevapSayisi = 0;
+  let oySayisi = 0;
+  const bitis = Date.now() + 150_000;
+  for (;;) {
+    if (Date.now() > bitis) hata("Oyun zamanında bitmedi");
+    const faz = ((await sayfa.locator(".uygulama").getAttribute("class")) ?? "").match(/faz-(\w+)/)?.[1];
+    const durak = (await sayfa.locator(".tabela-alt").textContent().catch(() => "")) ?? "";
+    const tur = (await sayfa.locator(".tur-adi").first().textContent().catch(() => "")) ?? "";
+    const anahtar = `${faz}|${durak}`;
+    if (faz === "final") break;
+    if (yapilan.has(anahtar) || !faz || faz === "kadro") {
+      await sayfa.waitForTimeout(200);
+      continue;
+    }
+    if (faz === "yaz") {
+      const girdi = sayfa.locator(".cevap-formu textarea");
+      if (await girdi.count()) {
+        await girdi.fill(CEVAPLAR[cevapSayisi % CEVAPLAR.length]!);
+        if (!turler.has(`yaz:${tur}`)) await goruntu(`yaz-${tur}`);
+        await sayfa.getByRole("button", { name: "Gönder" }).click();
+        await sayfa.getByText("Gönderildi").waitFor({ timeout: 3_000 });
+        cevapSayisi += 1;
+        turler.add(`yaz:${tur}`);
+        yapilan.add(anahtar);
+      }
+    } else if (faz === "oyla") {
+      await sayfa.waitForTimeout(500);
+      const secenek = sayfa.locator(".cevap-bileti, .kisi-dugme").first();
+      if (await secenek.count()) {
+        await secenek.click();
+        await sayfa.locator(".damga").first().waitFor({ timeout: 3_000 });
+        await sayfa.waitForTimeout(350);
+        oySayisi += 1;
+      }
+      if (!turler.has(`oyla:${tur}`)) await goruntu(`oyla-${tur}`);
+      turler.add(`oyla:${tur}`);
+      yapilan.add(anahtar);
+    } else if (faz === "sonuc") {
+      await sayfa.waitForTimeout(2_200);
+      if (!turler.has(`sonuc:${tur}`)) await goruntu(`sonuc-${tur}`);
+      turler.add(`sonuc:${tur}`);
+      yapilan.add(anahtar);
+    } else {
+      await sayfa.waitForTimeout(200);
+    }
+  }
+  if (cevapSayisi === 0 || oySayisi === 0) hata(`Tarayıcı oynayamadı (cevap ${cevapSayisi}, oy ${oySayisi})`);
+  console.log(`✓ Tarayıcı oynadı: ${cevapSayisi} cevap, ${oySayisi} oy.`);
+
+  const hepsi = sayfa.getByRole("button", { name: "Hepsini göster" });
+  await sayfa.waitForTimeout(2_500);
+  await goruntu("final-defter");
+  if (await hepsi.count()) await hepsi.click();
+  await sayfa.getByRole("button", { name: "Yol defterini paylaş" }).waitFor({ timeout: 10_000 }).catch(async () => {
+    await goruntu("hata");
+    hata("Tarayıcıda final ekranı görünmedi");
   });
-  console.log(`✓ Oyun bitti, tarayıcı sonuç ekranında (${host.bolumler.size} hikâye bölümü).`);
+  await sayfa.waitForTimeout(1_800);
+  await goruntu("final");
+  const destan = await sayfa.locator(".destan-cumlesi").allTextContents();
+  if (destan.length < 3 || destan.some((d) => /\{|\}|___/.test(d))) hata(`Destan bozuk: ${destan.join(" / ")}`);
+  console.log(`✓ Final ekranı: ${destan.length} satırlık yol defteri, ${await sayfa.locator(".odul").count()} ödül.`);
   if (sayfaHatalari.length) hata(`Sayfa hataları: ${sayfaHatalari.join(" | ")}`);
 } finally {
   await tarayici.close();

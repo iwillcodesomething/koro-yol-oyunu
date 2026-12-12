@@ -1,38 +1,31 @@
 # Durum
 
-_Son güncelleme: 2026-12-12 — V1 + APK + telefon sunucu modu (dal `claude/v1`, taslak PR)_
+_Son güncelleme: 2026-12-12 — İkinci deneme: parti oyunu (dal `claude/v1`, taslak PR #1)_
 
-## Bitenler (V1)
+## Neden yeniden yapıldı
 
-- Monorepo: `packages/motor` (saf motor), `packages/protokol` (ortak tipler), `apps/sunucu` (Node + Socket.IO),
-  `apps/istemci` (React + Vite, telefon öncelikli), `content/`.
-- Motor: tohumlu PRNG, Türkçe ek motoru, Tracery benzeri gramer, zod şeması ve içerik denetimi, oyun akışı
-  (karakter dağıtma, kart dağıtma, tur çözme, olaylar, puan, gizli hedefler, final).
-- İçerik: 40 arketip, 40 tuhaflık, 24 gizli hedef, 8 eylem (72 şablon), 211 sözlük kelimesi,
-  1 senaryo ("Otobüs Arızası": 4 giriş, 12 sahne, 20 olay, 6 final).
-- Sunucu: 4 harfli oda kodu, katılma, aynı kimlikle geri dönme, host devri, bot ekleme, süreler, ad filtresi,
-  herkese kendi görünümü (gizli hedefler sızmaz).
-- Telefon arayüzü: giriş, lobi, tanışma kartı, kart ve hedef seçimi, hikâye bölümü, sonuç ve tam hikâye;
-  koyu tema, yazı büyütme, titreşim ayarı; yer tutucu sahne görseli (renk geçişi + emoji + efekt).
-- Testler: motor (55 test, altın kayıt dahil), sunucu (8 test, gerçek Socket.IO istemcileriyle tam oyun),
-  `pnpm bot` (6 telefon + 2 bot, biri hiç basmıyor).
-- CI (GitHub Actions), Dockerfile, `docs/KURULUM.md`, `docs/ICERIK-REHBERI.md`.
-- Android APK: Capacitor ile sarma, Actions'ta derleme ve GitHub Release; uygulamada sunucu adresi ayarı.
-- Render için `render.yaml` ve telefondan kurulum adımları (`docs/KURULUM.md`); artık isteğe bağlı.
-- Telefon sunucu modu: APK'da "Bu telefonda oda aç"; Java'da yerel HTTP + WebSocket sunucusu (4 JUnit testi),
-  ortak oda çekirdeği `packages/oda` (6 test), lobide QR kod ve adres, arkadaşlar tarayıcıdan katılır.
-  Sunucu testlerine yerel protokolle 3 test, `pnpm bot:yerel`, gerçek Chrome ile `pnpm tarayici` (CI'da) eklendi.
+Ekrem apk-2'yi denedi: "aşırı sıkıcı, fazla yapay zekâ, arayüz de kötü". Uzun makine paragrafları okutan hikâye
+oyunu bırakıldı. Yerine komediyi oyuncuların yazdığı hızlı bir parti oyunu yapıldı (bkz. `KARARLAR.md` 36–40).
+
+## Bitenler
+
+- Oyun: kadro (unvanlar), üç tur türü (Boşluğu doldur, Kim yapar?, Kim yazdı?), son durak iki kat, yol defteri,
+  5 ödül, sıralama. Turlar bir dakikanın altında; herkes bitirince erken biter.
+- İçerik elle yeniden yazıldı: 117 boşluk doldurma, 84 "kim yapar", 60 "kim yazdı" sorusu, 40 durak, 80 unvan,
+  60 emoji, 97 bot cevabı, 10'ar açılış, kapanış ve itiraf satırı. 10.000 oyunda aynı soru setine denk gelme: 0.
+- Arayüz baştan: "gece otobüsü" tasarımı (LED hat tabelası, krem bilet kâğıdı, mühür), Bungee + Rubik yazı tipleri,
+  WebAudio ile üretilen sesler, titreşim, geri sayım, bekleyenler göstergesi, mühür animasyonu, sahne geçişleri.
+- Telefon sunucu modu ve QR katılım aynen duruyor; Android sunucusu yazı tipi dosyalarını da sunuyor.
+- Skill'ler: `.claude/skills/frontend-design`, `.claude/skills/webapp-testing` (anthropics/skills).
+- Testler: motor 46, oda 10, sunucu 11; `pnpm bot`, `pnpm bot:yerel`; `pnpm tarayici` gerçek Chrome'da bir oyunu
+  oynayıp her ekranın görüntüsünü CI'a yükler.
 
 ## Kalanlar / bilinen eksikler
 
-- Gerçek telefonlarla (4–8 kişi) deneme yapılmadı; yalnızca otomatik istemcilerle denendi.
-- Telefon modu gerçek telefonlarda denenmedi: hotspot'tan erişim, ekranın açık kalması, uygulama arka plana geçince
-  ne olduğu, 10'dan fazla bağlantıda pil ve ısınma.
-- Uygulama simgesi Capacitor'ın varsayılanı; V5'te değişecek.
-- Oda sahibi uygulamadan çıkarsa oda kapanabilir (arka plan servisi yok, karar 34).
-- Görseller yer tutucu; gerçek görsel kütüphanesi V4'te.
-- Tek senaryo var; tekrar oranı testi (`scripts/tekrar-testi.ts`) V3'te.
+- Gerçek telefonlarla (4–8 kişi) deneme yapılmadı.
+- Telefon modu gerçek telefonlarda denenmedi: hotspot'tan erişim, uygulama arka plana geçince oda kapanabilir (karar 34).
+- Uygulama simgesi Capacitor'ın varsayılanı.
 
 ## Sıradaki adım
 
-APK ile gerçek telefonlarda deneme ve Ekrem'in PR'ı incelemesi, birleştirmesi; ardından V2 (karşılıklı hamleler, ilişkiler, oylama).
+Ekrem'in otobüste denemesi ve geri bildirimi; PR'ın incelenip birleştirilmesi.

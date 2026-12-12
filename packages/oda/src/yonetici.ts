@@ -67,6 +67,7 @@ export class OdaYoneticisi {
   odaKur(hostId: string, ad: string): Oda {
     const kod = odaKoduUret((k) => this.odalar.has(k));
     const oda = new Oda(kod, hostId, ad, this.icerik, this.sureler, (o) => this.yayinla(o));
+    oda.duyuru = (metin) => this.duyur(oda, metin);
     this.odalar.set(kod, oda);
     return oda;
   }
@@ -90,6 +91,12 @@ export class OdaYoneticisi {
       return true;
     }
     return false;
+  }
+
+  private duyur(oda: Oda, metin: string): void {
+    for (const id of oda.oyuncuKimlikleri()) {
+      for (const b of this.uyeler.get(`${oda.kod}:${id}`) ?? []) b.gonder("bildirim", { metin });
+    }
   }
 
   private yayinla(oda: Oda): void {
@@ -170,10 +177,8 @@ export class Oturum {
         return islem((oda, id) => oda.botEkle(id));
       case "oda:botCikar":
         return islem((oda, id) => oda.botCikar(id));
-      case "oyun:hazir":
-        return islem((oda, id) => oda.hazirim(id));
-      case "oyun:devam":
-        return islem((oda, id) => oda.devam(id));
+      case "oyun:gec":
+        return islem((oda, id) => oda.gec(id));
       case "oyun:lobiyeDon":
         return islem((oda, id) => oda.lobiyeDon(id));
       case "oda:ayril": {
@@ -186,8 +191,11 @@ export class Oturum {
       case "oyun:baslat":
         cevap(guvenli(() => this.odaAl().baslat(this.oyuncuId!)));
         return;
-      case "oyun:hamle":
-        cevap(guvenli(() => this.odaAl().hamle(this.oyuncuId!, veri.kartId, veri.hedefId)));
+      case "oyun:cevap":
+        cevap(guvenli(() => this.odaAl().cevap(this.oyuncuId!, veri.metin)));
+        return;
+      case "oyun:oy":
+        cevap(guvenli(() => this.odaAl().oy(this.oyuncuId!, veri.secim)));
         return;
       default:
         cevap({ tamam: false, hata: "Bilinmeyen istek" });

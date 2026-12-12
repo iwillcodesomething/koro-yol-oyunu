@@ -69,3 +69,20 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
 34. **Ekran açık, uygulama önde:** Oda açılınca ekran kapanmaz (FLAG_KEEP_SCREEN_ON). Arka plan servisi (foreground service)
     henüz yok: oda sahibi uygulamadan çıkarsa Android süreci durdurabilir ve oda kapanır. Gerçek telefon denemesine göre V2'de eklenebilir.
 35. **Port:** 8080'den başlar, doluysa 8090'a kadar sıradakini dener. Adres listesinde hotspot arayüzü (ap/swlan) önce gelir.
+36. **İkinci deneme: hikâye oyunundan parti oyununa.** Ekrem V1'i "aşırı sıkıcı, fazla yapay zekâ" buldu. Makinenin yazdığı
+    uzun paragrafları okumak eğlenceli değil; otobüste insanları güldüren şey arkadaşlarının yazdığı cevap. Bu yüzden
+    gramer motoru, kartlar, gizli hedefler ve senaryolar kaldırıldı. Yerine üç kısa tur türü: Boşluğu doldur,
+    Kim yapar?, Kim yazdı?. Hikâye fikri "yol defteri" olarak kaldı: her turun kazananı bir satır yazar, finalde okunur.
+37. **Tasarım dili "gece otobüsü".** frontend-design skill'iyle seçildi. Tek imza öğesi kehribar LED hat tabelası
+    (durak adı, geri sayım). Gerisi sakin: lacivert gece, krem bilet kâğıdı (cevaplar), kırmızı mühür (oylar),
+    yeşil (puan). Yazı tipleri Bungee (tabela) ve Rubik (metin), latin-ext alt kümeleriyle paket içinde; internet gerekmez.
+38. **Hız:** yazma 35 sn, oylama 15 sn, sonuç 9 sn; herkes bitirince faz hemen biter, oda sahibi beklemeden geçebilir.
+    Kalabalık odada her oyuncuya en çok 8 cevap gösterilir (kendi cevabı hariç), cevaplar herkese eşit sıklıkta düşer.
+39. **Puan:** oy başına 100, durağın en iyisine +100, kalabalığı okuyana +50, yazanı bilene +100, yazar kandırdığı
+    herkes için +50, son durak iki kat. Cevap 3'ten az gelirse "muavin" doldurur, onun puanı kimseye yazılmaz.
+40. **Ses ve titreşim telefonda üretilir:** WebAudio ile kısa sentez sesler (tık, gönder, mühür, son saniyeler, korna,
+    açılış, kazanma). Ses dosyası ya da harici servis yok. Üstteki düğmeyle kapatılır; hareket azaltma ayarına uyulur.
+41. **Skill'ler repoda:** anthropics/skills deposundan `frontend-design` ve `webapp-testing` `.claude/skills/` altına
+    kondu (Apache 2.0, kaynak commit `KAYNAK.txt`'te). Tarayıcı denemesi CI'da gerçek Chrome ile çalışır ve her ekranın
+    görüntüsünü yükler.
+

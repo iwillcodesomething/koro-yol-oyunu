@@ -7,8 +7,10 @@
 const KISA_KOKLER = ["amk", "aq", "mk", "oc", "sik", "got", "piç", "pic", "sg", "skm"];
 const UZUN_KOKLER = [
   "orospu", "siktir", "sikerim", "sikim", "yarak", "yarrak", "amcik", "aminako", "ibne", "pezevenk",
-  "kahpe", "gavat", "kaltak", "serefsiz", "puşt", "pust", "dalyarak", "gotveren", "taşak", "tasak", "fuck", "shit", "bitch", "salak", "aptal", "gerizekali", "geri zekali",
+  "kahpe", "gavat", "kaltak", "serefsiz", "puşt", "pust", "dalyarak", "gotveren", "taşak", "tasak", "fuck", "shit", "bitch",
 ];
+/** Adda olmaz ama oyun cevabında şakaya karışabilecek hafif sözler. */
+const HAFIF_KOKLER = ["salak", "aptal", "gerizekali", "geri zekali"];
 
 function sadelestir(metin: string): string {
   return metin
@@ -30,9 +32,12 @@ function sadelestir(metin: string): string {
 }
 
 const kisa = new Set(KISA_KOKLER.map(sadelestir));
-const uzun = UZUN_KOKLER.map(sadelestir);
+const uzunAgir = UZUN_KOKLER.map(sadelestir);
+const uzunHepsi = [...uzunAgir, ...HAFIF_KOKLER.map(sadelestir)];
 
-export function kufurluMu(ad: string): boolean {
+/** Ad için: hafif sözler de reddedilir. Cevap için `{ hafifSerbest: true }`. */
+export function kufurluMu(ad: string, secenek: { hafifSerbest?: boolean } = {}): boolean {
+  const uzun = secenek.hafifSerbest ? uzunAgir : uzunHepsi;
   const sade = sadelestir(ad);
   const parcalar = sade.split(/[^a-z]+/).filter(Boolean);
   const bitisik = parcalar.join("");
