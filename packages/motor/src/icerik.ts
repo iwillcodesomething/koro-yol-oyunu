@@ -1,61 +1,42 @@
 /**
- * İçerik şeması ve denetimi. Bütün metinler content/ klasöründe; kod metin üretmez,
- * yalnızca oyuncuların cevaplarını bu kalıplara yerleştirir.
+ * İçerik şeması ve denetimi. Bütün metinler content/ klasöründe; kod metin üretmez.
  */
 import { z } from "zod";
 
-/** Doldur sorusundaki boşluk işareti. */
-export const BOSLUK = "___";
+const kisa = (en: number) => z.string().trim().min(1).max(en);
 
-const kimlik = z.string().regex(/^[a-z0-9-]+$/, "kimlik küçük harf, rakam ve tire olmalı");
-const kisa = (en: number) => z.string().trim().min(2).max(en);
-
-export const DoldurSorusu = z.object({
-  id: kimlik,
-  soru: kisa(110).refine((s) => s.split(BOSLUK).length === 2, `tam bir ${BOSLUK} olmalı`),
+export const KelimeKategorisi = z.object({
+  kategori: kisa(24),
+  /** Hain Kim kelimeleri. Hain, yakalanırsa bu kategoriden 6 seçenek arasından tahmin eder. */
+  kelimeler: z.array(kisa(22)).min(12),
 });
 
-export const KimYaparSorusu = z.object({
-  id: kimlik,
-  soru: kisa(90),
-  /** Kazananın aldığı rozet. */
-  rozet: kisa(32),
-  /** Destan satırı; {ad} kazananın adı (yalın hâlde). */
-  destan: kisa(120).refine((s) => s.includes("{ad}"), "{ad} içermeli"),
-});
-
-export const KimYazdiSorusu = z.object({
-  id: kimlik,
-  soru: kisa(90),
+export const Sarki = z.object({
+  ad: kisa(40),
+  sanatci: kisa(40),
 });
 
 export const IcerikSemasi = z.object({
-  doldur: z.array(DoldurSorusu).min(10),
-  kimYapar: z.array(KimYaparSorusu).min(10),
-  kimYazdi: z.array(KimYazdiSorusu).min(10),
-  /** Durak tabelaları. */
-  duraklar: z.array(kisa(40)).min(12),
-  unvanlar: z.array(kisa(32)).min(40),
+  kategoriler: z.array(KelimeKategorisi).min(8),
+  /** Şarkı Savaşı: içinde geçen bir şarkı dizesi söylenecek kelimeler. */
+  sarkiKelimeleri: z.array(kisa(22)).min(60),
+  /** Mırıldan: herkesin bildiği şarkılar. */
+  sarkilar: z.array(Sarki).min(40),
   emojiler: z.array(z.string().min(1).max(8)).min(40),
-  /** Botların ve boş kalan yerlerin cevapları. */
-  botCevaplari: z.array(kisa(48)).min(30),
-  acilislar: z.array(kisa(140)).min(3),
-  kapanislar: z.array(kisa(140)).min(3),
-  /** Kim yazdı destan satırı; {ad} ve {cevap} içerir. */
-  itiraflar: z.array(kisa(120).refine((s) => s.includes("{ad}") && s.includes("{cevap}"), "{ad} ve {cevap} içermeli")).min(3),
 });
 
 export type Icerik = z.infer<typeof IcerikSemasi>;
-export type DoldurSorusu = z.infer<typeof DoldurSorusu>;
-export type KimYaparSorusu = z.infer<typeof KimYaparSorusu>;
-export type KimYazdiSorusu = z.infer<typeof KimYazdiSorusu>;
+export type KelimeKategorisi = z.infer<typeof KelimeKategorisi>;
+export type Sarki = z.infer<typeof Sarki>;
 
 export interface DenetimSonucu {
   icerik?: Icerik;
   hatalar: string[];
 }
 
-/** Şemayı, tekrar eden kimlikleri ve tekrar eden metinleri denetler. */
+const anahtar = (m: string) => m.toLocaleLowerCase("tr-TR").replace(/\s+/g, " ").trim();
+
+/** Şemayı ve tekrar eden metinleri denetler. */
 export function icerikDenetle(ham: unknown): DenetimSonucu {
   const p = IcerikSemasi.safeParse(ham);
   if (!p.success) {
@@ -63,67 +44,34 @@ export function icerikDenetle(ham: unknown): DenetimSonucu {
   }
   const icerik = p.data;
   const hatalar: string[] = [];
-  const kimlikler = new Set<string>();
-  for (const s of [...icerik.doldur, ...icerik.kimYapar, ...icerik.kimYazdi]) {
-    if (kimlikler.has(s.id)) hatalar.push(`tekrar eden kimlik: ${s.id}`);
-    kimlikler.add(s.id);
-  }
-  const metinler = new Map<string, string>();
   const tekrar = (alan: string, liste: readonly string[]) => {
+    const gorulen = new Map<string, string>();
     for (const m of liste) {
-      const anahtar = m.toLocaleLowerCase("tr-TR").replace(/\s+/g, " ").trim();
-      const onceki = metinler.get(anahtar);
-      if (onceki) hatalar.push(`tekrar eden metin (${onceki} / ${alan}): ${m}`);
-      else metinler.set(anahtar, alan);
+      const a = anahtar(m);
+      const onceki = gorulen.get(a);
+      if (onceki) hatalar.push(`${alan}: tekrar eden metin "${m}"`);
+      else gorulen.set(a, m);
     }
   };
-  tekrar("doldur", icerik.doldur.map((s) => s.soru));
-  tekrar("kimYapar", icerik.kimYapar.map((s) => s.soru));
-  tekrar("kimYazdi", icerik.kimYazdi.map((s) => s.soru));
-  tekrar("duraklar", icerik.duraklar);
-  tekrar("unvanlar", icerik.unvanlar);
-  tekrar("botCevaplari", icerik.botCevaplari);
+  tekrar("kategoriler", icerik.kategoriler.map((k) => k.kategori));
+  tekrar("kelimeler", icerik.kategoriler.flatMap((k) => k.kelimeler));
+  tekrar("sarkiKelimeleri", icerik.sarkiKelimeleri);
+  tekrar("sarkilar", icerik.sarkilar.map((s) => `${s.ad} / ${s.sanatci}`));
   if (new Set(icerik.emojiler).size !== icerik.emojiler.length) hatalar.push("tekrar eden emoji var");
   return hatalar.length ? { hatalar } : { icerik, hatalar };
 }
 
 export function icerikSayilari(i: Icerik): Record<string, number> {
   return {
-    doldur: i.doldur.length,
-    kimYapar: i.kimYapar.length,
-    kimYazdi: i.kimYazdi.length,
-    duraklar: i.duraklar.length,
-    unvanlar: i.unvanlar.length,
+    kategoriler: i.kategoriler.length,
+    kelimeler: i.kategoriler.reduce((t, k) => t + k.kelimeler.length, 0),
+    sarkiKelimeleri: i.sarkiKelimeleri.length,
+    sarkilar: i.sarkilar.length,
     emojiler: i.emojiler.length,
-    botCevaplari: i.botCevaplari.length,
-    acilislar: i.acilislar.length,
-    kapanislar: i.kapanislar.length,
-    itiraflar: i.itiraflar.length,
   };
 }
 
 /** Dosyaları tek nesnede birleştirir; sunucu (node/yukleyici) ve telefondaki oda aynı birleştirmeyi kullanır. */
-export function hamIcerikBirlestir(d: {
-  doldur: unknown;
-  kimYapar: unknown;
-  kimYazdi: unknown;
-  yol: unknown;
-  unvanlar: unknown;
-  emojiler: unknown;
-  botCevaplari: unknown;
-}): unknown {
-  const yol = (d.yol ?? {}) as Record<string, unknown>;
-  return {
-    doldur: d.doldur,
-    kimYapar: d.kimYapar,
-    kimYazdi: d.kimYazdi,
-    duraklar: yol.duraklar,
-    acilislar: yol.acilislar,
-    kapanislar: yol.kapanislar,
-    itiraflar: yol.itiraflar,
-    unvanlar: d.unvanlar,
-    emojiler: d.emojiler,
-    botCevaplari: d.botCevaplari,
-  };
+export function hamIcerikBirlestir(d: { kelimeler: unknown; sarkiKelimeleri: unknown; sarkilar: unknown; emojiler: unknown }): unknown {
+  return { kategoriler: d.kelimeler, sarkiKelimeleri: d.sarkiKelimeleri, sarkilar: d.sarkilar, emojiler: d.emojiler };
 }
-

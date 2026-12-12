@@ -1,12 +1,24 @@
 import { icerikYukle } from "@yol/motor/node";
 import { afterEach, describe, expect, it } from "vitest";
 import type { OdaGorunumu } from "@yol/protokol";
-import { cevapTemizle, KOD_ALFABESI, kufurluMu, metinKoprusu, odaKoduUret, OdaYoneticisi, rastgeleKimlik } from "../src";
+import { kelimeTemizle, KOD_ALFABESI, kufurluMu, metinKoprusu, odaKoduUret, OdaYoneticisi, rastgeleKimlik } from "../src";
 
 const icerik = icerikYukle();
 const yoneticiler: OdaYoneticisi[] = [];
 function yeniYonetici() {
-  const y = new OdaYoneticisi(icerik, { kadroMs: 20, yazMs: 200, oylaMs: 200, sonucMs: 20, botGecikmeMs: 5 });
+  const y = new OdaYoneticisi(icerik, {
+    anonsMs: 10,
+    kartMs: 400,
+    ipucuMs: 400,
+    oyMs: 400,
+    tahminMs: 400,
+    acilisMs: 10,
+    siraMs: 400,
+    hakemMs: 400,
+    mirildanMs: 60,
+    sarkiAcilisMs: 10,
+    botGecikmeMs: 4,
+  });
   yoneticiler.push(y);
   return y;
 }
@@ -116,95 +128,175 @@ async function fazBekle(i: { durum: OdaGorunumu }, faz: string, enCokMs = 3000) 
   }
 }
 
-describe("parti oyunu akışı", () => {
-  it("cevap temizliği: boş ve ağır küfür reddedilir, hafif şaka geçer", () => {
-    expect(() => cevapTemizle("   ")).toThrow();
-    expect(() => cevapTemizle("siktir")).toThrow();
-    expect(cevapTemizle("  salak   bir  fikir ")).toBe("salak bir fikir");
-    expect(cevapTemizle("x".repeat(80))).toHaveLength(48);
-  });
+function odaKur(y: OdaYoneticisi, insan: number, bot: number) {
+  const host = istemci(y);
+  host.gonder("oda:olustur", { ad: "Ayşe", oyuncuId: "a".repeat(32) });
+  const kod = host.durum.kod;
+  const adlar = ["Burak", "Cem", "Deniz", "Ece", "Fırat"];
+  const insanlar = [host];
+  for (let i = 1; i < insan; i++) {
+    const k = istemci(y);
+    expect(k.gonder("oda:katil", { kod, ad: adlar[i - 1], oyuncuId: String.fromCharCode(97 + i).repeat(32) })?.tamam).toBe(true);
+    insanlar.push(k);
+  }
+  for (let i = 0; i < bot; i++) host.gonder("oda:botEkle");
+  return { host, insanlar };
+}
 
-  it("3 insan + 2 bot ile oyun baştan sona oynanır, oylama sırasında yazarlar gizli", async () => {
+describe("kelime temizliği", () => {
+  it("boş ve ağır küfür reddedilir, boşluk toparlanır, uzunluk sınırlı", () => {
+    expect(() => kelimeTemizle("   ")).toThrow();
+    expect(() => kelimeTemizle("siktir")).toThrow();
+    expect(kelimeTemizle("  Muavin   Ahmet ")).toBe("Muavin Ahmet");
+    expect(kelimeTemizle("x".repeat(80)).length).toBeLessThanOrEqual(22);
+  });
+});
+
+describe("Hain Kim", () => {
+  it("3 insan + 2 bot ile 3 el oynanır; kelime yalnız köylülere gider", async () => {
     const y = yeniYonetici();
-    const ayse = istemci(y);
-    ayse.gonder("oda:olustur", { ad: "Ayşe", oyuncuId: "a".repeat(32) });
-    const kod = ayse.durum.kod;
-    const burak = istemci(y);
-    const cem = istemci(y);
-    expect(burak.gonder("oda:katil", { kod, ad: "Burak", oyuncuId: "b".repeat(32) })?.tamam).toBe(true);
-    cem.gonder("oda:katil", { kod, ad: "Cem", oyuncuId: "c".repeat(32) });
-    ayse.gonder("oda:botEkle");
-    ayse.gonder("oda:botEkle");
-    ayse.gonder("oda:ayar", { turSayisi: 4 });
-    expect(burak.gonder("oyun:baslat")?.tamam).toBe(false);
-    expect(ayse.gonder("oyun:baslat")?.tamam).toBe(true);
-    expect(ayse.durum.faz).toBe("kadro");
-    expect(ayse.durum.oyuncular.every((o) => o.unvan && o.emoji)).toBe(true);
-    const insanlar = [ayse, burak, cem];
-    const gorulenTurler = new Set<string>();
-    for (let tur = 1; tur <= 4; tur++) {
-      await bekleMs(1);
+    const { host, insanlar } = odaKur(y, 3, 2);
+    host.gonder("oda:ayar", { mod: "hain", elSayisi: 3 });
+    expect(insanlar[1]!.gonder("oyun:baslat")?.tamam).toBe(false);
+    expect(host.gonder("oyun:baslat")?.tamam).toBe(true);
+    expect(host.durum.faz).toBe("anons");
+    expect(host.durum.hain).toBeUndefined();
+    for (let el = 1; el <= 3; el++) {
+      await fazBekle(host, "kart");
+      expect(host.durum.el?.no).toBe(el);
+      const roller = insanlar.map((k) => k.durum.hain!);
+      for (const r of roller) {
+        expect(r.sira).toHaveLength(5);
+        expect(r.hainSayisi).toBe(1);
+        if (r.rol === "hain") expect(r.kelime).toBeUndefined();
+        else expect(typeof r.kelime).toBe("string");
+      }
+      const kelimeler = new Set(roller.filter((r) => r.rol === "koylu").map((r) => r.kelime));
+      expect(kelimeler.size).toBeLessThanOrEqual(1);
+      for (const k of insanlar) k.gonder("oyun:hazir");
+      await fazBekle(host, "ipucu");
+      for (const k of insanlar) k.gonder("oyun:hazir");
+      await fazBekle(host, "oy");
+      for (const k of insanlar) {
+        const ben = k.durum.ben.id;
+        expect(k.gonder("oyun:oy", { secim: ben })?.tamam).toBe(false);
+        const hedef = k.durum.hain!.sira.find((x) => x !== ben)!;
+        expect(k.gonder("oyun:oy", { secim: hedef })?.tamam).toBe(true);
+      }
       const bitis = Date.now() + 3000;
-      while (!["yaz", "oyla"].includes(ayse.durum.faz) || ayse.durum.tur?.no !== tur) {
-        if (Date.now() > bitis) throw new Error(`tur ${tur} başlamadı (${ayse.durum.faz})`);
+      while (host.durum.faz !== "acilis") {
+        if (Date.now() > bitis) throw new Error(`açılış gelmedi (${host.durum.faz})`);
+        for (const k of insanlar) {
+          const h = k.durum.hain;
+          if (k.durum.faz === "tahmin" && h?.tahminEdiyor && !h.benimTahminim) k.gonder("oyun:tahmin", { kelime: h.tahminSecenekleri![0] });
+        }
         await bekleMs(2);
       }
-      gorulenTurler.add(ayse.durum.tur!.tur);
-      if (ayse.durum.faz === "yaz") {
-        for (const [i, k] of insanlar.entries()) expect(k.gonder("oyun:cevap", { metin: `cevap ${tur}-${i}` })?.tamam).toBe(true);
-        await fazBekle(ayse, "oyla");
-      }
-      for (const k of insanlar) {
-        const t = k.durum.tur!;
-        if (t.oyVeremem) continue;
-        const secenekler = t.secenekler ?? [];
-        // Kendi cevabı ya da kendisi seçenekler arasında yok.
-        expect(secenekler.some((s) => s.id === k.durum.ben.id || s.metin === t.benimCevabim)).toBe(false);
-        if (secenekler[0]) k.gonder("oyun:oy", { secim: secenekler[0].id });
-      }
-      // Oylama sürerken kimse başkasının yazarını göremez.
-      expect(JSON.stringify(burak.durum)).not.toContain("yazanId");
-      await fazBekle(ayse, tur === 4 ? "final" : "sonuc");
-      if (tur < 4) {
-        expect(ayse.durum.tur?.sonuc).toBeDefined();
-      }
+      const sonuc = host.durum.hain!.sonuclar![0]!;
+      expect(sonuc.hainler).toHaveLength(1);
+      expect(sonuc.kelime.length).toBeGreaterThan(0);
+      expect(host.durum.elPuanlari).toBeDefined();
     }
-    expect(gorulenTurler).toEqual(new Set(["doldur", "kimYapar", "kimYazdi"]));
-    const final = ayse.durum.final!;
+    await fazBekle(host, "final");
+    const final = host.durum.final!;
+    expect(final.mod).toBe("hain");
     expect(final.siralama).toHaveLength(5);
-    expect(final.destan.length).toBeGreaterThanOrEqual(3);
-    expect(final.oduller.length).toBeGreaterThan(0);
-    expect(final.destan.join(" ")).not.toMatch(/\{ad\}|\{cevap\}|___/);
-    ayse.gonder("oyun:lobiyeDon");
-    expect(ayse.durum.faz).toBe("lobi");
-    expect(ayse.durum.oyuncular.every((o) => o.puan === 0)).toBe(true);
+    host.gonder("oyun:lobiyeDon");
+    expect(host.durum.faz).toBe("lobi");
+    expect(host.durum.oyuncular.every((o) => o.puan === 0)).toBe(true);
   });
 
+  it("grup kelimesi eklenir, silinir; kelime ekleyen kendi kelimesini görür", () => {
+    const y = yeniYonetici();
+    const { host, insanlar } = odaKur(y, 2, 1);
+    expect(insanlar[1]!.gonder("oda:kelime", { kelime: "Muavin Ahmet" })?.tamam).toBe(true);
+    expect(insanlar[1]!.durum.benimKelimelerim).toEqual(["Muavin Ahmet"]);
+    expect(host.durum.benimKelimelerim).toEqual([]);
+    expect(host.durum.ozelKelimeSayisi).toBe(1);
+    insanlar[1]!.gonder("oda:kelimeSil", { kelime: "Muavin Ahmet" });
+    expect(host.durum.ozelKelimeSayisi).toBe(0);
+  });
+
+  it("10 kişilik iki masada her masanın kendi kelimesi ve haini olur", async () => {
+    const y = yeniYonetici();
+    const { host } = odaKur(y, 1, 9);
+    host.gonder("oda:ayar", { grupSayisi: 2, elSayisi: 3 });
+    host.gonder("oda:karistir");
+    host.gonder("oyun:baslat");
+    await fazBekle(host, "kart");
+    host.gonder("oyun:gec");
+    host.gonder("oyun:gec");
+    await fazBekle(host, "oy");
+    host.gonder("oyun:gec");
+    const bitis = Date.now() + 3000;
+    while (host.durum.faz !== "acilis") {
+      if (Date.now() > bitis) throw new Error("açılış gelmedi");
+      if (host.durum.faz === "tahmin") host.gonder("oyun:gec");
+      await bekleMs(2);
+    }
+    const sonuclar = host.durum.hain!.sonuclar!;
+    expect(sonuclar).toHaveLength(2);
+    expect(sonuclar[0]!.kelime).not.toBe(sonuclar[1]!.kelime);
+  });
+});
+
+describe("Şarkı Savaşı", () => {
+  it("2 takım, 2 insan + 4 bot: kelime ve mırıldan elleri oynanır, takım sıralaması çıkar", async () => {
+    const y = yeniYonetici();
+    const { host, insanlar } = odaKur(y, 2, 4);
+    host.gonder("oda:ayar", { mod: "sarki", grupSayisi: 2, elSayisi: 3 });
+    insanlar[1]!.gonder("oda:grup", { grup: 1 });
+    host.gonder("oda:grup", { grup: 0 });
+    expect(host.gonder("oyun:baslat")?.tamam).toBe(true);
+    const gorulen = new Set<string>();
+    const bitis = Date.now() + 8000;
+    while (host.durum.faz !== "final") {
+      if (Date.now() > bitis) throw new Error(`final gelmedi (${host.durum.faz})`);
+      const d = host.durum;
+      if (d.el) gorulen.add(d.el.tur);
+      for (const k of insanlar) {
+        const s = k.durum.sarki;
+        if (!s) continue;
+        if (k.durum.faz === "sira" && s.sira === k.durum.ben.grup) k.gonder("oyun:soyledik");
+        if (k.durum.faz === "hakem" && s.hakemim && !s.hakemOyum) k.gonder("oyun:hakem", { oy: "evet" });
+        if (k.durum.faz === "mirildan") {
+          if (s.mirildanan === k.durum.ben.id) {
+            expect(s.sarki).toBeDefined();
+            k.gonder("oyun:bildi", { bildi: true });
+          } else expect(s.sarki).toBeUndefined();
+        }
+      }
+      await bekleMs(3);
+    }
+    expect(gorulen).toEqual(new Set(["kelime", "mirildan"]));
+    const final = host.durum.final!;
+    expect(final.mod).toBe("sarki");
+    expect(final.takimSiralama).toHaveLength(2);
+    expect(host.durum.takimPuanlari.some((p) => p > 0)).toBe(true);
+  });
+});
+
+describe("oda kuralları", () => {
   it("oda sahibi fazları geçebilir, başkası geçemez", async () => {
     const y = yeniYonetici();
-    const a = istemci(y);
-    a.gonder("oda:olustur", { ad: "Ayşe", oyuncuId: "a".repeat(32) });
-    const b = istemci(y);
-    b.gonder("oda:katil", { kod: a.durum.kod, ad: "Burak", oyuncuId: "b".repeat(32) });
-    a.gonder("oda:botEkle");
+    const { host: a, insanlar } = odaKur(y, 2, 1);
     a.gonder("oyun:baslat");
-    b.gonder("oyun:gec");
-    expect(a.durum.faz).toBe("kadro");
+    insanlar[1]!.gonder("oyun:gec");
+    expect(a.durum.faz).toBe("anons");
     a.gonder("oyun:gec");
-    expect(["yaz", "oyla"]).toContain(a.durum.faz);
+    expect(a.durum.faz).toBe("kart");
   });
 
-  it("oyun sürerken yeni oyuncu giremez, eski oyuncu geri bağlanır", async () => {
+  it("oyun sürerken gelen izler, eski oyuncu geri bağlanır", async () => {
     const y = yeniYonetici();
-    const a = istemci(y);
-    a.gonder("oda:olustur", { ad: "Ayşe", oyuncuId: "a".repeat(32) });
-    a.gonder("oda:botEkle");
-    a.gonder("oda:botEkle");
+    const { host: a } = odaKur(y, 1, 2);
     a.gonder("oyun:baslat");
+    a.gonder("oyun:gec");
     const yabanci = istemci(y);
-    expect(yabanci.gonder("oda:katil", { kod: a.durum.kod, ad: "Zeki", oyuncuId: "z".repeat(32) })?.tamam).toBe(false);
+    expect(yabanci.gonder("oda:katil", { kod: a.durum.kod, ad: "Zeki", oyuncuId: "z".repeat(32) })?.tamam).toBe(true);
+    expect(yabanci.durum.hain?.rol).toBe("izleyici");
     const a2 = istemci(y);
     expect(a2.gonder("oda:katil", { kod: a.durum.kod, ad: "Ayşe", oyuncuId: "a".repeat(32) })?.tamam).toBe(true);
-    expect(a2.durum.faz).toBe("kadro");
+    expect(a2.durum.hain?.rol).not.toBe("izleyici");
   });
 });

@@ -1,28 +1,53 @@
 /**
  * İstemci–sunucu mesaj tipleri ve sabitleri.
  *
- * Oyun akışı: lobi → kadro (herkes unvanını görür) → her durakta bir tur → final (destan, ödüller).
- * Bir tur: yaz (cevap yazılır) → oyla → sonuc. "Kim yapar?" turunda yazma yok, doğrudan oylanır.
+ * İki mod var:
+ * - hain: "Hain Kim". Herkes gizli kelimeyi görür, hain(ler) görmez. İpuçları sesli verilir,
+ *   telefon yalnız kartı, sırayı ve oylamayı tutar. El: anons → kart → ipucu → oy → (tahmin) → acilis.
+ * - sarki: "Şarkı Savaşı". Takımlar sırayla, ekrandaki kelime geçen bir şarkıdan dize söyler, öbür
+ *   takımlar hakemdir. El: anons → (sira ↔ hakem)… → acilis. Mırıldan eli: anons → mirildan → acilis.
  */
 
-export type OdaFazi = "lobi" | "kadro" | "yaz" | "oyla" | "sonuc" | "final";
+export type Mod = "hain" | "sarki";
 
-/**
- * - doldur: cümledeki boşluğu herkes doldurur, en komiği oylanır.
- * - kimYapar: "Kim yapar?" sorusunda herkes bir arkadaşını seçer.
- * - kimYazdi: herkes bir soruyu cevaplar; bir cevap gösterilir, kimin yazdığı tahmin edilir.
- */
-export type TurTuru = "doldur" | "kimYapar" | "kimYazdi";
+export type OdaFazi =
+  | "lobi"
+  | "anons"
+  | "kart"
+  | "ipucu"
+  | "oy"
+  | "tahmin"
+  | "acilis"
+  | "sira"
+  | "hakem"
+  | "mirildan"
+  | "final";
 
 export const EN_AZ_OYUNCU = 3;
 export const EN_COK_OYUNCU = 40;
 export const AD_UZUNLUGU = 16;
-export const CEVAP_UZUNLUGU = 48;
-export const EN_AZ_TUR = 4;
-export const EN_COK_TUR = 12;
-export const VARSAYILAN_TUR = 7;
-/** Doldur turunda bir oyuncuya gösterilen en fazla cevap (40 kişilik odada liste kısa kalsın). */
-export const EN_COK_SECENEK = 8;
+export const KELIME_UZUNLUGU = 22;
+/** Bir oyuncunun lobide ekleyebileceği kendi kelimesi. */
+export const KISI_BASI_KELIME = 5;
+export const EN_COK_EL = 10;
+export const EN_AZ_EL = 3;
+export const VARSAYILAN_EL = 5;
+export const EN_COK_GRUP = 4;
+
+/** Takım/masa adları. Renkleri istemci verir; sıra aynıdır. */
+export const GRUPLAR = [
+  { ad: "Kırmızı", cogul: "Kırmızılar" },
+  { ad: "Mavi", cogul: "Maviler" },
+  { ad: "Sarı", cogul: "Sarılar" },
+  { ad: "Yeşil", cogul: "Yeşiller" },
+] as const;
+
+export interface Ayarlar {
+  mod: Mod;
+  /** Hain Kim'de masa, Şarkı Savaşı'nda takım sayısı. */
+  grupSayisi: number;
+  elSayisi: number;
+}
 
 export interface OyuncuOzeti {
   id: string;
@@ -31,69 +56,73 @@ export interface OyuncuOzeti {
   bot: boolean;
   host: boolean;
   puan: number;
-  /** Renk sırası (istemci paletinden). */
-  renk: number;
   emoji: string;
-  /** Oyun başlayınca verilen unvan. */
-  unvan?: string;
-  /** Bu fazda yapacağını yaptı mı (cevap yazdı / oy verdi). */
+  grup: number;
+  /** Bu fazda yapacağını yaptı mı (kartı gördü, hazır, oy verdi…). */
   tamam: boolean;
 }
 
-export interface SecenekOzeti {
-  /** Doldur: cevap kimliği. Kim yapar / kim yazdı: oyuncu kimliği. */
-  id: string;
-  metin: string;
+export type HainRolu = "koylu" | "hain" | "izleyici";
+
+export interface HainMasaSonucu {
+  masa: number;
+  kelime: string;
+  kategori: string;
+  hainler: string[];
+  /** Yakalanan hainler. */
+  yakalananlar: string[];
+  /** En çok oy alan ama hain olmayanlar. */
+  suclananlar: string[];
+  /** Oyuncu kimliği → aldığı oy. */
+  oylar: Record<string, number>;
+  /** Yakalanan hainin tahmini. */
+  tahminler: Record<string, { secim?: string; dogru: boolean }>;
 }
 
-export type TurSonucu =
-  | {
-      tur: "doldur";
-      /** Oy sayısına göre çoktan aza. */
-      cevaplar: { metin: string; yazanId: string; oy: number }[];
-      kazananIdler: string[];
-    }
-  | {
-      tur: "kimYapar";
-      oylar: { oyuncuId: string; oy: number }[];
-      kazananIdler: string[];
-      rozet: string;
-      /** Kazananı seçenler (kalabalığı okuyanlar). */
-      bilenler: string[];
-    }
-  | {
-      tur: "kimYazdi";
-      metin: string;
-      yazanId: string;
-      dogruBilenler: string[];
-      /** Yanlış tahmin edenlerin sayısı (yazar bunlardan puan alır). */
-      kandirilan: number;
-      /** Gösterilmeyen diğer cevaplar, yazarsız. */
-      digerleri: string[];
-    };
-
-export interface TurGorunumu {
-  no: number;
-  toplam: number;
-  tur: TurTuru;
-  /** Durak tabelası, ör. "Bolu Dağı, 03.12". */
-  durak: string;
-  soru: string;
-  /** Son tur: puanlar iki kat. */
-  ikiKat: boolean;
-  /** Oylama seçenekleri (bu oyuncuya özel; kendi cevabı yer almaz). */
-  secenekler?: SecenekOzeti[];
-  /** Kim yazdı: tahmin edilen cevap. */
-  gosterilen?: string;
-  benimCevabim?: string;
+export interface HainGorunumu {
+  masa: number;
+  /** Masadakiler, ipucu sırasıyla. */
+  sira: string[];
+  rol: HainRolu;
+  /** Köylüye gizli kelime. */
+  kelime?: string;
+  kategori: string;
+  hainSayisi: number;
+  /** Bu oyuncu tahmin ediyor (yakalanan hain). */
+  tahminEdiyor?: boolean;
+  tahminSecenekleri?: string[];
   benimOyum?: string;
-  /** Kim yazdı: gösterilen cevap benimse oy vermem. */
-  oyVeremem?: boolean;
-  sonuc?: TurSonucu;
-  /** Bu turda kim kaç puan aldı. */
-  puanlar?: Record<string, number>;
-  /** Bu turun destana eklediği satır. */
-  destanSatiri?: string;
+  benimTahminim?: string;
+  sonuclar?: HainMasaSonucu[];
+}
+
+export type HakemOyu = "evet" | "hayir";
+
+export interface SarkiGorunumu {
+  tur: "kelime" | "mirildan";
+  /** Kelime eli: söylenecek kelime. */
+  kelime?: string;
+  /** Sırası gelen takım. */
+  sira?: number;
+  /** Bu kelimeden düşmemiş takımlar. */
+  ayakta: number[];
+  /** Bu kelimede geçerli sayılan dizeler (takım başına). */
+  dizeler: number[];
+  dongu: number;
+  /** Hakemlik: oy verebilirim. */
+  hakemim?: boolean;
+  hakemOyum?: HakemOyu;
+  hakem?: { evet: number; hayir: number; toplam: number };
+  /** Son olay: "Maviler yandı", "Kırmızılar geçti"… */
+  sonOlay?: { metin: string; iyi: boolean; anahtar: number };
+  /** Mırıldan: takımımda mırıldanan. */
+  mirildanan?: string;
+  /** Yalnız mırıldanana: şarkı. */
+  sarki?: { ad: string; sanatci: string };
+  /** Mırıldan: bu elde takım başına bilinen. */
+  bilinen: number[];
+  /** Açılış: bu eli kazanan takım(lar). */
+  kazananlar?: number[];
 }
 
 export interface Odul {
@@ -104,23 +133,41 @@ export interface Odul {
 }
 
 export interface FinalGorunumu {
-  destan: string[];
-  oduller: Odul[];
+  mod: Mod;
   /** Puana göre sıralı oyuncu kimlikleri. */
   siralama: string[];
+  /** Şarkı Savaşı: puana göre sıralı takımlar. */
+  takimSiralama: number[];
+  oduller: Odul[];
+}
+
+export interface ElBilgisi {
+  no: number;
+  toplam: number;
+  ikiKat: boolean;
+  mod: Mod;
+  tur: "hain" | "kelime" | "mirildan";
 }
 
 export interface OdaGorunumu {
   kod: string;
   faz: OdaFazi;
-  ayarlar: { turSayisi: number };
+  ayarlar: Ayarlar;
   /** Bu fazın kalan süresi (sunucu saatinden bağımsız). */
   kalanMs?: number;
   sureMs?: number;
   oyuncular: OyuncuOzeti[];
-  ben: { id: string; ad: string; host: boolean };
-  tur?: TurGorunumu;
+  ben: { id: string; ad: string; host: boolean; grup: number };
+  /** Takım puanları (Şarkı Savaşı). */
+  takimPuanlari: number[];
+  el?: ElBilgisi;
+  hain?: HainGorunumu;
+  sarki?: SarkiGorunumu;
+  /** Bu elde kim kaç puan aldı (açılışta). */
+  elPuanlari?: Record<string, number>;
   final?: FinalGorunumu;
+  ozelKelimeSayisi: number;
+  benimKelimelerim: string[];
 }
 
 export interface Yanit {
@@ -132,13 +179,28 @@ export interface Yanit {
 export interface IstemciOlaylari {
   "oda:olustur": (veri: { ad: string; oyuncuId: string }, cb: (y: Yanit) => void) => void;
   "oda:katil": (veri: { kod: string; ad: string; oyuncuId: string }, cb: (y: Yanit) => void) => void;
-  "oda:ayar": (veri: { turSayisi: number }) => void;
+  "oda:ayar": (veri: Partial<Ayarlar>) => void;
+  /** Kendi takımını/masanı seç. */
+  "oda:grup": (veri: { grup: number }) => void;
+  /** Oda sahibi: grupları karıştırıp eşitle. */
+  "oda:karistir": () => void;
+  "oda:kelime": (veri: { kelime: string }, cb: (y: Yanit) => void) => void;
+  "oda:kelimeSil": (veri: { kelime: string }) => void;
   "oda:botEkle": () => void;
   "oda:botCikar": () => void;
   "oda:ayril": () => void;
   "oyun:baslat": (cb: (y: Yanit) => void) => void;
-  "oyun:cevap": (veri: { metin: string }, cb: (y: Yanit) => void) => void;
+  /** Kartı gördüm / ipuçları bitti, oylamaya hazırım. */
+  "oyun:hazir": () => void;
+  /** Hain Kim oyu: oyuncu kimliği. */
   "oyun:oy": (veri: { secim: string }, cb: (y: Yanit) => void) => void;
+  /** Yakalanan hainin kelime tahmini. */
+  "oyun:tahmin": (veri: { kelime: string }, cb: (y: Yanit) => void) => void;
+  /** Şarkı Savaşı: takımımız söyledi. */
+  "oyun:soyledik": () => void;
+  "oyun:hakem": (veri: { oy: HakemOyu }) => void;
+  /** Mırıldan: takım bildi (true) ya da pas (false). */
+  "oyun:bildi": (veri: { bildi: boolean }) => void;
   /** Oda sahibi: bu fazı beklemeden bitir. */
   "oyun:gec": () => void;
   "oyun:lobiyeDon": () => void;

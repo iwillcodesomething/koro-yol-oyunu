@@ -8,13 +8,10 @@ import { registerPlugin } from "@capacitor/core";
 import { hamIcerikBirlestir, icerikDenetle } from "@yol/motor";
 import { metinKoprusu, OdaYoneticisi } from "@yol/oda";
 import { BellekTasima } from "@yol/protokol";
-import doldur from "../../../content/doldur.json";
-import kimYapar from "../../../content/kim-yapar.json";
-import kimYazdi from "../../../content/kim-yazdi.json";
-import yol from "../../../content/yol.json";
-import unvanlar from "../../../content/unvanlar.json";
+import kelimeler from "../../../content/kelimeler.json";
+import sarkiKelimeleri from "../../../content/sarki-kelimeleri.json";
+import sarkilar from "../../../content/sarkilar.json";
 import emojiler from "../../../content/emojiler.json";
-import botCevaplari from "../../../content/bot-cevaplari.json";
 import { odayiUnut, soket } from "./baglanti";
 import { yerelOdaGuncelle } from "./yerel-durum";
 
@@ -39,7 +36,7 @@ const YerelSunucu = registerPlugin<YerelSunucuEklentisi>("YerelSunucu");
 
 function icerikOlustur() {
   // Sunucudaki yükleyiciyle aynı birleştirme ve denetim (packages/motor/src/node/yukleyici.ts).
-  const sonuc = icerikDenetle(hamIcerikBirlestir({ doldur, kimYapar, kimYazdi, yol, unvanlar, emojiler, botCevaplari }));
+  const sonuc = icerikDenetle(hamIcerikBirlestir({ kelimeler, sarkiKelimeleri, sarkilar, emojiler }));
   if (!sonuc.icerik) throw new Error(`İçerik geçersiz: ${sonuc.hatalar.slice(0, 3).join("; ")}`);
   return sonuc.icerik;
 }

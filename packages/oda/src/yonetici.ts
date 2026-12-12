@@ -172,7 +172,22 @@ export class Oturum {
         return;
       }
       case "oda:ayar":
-        return islem((oda, id) => oda.ayarDegistir(id, Number(veri.turSayisi)));
+        return islem((oda, id) =>
+          oda.ayarDegistir(id, {
+            ...(veri.mod === "hain" || veri.mod === "sarki" ? { mod: veri.mod } : {}),
+            ...(veri.grupSayisi !== undefined ? { grupSayisi: Number(veri.grupSayisi) } : {}),
+            ...(veri.elSayisi !== undefined ? { elSayisi: Number(veri.elSayisi) } : {}),
+          }),
+        );
+      case "oda:grup":
+        return islem((oda, id) => oda.grupSec(id, veri.grup));
+      case "oda:karistir":
+        return islem((oda, id) => oda.karistir(id));
+      case "oda:kelime":
+        cevap(guvenli(() => this.odaAl().kelimeEkle(this.oyuncuId!, veri.kelime)));
+        return;
+      case "oda:kelimeSil":
+        return islem((oda, id) => oda.kelimeSil(id, veri.kelime));
       case "oda:botEkle":
         return islem((oda, id) => oda.botEkle(id));
       case "oda:botCikar":
@@ -191,12 +206,20 @@ export class Oturum {
       case "oyun:baslat":
         cevap(guvenli(() => this.odaAl().baslat(this.oyuncuId!)));
         return;
-      case "oyun:cevap":
-        cevap(guvenli(() => this.odaAl().cevap(this.oyuncuId!, veri.metin)));
-        return;
+      case "oyun:hazir":
+        return islem((oda, id) => oda.hazir(id));
       case "oyun:oy":
         cevap(guvenli(() => this.odaAl().oy(this.oyuncuId!, veri.secim)));
         return;
+      case "oyun:tahmin":
+        cevap(guvenli(() => this.odaAl().tahmin(this.oyuncuId!, veri.kelime)));
+        return;
+      case "oyun:soyledik":
+        return islem((oda, id) => oda.soyledik(id));
+      case "oyun:hakem":
+        return islem((oda, id) => oda.hakem(id, veri.oy));
+      case "oyun:bildi":
+        return islem((oda, id) => oda.bildi(id, veri.bildi));
       default:
         cevap({ tamam: false, hata: "Bilinmeyen istek" });
     }

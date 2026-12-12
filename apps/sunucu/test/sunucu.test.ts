@@ -23,7 +23,7 @@ async function baslat() {
     icerik,
     port: 0,
     sessiz: true,
-    sureler: { kadroMs: 50, yazMs: 400, oylaMs: 300, sonucMs: 50, botGecikmeMs: 10 },
+    sureler: { anonsMs: 30, kartMs: 400, ipucuMs: 400, oyMs: 400, tahminMs: 300, acilisMs: 40, siraMs: 400, hakemMs: 300, mirildanMs: 300, sarkiAcilisMs: 40, botGecikmeMs: 10 },
   });
   return `http://localhost:${sunucu.port}`;
 }
@@ -85,40 +85,40 @@ describe("oda", () => {
     expect(g.oyuncular).toHaveLength(2);
   });
 
-  it("dört kişilik bir oyunu (biri hiç basmasa da) sonuna kadar oynatır", async () => {
+  it("Hain Kim: dört kişilik oyun (biri hiç basmasa da) sonuna kadar oynanır", async () => {
     const url = await baslat();
     const host = oyuncu(url, "Ayşe");
     const kod = await host.olustur();
     const digerleri = [oyuncu(url, "Burak"), oyuncu(url, "Cem"), oyuncu(url, "Deniz", true)];
     for (const d of digerleri) expect((await d.katil(kod)).tamam).toBe(true);
-    host.gonder("oda:ayar", { turSayisi: 4 });
-    await host.bekle((g) => g.oyuncular.length === 4 && g.ayarlar.turSayisi === 4);
+    host.gonder("oda:ayar", { mod: "hain", elSayisi: 3 });
+    await host.bekle((g) => g.oyuncular.length === 4 && g.ayarlar.elSayisi === 3);
     expect((await host.istek("oyun:baslat")).tamam).toBe(true);
-
     const sonlar = await Promise.all([host, ...digerleri].map((o) => o.bekle((g) => g.faz === "final")));
     const final = sonlar[0]!.final!;
     expect(final.siralama).toHaveLength(4);
-    const metin = final.destan.join("\n");
-    expect(metin).not.toMatch(/\{ad\}|\{cevap\}|___/);
-    expect(final.destan.length).toBeGreaterThanOrEqual(3);
-    // Herkes aynı destanı görür.
-    for (const s of sonlar) expect(s.final!.destan).toEqual(final.destan);
+    for (const s of sonlar) expect(s.final!.siralama).toEqual(final.siralama);
     for (const o of [host, ...digerleri]) expect(o.bildirimler.filter((b) => b.includes("reddedildi"))).toEqual([]);
-    expect(host.sonuclar.size).toBeGreaterThanOrEqual(3);
+    expect(host.acilislar.size).toBe(3);
+    for (const a of host.acilislar.values()) expect(a.hain?.sonuclar?.[0]?.hainler).toHaveLength(1);
   });
 
-  it("botlarla doldurulan oda oynanır ve lobiye dönülebilir", async () => {
+  it("Şarkı Savaşı: iki takım botlarla sonuna kadar oynanır, lobiye dönülür", async () => {
     const url = await baslat();
     const host = oyuncu(url, "Ayşe");
-    await host.olustur();
-    for (let i = 0; i < 3; i++) host.gonder("oda:botEkle");
-    await host.bekle((g) => g.oyuncular.length === 4);
-    host.gonder("oda:ayar", { turSayisi: 4 });
-    await host.bekle((g) => g.ayarlar.turSayisi === 4);
+    const kod = await host.olustur();
+    const burak = oyuncu(url, "Burak");
+    await burak.katil(kod);
+    for (let i = 0; i < 4; i++) host.gonder("oda:botEkle");
+    host.gonder("oda:ayar", { mod: "sarki", grupSayisi: 2, elSayisi: 3 });
+    await host.bekle((g) => g.oyuncular.length === 6 && g.ayarlar.grupSayisi === 2);
+    host.gonder("oda:karistir");
     expect((await host.istek("oyun:baslat")).tamam).toBe(true);
-    await host.bekle((g) => g.faz === "final");
+    const g = await host.bekle((g) => g.faz === "final");
+    expect(g.final!.takimSiralama).toHaveLength(2);
+    expect(host.acilislar.size).toBe(3);
     host.gonder("oyun:lobiyeDon");
-    const g = await host.bekle((g) => g.faz === "lobi");
-    expect(g.oyuncular.every((o) => o.puan === 0)).toBe(true);
+    const lobi = await host.bekle((g) => g.faz === "lobi");
+    expect(lobi.oyuncular.every((o) => o.puan === 0)).toBe(true);
   });
 });

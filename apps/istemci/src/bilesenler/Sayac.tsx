@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ses } from "../ses";
 
-/** Kalan süre: tabelada LED rakamlar, altta eriyen şerit. Son 5 saniye tıklar. */
+/** Kalan süre: üst şeritte rakam, altta eriyen çizgi. Son 5 saniye tıklar. */
 export function useKalan(kalanMs: number | undefined, alinma: number) {
   const [simdi, setSimdi] = useState(() => performance.now());
   useEffect(() => {

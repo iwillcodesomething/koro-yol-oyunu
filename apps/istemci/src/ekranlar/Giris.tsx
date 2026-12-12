@@ -60,10 +60,19 @@ export function Giris() {
 
   return (
     <div className="giris">
-      <p className="slogan">Otobüsün en komik insanı kim? Bu yolda belli olacak.</p>
+      <div className="logo" aria-label="Yol Hikâyesi">
+        <span className="logo-kart k1">🕵️</span>
+        <span className="logo-kart k2">🎤</span>
+        <h1>
+          Yol
+          <br />
+          Hikâyesi
+        </h1>
+        <p>Otobüste koca grupla oynanır. Telefon senin kartın, oyun ağızdan.</p>
+      </div>
 
-      <label className="bilet ad-bileti">
-        <span className="bilet-baslik">Yolcunun adı</span>
+      <label className="alan ad-alani">
+        <span>Adın</span>
         <input
           value={ad}
           maxLength={AD_UZUNLUGU}
@@ -104,7 +113,7 @@ export function Giris() {
               onChange={(e) => setKod(e.target.value.toLocaleUpperCase("tr-TR").replace(/[^A-ZÇĞİÖŞÜ]/g, ""))}
             />
             <button className="dugme ana" disabled={bekle || kod.length !== 4}>
-              Otobüse bin
+              Katıl
             </button>
           </div>
         </form>
@@ -112,11 +121,11 @@ export function Giris() {
 
       {UYGULAMA_ICINDE && (
         <button className={`dugme ${davetli ? "ikincil" : "ana"} genis`} disabled={bekle} onClick={() => void calistir(buTelefondaAc)}>
-          📡 Bu telefonda oda aç
+          Bu telefonda oda aç
         </button>
       )}
       {UYGULAMA_ICINDE && !davetli && (
-        <p className="not">İnternet gerekmez. Önce hotspot'u aç, arkadaşların ona bağlanıp ekrandaki QR kodu okutsun.</p>
+        <p className="not">İnternet gerekmez. Hotspot'u aç, arkadaşların bağlanıp ekrandaki kodu okutsun.</p>
       )}
       {(!UYGULAMA_ICINDE || cevrimiciSunucuVar()) && !davetli && (
         <button className="dugme ikincil genis" disabled={bekle} onClick={() => void calistir(() => odaOlustur(ad.trim()))}>
@@ -124,13 +133,22 @@ export function Giris() {
         </button>
       )}
 
-      {hata && <p className="hata" role="alert">{hata}</p>}
+      {hata && (
+        <p className="hata" role="alert">
+          {hata}
+        </p>
+      )}
 
-      <ul className="nasil">
-        <li><b>Boşluğu doldur.</b> En komik cevap oyları toplar.</li>
-        <li><b>Kim yapar?</b> Arkadaşını seç, kalabalığı tuttur.</li>
-        <li><b>Kim yazdı?</b> Cevabın sahibini bul ya da herkesi kandır.</li>
-      </ul>
+      <div className="oyun-tanitim">
+        <div className="tanitim hain">
+          <b>🕵️ Hain Kim</b>
+          <span>Herkes aynı kelimeyi alır, hain almaz. Sırayla bir ipucu söyleyin, haini bulun.</span>
+        </div>
+        <div className="tanitim sarki">
+          <b>🎤 Şarkı Savaşı</b>
+          <span>Takımlar sırayla içinde o kelime geçen bir şarkı söyler. Takılan yanar.</span>
+        </div>
+      </div>
     </div>
   );
 }

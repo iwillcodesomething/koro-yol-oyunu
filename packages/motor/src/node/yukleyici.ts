@@ -2,13 +2,10 @@
  * content/ klasörünü diskten okur ve denetler. Yalnızca Node ortamında kullanılır.
  *
  * Beklenen yapı:
- *   content/doldur.json         DoldurSorusu[]
- *   content/kim-yapar.json      KimYaparSorusu[]
- *   content/kim-yazdi.json      KimYazdiSorusu[]
- *   content/yol.json            { duraklar, acilislar, kapanislar, itiraflar }
- *   content/unvanlar.json       string[]
- *   content/emojiler.json       string[]
- *   content/bot-cevaplari.json  string[]
+ *   content/kelimeler.json          { kategori, kelimeler[] }[]   (Hain Kim)
+ *   content/sarki-kelimeleri.json   string[]                      (Şarkı Savaşı)
+ *   content/sarkilar.json           { ad, sanatci }[]             (Mırıldan)
+ *   content/emojiler.json           string[]
  */
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -27,13 +24,10 @@ function jsonOku(yol: string): unknown {
 
 export function hamIcerikOku(dizin: string): unknown {
   return hamIcerikBirlestir({
-    doldur: jsonOku(join(dizin, "doldur.json")),
-    kimYapar: jsonOku(join(dizin, "kim-yapar.json")),
-    kimYazdi: jsonOku(join(dizin, "kim-yazdi.json")),
-    yol: jsonOku(join(dizin, "yol.json")),
-    unvanlar: jsonOku(join(dizin, "unvanlar.json")),
+    kelimeler: jsonOku(join(dizin, "kelimeler.json")),
+    sarkiKelimeleri: jsonOku(join(dizin, "sarki-kelimeleri.json")),
+    sarkilar: jsonOku(join(dizin, "sarkilar.json")),
     emojiler: jsonOku(join(dizin, "emojiler.json")),
-    botCevaplari: jsonOku(join(dizin, "bot-cevaplari.json")),
   });
 }
 
@@ -42,7 +36,7 @@ export function icerikDizininiBul(baslangic?: string): string {
   let d = baslangic ?? dirname(fileURLToPath(import.meta.url));
   for (let i = 0; i < 8; i++) {
     const aday = join(d, "content");
-    if (existsSync(join(aday, "doldur.json"))) return aday;
+    if (existsSync(join(aday, "kelimeler.json"))) return aday;
     const ust = dirname(d);
     if (ust === d) break;
     d = ust;

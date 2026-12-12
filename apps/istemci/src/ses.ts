@@ -63,55 +63,102 @@ export function titret(desen: number | number[] = 15) {
   navigator.vibrate?.(desen);
 }
 
+/**
+ * Ses dili: sık dokunuşlar sessiz (yalnız titreşim), önemli anlar iki kanal, en büyük an (final) en gür.
+ * Sıralama: dokunuş < onay < sıra uyarısı < açılış < final.
+ */
 export const ses = {
-  /** Düğmeye dokunma. */
+  /** Ana düğmeye dokunma: yalnız kısa titreşim. */
   tik() {
-    nota(880, 0, 0.05, "square", 0.05);
     titret(8);
   },
-  /** Cevap gönderildi: yukarı kayan ıslık. */
-  gonder() {
-    nota(420, 0, 0.18, "triangle", 0.14, 1200);
-    titret(20);
+  /** Kart çevrildi: kâğıt hışırtısı. */
+  kart() {
+    gurultu(0, 0.09, 0.12, 2600);
+    titret(12);
   },
-  /** Oy verildi: damga sesi. */
+  /** Hazırım, gördüm: kısa yukarı ıslık. */
+  onay() {
+    nota(520, 0, 0.12, "triangle", 0.07, 900);
+    titret(15);
+  },
+  /** Oy verildi: damga. */
   damga() {
-    gurultu(0, 0.12, 0.35, 500);
-    nota(110, 0, 0.12, "sine", 0.3, 60);
-    titret([30, 20, 10]);
+    gurultu(0, 0.1, 0.25, 500);
+    nota(110, 0, 0.12, "sine", 0.22, 60);
+    titret([25, 20, 10]);
   },
   /** Son beş saniye. */
   saniye() {
-    nota(1320, 0, 0.04, "square", 0.04);
+    nota(1320, 0, 0.04, "square", 0.035);
   },
   /** Yeni oyuncu geldi. */
   geldi() {
-    nota(660, 0, 0.07, "triangle", 0.1);
-    nota(990, 0.07, 0.1, "triangle", 0.1);
+    nota(660, 0, 0.07, "triangle", 0.07);
+    nota(990, 0.07, 0.1, "triangle", 0.07);
   },
-  /** Sonuç açılıyor: davul ve arpej. */
+  /** Yeni el başlıyor. */
+  el() {
+    nota(392, 0, 0.12, "triangle", 0.08);
+    nota(587, 0.1, 0.18, "triangle", 0.08);
+    titret(30);
+  },
+  /** Sıra bizim takımda: herkesin telefonu aynı anda öter. */
+  sira() {
+    [659, 880, 659, 880].forEach((f, i) => nota(f, i * 0.09, 0.08, "square", 0.07));
+    titret([60, 40, 60]);
+  },
+  /** Dize sayıldı. */
+  gecti() {
+    nota(784, 0, 0.1, "triangle", 0.09);
+    nota(1175, 0.08, 0.2, "triangle", 0.09);
+    titret(25);
+  },
+  /** Takım yandı: düdük. */
+  yandi() {
+    nota(330, 0, 0.35, "sawtooth", 0.07, 160);
+    titret([80, 40, 80]);
+  },
+  /** Mırıldanılan şarkı bilindi. */
+  bildi() {
+    nota(880, 0, 0.06, "square", 0.06);
+    nota(1320, 0.05, 0.12, "square", 0.06);
+    titret(20);
+  },
+  /** Açılış öncesi davul (yaklaşık 1,2 saniye). */
+  davul() {
+    for (let i = 0; i < 14; i++) gurultu(i * 0.085, 0.06, 0.06 + i * 0.008, 1400);
+    titret([10, 70, 10, 70, 10, 70, 10, 70, 10]);
+  },
+  /** Hain yakalandı ya da takım kazandı. */
   acilis() {
-    for (let i = 0; i < 6; i++) gurultu(i * 0.06, 0.05, 0.12, 1800);
-    [523, 659, 784, 1047].forEach((f, i) => nota(f, 0.4 + i * 0.08, 0.16, "square", 0.08));
-    titret([10, 40, 10, 40, 60]);
+    gurultu(0, 0.2, 0.25, 1200);
+    [523, 659, 784, 1047].forEach((f, i) => nota(f, 0.05 + i * 0.07, 0.18, "square", 0.07));
+    titret([40, 30, 120]);
   },
-  /** Kazanma ya da puan. */
-  kazandi() {
-    [784, 988, 1175, 1568].forEach((f, i) => nota(f, i * 0.09, 0.22, "square", 0.09));
-    nota(392, 0, 0.5, "triangle", 0.12);
-    titret([40, 30, 80]);
+  /** Hain kaçtı: sinsi inen notalar. */
+  kacti() {
+    [622, 554, 494, 415].forEach((f, i) => nota(f, i * 0.12, 0.16, "triangle", 0.09));
+    titret([20, 60, 20, 60, 140]);
   },
-  /** Otobüs kornası: oyun başlıyor. */
+  /** Oyun başlıyor: otobüs kornası. */
   korna() {
-    nota(311, 0, 0.35, "sawtooth", 0.09);
-    nota(370, 0, 0.35, "sawtooth", 0.09);
-    nota(311, 0.45, 0.55, "sawtooth", 0.09);
-    nota(370, 0.45, 0.55, "sawtooth", 0.09);
+    nota(311, 0, 0.3, "sawtooth", 0.07);
+    nota(370, 0, 0.3, "sawtooth", 0.07);
+    nota(311, 0.4, 0.5, "sawtooth", 0.07);
+    nota(370, 0.4, 0.5, "sawtooth", 0.07);
     titret([200, 100, 300]);
+  },
+  /** Final: oyunun en büyük sesi. */
+  final() {
+    for (let i = 0; i < 6; i++) gurultu(i * 0.06, 0.05, 0.12, 1800);
+    [523, 659, 784, 1047, 1319].forEach((f, i) => nota(f, 0.35 + i * 0.09, 0.22, "square", 0.08));
+    nota(262, 0.35, 0.9, "triangle", 0.12);
+    titret([40, 30, 40, 30, 200]);
   },
   /** Hata. */
   hata() {
-    nota(200, 0, 0.18, "sawtooth", 0.08, 120);
+    nota(200, 0, 0.18, "sawtooth", 0.06, 120);
     titret([60, 40, 60]);
   },
 };

@@ -1,7 +1,8 @@
 /**
  * Tarayıcıyla uçtan uca deneme: "oda sahibinin telefonu" burada Node'da taklit edilir
  * (istemci dosyalarını sunar + /ws), gerçek bir Chrome sayfası QR bağlantısını açar,
- * odaya katılır, sayfayı yeniler ve bir oyunu baştan sona gerçekten oynar (cevap yazar, oy verir).
+ * odaya katılır, sayfayı yeniler, önce bir Hain Kim sonra bir Şarkı Savaşı oyununu baştan sona
+ * gerçekten oynar (kartına bakar, oy verir, şarkı söyledik der, hakemlik yapar, mırıldanır).
  * Her ekranın görüntüsü ekran-goruntuleri/ klasörüne kaydedilir (CI bunları yükler).
  *
  *   pnpm --filter @yol/istemci build && pnpm tarayici
@@ -48,19 +49,32 @@ mkdirSync(CIKTI, { recursive: true });
 
 const sunucu = await yerelSunucuBaslat(
   icerikYukle(),
-  { kadroMs: 2_500, yazMs: 8_000, oylaMs: 6_000, sonucMs: 3_000, botGecikmeMs: 50 },
+  {
+    anonsMs: 1_600,
+    kartMs: 9_000,
+    ipucuMs: 9_000,
+    oyMs: 9_000,
+    tahminMs: 6_000,
+    acilisMs: 4_500,
+    siraMs: 7_000,
+    hakemMs: 5_000,
+    mirildanMs: 9_000,
+    sarkiAcilisMs: 3_500,
+    botGecikmeMs: 250,
+  },
   { statikDizin: dist },
 );
 const host = new OtomatikOyuncu("", "Oda Sahibi", { ozelTasima: sunucu.bellekTasima(), gecikmeMs: 300 });
 await host.baglan();
 const kod = await host.olustur();
-host.gonder("oda:ayar", { turSayisi: 4 });
+host.gonder("oda:ayar", { mod: "hain", elSayisi: 3 });
 const arkadaslar = ["Ali", "Veli"].map((ad) => new OtomatikOyuncu(sunucu.url, ad, { tasima: "yerel", gecikmeMs: 300 }));
 for (const a of arkadaslar) {
   await a.baglan();
   const y = await a.katil(kod);
   if (!y.tamam) hata(`${a.ad} katılamadı: ${y.hata}`);
 }
+host.gonder("oda:botEkle");
 
 const tarayici = await chromium.launch({ executablePath: chrome, args: ["--no-sandbox"] });
 const sayfa = await tarayici.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
@@ -71,9 +85,8 @@ sayfa.on("console", (m) => {
 });
 
 let sira = 0;
-const TUR_DOSYA: Record<string, string> = { "Boşluğu doldur": "doldur", "Kim yapar?": "kimyapar", "Kim yazdı?": "kimyazdi" };
 const goruntu = async (ad: string) => {
-  ad = ad.replace(/Boşluğu doldur|Kim yapar\?|Kim yazdı\?/g, (t) => TUR_DOSYA[t] ?? t).replace(/[^a-z0-9-]/gi, "_");
+  ad = ad.replace(/[^a-z0-9-]/gi, "_");
   sira += 1;
   const dosya = `${String(sira).padStart(2, "0")}-${ad}`;
   await sayfa.screenshot({ path: join(CIKTI, `${dosya}.png`), fullPage: true });
@@ -84,7 +97,116 @@ const goruntu = async (ad: string) => {
   }
 };
 
-const CEVAPLAR = ["Muavinin gizli playlisti", "Şoförün annesi", "Kayıp mola tostu", "Alto partisi", "Gece 3 korosu"];
+async function durum() {
+  const sinif = (await sayfa.locator(".uygulama").getAttribute("class")) ?? "";
+  const faz = sinif.match(/faz-(\w+)/)?.[1] ?? "";
+  const ust = ((await sayfa.locator(".ust-yazi").textContent().catch(() => "")) ?? "").trim();
+  return { faz, ust };
+}
+
+const gorulen = new Set<string>();
+async function birKezGoruntu(anahtar: string, ad: string, bekleMs = 700) {
+  if (gorulen.has(anahtar)) return;
+  gorulen.add(anahtar);
+  await sayfa.waitForTimeout(bekleMs);
+  await goruntu(ad);
+}
+
+/** Tarayıcıdaki oyuncu olarak bir oyunu sonuna kadar oynar; yaptıklarını sayar. */
+async function oyna(oyun: string) {
+  const sayac = { kart: 0, hazir: 0, oy: 0, tahmin: 0, soyledik: 0, hakem: 0, bildi: 0 };
+  const yapilan = new Set<string>();
+  const bitis = Date.now() + 240_000;
+  for (;;) {
+    if (Date.now() > bitis) {
+      await goruntu(`${oyun}-takildi`);
+      hata(`${oyun} zamanında bitmedi`);
+    }
+    const { faz, ust } = await durum();
+    if (faz === "final") break;
+    const anahtar = `${faz}|${ust}`;
+    const tik = (ad: string) => sayfa.getByRole("button", { name: ad, exact: true });
+    if (faz === "anons") {
+      await birKezGoruntu(`${oyun}-anons-${ust}`, `${oyun}-anons`, 500);
+    } else if (faz === "kart" && !yapilan.has(anahtar)) {
+      await birKezGoruntu(`${oyun}-kart`, `${oyun}-kart-kapali`, 400);
+      const kart = sayfa.locator(".gizli-kart");
+      const kutu = await kart.boundingBox();
+      if (kutu) {
+        await sayfa.mouse.move(kutu.x + kutu.width / 2, kutu.y + kutu.height / 2);
+        await sayfa.mouse.down();
+        await sayfa.waitForTimeout(400);
+        if (!gorulen.has(`${oyun}-kart-acik`)) {
+          gorulen.add(`${oyun}-kart-acik`);
+          await goruntu(`${oyun}-kart-acik`);
+        }
+        await sayfa.mouse.up();
+        sayac.kart += 1;
+      }
+      await tik("Gördüm").click();
+      sayac.hazir += 1;
+      yapilan.add(anahtar);
+    } else if (faz === "ipucu" && !yapilan.has(anahtar)) {
+      await birKezGoruntu(`${oyun}-ipucu`, `${oyun}-ipucu`, 500);
+      await tik("Oylamaya hazırım").click();
+      sayac.hazir += 1;
+      yapilan.add(anahtar);
+    } else if (faz === "oy" && !yapilan.has(anahtar)) {
+      await birKezGoruntu(`${oyun}-oy`, `${oyun}-oy`, 500);
+      await sayfa.locator(".aday").first().click();
+      sayac.oy += 1;
+      yapilan.add(anahtar);
+      await sayfa.waitForTimeout(300);
+      await birKezGoruntu(`${oyun}-oy-verildi`, `${oyun}-oy-verildi`, 100);
+    } else if (faz === "tahmin" && !yapilan.has(anahtar)) {
+      await birKezGoruntu(`${oyun}-tahmin-${await sayfa.locator(".hain-tahmin").count()}`, `${oyun}-tahmin`, 400);
+      const secenek = sayfa.locator(".secenek").first();
+      if (await secenek.count()) {
+        await secenek.click();
+        sayac.tahmin += 1;
+      }
+      yapilan.add(anahtar);
+    } else if (faz === "acilis") {
+      await birKezGoruntu(`${oyun}-acilis-${ust}`, `${oyun}-acilis`, 2_400);
+    } else if (faz === "sira") {
+      const dugme = tik("Söyledik");
+      if (await dugme.count()) {
+        await birKezGoruntu(`${oyun}-sira-sizde`, `${oyun}-sira-sizde`, 400);
+        await dugme.click().catch(() => {});
+        sayac.soyledik += 1;
+        await sayfa.waitForTimeout(400);
+      } else {
+        await birKezGoruntu(`${oyun}-sira-bekle`, `${oyun}-sira-bekle`, 400);
+      }
+    } else if (faz === "hakem") {
+      const dugme = sayfa.locator(".hakem-dugme.evet:not(:disabled)");
+      if (await dugme.count()) {
+        await birKezGoruntu(`${oyun}-hakem`, `${oyun}-hakem`, 300);
+        await dugme.click().catch(() => {});
+        sayac.hakem += 1;
+      } else {
+        await birKezGoruntu(`${oyun}-hakem-bekle`, `${oyun}-hakem-bekle`, 300);
+      }
+    } else if (faz === "mirildan") {
+      const dugme = tik("Bildiler");
+      if (await dugme.count()) {
+        await birKezGoruntu(`${oyun}-mirildan-ben`, `${oyun}-mirildan-ben`, 400);
+        if (sayac.bildi < 2) {
+          await sayfa.waitForTimeout(900);
+          await dugme.click().catch(() => {});
+          sayac.bildi += 1;
+          if (sayac.bildi === 1) await birKezGoruntu(`${oyun}-mirildan-bildi`, `${oyun}-mirildan-bildi`, 250);
+        }
+      } else {
+        await birKezGoruntu(`${oyun}-mirildan-dinle`, `${oyun}-mirildan-dinle`, 400);
+      }
+    }
+    await sayfa.waitForTimeout(150);
+  }
+  await sayfa.waitForTimeout(2_200);
+  await goruntu(`${oyun}-final`);
+  return sayac;
+}
 
 try {
   await sayfa.goto(`${sunucu.url}/?oda=${kod}`);
@@ -92,92 +214,51 @@ try {
   await sayfa.waitForTimeout(800);
   await goruntu("giris");
   await sayfa.getByPlaceholder("Adın ya da lakabın").fill("Tülay");
-  await sayfa.getByRole("button", { name: "Otobüse bin" }).click();
+  await sayfa.getByRole("button", { name: "Katıl" }).click();
   await sayfa.locator(".oyuncu.ben", { hasText: "Tülay" }).waitFor({ timeout: 5_000 });
   console.log(`✓ Tarayıcı QR bağlantısıyla odaya katıldı (${host.son?.oyuncular.length} oyuncu).`);
 
   await sayfa.reload();
   await sayfa.locator(".oyuncu.ben", { hasText: "Tülay" }).waitFor({ timeout: 5_000 });
   console.log("✓ Sayfa yenilenince aynı odaya geri döndü.");
-  await sayfa.waitForTimeout(800);
-  await goruntu("lobi");
+  await sayfa.getByLabel("Grubun kelimesi").fill("Muavin Ahmet");
+  await sayfa.getByRole("button", { name: "Ekle" }).click();
+  await sayfa.locator(".cip", { hasText: "Muavin Ahmet" }).waitFor({ timeout: 3_000 });
+  await sayfa.waitForTimeout(600);
+  await goruntu("lobi-hain");
 
-  const y = await host.istek("oyun:baslat");
-  if (!y.tamam) hata(`Oyun başlamadı: ${y.hata}`);
-  await sayfa.locator(".kadro .unvan").waitFor({ timeout: 10_000 });
-  await sayfa.waitForTimeout(900);
-  await goruntu("kadro");
-  console.log("✓ Oyun başladı, tarayıcı unvanını gördü.");
+  let y = await host.istek("oyun:baslat");
+  if (!y.tamam) hata(`Hain Kim başlamadı: ${y.hata}`);
+  const hain = await oyna("hain");
+  if (sayac0(hain.kart) || sayac0(hain.oy)) hata(`Tarayıcı Hain Kim oynayamadı: ${JSON.stringify(hain)}`);
+  const podyum = await sayfa.locator(".basamak:not(.bos)").count();
+  if (podyum !== 3) hata(`Final podyumunda ${podyum} kişi var`);
+  console.log(`✓ Hain Kim oynandı: ${JSON.stringify(hain)}, ${await sayfa.locator(".odul").count()} ödül.`);
 
-  // Oyunu tarayıcıdaki oyuncu olarak oyna: her fazda ne yapılacaksa yap.
-  const yapilan = new Set<string>();
-  const turler = new Set<string>();
-  let cevapSayisi = 0;
-  let oySayisi = 0;
-  const bitis = Date.now() + 150_000;
-  for (;;) {
-    if (Date.now() > bitis) hata("Oyun zamanında bitmedi");
-    const faz = ((await sayfa.locator(".uygulama").getAttribute("class")) ?? "").match(/faz-(\w+)/)?.[1];
-    const durak = (await sayfa.locator(".tabela-alt").textContent().catch(() => "")) ?? "";
-    const tur = (await sayfa.locator(".tur-adi").first().textContent().catch(() => "")) ?? "";
-    const anahtar = `${faz}|${durak}`;
-    if (faz === "final") break;
-    if (yapilan.has(anahtar) || !faz || faz === "kadro") {
-      await sayfa.waitForTimeout(200);
-      continue;
-    }
-    if (faz === "yaz") {
-      const girdi = sayfa.locator(".cevap-formu textarea");
-      if (await girdi.count()) {
-        await girdi.fill(CEVAPLAR[cevapSayisi % CEVAPLAR.length]!);
-        if (!turler.has(`yaz:${tur}`)) await goruntu(`yaz-${tur}`);
-        await sayfa.getByRole("button", { name: "Gönder" }).click();
-        // Son cevap gelince oylama hemen başlar, "Gönderildi" görünmeyebilir: kutunun kaybolması yeter.
-        await girdi.waitFor({ state: "detached", timeout: 3_000 });
-        cevapSayisi += 1;
-        turler.add(`yaz:${tur}`);
-        yapilan.add(anahtar);
-      }
-    } else if (faz === "oyla") {
-      await sayfa.waitForTimeout(700);
-      // Oylama ekranının görüntüsü oy vermeden önce: son oy gelince sonuç hemen açılır.
-      if (!turler.has(`oyla:${tur}`)) await goruntu(`oyla-${tur}`);
-      turler.add(`oyla:${tur}`);
-      const secenek = sayfa.locator(".cevap-bileti, .kisi-dugme").first();
-      if (await secenek.count()) {
-        await secenek.click();
-        oySayisi += 1;
-      }
-      yapilan.add(anahtar);
-    } else if (faz === "sonuc") {
-      await sayfa.waitForTimeout(2_600);
-      if (!turler.has(`sonuc:${tur}`)) await goruntu(`sonuc-${tur}`);
-      turler.add(`sonuc:${tur}`);
-      yapilan.add(anahtar);
-    } else {
-      await sayfa.waitForTimeout(200);
-    }
-  }
-  if (cevapSayisi === 0 || oySayisi === 0) hata(`Tarayıcı oynayamadı (cevap ${cevapSayisi}, oy ${oySayisi})`);
-  console.log(`✓ Tarayıcı oynadı: ${cevapSayisi} cevap, ${oySayisi} oy.`);
-
-  const hepsi = sayfa.getByRole("button", { name: "Hepsini göster" });
-  await sayfa.waitForTimeout(2_500);
-  await goruntu("final-defter");
-  if (await hepsi.count()) await hepsi.click();
-  await sayfa.getByRole("button", { name: "Yol defterini paylaş" }).waitFor({ timeout: 10_000 }).catch(async () => {
-    await goruntu("hata");
-    hata("Tarayıcıda final ekranı görünmedi");
-  });
-  await sayfa.waitForTimeout(1_800);
-  await goruntu("final");
-  const destan = await sayfa.locator(".destan-cumlesi").allTextContents();
-  if (destan.length < 3 || destan.some((d) => /\{|\}|___/.test(d))) hata(`Destan bozuk: ${destan.join(" / ")}`);
-  console.log(`✓ Final ekranı: ${destan.length} satırlık yol defteri, ${await sayfa.locator(".odul").count()} ödül.`);
+  // Şarkı Savaşı: iki takım, botlarla.
+  host.gonder("oyun:lobiyeDon");
+  await sayfa.locator(".faz-lobi").waitFor({ timeout: 5_000 });
+  host.gonder("oda:ayar", { mod: "sarki", grupSayisi: 2, elSayisi: 3 });
+  host.gonder("oda:botEkle");
+  host.gonder("oda:botEkle");
+  host.gonder("oda:karistir");
+  await sayfa.locator(".mod-karti.sarki.secili").waitFor({ timeout: 5_000 });
+  await sayfa.waitForTimeout(700);
+  await goruntu("lobi-sarki");
+  y = await host.istek("oyun:baslat");
+  if (!y.tamam) hata(`Şarkı Savaşı başlamadı: ${y.hata}`);
+  const sarki = await oyna("sarki");
+  const takimlar = await sayfa.locator(".takim-sirasi li").count();
+  if (takimlar !== 2) hata(`Finalde ${takimlar} takım var`);
+  console.log(`✓ Şarkı Savaşı oynandı: ${JSON.stringify(sarki)}.`);
   if (sayfaHatalari.length) hata(`Sayfa hataları: ${sayfaHatalari.join(" | ")}`);
 } finally {
   await tarayici.close();
   for (const o of [host, ...arkadaslar]) o.kapat();
   await sunucu.kapat();
+}
+
+function sayac0(n: number) {
+  return n === 0;
 }
 process.exit(0);

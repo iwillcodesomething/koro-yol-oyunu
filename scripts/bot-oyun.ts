@@ -1,19 +1,20 @@
 /**
  * Uçtan uca bot oyunu: sunucuyu bu süreçte başlatır, 6 "telefon" (biri hiç basmıyor)
- * ve 2 sunucu botuyla tam bir oyun oynatır, destanı yazdırır, sorun varsa hata koduyla çıkar.
+ * ve 2 sunucu botuyla önce bir Hain Kim, sonra iki takımlı bir Şarkı Savaşı oynatır.
+ * Sorun varsa hata koduyla çıkar.
  *
- *   pnpm bot              # internet sunucusu (Socket.IO), varsayılan 7 tur
- *   pnpm bot -- 9         # 9 tur
+ *   pnpm bot              # internet sunucusu (Socket.IO)
  *   pnpm bot -- --yerel   # oda sahibinin telefonundaki yerel sunucu protokolü (bellek + düz WebSocket)
  */
 import { icerikYukle } from "@yol/motor/node";
+import type { Mod, OdaGorunumu } from "@yol/protokol";
 import { sunucuBaslat } from "@yol/sunucu";
 import { OtomatikOyuncu } from "../apps/sunucu/test/otomatik-oyuncu";
 import { yerelSunucuBaslat } from "../apps/sunucu/test/yerel-sunucu";
 
-const turSayisi = Number(process.argv.find((a) => /^\d+$/.test(a)) ?? 7);
 const yerel = process.argv.includes("--yerel");
 const ADLAR = ["Ayşe", "Burak", "Cemre", "Doğan", "Elif", "Ufuk"];
+const EL = 4;
 
 function hata(mesaj: string): never {
   console.error(`✗ ${mesaj}`);
@@ -21,7 +22,19 @@ function hata(mesaj: string): never {
 }
 
 const icerik = icerikYukle();
-const sureler = { kadroMs: 300, yazMs: 1_200, oylaMs: 1_000, sonucMs: 300, botGecikmeMs: 50 };
+const sureler = {
+  anonsMs: 150,
+  kartMs: 1_000,
+  ipucuMs: 1_000,
+  oyMs: 1_000,
+  tahminMs: 800,
+  acilisMs: 200,
+  siraMs: 800,
+  hakemMs: 600,
+  mirildanMs: 900,
+  sarkiAcilisMs: 200,
+  botGecikmeMs: 40,
+};
 let url: string;
 let kapat: () => Promise<void>;
 let hostTasima: ReturnType<Awaited<ReturnType<typeof yerelSunucuBaslat>>["bellekTasima"]> | undefined;
@@ -35,7 +48,7 @@ if (yerel) {
   url = `http://localhost:${s.port}`;
   kapat = s.kapat;
 }
-const zamanAsimi = setTimeout(() => hata("oyun 2 dakikada bitmedi"), 120_000);
+const zamanAsimi = setTimeout(() => hata("oyunlar 3 dakikada bitmedi"), 180_000);
 
 const oyuncular = ADLAR.map(
   (ad, i) =>
@@ -53,36 +66,55 @@ for (const o of digerleri) {
 }
 host.gonder("oda:botEkle");
 host.gonder("oda:botEkle");
-host.gonder("oda:ayar", { turSayisi });
-await host.bekle((g) => g.oyuncular.length === 8 && g.ayarlar.turSayisi === turSayisi);
+await host.bekle((g) => g.oyuncular.length === 8);
+console.log(`Oda ${kod}: 6 telefon + 2 bot, ${yerel ? "telefondaki yerel sunucu" : "internet sunucusu"}. Ufuk hiç basmıyor.`);
 
-const basla = await host.istek("oyun:baslat");
-if (!basla.tamam) hata(`oyun başlamadı: ${basla.hata}`);
-console.log(`Oda ${kod}: 6 telefon + 2 bot, ${turSayisi} tur, ${yerel ? "telefondaki yerel sunucu" : "internet sunucusu"}. Ufuk hiç basmıyor.\n`);
+const ad = (g: OdaGorunumu, id: string) => g.oyuncular.find((o) => o.id === id)?.ad ?? id;
 
-const sonlar = await Promise.all(oyuncular.map((o) => o.bekle((g) => g.faz === "final", 110_000)));
-clearTimeout(zamanAsimi);
-
-const final = sonlar[0]?.final;
-if (!final) hata("final gelmedi");
-if (final.siralama.length !== 8) hata(`sıralamada ${final.siralama.length} kişi var, 8 bekleniyordu`);
-if (host.sonuclar.size < turSayisi - 1) hata(`${host.sonuclar.size} tur sonucu görüldü, ${turSayisi} bekleniyordu`);
-for (const satir of final.destan) if (/\{ad\}|\{cevap\}|___/.test(satir)) hata(`açık kalmış kalıp: ${satir}`);
-for (const s of sonlar) if (JSON.stringify(s.final?.destan) !== JSON.stringify(final.destan)) hata("oyuncular farklı destan gördü");
-for (const o of oyuncular) {
-  const reddedilen = o.bildirimler.filter((b) => b.includes("reddedildi"));
-  if (reddedilen.length) hata(`${o.ad}: ${reddedilen.join(", ")}`);
+async function oyna(mod: Mod, grupSayisi: number): Promise<OdaGorunumu> {
+  host.acilislar.clear();
+  host.gonder("oda:ayar", { mod, grupSayisi, elSayisi: EL });
+  await host.bekle((g) => g.ayarlar.mod === mod && g.ayarlar.grupSayisi === grupSayisi && g.ayarlar.elSayisi === EL);
+  if (grupSayisi > 1) host.gonder("oda:karistir");
+  const basla = await host.istek("oyun:baslat");
+  if (!basla.tamam) hata(`${mod} başlamadı: ${basla.hata}`);
+  const sonlar = await Promise.all(oyuncular.map((o) => o.bekle((g) => g.faz === "final", 150_000)));
+  const g = sonlar[0]!;
+  const final = g.final;
+  if (!final || final.mod !== mod) hata(`${mod}: final gelmedi`);
+  if (final.siralama.length !== 8) hata(`sıralamada ${final.siralama.length} kişi var, 8 bekleniyordu`);
+  if (host.acilislar.size !== EL) hata(`${mod}: ${host.acilislar.size} el açılışı görüldü, ${EL} bekleniyordu`);
+  for (const s of sonlar) if (JSON.stringify(s.final?.siralama) !== JSON.stringify(final.siralama)) hata("oyuncular farklı sıralama gördü");
+  for (const o of oyuncular) {
+    const reddedilen = o.bildirimler.filter((b) => b.includes("reddedildi"));
+    if (reddedilen.length) hata(`${o.ad}: ${reddedilen.join(", ")}`);
+  }
+  return g;
 }
 
-const ad = (id: string) => sonlar[0]!.oyuncular.find((o) => o.id === id)?.ad ?? id;
-console.log("Destan:");
-for (const satir of final.destan) console.log(`  ${satir}`);
-console.log("\nÖdüller:");
-for (const o of final.oduller) console.log(`  ${o.emoji} ${o.baslik}: ${ad(o.oyuncuId)} (${o.aciklama})`);
-console.log("\nSıralama:");
-final.siralama.forEach((id, i) => console.log(`  ${i + 1}. ${ad(id)} ${sonlar[0]!.oyuncular.find((o) => o.id === id)?.puan ?? 0} puan`));
-console.log("\n✓ Bot oyunu sorunsuz bitti.");
+const hain = await oyna("hain", 1);
+console.log("\nHain Kim:");
+for (const [no, a] of host.acilislar) {
+  const s = a.hain!.sonuclar![0]!;
+  const yakalandi = s.yakalananlar.length > 0;
+  console.log(`  El ${no}: "${s.kelime}" (${s.kategori}), hain ${s.hainler.map((h) => ad(a, h)).join(", ")} ${yakalandi ? "yakalandı" : "kaçtı"}`);
+}
+for (const o of hain.final!.oduller) console.log(`  ${o.emoji} ${o.baslik}: ${ad(hain, o.oyuncuId)}`);
 
+host.gonder("oyun:lobiyeDon");
+await Promise.all(oyuncular.map((o) => o.bekle((g) => g.faz === "lobi")));
+
+const sarki = await oyna("sarki", 2);
+console.log("\nŞarkı Savaşı:");
+for (const [no, a] of host.acilislar) {
+  const s = a.sarki!;
+  const kazanan = s.kazananlar?.map((t) => ["Kırmızılar", "Maviler", "Sarılar", "Yeşiller"][t]).join(", ") || "kimse";
+  console.log(`  El ${no} (${s.tur === "kelime" ? `"${s.kelime}"` : "mırıldan"}): kazanan ${kazanan}`);
+}
+console.log(`  Takım puanları: ${sarki.takimPuanlari.join(" - ")}`);
+
+clearTimeout(zamanAsimi);
+console.log("\n✓ İki oyun da sorunsuz bitti.");
 for (const o of oyuncular) o.kapat();
 await kapat();
 process.exit(0);

@@ -1,116 +1,116 @@
 import type { OdaGorunumu } from "@yol/protokol";
 import { useEffect, useState } from "react";
 import { soket } from "../baglanti";
-import { OyuncuRozeti } from "../bilesenler/Oyuncu";
-import { ses, titret } from "../ses";
+import { oyuncuBul, Sayi, takimAdi } from "../bilesenler/ortak";
+import { ses } from "../ses";
 
 export function Final({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
   const f = g.final!;
-  const [satir, setSatir] = useState(0);
-  const [paylasildi, setPaylasildi] = useState(false);
-  const bitti = satir >= f.destan.length;
-
+  const [acik, setAcik] = useState(false);
   useEffect(() => {
-    if (bitti) {
-      ses.kazandi();
-      titret([40, 60, 40, 60, 120]);
-      return;
-    }
-    const t = setTimeout(() => setSatir((s) => s + 1), satir === 0 ? 900 : 1700);
+    ses.final();
+    const t = setTimeout(() => setAcik(true), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 400);
     return () => clearTimeout(t);
-  }, [satir, bitti]);
+  }, []);
 
-  const oyuncu = (id: string) => g.oyuncular.find((o) => o.id === id);
-  const birinci = oyuncu(f.siralama[0] ?? "");
-
-  const paylas = async () => {
-    const metin = `Yol Hikâyesi\n\n${f.destan.join("\n")}`;
-    try {
-      if (navigator.share) await navigator.share({ title: "Yol Hikâyesi", text: metin });
-      else {
-        await navigator.clipboard.writeText(metin);
-        setPaylasildi(true);
-      }
-    } catch {
-      /* vazgeçti */
-    }
-  };
+  const podyum = f.siralama.slice(0, 3).map((id) => oyuncuBul(g, id));
+  const kazananTakim = f.takimSiralama[0];
+  const bizKazandik = f.mod === "sarki" && kazananTakim === g.ben.grup;
 
   return (
-    <div className="final">
-      <section className="defter">
-        <p className="defter-baslik">Yol defteri</p>
-        <ol className="destan">
-          {f.destan.slice(0, Math.max(satir, 0)).map((d, i) => (
-            <li key={i} className="destan-cumlesi">{d}</li>
-          ))}
-        </ol>
-        {!bitti && (
-          <button className="dugme sade" onClick={() => setSatir(f.destan.length)}>
-            Hepsini göster
-          </button>
-        )}
+    <div className={`final ${acik ? "acik" : ""}`}>
+      {f.mod === "sarki" && kazananTakim !== undefined ? (
+        <section className={`sampiyon-takim g${kazananTakim}`}>
+          <p className="final-ust">Şampiyon</p>
+          <h1>{takimAdi(kazananTakim)}</h1>
+          {bizKazandik && <p className="biz-kazandik">Siz kazandınız</p>}
+          <ol className="takim-sirasi">
+            {f.takimSiralama.map((t, i) => (
+              <li key={t} className={`g${t}`}>
+                <span>
+                  {i + 1}. {takimAdi(t)}
+                </span>
+                <Sayi deger={acik ? (g.takimPuanlari[t] ?? 0) : 0} sure={1200} />
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : (
+        <p className="final-ust tek">Oyun bitti</p>
+      )}
+
+      <section className="podyum" aria-label="İlk üç">
+        {[1, 0, 2].map((i) => {
+          const o = podyum[i];
+          if (!o) return <div key={i} className="basamak bos" />;
+          return (
+            <div key={o.id} className={`basamak b${i + 1} ${o.id === g.ben.id ? "ben" : ""}`}>
+              <span className="basamak-emoji" aria-hidden>
+                {o.emoji}
+              </span>
+              <span className="basamak-ad">{o.ad}</span>
+              <span className="basamak-puan">
+                <Sayi deger={acik ? o.puan : 0} sure={1200} />
+              </span>
+              <span className="basamak-blok">{i + 1}</span>
+            </div>
+          );
+        })}
       </section>
 
-      {bitti && (
-        <>
-          {birinci && (
-            <section className="sampiyon">
-              <span className="dev-emoji" aria-hidden>{birinci.emoji}</span>
-              <p className="sampiyon-ad">{birinci.ad}</p>
-              <span className="damga buyuk">Yolun Yıldızı</span>
-            </section>
-          )}
-
-          <ul className="oduller">
-            {f.oduller
-              .filter((o) => o.baslik !== "Yolun Yıldızı")
-              .map((o, i) => {
-                const k = oyuncu(o.oyuncuId);
-                return (
-                  <li key={o.baslik} className="odul" style={{ animationDelay: `${0.3 + i * 0.25}s` }}>
-                    <span className="odul-emoji" aria-hidden>{o.emoji}</span>
-                    <span className="odul-baslik">{o.baslik}</span>
-                    <span className="odul-kisi">{k?.ad ?? "?"}</span>
-                    <span className="odul-aciklama">{o.aciklama}</span>
-                  </li>
-                );
-              })}
-          </ul>
-
-          <ol className="siralama">
-            {f.siralama.map((id, i) => {
-              const o = oyuncu(id);
-              if (!o) return null;
-              return (
-                <li key={id} className={id === g.ben.id ? "ben" : ""}>
-                  <span className="sira-no">{i + 1}</span>
-                  <OyuncuRozeti o={o} kucuk />
-                  <span className="sira-puan">{o.puan}</span>
-                </li>
-              );
-            })}
-          </ol>
-
-          <div className="final-dugmeler">
-            {g.ben.host ? (
-              <button
-                className="dugme ana"
-                onClick={() => {
-                  ses.korna();
-                  soket.emit("oyun:lobiyeDon");
-                }}
-              >
-                Bir el daha
-              </button>
-            ) : (
-              <p className="not">Yeni eli oda sahibi başlatır.</p>
-            )}
-            <button className="dugme" onClick={paylas}>{paylasildi ? "Kopyalandı" : "Yol defterini paylaş"}</button>
-            <button className="dugme sade" onClick={cikis}>Odadan in</button>
-          </div>
-        </>
+      {f.oduller.length > 0 && (
+        <section className="oduller">
+          {f.oduller.map((od) => {
+            const o = oyuncuBul(g, od.oyuncuId);
+            return (
+              <div key={od.baslik} className="odul">
+                <span className="odul-emoji" aria-hidden>
+                  {od.emoji}
+                </span>
+                <div>
+                  <b>{od.baslik}</b>
+                  <span>
+                    {o?.ad ?? "Biri"} · {od.aciklama}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </section>
       )}
+
+      <ol className="siralama">
+        {f.siralama.slice(3).map((id, i) => {
+          const o = oyuncuBul(g, id);
+          if (!o) return null;
+          return (
+            <li key={id} className={id === g.ben.id ? "ben" : ""}>
+              <span className="sira-no">{i + 4}</span>
+              <span aria-hidden>{o.emoji}</span>
+              <span className="sira-ad">{o.ad}</span>
+              <span className="sira-puan">{o.puan}</span>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div className="final-dugmeler">
+        {g.ben.host && (
+          <button
+            className="dugme ana genis buyuk"
+            onClick={() => {
+              ses.tik();
+              soket.emit("oyun:lobiyeDon");
+            }}
+          >
+            Bir el daha
+          </button>
+        )}
+        {!g.ben.host && <p className="not orta">Oda sahibi yeni oyunu açınca buradan devam.</p>}
+        <button className="dugme sade" onClick={cikis}>
+          Odadan çık
+        </button>
+      </div>
     </div>
   );
 }

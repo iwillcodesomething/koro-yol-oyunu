@@ -1,43 +1,59 @@
 import type { OdaGorunumu } from "@yol/protokol";
 import { useEffect, useRef, useState } from "react";
-import { soket, useOda } from "./baglanti";
+import { odadanAyril, soket, useOda } from "./baglanti";
 import { Ayarlar } from "./bilesenler/Ayarlar";
 import { Sayac, SureSeridi } from "./bilesenler/Sayac";
-import { Tabela } from "./bilesenler/Tabela";
+import { Anons } from "./ekranlar/Anons";
 import { Final } from "./ekranlar/Final";
 import { Giris } from "./ekranlar/Giris";
-import { Kadro } from "./ekranlar/Kadro";
+import { HainAcilis, Ipucu, Kart, Oy, Tahmin } from "./ekranlar/Hain";
 import { Lobi } from "./ekranlar/Lobi";
-import { Oyla } from "./ekranlar/Oyla";
-import { Sonuc } from "./ekranlar/Sonuc";
-import { Yaz } from "./ekranlar/Yaz";
+import { Mirildan, SarkiAcilis, Sira } from "./ekranlar/Sarki";
 import { ses, sesiUyandir } from "./ses";
 import { sunucuAdresi, UYGULAMA_ICINDE } from "./sunucu-adresi";
 
-function tabelaYazisi(g?: OdaGorunumu): string {
-  if (!g) return "Yol Hikâyesi";
-  if (g.faz === "lobi") return `Oda ${g.kod}`;
-  if (g.faz === "kadro") return "Kadro belli oldu";
-  if (g.faz === "final") return "Son durak";
-  return g.tur?.durak ?? "";
+/** Oyun sürerken ekranın kararmasını engeller (tarayıcı izin verirse). */
+function useEkranAcik(acik: boolean) {
+  useEffect(() => {
+    if (!acik || !("wakeLock" in navigator)) return;
+    let kilit: WakeLockSentinel | undefined;
+    let iptal = false;
+    const iste = () => {
+      if (document.visibilityState !== "visible") return;
+      void navigator.wakeLock
+        .request("screen")
+        .then((k) => {
+          if (iptal) void k.release();
+          else kilit = k;
+        })
+        .catch(() => {});
+    };
+    iste();
+    document.addEventListener("visibilitychange", iste);
+    return () => {
+      iptal = true;
+      document.removeEventListener("visibilitychange", iste);
+      void kilit?.release();
+    };
+  }, [acik]);
 }
 
-/** Faz değişimlerinde ses çalar. */
-function useFazSesleri(g?: OdaGorunumu) {
-  const onceki = useRef<string | undefined>(undefined);
-  const oyuncuSayisi = useRef(0);
+/** Lobide yeni gelen için kısa ses. Fazların kendi sesleri ekranlarında. */
+function useGelenSesi(g?: OdaGorunumu) {
+  const sayi = useRef(0);
   useEffect(() => {
     if (!g) return;
-    const anahtar = `${g.faz}:${g.tur?.no ?? 0}`;
-    if (onceki.current !== undefined && onceki.current !== anahtar) {
-      if (g.faz === "kadro") ses.korna();
-      else if (g.faz === "sonuc" || g.faz === "final") ses.acilis();
-      else if (g.faz === "yaz" || g.faz === "oyla") ses.tik();
-    }
-    onceki.current = anahtar;
-    if (g.faz === "lobi" && g.oyuncular.length > oyuncuSayisi.current && oyuncuSayisi.current > 0) ses.geldi();
-    oyuncuSayisi.current = g.oyuncular.length;
+    if (g.faz === "lobi" && g.oyuncular.length > sayi.current && sayi.current > 0) ses.geldi();
+    sayi.current = g.oyuncular.length;
   }, [g]);
+}
+
+function ustYazi(g?: OdaGorunumu): string {
+  if (!g) return "";
+  if (g.faz === "lobi") return g.ayarlar.mod === "hain" ? "Hain Kim" : "Şarkı Savaşı";
+  if (g.faz === "final") return "Final";
+  if (!g.el) return "";
+  return `El ${g.el.no}/${g.el.toplam}`;
 }
 
 export function Uygulama() {
@@ -45,7 +61,8 @@ export function Uygulama() {
   const { gorunum: g, alinma } = oda;
   const [ayarAcik, setAyarAcik] = useState(false);
   const [sesAcik, setSesAcik] = useState(localStorage.getItem("yol-ses") !== "kapali");
-  useFazSesleri(g);
+  useGelenSesi(g);
+  useEkranAcik(!!g && g.faz !== "lobi");
 
   useEffect(() => {
     if (!oda.bildirim) return;
@@ -64,51 +81,52 @@ export function Uygulama() {
     const yeni = !sesAcik;
     localStorage.setItem("yol-ses", yeni ? "acik" : "kapali");
     setSesAcik(yeni);
-    if (yeni) ses.tik();
+    if (yeni) ses.onay();
   };
 
-  const oyunda = g && ["yaz", "oyla", "sonuc"].includes(g.faz);
+  const cik = () => {
+    odadanAyril();
+    oda.sifirla();
+  };
+
+  const sureli = g && !["lobi", "final", "acilis", "anons"].includes(g.faz);
+  const elAnahtari = `${g?.el?.no ?? 0}`;
   let ekran;
   if (!g) ekran = <Giris />;
   else if (g.faz === "lobi") ekran = <Lobi g={g} cikis={oda.sifirla} />;
-  else if (g.faz === "kadro") ekran = <Kadro g={g} />;
-  else if (g.faz === "yaz") ekran = <Yaz key={`y${g.tur?.no}`} g={g} />;
-  else if (g.faz === "oyla") ekran = <Oyla key={`o${g.tur?.no}`} g={g} />;
-  else if (g.faz === "sonuc") ekran = <Sonuc key={`s${g.tur?.no}`} g={g} />;
-  else ekran = <Final g={g} cikis={oda.sifirla} />;
+  else if (g.faz === "anons") ekran = <Anons key={`a${elAnahtari}`} g={g} />;
+  else if (g.faz === "kart") ekran = <Kart key={`k${elAnahtari}`} g={g} />;
+  else if (g.faz === "ipucu") ekran = <Ipucu key={`i${elAnahtari}`} g={g} />;
+  else if (g.faz === "oy") ekran = <Oy key={`o${elAnahtari}`} g={g} />;
+  else if (g.faz === "tahmin") ekran = <Tahmin key={`t${elAnahtari}`} g={g} />;
+  else if (g.faz === "acilis" && g.hain) ekran = <HainAcilis key={`h${elAnahtari}`} g={g} />;
+  else if (g.faz === "acilis") ekran = <SarkiAcilis key={`s${elAnahtari}`} g={g} />;
+  else if (g.faz === "sira" || g.faz === "hakem") ekran = <Sira key={`r${elAnahtari}`} g={g} />;
+  else if (g.faz === "mirildan") ekran = <Mirildan key={`m${elAnahtari}`} g={g} />;
+  else ekran = <Final g={g} cikis={cik} />;
 
   return (
-    <div className={`uygulama faz-${g?.faz ?? "giris"}`}>
-      <Tabela
-        sag={oyunda || g?.faz === "kadro" ? <Sayac kalanMs={g.kalanMs} alinma={alinma} sesli={g.faz !== "sonuc"} /> : undefined}
-        alt={
-          <>
-            <span className="tabela-bilgi">
-              {oyunda && g.tur ? (
-                <>
-                  Durak {g.tur.no}/{g.tur.toplam}
-                  {g.tur.ikiKat && <span className="iki-kat"> · iki kat puan</span>}
-                </>
-              ) : g?.faz === "lobi" ? (
-                `${g.oyuncular.length} yolcu`
-              ) : null}
-            </span>
-            <span className="ust-dugmeler">
-              <button className="kucuk-dugme" aria-label={sesAcik ? "Sesi kapat" : "Sesi aç"} onClick={sesDegistir}>
-                {sesAcik ? "🔊" : "🔇"}
-              </button>
-              <button className="kucuk-dugme" aria-label="Ayarlar" onClick={() => setAyarAcik((x) => !x)}>⚙️</button>
-            </span>
-          </>
-        }
-      >
-        <span key={tabelaYazisi(g)} className="tabela-metin">{tabelaYazisi(g)}</span>
-      </Tabela>
-      {oyunda && <SureSeridi kalanMs={g.kalanMs} sureMs={g.sureMs} alinma={alinma} />}
+    <div className={`uygulama faz-${g?.faz ?? "giris"} mod-${g?.ayarlar.mod ?? "yok"}`}>
+      <header className="ust">
+        <span className="ust-yazi">
+          {ustYazi(g)}
+          {g?.el?.ikiKat && g.faz !== "final" && <span className="iki-kat">iki kat</span>}
+        </span>
+        <span className="ust-sag">
+          {sureli && <Sayac kalanMs={g.kalanMs} alinma={alinma} />}
+          <button className="kucuk-dugme" aria-label={sesAcik ? "Sesi kapat" : "Sesi aç"} onClick={sesDegistir}>
+            {sesAcik ? "🔊" : "🔇"}
+          </button>
+          <button className="kucuk-dugme" aria-label="Ayarlar" onClick={() => setAyarAcik((x) => !x)}>
+            ⚙️
+          </button>
+        </span>
+        {sureli && <SureSeridi kalanMs={g.kalanMs} sureMs={g.sureMs} alinma={alinma} />}
+      </header>
       {ayarAcik && <Ayarlar kapat={() => setAyarAcik(false)} />}
       {!oda.bagli && soket.tasimaVar && (
         <div className="serit uyari" role="status">
-          {g ? "Bağlantı koptu, yeniden bağlanıyorum" : `Sunucu aranıyor ${UYGULAMA_ICINDE ? sunucuAdresi() ?? "" : ""}`}
+          {g ? "Bağlantı koptu, yeniden bağlanıyorum" : `Sunucu aranıyor ${UYGULAMA_ICINDE ? (sunucuAdresi() ?? "") : ""}`}
         </div>
       )}
       {oda.bildirim && (

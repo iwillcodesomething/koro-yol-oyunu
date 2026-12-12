@@ -25,8 +25,8 @@ export class OtomatikOyuncu {
   readonly oyuncuId: string;
   readonly soket: Tasima;
   son?: OdaGorunumu;
-  /** Görülen tur sonuçları (tur numarasına göre). */
-  readonly sonuclar = new Map<number, NonNullable<OdaGorunumu["tur"]>>();
+  /** Görülen el açılışları (el numarasına göre). */
+  readonly acilislar = new Map<number, OdaGorunumu>();
   readonly bildirimler: string[] = [];
   private readonly yapilanlar = new Set<string>();
   private dinleyiciler: Array<(g: OdaGorunumu) => void> = [];
@@ -43,7 +43,7 @@ export class OtomatikOyuncu {
         : (io(url, { transports: ["websocket"], forceNew: true, reconnection: false }) as unknown as Tasima));
     this.soket.on("durum", (g: OdaGorunumu) => {
       this.son = g;
-      if (g.faz === "sonuc" && g.tur?.sonuc) this.sonuclar.set(g.tur.no, g.tur);
+      if (g.faz === "acilis" && g.el) this.acilislar.set(g.el.no, g);
       this.tepkiVer(g);
       for (const d of this.dinleyiciler) d(g);
     });
@@ -114,30 +114,49 @@ export class OtomatikOyuncu {
     is();
   }
 
+  private sonra(is: () => void): void {
+    setTimeout(is, this.secenekler.gecikmeMs ?? 10);
+  }
+
+  private istekVeKaydet(ad: string, veri: unknown): void {
+    void this.istek(ad, veri).then((y) => {
+      if (!y.tamam) this.bildirimler.push(`${ad} reddedildi: ${y.hata}`);
+    });
+  }
+
+  /** Gerçek bir oyuncu gibi her faza tepki verir. */
   private tepkiVer(g: OdaGorunumu): void {
-    if (this.secenekler.pasif || !g.tur) return;
+    if (this.secenekler.pasif || !g.el) return;
     const rastgele = this.secenekler.rastgele ?? Math.random;
-    const tur = g.tur;
-    const gecikme = this.secenekler.gecikmeMs ?? 10;
-    if (g.faz === "yaz" && !tur.benimCevabim) {
-      this.birKez(`yaz:${g.kod}:${tur.no}`, () => {
-        setTimeout(() => {
-          const metin = `${this.ad} der ki ${Math.floor(rastgele() * 1000)}`;
-          void this.istek("oyun:cevap", { metin }).then((y) => {
-            if (!y.tamam) this.bildirimler.push(`cevap reddedildi: ${y.hata}`);
-          });
-        }, gecikme);
+    const el = `${g.kod}:${g.el.no}`;
+    const ben = g.ben.id;
+    const hain = g.hain;
+    const sarki = g.sarki;
+    if ((g.faz === "kart" || g.faz === "ipucu") && hain && hain.rol !== "izleyici") {
+      this.birKez(`${g.faz}:${el}`, () => this.sonra(() => this.gonder("oyun:hazir")));
+    } else if (g.faz === "oy" && hain && hain.rol !== "izleyici" && !hain.benimOyum) {
+      this.birKez(`oy:${el}`, () => {
+        const adaylar = hain.sira.filter((x) => x !== ben);
+        const secim = adaylar[Math.floor(rastgele() * adaylar.length)];
+        if (secim) this.sonra(() => this.istekVeKaydet("oyun:oy", { secim }));
       });
-    } else if (g.faz === "oyla" && !tur.benimOyum && tur.secenekler?.length) {
-      this.birKez(`oy:${g.kod}:${tur.no}`, () => {
-        const s = tur.secenekler!;
-        const secim = s[Math.floor(rastgele() * s.length)]!;
-        setTimeout(() => {
-          void this.istek("oyun:oy", { secim: secim.id }).then((y) => {
-            if (!y.tamam) this.bildirimler.push(`oy reddedildi: ${y.hata}`);
-          });
-        }, gecikme);
+    } else if (g.faz === "tahmin" && hain?.tahminEdiyor && !hain.benimTahminim && hain.tahminSecenekleri?.length) {
+      this.birKez(`tahmin:${el}`, () => {
+        const s = hain.tahminSecenekleri!;
+        const kelime = s[Math.floor(rastgele() * s.length)];
+        this.sonra(() => this.istekVeKaydet("oyun:tahmin", { kelime }));
       });
+    } else if (g.faz === "sira" && sarki && sarki.sira === g.ben.grup) {
+      // Takım sırası bende: söyledik der (bazen yanar).
+      this.birKez(`sira:${el}:${sarki.sonOlay?.anahtar ?? 0}`, () => {
+        if (rastgele() < 0.9) this.sonra(() => this.gonder("oyun:soyledik"));
+      });
+    } else if (g.faz === "hakem" && sarki?.hakemim && !sarki.hakemOyum) {
+      this.birKez(`hakem:${el}:${sarki.sonOlay?.anahtar ?? 0}:${sarki.sira}`, () =>
+        this.sonra(() => this.gonder("oyun:hakem", { oy: rastgele() < 0.85 ? "evet" : "hayir" })),
+      );
+    } else if (g.faz === "mirildan" && sarki?.mirildanan === ben && sarki.sarki) {
+      this.birKez(`mirildan:${el}:${sarki.sarki.ad}`, () => this.sonra(() => this.gonder("oyun:bildi", { bildi: rastgele() < 0.6 })));
     }
   }
 }
