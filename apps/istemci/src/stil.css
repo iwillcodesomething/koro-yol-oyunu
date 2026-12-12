@@ -1493,6 +1493,7 @@ input::placeholder {
 .oy-ad,
 .oy-sayi {
   position: relative;
+  z-index: 1;
 }
 
 .oy-sayi {
@@ -1525,6 +1526,8 @@ input::placeholder {
 .takim-seridi {
   display: flex;
   gap: 8px;
+  align-self: stretch;
+  width: 100%;
 }
 
 .takim-kutu {
@@ -1856,9 +1859,11 @@ input::placeholder {
   gap: 2px;
   padding: 10px;
   border-radius: 14px;
-  background: var(--t);
-  color: var(--murekkep);
-  box-shadow: 0 4px 0 var(--t-k);
+  /* Kazananın renginde boyanmış ekranda da okunsun diye koyu zemin, takım rengi yazı. */
+  background: var(--murekkep);
+  color: var(--t);
+  border: 2px solid var(--t);
+  box-shadow: 0 4px 0 rgb(0 0 0 / 0.35);
   font-weight: 700;
 }
 

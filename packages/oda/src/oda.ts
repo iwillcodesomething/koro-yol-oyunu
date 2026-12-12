@@ -169,6 +169,8 @@ export class Oda {
   private readonly istatistik = new Map<string, OyuncuIstatistigi>();
   private takimPuanlari: number[] = new Array<number>(EN_COK_GRUP).fill(0);
   private readonly kullanilanKelimeler = new Set<string>();
+  /** Bu oyunda hain olmuş kişiler; herkes bir kez olunca baştan. */
+  private readonly hainOlanlar = new Set<string>();
   private readonly kullanilanSarkilar = new Set<string>();
   private bitis?: number;
   private sure?: number;
@@ -394,6 +396,7 @@ export class Oda {
     this.oyunSayaci++;
     this.tohum = `${this.kod}-${this.oyunSayaci}-${rastgeleKimlik(4)}`;
     this.istatistik.clear();
+    this.hainOlanlar.clear();
     for (const o of this.oyuncular.keys()) this.istatistik.set(o, bosIstatistik(o));
     this.takimPuanlari = new Array<number>(EN_COK_GRUP).fill(0);
     this.final = undefined;
@@ -491,8 +494,19 @@ export class Oda {
     const gruplar = Array.from({ length: this.ayarlar.grupSayisi }, (_, g) => this.grupUyeleri(g).map((o) => o.id));
     const masalar = masalariKur(gruplar);
     if (masalar.length < gruplar.filter((g) => g.length > 0).length) this.duyuru?.("Kalabalık az olan masalar birleşti");
-    const planlar = hainEliKur(rng, masalar, this.icerik, [...this.ozelKelimeler.values()], this.kullanilanKelimeler);
-    for (const p of planlar) this.kullanilanKelimeler.add(p.kelime);
+    if (masalar.flat().every((id) => this.hainOlanlar.has(id))) this.hainOlanlar.clear();
+    const planlar = hainEliKur(
+      rng,
+      masalar,
+      this.icerik,
+      [...this.ozelKelimeler.values()],
+      this.kullanilanKelimeler,
+      this.hainOlanlar,
+    );
+    for (const p of planlar) {
+      this.kullanilanKelimeler.add(p.kelime);
+      for (const h of p.hainler) this.hainOlanlar.add(h);
+    }
     const masaNo = new Map<string, number>();
     planlar.forEach((p, i) => p.sira.forEach((id) => masaNo.set(id, i)));
     this.hainEli = { masalar: planlar, masaNo, hazir: new Set(), oylar: {}, tahminler: {} };

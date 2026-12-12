@@ -91,3 +91,13 @@ describe("oy sayımı ve puan", () => {
     expect(hainOylariniSay(plan, { c: "c" }).oylar.c).toBe(0);
   });
 });
+
+describe("hain seçimi", () => {
+  it("bu oyunda hain olmuş kişiyi, başka aday varken yeniden seçmez", () => {
+    const masa = ["a", "b", "c", "d", "e"];
+    for (let t = 0; t < 200; t++) {
+      const [plan] = hainEliKur(Rng.tohumdan(`t${t}`), [masa], icerik, [], new Set(), new Set(["a", "b", "c"]));
+      expect(["d", "e"]).toContain(plan!.hainler[0]);
+    }
+  });
+});

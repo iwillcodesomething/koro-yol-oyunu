@@ -70,7 +70,8 @@ function seceneklerKur(rng: Rng, kelime: string, havuz: readonly string[]): stri
 /**
  * Bir elin masa planları. Her masa ayrı kelime alır: masalar otobüste yan yana, birbirinin
  * ipucunu duyar. Grubun kendi kelimeleri (en az 6 varsa) yaklaşık her üç masadan birinde çıkar;
- * kelimeyi ekleyen o masada hain olamaz (kelimeyi bilir).
+ * kelimeyi ekleyen o masada hain olamaz (kelimeyi bilir). Bu oyunda hain olmuş kişiler, yeterince
+ * aday varken yeniden hain seçilmez.
  */
 export function hainEliKur(
   rng: Rng,
@@ -78,6 +79,7 @@ export function hainEliKur(
   icerik: Icerik,
   ozel: readonly OzelKelime[],
   kullanilan: ReadonlySet<string>,
+  oncekiHainler: ReadonlySet<string> = new Set(),
 ): HainMasaPlani[] {
   const kullanilanKategoriler = new Set<string>();
   const buElde = new Set<string>();
@@ -105,7 +107,10 @@ export function hainEliKur(
     }
     buElde.add(kelime);
     const adaylar = masa.filter((id) => id !== ekleyen);
-    const hainler = r.ornekle(adaylar.length ? adaylar : masa, hainSayisi(masa.length));
+    // Aynı kişi üst üste hain olmasın: bu oyunda henüz hain olmamışlar önce.
+    const sayi = hainSayisi(masa.length);
+    const tazeler = adaylar.filter((id) => !oncekiHainler.has(id));
+    const hainler = r.ornekle(tazeler.length >= sayi ? tazeler : adaylar.length ? adaylar : masa, sayi);
     return { sira: r.karistir(masa), kelime, kategori, secenekler, hainler };
   });
 }
