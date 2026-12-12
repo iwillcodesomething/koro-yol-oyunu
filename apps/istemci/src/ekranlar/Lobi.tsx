@@ -18,13 +18,13 @@ import { webAdresi } from "../sunucu-adresi";
 import { useYerelOda } from "../yerel-durum";
 
 const MODLAR: Record<Mod, { emoji: string; ad: string; ozet: string }> = {
-  hain: { emoji: "🕵️", ad: "Hain Kim", ozet: "Kelimeyi bilmeyeni bul" },
+  hikaye: { emoji: "🚌", ad: "Yol Hikâyesi", ozet: "Herkes bir karakter. İyilik, kazık, kürsü." },
   sarki: { emoji: "🎤", ad: "Şarkı Savaşı", ozet: "Takımlar şarkıyla kapışır" },
 };
 
-function grupBasligi(mod: Mod, g: number, tek: boolean): string {
+function grupBasligi(g: number, tek: boolean): string {
   if (tek) return "Yolcular";
-  return mod === "hain" ? `${GRUPLAR[g]?.ad ?? ""} masa` : (GRUPLAR[g]?.cogul ?? "");
+  return GRUPLAR[g]?.cogul ?? "";
 }
 
 function Adim({ ad, deger, az, cok, degistir }: { ad: string; deger: number; az: number; cok: number; degistir: (n: number) => void }) {
@@ -150,7 +150,7 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
                   soket.emit("oda:grup", { grup: gi });
                 }}
               >
-                <span>{grupBasligi(mod, gi, tek)}</span>
+                <span>{grupBasligi(gi, tek)}</span>
                 <span className="grup-sayi">{tek ? g.oyuncular.length : benim ? "sen buradasın" : `${uyeler.length} · geç`}</span>
               </button>
               <div className="grup-uyeler">
@@ -169,11 +169,11 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
       </section>
       {eksik > 0 && <p className="not">{eksik} kişi daha lazım. Yoksa bot ekle.</p>}
 
-      {mod === "hain" && (
+      {mod === "hikaye" && (
         <section className="kelime-kutusu">
-          <h2>Grubun kelimeleri</h2>
+          <h2>Grubun isimleri ve şakaları</h2>
           <p className="not">
-            Muavinin adı, iç şakalar, koro hocasının lafı. 6 kelimeyi geçince oyuna karışır. Şu an {g.ozelKelimeSayisi} tane.
+            Muavinin adı, koro hocasının lafı, otobüsteki iç şaka. Hikâyenin ortasına girer. Şu an {g.ozelKelimeSayisi} tane.
           </p>
           {g.benimKelimelerim.length < KISI_BASI_KELIME && (
             <form
@@ -186,8 +186,8 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
               <input
                 value={kelime}
                 maxLength={KELIME_UZUNLUGU}
-                placeholder="Bir kelime yaz"
-                aria-label="Grubun kelimesi"
+                placeholder="Örnek: Muavin Kenan"
+                aria-label="Grubun ismi ya da şakası"
                 onChange={(e) => setKelime(e.target.value)}
               />
               <button className="dugme ikincil" disabled={!kelime.trim()}>
@@ -218,13 +218,13 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
       {host ? (
         <section className="kontrol">
           <Adim
-            ad={mod === "hain" ? "Masa" : "Takım"}
+            ad="Takım"
             deger={grupSayisi}
             az={mod === "sarki" ? 2 : 1}
             cok={EN_COK_GRUP}
             degistir={(n) => ayar({ grupSayisi: n })}
           />
-          <Adim ad="El" deger={elSayisi} az={EN_AZ_EL} cok={EN_COK_EL} degistir={(n) => ayar({ elSayisi: n })} />
+          <Adim ad={mod === "hikaye" ? "Bölüm" : "El"} deger={elSayisi} az={EN_AZ_EL} cok={EN_COK_EL} degistir={(n) => ayar({ elSayisi: n })} />
           <Adim
             ad="Bot"
             deger={botlar}
@@ -243,7 +243,7 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
                 soket.emit("oda:karistir");
               }}
             >
-              {mod === "hain" ? "Masaları karıştır" : "Takımları karıştır"}
+              Takımları karıştır
             </button>
           )}
           <div className="baslat-alani">
@@ -265,7 +265,7 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
         </section>
       ) : (
         <p className="bekleme">
-          Oda sahibi başlatınca {MODLAR[mod].ad} başlıyor. {elSayisi} el.
+          Oda sahibi başlatınca {MODLAR[mod].ad} başlıyor. {elSayisi} {mod === "hikaye" ? "bölüm" : "el"}.
         </p>
       )}
 

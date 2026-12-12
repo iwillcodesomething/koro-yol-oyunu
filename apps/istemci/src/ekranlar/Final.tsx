@@ -1,7 +1,8 @@
 import type { OdaGorunumu } from "@yol/protokol";
 import { useEffect, useState } from "react";
 import { soket } from "../baglanti";
-import { oyuncuBul, Sayi, takimAdi } from "../bilesenler/ortak";
+import { adBul, oyuncuBul, Sayi, takimAdi } from "../bilesenler/ortak";
+import { SahneResmi } from "../bilesenler/Sahne";
 import { ses } from "../ses";
 
 export function Final({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
@@ -15,11 +16,36 @@ export function Final({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
 
   const podyum = f.siralama.slice(0, 3).map((id) => oyuncuBul(g, id));
   const kazananTakim = f.takimSiralama[0];
-  const bizKazandik = f.mod === "sarki" && kazananTakim === g.ben.grup;
+  const bizKazandik = kazananTakim !== undefined && kazananTakim === g.ben.grup;
 
   return (
     <div className={`final ${acik ? "acik" : ""}`}>
-      {f.mod === "sarki" && kazananTakim !== undefined ? (
+      {f.manset && (
+        <section className="gazete">
+          <p className="gazete-ad">Yol Gazetesi · Son baskı</p>
+          <h1 className="manset">{f.manset}</h1>
+        </section>
+      )}
+
+      {f.gorevler && f.gorevler.length > 0 && (
+        <section className="gorevler" aria-label="Gizli görevler">
+          <h2>Gizli görevler açıldı</h2>
+          <ul>
+            {f.gorevler.map((gv, i) => (
+              <li key={gv.oyuncuId} className={`${gv.tamam ? "tuttu" : "tutmadi"} ${gv.oyuncuId === g.ben.id ? "ben" : ""}`} style={{ animationDelay: `${600 + i * 220}ms` }}>
+                <span className="gorev-isaret" aria-label={gv.tamam ? "tuttu" : "tutmadı"}>
+                  {gv.tamam ? "✓" : "✗"}
+                </span>
+                <span>
+                  <b>{adBul(g, gv.oyuncuId)}</b> {gv.metin}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {kazananTakim !== undefined ? (
         <section className={`sampiyon-takim g${kazananTakim}`}>
           <p className="final-ust">Şampiyon</p>
           <h1>{takimAdi(kazananTakim)}</h1>
@@ -36,7 +62,7 @@ export function Final({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
           </ol>
         </section>
       ) : (
-        <p className="final-ust tek">Oyun bitti</p>
+        !f.manset && <p className="final-ust tek">Oyun bitti</p>
       )}
 
       <section className="podyum" aria-label="İlk üç">
@@ -76,6 +102,25 @@ export function Final({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
               </div>
             );
           })}
+        </section>
+      )}
+
+      {f.ozet && f.ozet.length > 0 && (
+        <section className="yol-ozeti" aria-label="Yolun hikâyesi">
+          <h2>Yolun hikâyesi</h2>
+          <ol>
+            {f.ozet.map((o) => (
+              <li key={o.bolum}>
+                <SahneResmi resim={o.resim} kucuk />
+                <div>
+                  <span className="ozet-yer">
+                    {o.bolum}. {o.yer}
+                  </span>
+                  <p>{o.metin}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </section>
       )}
 

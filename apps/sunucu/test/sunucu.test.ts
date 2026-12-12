@@ -23,7 +23,7 @@ async function baslat() {
     icerik,
     port: 0,
     sessiz: true,
-    sureler: { anonsMs: 30, kartMs: 400, ipucuMs: 400, oyMs: 400, tahminMs: 300, acilisMs: 40, siraMs: 400, hakemMs: 300, mirildanMs: 300, sarkiAcilisMs: 40, botGecikmeMs: 10 },
+    sureler: { tanismaMs: 400, anonsMs: 30, hamleMs: 400, pazarlikEkMs: 0, acilisMs: 40, kursuMs: 300, kararMs: 20, siraMs: 400, hakemMs: 300, mirildanMs: 300, sarkiAcilisMs: 40, botGecikmeMs: 10 },
   });
   return `http://localhost:${sunucu.port}`;
 }
@@ -85,13 +85,13 @@ describe("oda", () => {
     expect(g.oyuncular).toHaveLength(2);
   });
 
-  it("Hain Kim: dört kişilik oyun (biri hiç basmasa da) sonuna kadar oynanır", async () => {
+  it("Yol Hikâyesi: dört kişilik oyun (biri hiç basmasa da) sonuna kadar oynanır", async () => {
     const url = await baslat();
     const host = oyuncu(url, "Ayşe");
     const kod = await host.olustur();
     const digerleri = [oyuncu(url, "Burak"), oyuncu(url, "Cem"), oyuncu(url, "Deniz", true)];
     for (const d of digerleri) expect((await d.katil(kod)).tamam).toBe(true);
-    host.gonder("oda:ayar", { mod: "hain", elSayisi: 3 });
+    host.gonder("oda:ayar", { mod: "hikaye", elSayisi: 3 });
     await host.bekle((g) => g.oyuncular.length === 4 && g.ayarlar.elSayisi === 3);
     expect((await host.istek("oyun:baslat")).tamam).toBe(true);
     const sonlar = await Promise.all([host, ...digerleri].map((o) => o.bekle((g) => g.faz === "final")));
@@ -100,7 +100,8 @@ describe("oda", () => {
     for (const s of sonlar) expect(s.final!.siralama).toEqual(final.siralama);
     for (const o of [host, ...digerleri]) expect(o.bildirimler.filter((b) => b.includes("reddedildi"))).toEqual([]);
     expect(host.acilislar.size).toBe(3);
-    for (const a of host.acilislar.values()) expect(a.hain?.sonuclar?.[0]?.hainler).toHaveLength(1);
+    for (const a of host.acilislar.values()) expect(a.hikaye?.satirlar?.length).toBeGreaterThan(0);
+    expect(final.gorevler).toHaveLength(4);
   });
 
   it("Şarkı Savaşı: iki takım botlarla sonuna kadar oynanır, lobiye dönülür", async () => {

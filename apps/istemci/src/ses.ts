@@ -130,13 +130,13 @@ export const ses = {
     for (let i = 0; i < 14; i++) gurultu(i * 0.085, 0.06, 0.06 + i * 0.008, 1400);
     titret([10, 70, 10, 70, 10, 70, 10, 70, 10]);
   },
-  /** Hain yakalandı ya da takım kazandı. */
+  /** İyi bir açılış ya da takım kazandı. */
   acilis() {
     gurultu(0, 0.2, 0.25, 1200);
     [523, 659, 784, 1047].forEach((f, i) => nota(f, 0.05 + i * 0.07, 0.18, "square", 0.07));
     titret([40, 30, 120]);
   },
-  /** Hain kaçtı: sinsi inen notalar. */
+  /** Kazık ya da ret: sinsi inen notalar. */
   kacti() {
     [622, 554, 494, 415].forEach((f, i) => nota(f, i * 0.12, 0.16, "triangle", 0.09));
     titret([20, 60, 20, 60, 140]);

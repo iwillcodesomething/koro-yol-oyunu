@@ -6,7 +6,7 @@ import { Sayac, SureSeridi } from "./bilesenler/Sayac";
 import { Anons } from "./ekranlar/Anons";
 import { Final } from "./ekranlar/Final";
 import { Giris } from "./ekranlar/Giris";
-import { HainAcilis, Ipucu, Kart, Oy, Tahmin } from "./ekranlar/Hain";
+import { HamleEkrani, HikayeAcilis, Kursu, Tanisma } from "./ekranlar/Hikaye";
 import { Lobi } from "./ekranlar/Lobi";
 import { Mirildan, SarkiAcilis, Sira } from "./ekranlar/Sarki";
 import { ses, sesiUyandir } from "./ses";
@@ -50,9 +50,12 @@ function useGelenSesi(g?: OdaGorunumu) {
 
 function ustYazi(g?: OdaGorunumu): string {
   if (!g) return "";
-  if (g.faz === "lobi") return g.ayarlar.mod === "hain" ? "Hain Kim" : "Şarkı Savaşı";
+  if (g.faz === "lobi") return g.ayarlar.mod === "hikaye" ? "Yol Hikâyesi" : "Şarkı Savaşı";
   if (g.faz === "final") return "Final";
+  if (g.faz === "tanisma") return "Tanışma";
+  if (g.faz === "kursu") return "Kürsü";
   if (!g.el) return "";
+  if (g.el.mod === "hikaye") return g.el.tur === "hikaye" && g.hikaye ? `Bölüm ${g.hikaye.bolum}/${g.hikaye.toplam}` : "Mola";
   return `El ${g.el.no}/${g.el.toplam}`;
 }
 
@@ -95,11 +98,10 @@ export function Uygulama() {
   if (!g) ekran = <Giris />;
   else if (g.faz === "lobi") ekran = <Lobi g={g} cikis={oda.sifirla} />;
   else if (g.faz === "anons") ekran = <Anons key={`a${elAnahtari}`} g={g} />;
-  else if (g.faz === "kart") ekran = <Kart key={`k${elAnahtari}`} g={g} />;
-  else if (g.faz === "ipucu") ekran = <Ipucu key={`i${elAnahtari}`} g={g} />;
-  else if (g.faz === "oy") ekran = <Oy key={`o${elAnahtari}`} g={g} />;
-  else if (g.faz === "tahmin") ekran = <Tahmin key={`t${elAnahtari}`} g={g} />;
-  else if (g.faz === "acilis" && g.hain) ekran = <HainAcilis key={`h${elAnahtari}`} g={g} />;
+  else if (g.faz === "tanisma") ekran = <Tanisma g={g} />;
+  else if (g.faz === "hamle") ekran = <HamleEkrani key={`h${elAnahtari}`} g={g} />;
+  else if (g.faz === "acilis" && g.el?.tur === "hikaye") ekran = <HikayeAcilis key={`ha${elAnahtari}`} g={g} />;
+  else if (g.faz === "kursu") ekran = <Kursu key={`k${elAnahtari}`} g={g} alinma={alinma} />;
   else if (g.faz === "acilis") ekran = <SarkiAcilis key={`s${elAnahtari}`} g={g} />;
   else if (g.faz === "sira" || g.faz === "hakem") ekran = <Sira key={`r${elAnahtari}`} g={g} />;
   else if (g.faz === "mirildan") ekran = <Mirildan key={`m${elAnahtari}`} g={g} />;
@@ -110,7 +112,7 @@ export function Uygulama() {
       <header className="ust">
         <span className="ust-yazi">
           {ustYazi(g)}
-          {g?.el?.ikiKat && g.faz !== "final" && <span className="iki-kat">iki kat</span>}
+          {g?.el?.ikiKat && g.faz !== "final" && g.faz !== "tanisma" && <span className="iki-kat">iki kat</span>}
         </span>
         <span className="ust-sag">
           {sureli && <Sayac kalanMs={g.kalanMs} alinma={alinma} />}

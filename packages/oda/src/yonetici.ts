@@ -174,7 +174,7 @@ export class Oturum {
       case "oda:ayar":
         return islem((oda, id) =>
           oda.ayarDegistir(id, {
-            ...(veri.mod === "hain" || veri.mod === "sarki" ? { mod: veri.mod } : {}),
+            ...(veri.mod === "hikaye" || veri.mod === "sarki" ? { mod: veri.mod } : {}),
             ...(veri.grupSayisi !== undefined ? { grupSayisi: Number(veri.grupSayisi) } : {}),
             ...(veri.elSayisi !== undefined ? { elSayisi: Number(veri.elSayisi) } : {}),
           }),
@@ -208,12 +208,11 @@ export class Oturum {
         return;
       case "oyun:hazir":
         return islem((oda, id) => oda.hazir(id));
-      case "oyun:oy":
-        cevap(guvenli(() => this.odaAl().oy(this.oyuncuId!, veri.secim)));
+      case "oyun:hamle":
+        cevap(guvenli(() => this.odaAl().hamle(this.oyuncuId!, veri.hedef, veri.hamle)));
         return;
-      case "oyun:tahmin":
-        cevap(guvenli(() => this.odaAl().tahmin(this.oyuncuId!, veri.kelime)));
-        return;
+      case "oyun:kursu":
+        return islem((oda, id) => oda.kursuOyu(id, veri.oy));
       case "oyun:soyledik":
         return islem((oda, id) => oda.soyledik(id));
       case "oyun:hakem":

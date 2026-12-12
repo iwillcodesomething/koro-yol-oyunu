@@ -4,25 +4,28 @@ import type { Mod, Odul } from "@yol/protokol";
 export interface OyuncuIstatistigi {
   id: string;
   puan: number;
-  hainKacti: number;
-  hainYakalandi: number;
-  dogruOy: number;
-  suclandi: number;
-  tahminDogru: number;
+  kazikAtti: number;
+  iyilikYapti: number;
+  kazikYedi: number;
+  ihanetEtti: number;
+  ikna: number;
+  gorev: number;
   dize: number;
   mirildandi: number;
 }
 
 export function bosIstatistik(id: string): OyuncuIstatistigi {
-  return { id, puan: 0, hainKacti: 0, hainYakalandi: 0, dogruOy: 0, suclandi: 0, tahminDogru: 0, dize: 0, mirildandi: 0 };
+  return { id, puan: 0, kazikAtti: 0, iyilikYapti: 0, kazikYedi: 0, ihanetEtti: 0, ikna: 0, gorev: 0, dize: 0, mirildandi: 0 };
 }
 
 const ODULLER: Record<Mod, { alan: keyof OyuncuIstatistigi; baslik: string; aciklama: string; emoji: string }[]> = {
-  hain: [
-    { alan: "hainKacti", baslik: "Kaygan hain", aciklama: "en çok kaçan hain", emoji: "🦊" },
-    { alan: "dogruOy", baslik: "Dedektif", aciklama: "haini en çok bulan", emoji: "🔍" },
-    { alan: "suclandi", baslik: "Masum kurban", aciklama: "suçsuz yere en çok suçlanan", emoji: "😇" },
-    { alan: "tahminDogru", baslik: "Son dakika", aciklama: "yakalanıp kelimeyi bilen", emoji: "🎯" },
+  hikaye: [
+    { alan: "ihanetEtti", baslik: "Yılan", aciklama: "iyiliğe kazıkla karşılık veren", emoji: "🐍" },
+    { alan: "kazikAtti", baslik: "Kazıkçı", aciklama: "en çok kazık atan", emoji: "🪓" },
+    { alan: "iyilikYapti", baslik: "Melek", aciklama: "en çok iyilik yapan", emoji: "😇" },
+    { alan: "kazikYedi", baslik: "Kurban", aciklama: "en çok kazık yiyen", emoji: "🥲" },
+    { alan: "ikna", baslik: "Hatip", aciklama: "kürsüde otobüsü inandıran", emoji: "🎙️" },
+    { alan: "mirildandi", baslik: "Arı Maya", aciklama: "mırıldanınca en çok bildirten", emoji: "🐝" },
   ],
   sarki: [
     { alan: "dize", baslik: "Solist", aciklama: "en çok dizeyi başlatan", emoji: "🎤" },

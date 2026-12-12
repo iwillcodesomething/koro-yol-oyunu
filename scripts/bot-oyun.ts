@@ -1,6 +1,6 @@
 /**
  * Uçtan uca bot oyunu: sunucuyu bu süreçte başlatır, 6 "telefon" (biri hiç basmıyor)
- * ve 2 sunucu botuyla önce bir Hain Kim, sonra iki takımlı bir Şarkı Savaşı oynatır.
+ * ve 2 sunucu botuyla önce iki takımlı bir Yol Hikâyesi, sonra iki takımlı bir Şarkı Savaşı oynatır.
  * Sorun varsa hata koduyla çıkar.
  *
  *   pnpm bot              # internet sunucusu (Socket.IO)
@@ -23,12 +23,13 @@ function hata(mesaj: string): never {
 
 const icerik = icerikYukle();
 const sureler = {
+  tanismaMs: 800,
   anonsMs: 150,
-  kartMs: 1_000,
-  ipucuMs: 1_000,
-  oyMs: 1_000,
-  tahminMs: 800,
+  hamleMs: 1_000,
+  pazarlikEkMs: 200,
   acilisMs: 200,
+  kursuMs: 600,
+  kararMs: 100,
   siraMs: 800,
   hakemMs: 600,
   mirildanMs: 900,
@@ -83,7 +84,8 @@ async function oyna(mod: Mod, grupSayisi: number): Promise<OdaGorunumu> {
   const final = g.final;
   if (!final || final.mod !== mod) hata(`${mod}: final gelmedi`);
   if (final.siralama.length !== 8) hata(`sıralamada ${final.siralama.length} kişi var, 8 bekleniyordu`);
-  if (host.acilislar.size !== EL) hata(`${mod}: ${host.acilislar.size} el açılışı görüldü, ${EL} bekleniyordu`);
+  const beklenen = mod === "hikaye" && grupSayisi > 1 ? EL + 1 : EL;
+  if (host.acilislar.size !== beklenen) hata(`${mod}: ${host.acilislar.size} el açılışı görüldü, ${beklenen} bekleniyordu`);
   for (const s of sonlar) if (JSON.stringify(s.final?.siralama) !== JSON.stringify(final.siralama)) hata("oyuncular farklı sıralama gördü");
   for (const o of oyuncular) {
     const reddedilen = o.bildirimler.filter((b) => b.includes("reddedildi"));
@@ -92,14 +94,25 @@ async function oyna(mod: Mod, grupSayisi: number): Promise<OdaGorunumu> {
   return g;
 }
 
-const hain = await oyna("hain", 1);
-console.log("\nHain Kim:");
+const hikaye = await oyna("hikaye", 2);
+console.log("\nYol Hikâyesi:");
 for (const [no, a] of host.acilislar) {
-  const s = a.hain!.sonuclar![0]!;
-  const yakalandi = s.yakalananlar.length > 0;
-  console.log(`  El ${no}: "${s.kelime}" (${s.kategori}), hain ${s.hainler.map((h) => ad(a, h)).join(", ")} ${yakalandi ? "yakalandı" : "kaçtı"}`);
+  const h = a.hikaye;
+  if (a.el?.tur !== "hikaye" || !h) {
+    console.log(`  El ${no}: mırıldan molası`);
+    continue;
+  }
+  if (!h.sahne || !h.satirlar?.length) hata(`bölüm ${h.bolum}: sahne ya da satır yok`);
+  console.log(`  Bölüm ${h.bolum}, ${h.sahne.yer}${h.tersKose ? ` [${h.tersKose.baslik}]` : ""}: ${h.sahne.olay}`);
+  for (const s of h.satirlar) console.log(`    ${s.metin}`);
 }
-for (const o of hain.final!.oduller) console.log(`  ${o.emoji} ${o.baslik}: ${ad(hain, o.oyuncuId)}`);
+const f = hikaye.final!;
+if (f.gorevler?.length !== 8) hata(`${f.gorevler?.length ?? 0} gizli görev açıldı, 8 bekleniyordu`);
+if (!f.manset) hata("manşet yok");
+console.log(`  Manşet: ${f.manset}`);
+for (const g of f.gorevler) console.log(`  ${g.tamam ? "✓" : "✗"} ${ad(hikaye, g.oyuncuId)}: ${g.metin}`);
+for (const o of f.oduller) console.log(`  ${o.emoji} ${o.baslik}: ${ad(hikaye, o.oyuncuId)}`);
+console.log(`  Takım puanları: ${hikaye.takimPuanlari.join(" - ")}`);
 
 host.gonder("oyun:lobiyeDon");
 await Promise.all(oyuncular.map((o) => o.bekle((g) => g.faz === "lobi")));

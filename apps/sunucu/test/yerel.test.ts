@@ -17,7 +17,7 @@ afterEach(async () => {
   sunucu = undefined;
 });
 
-const SURELER = { anonsMs: 30, kartMs: 400, ipucuMs: 400, oyMs: 400, tahminMs: 300, acilisMs: 40, siraMs: 400, hakemMs: 300, mirildanMs: 300, sarkiAcilisMs: 40, botGecikmeMs: 10 };
+const SURELER = { tanismaMs: 400, anonsMs: 30, hamleMs: 400, pazarlikEkMs: 0, acilisMs: 40, kursuMs: 300, kararMs: 20, siraMs: 400, hakemMs: 300, mirildanMs: 300, sarkiAcilisMs: 40, botGecikmeMs: 10 };
 
 describe("telefondaki yerel sunucu protokolü", () => {
   it("oda sahibi bellekten, diğerleri WebSocket'ten bağlanıp oyunu bitirir", async () => {

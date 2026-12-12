@@ -1,8 +1,8 @@
 /**
- * content/ klasörünü zod şeması ve tekrar denetimiyle doğrular; tekrarı ölçer. CI'da çalışır.
+ * content/ klasörünü zod şeması, tekrar ve şablon denetimiyle doğrular; tekrarı ölçer. CI'da çalışır.
  * Kullanım: pnpm icerik:dogrula [--rapor]
  */
-import { hainEliKur, icerikSayilari, Rng } from "@yol/motor";
+import { icerikSayilari, Rng, sahneSec } from "@yol/motor";
 import { icerikDenetleDizin, icerikDizininiBul } from "@yol/motor/node";
 
 const dizin = icerikDizininiBul(process.cwd());
@@ -15,45 +15,54 @@ if (!sonuc.icerik) {
 }
 const icerik = sonuc.icerik;
 
-// Yazım: kelimeler büyük harfle başlar, sonunda noktalama yok, uzun tire yok.
-const tumKelimeler = [...icerik.kategoriler.flatMap((k) => k.kelimeler), ...icerik.sarkiKelimeleri];
-for (const k of tumKelimeler) {
-  if (k !== k.trim() || /[.!?,;:—]$/.test(k) || k.includes("—")) {
+// Yazım: şarkı kelimeleri büyük harfle başlar, sonunda noktalama yok. Hiçbir metinde uzun tire yok.
+for (const k of icerik.sarkiKelimeleri) {
+  if (k !== k.trim() || /[.!?,;:]$/.test(k)) {
     console.error(`❌ Yazım sorunu: "${k}"`);
     process.exit(1);
   }
 }
-
-// Tekrar ölçümü: 10.000 rastgele 5 ellik Hain Kim oyununda iki oyunun aynı kelime setine denk gelme oranı.
-const masa = [Array.from({ length: 8 }, (_, i) => `o${i}`)];
-const setler = new Map<string, number>();
-const OYUN = 10_000;
-let oyunIciTekrar = 0;
-for (let i = 0; i < OYUN; i++) {
-  const kullanilan = new Set<string>();
-  const kelimeler: string[] = [];
-  for (let el = 0; el < 5; el++) {
-    const [plan] = hainEliKur(Rng.tohumdan(`olcum-${i}/${el}`), masa, icerik, [], kullanilan);
-    if (kullanilan.has(plan!.kelime)) oyunIciTekrar++;
-    kullanilan.add(plan!.kelime);
-    kelimeler.push(plan!.kelime);
-  }
-  const anahtar = kelimeler.sort().join(",");
-  setler.set(anahtar, (setler.get(anahtar) ?? 0) + 1);
-}
-const tekrarlanan = [...setler.values()].filter((n) => n > 1).reduce((a, n) => a + n - 1, 0);
-const oran = tekrarlanan / OYUN;
-if (oran > 0.01) {
-  console.error(`❌ Tekrar oranı yüksek: ${(oran * 100).toFixed(2)}% (en fazla 1%)`);
+const butunMetin = JSON.stringify([icerik.sahneler, icerik.roller, icerik.hikaye]);
+if (/[—–]/.test(butunMetin)) {
+  console.error("❌ İçerikte uzun tire var");
   process.exit(1);
 }
-if (oyunIciTekrar > 0) {
-  console.error(`❌ Aynı oyunda kelime tekrar etti: ${oyunIciTekrar} kez`);
+
+// Tekrar ölçümü: rastgele iki oyun aynı sahne dizisine (aynı sırayla aynı yerlere) denk gelir mi?
+// Aynı sahneler farklı unvan, görev, ters köşe ve satırlarla gelir; bu ölçü en kötü durumdur.
+const OYUN = 10_000;
+const BOLUM = 4;
+const oyunlar: number[][] = [];
+for (let i = 0; i < OYUN; i++) {
+  const s = sahneSec(Rng.tohumdan(`olcum-${i}`), icerik.sahneler, BOLUM, new Set());
+  if (new Set(s).size !== BOLUM) {
+    console.error("❌ Aynı oyunda sahne tekrar etti");
+    process.exit(1);
+  }
+  oyunlar.push(s);
+}
+const CIFT = 50_000;
+const r = Rng.tohumdan("ciftler");
+let ayniSet = 0;
+let benzer = 0;
+for (let i = 0; i < CIFT; i++) {
+  const x = r.sec(oyunlar);
+  const y = r.sec(oyunlar);
+  const a = new Set(x);
+  const ortak = y.filter((v) => a.has(v)).length;
+  if (ortak === BOLUM) ayniSet++;
+  if (ortak > BOLUM / 2) benzer++;
+}
+const ayniOran = ayniSet / CIFT;
+const benzerOran = benzer / CIFT;
+if (ayniOran > 0.01 || benzerOran > 0.01) {
+  console.error(`❌ Oyunlar birbirine çok benziyor: aynı set ${(ayniOran * 100).toFixed(3)}%, yarıdan fazlası ortak ${(benzerOran * 100).toFixed(3)}% (en fazla 1%)`);
   process.exit(1);
 }
 
 console.log("✅ İçerik geçerli.");
 if (process.argv.includes("--rapor")) {
   for (const [k, v] of Object.entries(icerikSayilari(icerik))) console.log(`  ${k}: ${v}`);
-  console.log(`  ${OYUN} oyunda aynı kelime setine denk gelen: ${tekrarlanan} (${(oran * 100).toFixed(2)}%)`);
+  console.log(`  Rastgele iki oyunda dört sahnenin hepsi aynı: ${(ayniOran * 100).toFixed(3)}%`);
+  console.log(`  Rastgele iki oyunda sahnelerin yarıdan fazlası ortak: ${(benzerOran * 100).toFixed(3)}%`);
 }

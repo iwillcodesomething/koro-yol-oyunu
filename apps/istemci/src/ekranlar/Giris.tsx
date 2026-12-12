@@ -140,9 +140,9 @@ export function Giris() {
       )}
 
       <div className="oyun-tanitim">
-        <div className="tanitim hain">
-          <b>🕵️ Hain Kim</b>
-          <span>Herkes aynı kelimeyi alır, hain almaz. Sırayla bir ipucu söyleyin, haini bulun.</span>
+        <div className="tanitim hikaye">
+          <b>🚌 Yol Hikâyesi</b>
+          <span>Herkes saçma bir unvan ve gizli bir görev alır. Her bölüm birine iyilik ya da kazık. Hikâye sizi yazar.</span>
         </div>
         <div className="tanitim sarki">
           <b>🎤 Şarkı Savaşı</b>

@@ -1,27 +1,41 @@
 /**
  * Bir oyun odası: oyuncular, gruplar, faz geçişleri, zamanlayıcılar ve botlar.
- * Kurallar motorda (hain.ts, sarki.ts); oda akışı ve bağlantıları yönetir.
+ * Kurallar motorda (hikaye.ts, sarki.ts); oda akışı ve bağlantıları yönetir.
  */
 import {
+  bolumuCoz,
   bosIstatistik,
+  doldur,
   EN_COK_DONGU,
-  hainEliKur,
-  hainOylariniSay,
-  hainPuanla,
+  GOREV_PUANI,
   hakemKarari,
-  masalariKur,
+  hedefDagit,
+  hedefMetni,
+  hedefTuttuMu,
+  karakterDagit,
+  kazikYediMi,
+  KURSU_PUAN,
+  eslestir,
   odulleriHesapla,
+  olaylariSirala,
   Rng,
+  sahneSec,
+  sanikSec,
   SARKI_PUAN,
   sarkiElTurleri,
+  satirYaz,
   sonrakiSira,
-  type HainMasaPlani,
-  type HainSayimi,
+  tersKoseleriSec,
+  type CozulmusOlay,
+  type Hedef,
   type Icerik,
   type OyuncuIstatistigi,
-  type OzelKelime,
+  type OyunKaydi,
+  type Sahne,
   type Sarki,
   type SarkiTuru,
+  type TersDurumu,
+  type TersKoseId,
 } from "@yol/motor";
 import {
   AD_UZUNLUGU,
@@ -33,12 +47,14 @@ import {
   GRUPLAR,
   KELIME_UZUNLUGU,
   KISI_BASI_KELIME,
+  KURSU_DINLEME_MS,
   VARSAYILAN_EL,
   type Ayarlar,
   type FinalGorunumu,
-  type HainGorunumu,
-  type HainMasaSonucu,
+  type Hamle,
   type HakemOyu,
+  type HikayeGorunumu,
+  type HikayeSatiri,
   type OdaFazi,
   type OdaGorunumu,
   type SarkiGorunumu,
@@ -47,32 +63,41 @@ import {
 import { rastgeleKimlik } from "./kimlik";
 import { kufurluMu } from "./kufur";
 
+/** Hikâyedeki mırıldan molasında bilinen her şarkı için takıma. */
+const MOLA_PUANI = 15;
+
 export interface Sureler {
+  tanismaMs: number;
   anonsMs: number;
-  kartMs: number;
-  ipucuMs: number;
-  oyMs: number;
-  tahminMs: number;
+  hamleMs: number;
+  /** Pazarlık bölümünde hamleye eklenen süre. */
+  pazarlikEkMs: number;
   acilisMs: number;
+  kursuMs: number;
+  kararMs: number;
   siraMs: number;
   hakemMs: number;
   mirildanMs: number;
   sarkiAcilisMs: number;
   botGecikmeMs: number;
+  /** Mırıldanırken iki "Bildik" arası en az bu kadar geçmeli; arka arkaya basıp puan toplanmasın. */
+  bildikAraMs?: number;
 }
 
 export const VARSAYILAN_SURELER: Sureler = {
-  anonsMs: 3_500,
-  kartMs: 20_000,
-  ipucuMs: 100_000,
-  oyMs: 25_000,
-  tahminMs: 20_000,
-  acilisMs: 10_000,
+  tanismaMs: 45_000,
+  anonsMs: 4_000,
+  hamleMs: 35_000,
+  pazarlikEkMs: 20_000,
+  acilisMs: 16_000,
+  kursuMs: 30_000,
+  kararMs: 4_500,
   siraMs: 15_000,
   hakemMs: 7_000,
   mirildanMs: 45_000,
   sarkiAcilisMs: 6_000,
   botGecikmeMs: 2_500,
+  bildikAraMs: 2_500,
 };
 
 /** Odadaki toplam kendi kelimesi sınırı. */
@@ -88,15 +113,45 @@ interface OyuncuKaydi {
   sira: number;
 }
 
-interface HainEli {
-  masalar: HainMasaPlani[];
-  /** Oyuncu → masa sırası. Elin ortasında gelenler burada yok (izler). */
-  masaNo: Map<string, number>;
-  hazir: Set<string>;
-  oylar: Record<string, string>;
-  sayimlar?: HainSayimi[];
-  tahminler: Record<string, string>;
-  sonuclar?: HainMasaSonucu[];
+interface OzelKelime {
+  kelime: string;
+  ekleyen: string;
+}
+
+type KursuOyu = "inandik" | "inanmadik";
+
+interface HikayeOyunu {
+  sefer: string;
+  bolumSayisi: number;
+  sahneler: number[];
+  tersler: TersKoseId[];
+  karakterler: Map<string, { rol: string; huy: string }>;
+  hedefler: Map<string, Hedef>;
+  tanismaHazir: Set<string>;
+  kayit: OyunKaydi;
+  ozet: { bolum: number; yer: string; resim: string; metin: string }[];
+  /** Son bölümde kazık yiyenler (intikam bölümü için). */
+  sonKazikYiyenler: Set<string>;
+}
+
+interface Bolum {
+  no: number;
+  sahne: Sahne;
+  ters: TersDurumu;
+  tersYazi: { baslik: string; metin: string };
+  kura?: Map<string, string>;
+  hamleler: Map<string, { hedef: string; hamle: Hamle }>;
+  olaylar?: CozulmusOlay[];
+  satirlar?: HikayeSatiri[];
+  kisisel?: Map<string, string[]>;
+  kursu?: {
+    sanik: string;
+    b: string;
+    soru: string;
+    baslangic: number;
+    oylar: Map<string, KursuOyu>;
+    sonuc?: { inandi: boolean; metin: string };
+  };
 }
 
 interface SarkiEli {
@@ -114,6 +169,8 @@ interface SarkiEli {
   mirildananlar: (string | undefined)[];
   sarkilar: (Sarki | undefined)[];
   bilinen: number[];
+  /** Her takıma son şarkının gösterildiği an. */
+  cekilen: number[];
   kazananlar?: number[];
 }
 
@@ -152,7 +209,7 @@ const kelimeAnahtari = (k: string) => k.toLocaleLowerCase("tr-TR");
 export class Oda {
   hostId: string;
   faz: OdaFazi = "lobi";
-  ayarlar: Ayarlar = { mod: "hain", grupSayisi: 1, elSayisi: VARSAYILAN_EL };
+  ayarlar: Ayarlar = { mod: "hikaye", grupSayisi: 1, elSayisi: VARSAYILAN_EL };
   sonEtkinlik = Date.now();
   /** Yönetici bağlar: odadaki herkese kısa duyuru. */
   duyuru?: (metin: string) => void;
@@ -161,16 +218,16 @@ export class Oda {
   private readonly ozelKelimeler = new Map<string, OzelKelime>();
   private tohum = "";
   private elNo = 0;
-  private elTurleri: ("hain" | SarkiTuru)[] = [];
-  private hainEli?: HainEli;
+  private elTurleri: ("hikaye" | SarkiTuru)[] = [];
+  private hikaye?: HikayeOyunu;
+  private bolum?: Bolum;
   private sarkiEli?: SarkiEli;
   private elPuanlari?: Record<string, number>;
   private final?: FinalGorunumu;
   private readonly istatistik = new Map<string, OyuncuIstatistigi>();
   private takimPuanlari: number[] = new Array<number>(EN_COK_GRUP).fill(0);
   private readonly kullanilanKelimeler = new Set<string>();
-  /** Bu oyunda hain olmuş kişiler; herkes bir kez olunca baştan. */
-  private readonly hainOlanlar = new Set<string>();
+  private readonly kullanilanSahneler = new Set<number>();
   private readonly kullanilanSarkilar = new Set<string>();
   private bitis?: number;
   private sure?: number;
@@ -219,7 +276,10 @@ export class Oda {
     const emoji = havuz[Math.floor(Math.random() * havuz.length)] as string;
     const grup = this.oyuncular.size === 0 ? 0 : this.enKucukGrup();
     this.oyuncular.set(id, { id, ad, bot, bagli: true, emoji, grup, sira: this.katilmaSayaci++ });
-    if (this.faz !== "lobi") this.istatistik.set(id, bosIstatistik(id));
+    if (this.faz !== "lobi") {
+      this.istatistik.set(id, bosIstatistik(id));
+      this.gecKalanaKarakter(id);
+    }
   }
 
   private essizAd(ad: string, haricId?: string): string {
@@ -281,7 +341,7 @@ export class Oda {
   ayarDegistir(id: string, yeni: Partial<Ayarlar>): void {
     this.hostMu(id);
     if (this.faz !== "lobi") return;
-    if (yeni.mod === "hain" || yeni.mod === "sarki") this.ayarlar.mod = yeni.mod;
+    if (yeni.mod === "hikaye" || yeni.mod === "sarki") this.ayarlar.mod = yeni.mod;
     if (typeof yeni.elSayisi === "number" && Number.isFinite(yeni.elSayisi)) {
       this.ayarlar.elSayisi = Math.min(EN_COK_EL, Math.max(EN_AZ_EL, Math.round(yeni.elSayisi)));
     }
@@ -386,7 +446,7 @@ export class Oda {
     if (this.faz !== "lobi") throw new OdaHatasi("Oyun zaten başladı");
     if (this.oyuncular.size < EN_AZ_OYUNCU) throw new OdaHatasi(`En az ${EN_AZ_OYUNCU} kişi lazım (bot ekleyebilirsin)`);
     const { mod, grupSayisi } = this.ayarlar;
-    if (mod === "sarki") {
+    if (grupSayisi > 1) {
       const bos = Array.from({ length: grupSayisi }, (_, g) => g).some((g) => this.grupUyeleri(g).length === 0);
       if (bos) {
         this.gruplariEsitle(false);
@@ -396,24 +456,42 @@ export class Oda {
     this.oyunSayaci++;
     this.tohum = `${this.kod}-${this.oyunSayaci}-${rastgeleKimlik(4)}`;
     this.istatistik.clear();
-    this.hainOlanlar.clear();
     for (const o of this.oyuncular.keys()) this.istatistik.set(o, bosIstatistik(o));
     this.takimPuanlari = new Array<number>(EN_COK_GRUP).fill(0);
     this.final = undefined;
-    this.elTurleri = mod === "hain" ? new Array<"hain">(this.ayarlar.elSayisi).fill("hain") : sarkiElTurleri(this.ayarlar.elSayisi);
-    this.elBaslat(0);
+    this.hikaye = undefined;
+    this.bolum = undefined;
+    if (mod === "sarki") {
+      this.elTurleri = sarkiElTurleri(this.ayarlar.elSayisi);
+      this.elBaslat(0);
+      return;
+    }
+    this.elTurleri = this.hikayeElTurleri();
+    this.hikayeKur();
+    this.faz = "tanisma";
+    this.zamanla(this.sureler.tanismaMs, () => this.tanismaBitti());
+    this.botlarHazir();
+    this.dokun();
+  }
+
+  /** Hikâye bölümleri; takımlıysa ortaya bir mırıldan molası girer. */
+  private hikayeElTurleri(): ("hikaye" | SarkiTuru)[] {
+    const n = this.ayarlar.elSayisi;
+    const turler: ("hikaye" | SarkiTuru)[] = new Array<"hikaye">(n).fill("hikaye");
+    if (this.ayarlar.grupSayisi > 1 && n >= 3) turler.splice(Math.ceil(n / 2), 0, "mirildan");
+    return turler;
   }
 
   private elBaslat(i: number): void {
     this.botlariDurdur();
-    this.hainEli = undefined;
+    this.bolum = undefined;
     this.sarkiEli = undefined;
     this.elPuanlari = undefined;
     if (i >= this.elTurleri.length) return this.bitir();
     this.elNo = i;
-    const tur = this.elTurleri[i] as "hain" | SarkiTuru;
+    const tur = this.elTurleri[i] as "hikaye" | SarkiTuru;
     const rng = Rng.tohumdan(`${this.tohum}/el${i}`);
-    if (tur === "hain") this.hainEliHazirla(rng);
+    if (tur === "hikaye") this.bolumHazirla(rng);
     else this.sarkiEliHazirla(rng, tur);
     this.faz = "anons";
     this.zamanla(this.sureler.anonsMs, () => this.anonsBitti());
@@ -422,10 +500,11 @@ export class Oda {
 
   private anonsBitti(): void {
     if (this.faz !== "anons") return;
-    if (this.hainEli) {
-      this.faz = "kart";
-      this.zamanla(this.sureler.kartMs, () => this.ipucuBaslat());
-      this.botlarHazir(1);
+    if (this.bolum) {
+      this.faz = "hamle";
+      const ek = this.bolum.ters.id === "pazarlik" ? this.sureler.pazarlikEkMs : 0;
+      this.zamanla(this.sureler.hamleMs + ek, () => this.bolumAcilis());
+      this.botlarHamleYapsin();
     } else if (this.sarkiEli?.tur === "kelime") {
       this.siraBaslat();
       return;
@@ -441,18 +520,16 @@ export class Oda {
   gec(id: string): void {
     this.hostMu(id);
     switch (this.faz) {
+      case "tanisma":
+        return this.tanismaBitti();
       case "anons":
         return this.anonsBitti();
-      case "kart":
-        return this.ipucuBaslat();
-      case "ipucu":
-        return this.oyBaslat();
-      case "oy":
-        return this.oylariSay();
-      case "tahmin":
-        return this.hainAcilis();
+      case "hamle":
+        return this.bolumAcilis();
       case "acilis":
-        return this.elBaslat(this.elNo + 1);
+        return this.bolum ? this.acilisBitti() : this.elBaslat(this.elNo + 1);
+      case "kursu":
+        return this.bolum?.kursu?.sonuc ? this.elBaslat(this.elNo + 1) : this.kursuSonucu();
       case "sira":
         return this.yandi(this.sarkiEli?.sira, "Süre doldu");
       case "hakem":
@@ -468,7 +545,8 @@ export class Oda {
     if (this.faz === "lobi") return;
     this.zamanlayiciTemizle();
     this.botlariDurdur();
-    this.hainEli = undefined;
+    this.hikaye = undefined;
+    this.bolum = undefined;
     this.sarkiEli = undefined;
     this.final = undefined;
     this.elPuanlari = undefined;
@@ -488,129 +566,219 @@ export class Oda {
     if (s) f(s);
   }
 
-  // ---------- Hain Kim ----------
+  private adBul = (id: string): string => this.oyuncular.get(id)?.ad ?? "Biri";
 
-  private hainEliHazirla(rng: Rng): void {
-    const gruplar = Array.from({ length: this.ayarlar.grupSayisi }, (_, g) => this.grupUyeleri(g).map((o) => o.id));
-    const masalar = masalariKur(gruplar);
-    if (masalar.length < gruplar.filter((g) => g.length > 0).length) this.duyuru?.("Kalabalık az olan masalar birleşti");
-    if (masalar.flat().every((id) => this.hainOlanlar.has(id))) this.hainOlanlar.clear();
-    const planlar = hainEliKur(
-      rng,
-      masalar,
-      this.icerik,
-      [...this.ozelKelimeler.values()],
-      this.kullanilanKelimeler,
-      this.hainOlanlar,
-    );
-    for (const p of planlar) {
-      this.kullanilanKelimeler.add(p.kelime);
-      for (const h of p.hainler) this.hainOlanlar.add(h);
-    }
-    const masaNo = new Map<string, number>();
-    planlar.forEach((p, i) => p.sira.forEach((id) => masaNo.set(id, i)));
-    this.hainEli = { masalar: planlar, masaNo, hazir: new Set(), oylar: {}, tahminler: {} };
+  // ---------- Yol Hikâyesi ----------
+
+  private hikayeKur(): void {
+    const rng = Rng.tohumdan(`${this.tohum}/hikaye`);
+    const kisiler = [...this.oyuncular.values()].sort((a, b) => a.sira - b.sira).map((o) => o.id);
+    const n = this.ayarlar.elSayisi;
+    const sahneler = sahneSec(rng.catal("sahne"), this.icerik.sahneler, n, this.kullanilanSahneler);
+    for (const s of sahneler) this.kullanilanSahneler.add(s);
+    if (this.kullanilanSahneler.size >= this.icerik.sahneler.length - n) this.kullanilanSahneler.clear();
+    this.hikaye = {
+      sefer: rng.catal("sefer").sec(this.icerik.hikaye.seferler),
+      bolumSayisi: n,
+      sahneler,
+      tersler: tersKoseleriSec(rng.catal("ters"), n),
+      karakterler: karakterDagit(rng.catal("rol"), kisiler, this.icerik.roller),
+      hedefler: hedefDagit(rng.catal("hedef"), kisiler, n),
+      tanismaHazir: new Set(),
+      kayit: { hamleler: [], olaylar: [], kursuler: [] },
+      ozet: [],
+      sonKazikYiyenler: new Set(),
+    };
   }
 
-  /** Bu elde oynayan aktif oyuncular. */
-  private eldekiler(): OyuncuKaydi[] {
-    const el = this.hainEli;
-    if (!el) return [];
-    return this.aktifler().filter((o) => el.masaNo.has(o.id));
+  /** Oyun sürerken gelen de bir unvan ve basit bir görev alır. */
+  private gecKalanaKarakter(id: string): void {
+    const h = this.hikaye;
+    if (!h || h.karakterler.has(id)) return;
+    const rng = Rng.tohumdan(`${this.tohum}/gec/${id}`);
+    const kullanilan = new Set([...h.karakterler.values()].map((k) => k.rol));
+    const bos = this.icerik.roller.filter((r) => !kullanilan.has(r.ad));
+    const r = rng.sec(bos.length ? bos : this.icerik.roller);
+    h.karakterler.set(id, { rol: r.ad, huy: r.huy });
+    h.hedefler.set(id, { tur: rng.sec(["temiz", "ucKisi", "ihanet"] as const) });
+  }
+
+  /** Hikâyede oynayanlar: unvanı olan, bağlı ya da bot. */
+  private oynayanlar(): OyuncuKaydi[] {
+    const h = this.hikaye;
+    if (!h) return [];
+    return this.aktifler().filter((o) => h.karakterler.has(o.id));
   }
 
   hazir(id: string): void {
-    const el = this.hainEli;
-    if (!el || !el.masaNo.has(id) || (this.faz !== "kart" && this.faz !== "ipucu")) return;
-    el.hazir.add(id);
+    const h = this.hikaye;
+    if (this.faz !== "tanisma" || !h || !h.karakterler.has(id)) return;
+    h.tanismaHazir.add(id);
     this.ilerlemeyiKontrolEt();
     this.dokun();
   }
 
-  private ipucuBaslat(): void {
-    if (this.faz !== "kart" || !this.hainEli) return;
-    this.hainEli.hazir.clear();
-    this.faz = "ipucu";
-    this.zamanla(this.sureler.ipucuMs, () => this.oyBaslat());
-    this.botlarHazir(4);
-    this.dokun();
+  private tanismaBitti(): void {
+    if (this.faz !== "tanisma") return;
+    this.elBaslat(0);
   }
 
-  private oyBaslat(): void {
-    if (this.faz !== "ipucu" || !this.hainEli) return;
-    this.faz = "oy";
-    this.zamanla(this.sureler.oyMs, () => this.oylariSay());
-    this.botlarOylasin();
-    this.dokun();
+  private bolumNo(): number {
+    return this.elTurleri.slice(0, this.elNo).filter((t) => t === "hikaye").length;
   }
 
-  oy(id: string, secim: unknown): void {
-    const el = this.hainEli;
-    if (this.faz !== "oy" || !el) throw new OdaHatasi("Oylama bitti");
-    const masa = el.masaNo.get(id);
-    if (masa === undefined) throw new OdaHatasi("Bu eli izliyorsun");
-    if (typeof secim !== "string" || secim === id || el.masaNo.get(secim) !== masa) throw new OdaHatasi("Bunu seçemezsin");
-    el.oylar[id] = secim;
+  private bolumHazirla(rng: Rng): void {
+    const h = this.hikaye;
+    if (!h) return;
+    const no = this.bolumNo();
+    const sahne = this.icerik.sahneler[h.sahneler[no % h.sahneler.length]!]!;
+    let id = h.tersler[no] ?? "pazarlik";
+    if (id === "intikam" && h.sonKazikYiyenler.size === 0) id = "cifteKazik";
+    const oynayanlar = this.oynayanlar().map((o) => o.id);
+    const ters: TersDurumu = { id };
+    if (id === "yildiz") ters.yildiz = rng.catal("yildiz").sec(oynayanlar);
+    if (id === "intikam") ters.intikamcilar = new Set(h.sonKazikYiyenler);
+    const sablon = this.icerik.hikaye.tersler[id];
+    const adlar = { y: ters.yildiz ? this.adBul(ters.yildiz) : "biri" };
+    this.bolum = {
+      no,
+      sahne,
+      ters,
+      tersYazi: { baslik: doldur(sablon.baslik, adlar), metin: doldur(sablon.metin, adlar) },
+      ...(id === "kura" ? { kura: eslestir(rng.catal("kura"), oynayanlar) } : {}),
+      hamleler: new Map(),
+    };
+  }
+
+  hamle(id: string, hedef: unknown, hamle: unknown): void {
+    const b = this.bolum;
+    const h = this.hikaye;
+    if (this.faz !== "hamle" || !b || !h) throw new OdaHatasi("Hamle süresi bitti");
+    if (!h.karakterler.has(id)) throw new OdaHatasi("Bu bölümü izliyorsun");
+    if (hamle !== "iyilik" && hamle !== "kazik" && hamle !== "ortak") throw new OdaHatasi("Bunu seçemezsin");
+    if (typeof hedef !== "string" || hedef === id || !h.karakterler.has(hedef) || !this.oyuncular.has(hedef)) throw new OdaHatasi("Bunu seçemezsin");
+    const kura = b.kura?.get(id);
+    if (kura && hedef !== kura) throw new OdaHatasi("Bu bölüm hedefini kura seçti");
+    b.hamleler.set(id, { hedef, hamle });
     this.ilerlemeyiKontrolEt();
     this.dokun();
   }
 
-  private oylariSay(): void {
-    const el = this.hainEli;
-    if (this.faz !== "oy" || !el) return;
+  private bolumAcilis(): void {
+    const b = this.bolum;
+    const h = this.hikaye;
+    if (this.faz !== "hamle" || !b || !h) return;
     this.botlariDurdur();
-    el.sayimlar = el.masalar.map((m) => hainOylariniSay(m, el.oylar));
-    if (el.sayimlar.some((s) => s.yakalananlar.length > 0)) {
-      this.faz = "tahmin";
-      this.zamanla(this.sureler.tahminMs, () => this.hainAcilis());
-      this.botlarTahminEtsin();
-      this.dokun();
-      this.ilerlemeyiKontrolEt();
-    } else this.hainAcilis();
-  }
-
-  private yakalananMi(id: string): boolean {
-    const el = this.hainEli;
-    const masa = el?.masaNo.get(id);
-    return masa !== undefined && Boolean(el?.sayimlar?.[masa]?.yakalananlar.includes(id));
-  }
-
-  tahmin(id: string, ham: unknown): void {
-    const el = this.hainEli;
-    if (this.faz !== "tahmin" || !el) throw new OdaHatasi("Tahmin süresi bitti");
-    if (!this.yakalananMi(id)) throw new OdaHatasi("Tahmini yakalanan hain yapar");
-    const masa = el.masalar[el.masaNo.get(id) as number] as HainMasaPlani;
-    if (typeof ham !== "string" || !masa.secenekler.includes(ham)) throw new OdaHatasi("Bunu seçemezsin");
-    if (el.tahminler[id] !== undefined) throw new OdaHatasi("Tahminini yaptın");
-    el.tahminler[id] = ham;
-    this.ilerlemeyiKontrolEt();
-    this.dokun();
-  }
-
-  private hainAcilis(): void {
-    const el = this.hainEli;
-    if ((this.faz !== "oy" && this.faz !== "tahmin") || !el) return;
-    this.botlariDurdur();
-    el.sayimlar ??= el.masalar.map((m) => hainOylariniSay(m, el.oylar));
+    const rng = Rng.tohumdan(`${this.tohum}/acilis${b.no}`);
+    const hamleler = [...b.hamleler].map(([a, x]) => ({ a, b: x.hedef, hamle: x.hamle }));
+    const olaylar = bolumuCoz(hamleler, b.ters, this.kat);
+    b.olaylar = olaylar;
+    h.kayit.hamleler.push(hamleler);
+    h.kayit.olaylar.push(olaylar);
     this.elPuanlari = {};
-    el.sonuclar = el.masalar.map((m, i) => {
-      const sayim = el.sayimlar![i] as HainSayimi;
-      const { sonuc, puanlar } = hainPuanla(i, m, sayim, el.oylar, el.tahminler, this.sonEl);
-      for (const [id, p] of Object.entries(puanlar)) this.puanEkle(id, p);
-      for (const h of m.hainler) {
-        if (sayim.yakalananlar.includes(h)) this.ista(h, (s) => s.hainYakalandi++);
-        else this.ista(h, (s) => s.hainKacti++);
-        if (sonuc.tahminler[h]?.dogru) this.ista(h, (s) => s.tahminDogru++);
+    for (const o of olaylar) for (const [kim, p] of Object.entries(o.puanlar)) this.puanEkle(kim, p);
+    for (const m of hamleler) {
+      if (m.hamle === "kazik") this.ista(m.a, (s) => s.kazikAtti++);
+      else this.ista(m.a, (s) => s.iyilikYapti++);
+    }
+    h.sonKazikYiyenler = new Set();
+    for (const o of olaylar) {
+      if (o.tur === "ihanet") this.ista(o.a, (s) => s.ihanetEtti++);
+      for (const kim of [o.a, o.b]) {
+        if (kazikYediMi(o, kim)) {
+          this.ista(kim, (s) => s.kazikYedi++);
+          h.sonKazikYiyenler.add(kim);
+        }
       }
-      for (const s of sayim.suclananlar) this.ista(s, (x) => x.suclandi++);
-      for (const id of m.sira) {
-        const hedef = el.oylar[id];
-        if (!m.hainler.includes(id) && hedef && m.hainler.includes(hedef)) this.ista(id, (s) => s.dogruOy++);
+    }
+    // Satırlar: her olay bir kez yazılır; öne çıkanlar herkese, kalanlar sahiplerine.
+    const sirali = olaylariSirala(olaylar);
+    const kullanilan = new Set<string>();
+    const metinler = new Map<CozulmusOlay, string>(sirali.map((o) => [o, satirYaz(rng.catal(`${o.a}${o.b}`), this.icerik, b.sahne, o, this.adBul, kullanilan)]));
+    const oneCikan = Math.min(sirali.length, Math.max(2, Math.min(4, Math.ceil(this.oynayanlar().length / 3))));
+    b.satirlar = sirali.slice(0, oneCikan).map((o) => ({
+      metin: metinler.get(o)!,
+      tur: o.tur,
+      kisiler: [o.a, o.b, ...(o.c ? [o.c] : [])],
+      puanlar: o.puanlar,
+    }));
+    const ozel = [...this.ozelKelimeler.values()].filter((k) => !this.kullanilanKelimeler.has(k.kelime));
+    if (ozel.length && rng.zar(0.75)) {
+      const k = rng.sec(ozel);
+      this.kullanilanKelimeler.add(k.kelime);
+      const yer = Math.min(b.satirlar.length, 1 + rng.tamsayi(Math.max(1, b.satirlar.length)));
+      b.satirlar.splice(yer, 0, { metin: doldur(rng.sec(this.icerik.hikaye.ozel), { o: k.kelime }), tur: "ozel", kisiler: [], puanlar: {} });
+    }
+    b.kisisel = new Map();
+    for (const o of sirali) {
+      for (const kim of [o.a, o.b, o.c]) {
+        if (!kim) continue;
+        const liste = b.kisisel.get(kim) ?? [];
+        if (liste.length < 3) liste.push(metinler.get(o)!);
+        b.kisisel.set(kim, liste);
       }
-      return sonuc;
-    });
+    }
+    if (sirali[0]) h.ozet.push({ bolum: b.no + 1, yer: b.sahne.yer, resim: b.sahne.resim, metin: metinler.get(sirali[0])! });
+    const sanik = sanikSec(rng.catal("sanik"), olaylar);
+    if (sanik) {
+      b.kursu = {
+        ...sanik,
+        soru: doldur(rng.catal("soru").sec(this.icerik.hikaye.kursu), { s: this.adBul(sanik.sanik), b: this.adBul(sanik.b) }),
+        baslangic: 0,
+        oylar: new Map(),
+      };
+    }
     this.faz = "acilis";
-    this.zamanla(this.sureler.acilisMs, () => this.elBaslat(this.elNo + 1));
+    this.zamanla(this.sureler.acilisMs, () => this.acilisBitti());
+    this.dokun();
+  }
+
+  private acilisBitti(): void {
+    const b = this.bolum;
+    if (this.faz !== "acilis" || !b) return;
+    const k = b.kursu;
+    if (!k || !this.oyuncular.get(k.sanik)) return this.elBaslat(this.elNo + 1);
+    k.baslangic = Date.now();
+    this.faz = "kursu";
+    this.zamanla(this.sureler.kursuMs, () => this.kursuSonucu());
+    this.botlarKursudeOylasin();
+    this.dokun();
+  }
+
+  private kursuculer(): OyuncuKaydi[] {
+    const k = this.bolum?.kursu;
+    return k ? this.oynayanlar().filter((o) => o.id !== k.sanik) : [];
+  }
+
+  kursuOyu(id: string, oy: unknown): void {
+    const k = this.bolum?.kursu;
+    if (this.faz !== "kursu" || !k || k.sonuc || id === k.sanik || !this.hikaye?.karakterler.has(id)) return;
+    if (oy !== "inandik" && oy !== "inanmadik") return;
+    k.oylar.set(id, oy);
+    this.ilerlemeyiKontrolEt();
+    this.dokun();
+  }
+
+  private kursuSayimi(): { inandik: number; inanmadik: number } {
+    const oylar = [...(this.bolum?.kursu?.oylar.values() ?? [])];
+    return { inandik: oylar.filter((x) => x === "inandik").length, inanmadik: oylar.filter((x) => x === "inanmadik").length };
+  }
+
+  private kursuSonucu(): void {
+    const b = this.bolum;
+    const k = b?.kursu;
+    if (this.faz !== "kursu" || !b || !k || k.sonuc) return;
+    this.botlariDurdur();
+    const { inandik, inanmadik } = this.kursuSayimi();
+    const inandi = inandik >= inanmadik;
+    const rng = Rng.tohumdan(`${this.tohum}/karar${b.no}`);
+    const metin = doldur(rng.sec(this.icerik.hikaye.kursuSonuc[inandi ? "inandi" : "inanmadi"]), { s: this.adBul(k.sanik), b: this.adBul(k.b) });
+    k.sonuc = { inandi, metin };
+    this.elPuanlari ??= {};
+    this.puanEkle(k.sanik, (inandi ? KURSU_PUAN.inandi : KURSU_PUAN.inanmadi) * this.kat);
+    if (inandi) this.ista(k.sanik, (s) => s.ikna++);
+    this.hikaye?.kayit.kursuler.push({ sanik: k.sanik, inandi });
+    this.zamanla(this.sureler.kararMs, () => this.elBaslat(this.elNo + 1));
     this.dokun();
   }
 
@@ -629,6 +797,7 @@ export class Oda {
       mirildananlar: new Array<string | undefined>(takimSayisi).fill(undefined),
       sarkilar: new Array<Sarki | undefined>(takimSayisi).fill(undefined),
       bilinen: new Array<number>(takimSayisi).fill(0),
+      cekilen: new Array<number>(takimSayisi).fill(Date.now()),
     };
     if (tur === "kelime") {
       const taze = this.icerik.sarkiKelimeleri.filter((k) => !this.kullanilanKelimeler.has(k));
@@ -759,14 +928,21 @@ export class Oda {
     const o = this.oyuncular.get(id);
     if (this.faz !== "mirildan" || !el || !o || el.mirildananlar[o.grup] !== id) return;
     const g = o.grup;
+    if (bildi === true && Date.now() - (el.cekilen[g] ?? 0) < (this.sureler.bildikAraMs ?? 0)) return;
     if (bildi === true) {
       el.bilinen[g] = (el.bilinen[g] ?? 0) + 1;
-      this.takimPuanlari[g]! += SARKI_PUAN.bildi * this.kat;
       this.ista(id, (s) => s.mirildandi++);
-      this.puanEkle(id, SARKI_PUAN.mirildanan * this.kat);
+      if (this.ayarlar.mod === "hikaye") {
+        // Hikâyede mola tatlı bir ara: hikâye puanlarını ezmesin diye az puan, yalnız takıma.
+        this.takimPuanlari[g]! += MOLA_PUANI;
+      } else {
+        this.takimPuanlari[g]! += SARKI_PUAN.bildi * this.kat;
+        this.puanEkle(id, SARKI_PUAN.mirildanan * this.kat);
+      }
       this.olay(`${GRUPLAR[g]?.cogul ?? "Takım"} bildi`, true);
     }
     el.sarkilar[g] = this.sarkiCek(Rng.tohumdan(`${this.tohum}/m${this.elNo}/${g}/${++this.olaySayaci}`));
+    el.cekilen[g] = Date.now();
     this.dokun();
   }
 
@@ -786,17 +962,51 @@ export class Oda {
 
   // ---------- Final ----------
 
+  /** Takım puanı: hikâyede üyelerin toplamı ve mola puanı, Şarkı Savaşı'nda takımın kendi puanı. */
+  private takimToplamlari(): number[] {
+    const g = this.ayarlar.grupSayisi;
+    const t = this.takimPuanlari.slice(0, g);
+    if (this.ayarlar.mod === "hikaye") {
+      for (const o of this.oyuncular.values()) if (o.grup < g) t[o.grup]! += this.istatistik.get(o.id)?.puan ?? 0;
+    }
+    return t;
+  }
+
   private bitir(): void {
     this.zamanlayiciTemizle();
     this.botlariDurdur();
+    const mod = this.ayarlar.mod;
+    const h = this.hikaye;
+    let gorevler: FinalGorunumu["gorevler"];
+    if (mod === "hikaye" && h) {
+      gorevler = [...h.hedefler]
+        .filter(([id]) => this.oyuncular.has(id))
+        .map(([id, hd]) => {
+          const tamam = hedefTuttuMu(id, hd, h.kayit);
+          if (tamam) {
+            this.puanEkle(id, GOREV_PUANI);
+            this.ista(id, (s) => s.gorev++);
+          }
+          return { oyuncuId: id, metin: hedefMetni(this.icerik, hd, this.adBul), tamam };
+        })
+        .sort((a, b) => Number(b.tamam) - Number(a.tamam));
+    }
     const ist = [...this.istatistik.values()].filter((s) => this.oyuncular.has(s.id));
     const siralama = [...ist].sort((a, b) => b.puan - a.puan).map((s) => s.id);
-    const mod = this.ayarlar.mod;
+    const toplam = this.takimToplamlari();
     const takimSiralama =
-      mod === "sarki"
-        ? Array.from({ length: this.ayarlar.grupSayisi }, (_, g) => g).sort((a, b) => (this.takimPuanlari[b] ?? 0) - (this.takimPuanlari[a] ?? 0))
-        : [];
+      this.ayarlar.grupSayisi > 1 ? Array.from({ length: this.ayarlar.grupSayisi }, (_, g) => g).sort((a, b) => (toplam[b] ?? 0) - (toplam[a] ?? 0)) : [];
     this.final = { mod, siralama, takimSiralama, oduller: odulleriHesapla(mod, ist) };
+    if (gorevler) this.final.gorevler = gorevler;
+    if (mod === "hikaye" && h) {
+      const rng = Rng.tohumdan(`${this.tohum}/final`);
+      const enCok = (alan: keyof OyuncuIstatistigi) => {
+        const s = [...ist].sort((a, b) => (b[alan] as number) - (a[alan] as number))[0];
+        return s ? this.adBul(s.id) : "Biri";
+      };
+      this.final.manset = doldur(rng.sec(this.icerik.hikaye.manset), { k: enCok("kazikAtti"), m: enCok("iyilikYapti"), v: enCok("kazikYedi") });
+      this.final.ozet = h.ozet;
+    }
     this.faz = "final";
     this.dokun();
   }
@@ -811,43 +1021,45 @@ export class Oda {
     this.botZamanlayicilari.push(setTimeout(is, gecikme));
   }
 
-  private botlarHazir(kat: number): void {
-    const faz = this.faz;
-    for (const o of this.eldekiler()) {
+  private botlarHazir(): void {
+    for (const o of this.oynayanlar()) {
       if (!o.bot) continue;
-      this.botIs(this.botGecikmesi(kat), () => this.faz === faz && this.hazir(o.id));
+      this.botIs(this.botGecikmesi(), () => this.hazir(o.id));
     }
   }
 
-  private botlarOylasin(): void {
-    const el = this.hainEli;
-    if (!el) return;
-    for (const o of this.eldekiler()) {
+  /** Bot görevine uygun oynar, yoksa rastgele. */
+  private botlarHamleYapsin(): void {
+    const b = this.bolum;
+    const h = this.hikaye;
+    if (!b || !h) return;
+    const no = b.no;
+    for (const o of this.oynayanlar()) {
       if (!o.bot) continue;
-      this.botIs(this.botGecikmesi(), () => {
-        if (this.faz !== "oy" || el.oylar[o.id]) return;
-        const masa = el.masalar[el.masaNo.get(o.id) as number] as HainMasaPlani;
-        const digerleri = masa.sira.filter((x) => x !== o.id);
-        const hainim = masa.hainler.includes(o.id);
-        const hainler = digerleri.filter((x) => masa.hainler.includes(x));
-        const havuz = !hainim && hainler.length && Math.random() < 0.5 ? hainler : digerleri.filter((x) => !hainim || !masa.hainler.includes(x));
-        const secim = havuz[Math.floor(Math.random() * havuz.length)];
-        if (secim) this.oy(o.id, secim);
+      this.botIs(this.botGecikmesi(2), () => {
+        if (this.faz !== "hamle" || this.bolum?.no !== no) return;
+        const digerleri = this.oynayanlar().filter((x) => x.id !== o.id);
+        if (!digerleri.length) return;
+        const hd = h.hedefler.get(o.id);
+        let hedef = b.kura?.get(o.id) ?? digerleri[Math.floor(Math.random() * digerleri.length)]!.id;
+        let hamle: Hamle = (["iyilik", "iyilik", "kazik", "kazik", "ortak"] as const)[Math.floor(Math.random() * 5)]!;
+        if (hd?.x && !b.kura && Math.random() < 0.7) {
+          hedef = hd.x;
+          hamle = hd.tur === "kazikAt" ? "kazik" : hd.tur === "ittifak" ? "ortak" : hd.tur === "kazikYe" ? "iyilik" : "iyilik";
+        }
+        try {
+          this.hamle(o.id, hedef, hamle);
+        } catch {
+          /* hedef ayrılmış olabilir */
+        }
       });
     }
   }
 
-  private botlarTahminEtsin(): void {
-    const el = this.hainEli;
-    if (!el) return;
-    for (const o of this.eldekiler()) {
-      if (!o.bot || !this.yakalananMi(o.id)) continue;
-      this.botIs(this.botGecikmesi(), () => {
-        if (this.faz !== "tahmin" || el.tahminler[o.id] !== undefined) return;
-        const masa = el.masalar[el.masaNo.get(o.id) as number] as HainMasaPlani;
-        const secim = Math.random() < 0.3 ? masa.kelime : masa.secenekler[Math.floor(Math.random() * masa.secenekler.length)];
-        if (secim) this.tahmin(o.id, secim);
-      });
+  private botlarKursudeOylasin(): void {
+    for (const o of this.kursuculer()) {
+      if (!o.bot) continue;
+      this.botIs(KURSU_DINLEME_MS + this.botGecikmesi(), () => this.kursuOyu(o.id, Math.random() < 0.5 ? "inandik" : "inanmadik"));
     }
   }
 
@@ -893,12 +1105,10 @@ export class Oda {
   // ---------- Yardımcılar ----------
 
   private fazdaTamam(id: string): boolean {
-    const el = this.hainEli;
-    if (el) {
-      if (this.faz === "kart" || this.faz === "ipucu") return el.hazir.has(id);
-      if (this.faz === "oy") return Boolean(el.oylar[id]);
-      if (this.faz === "tahmin") return el.tahminler[id] !== undefined;
-    }
+    const h = this.hikaye;
+    if (this.faz === "tanisma") return Boolean(h?.tanismaHazir.has(id));
+    if (this.faz === "hamle") return Boolean(this.bolum?.hamleler.has(id));
+    if (this.faz === "kursu") return Boolean(this.bolum?.kursu?.oylar.has(id));
     if (this.faz === "hakem") return Boolean(this.sarkiEli?.hakemOylari[id]);
     return false;
   }
@@ -907,18 +1117,20 @@ export class Oda {
   private ilerlemeyiKontrolEt(): void {
     const herkes = (liste: OyuncuKaydi[]) => liste.length > 0 && liste.every((o) => this.fazdaTamam(o.id));
     switch (this.faz) {
-      case "kart":
-        if (herkes(this.eldekiler())) this.ipucuBaslat();
+      case "tanisma":
+        if (herkes(this.oynayanlar())) this.tanismaBitti();
         return;
-      case "ipucu":
-        if (herkes(this.eldekiler())) this.oyBaslat();
+      case "hamle":
+        if (herkes(this.oynayanlar())) this.bolumAcilis();
         return;
-      case "oy":
-        if (herkes(this.eldekiler())) this.oylariSay();
+      case "kursu": {
+        const k = this.bolum?.kursu;
+        if (!k || k.sonuc || !herkes(this.kursuculer())) return;
+        const gecen = Date.now() - k.baslangic;
+        if (gecen >= KURSU_DINLEME_MS) this.kursuSonucu();
+        else this.zamanla(KURSU_DINLEME_MS - gecen, () => this.kursuSonucu());
         return;
-      case "tahmin":
-        if (herkes(this.eldekiler().filter((o) => this.yakalananMi(o.id)))) this.hainAcilis();
-        return;
+      }
       case "hakem":
         if (herkes(this.hakemler())) this.hakemSonucu();
         return;
@@ -952,31 +1164,36 @@ export class Oda {
 
   // ---------- Görünüm ----------
 
-  private hainGorunumu(id: string): HainGorunumu | undefined {
-    const el = this.hainEli;
-    if (!el || this.faz === "anons") return undefined;
-    const masaNo = el.masaNo.get(id);
-    const sonuclar = this.faz === "acilis" ? el.sonuclar : undefined;
-    if (masaNo === undefined) {
-      return { masa: this.oyuncular.get(id)?.grup ?? 0, sira: [], rol: "izleyici", kategori: "", hainSayisi: 0, ...(sonuclar ? { sonuclar } : {}) };
+  private hikayeGorunumu(id: string): HikayeGorunumu | undefined {
+    const h = this.hikaye;
+    if (!h || this.faz === "final") return undefined;
+    const b = this.faz === "tanisma" ? undefined : this.bolum;
+    const g: HikayeGorunumu = { sefer: h.sefer, bolum: b ? b.no + 1 : 0, toplam: h.bolumSayisi };
+    const k = h.karakterler.get(id);
+    if (k) g.karakter = k;
+    const hd = h.hedefler.get(id);
+    if (hd) g.hedef = hedefMetni(this.icerik, hd, this.adBul);
+    if (!b) return g;
+    const s = b.sahne;
+    g.sahne = { yer: s.yer, resim: s.resim, olay: s.olay, secenekler: { iyilik: s.iyilik, kazik: s.kazik, ortak: s.ortak } };
+    g.tersKose = { id: b.ters.id, ...b.tersYazi };
+    if (b.ters.yildiz) g.yildiz = b.ters.yildiz;
+    const kura = b.kura?.get(id);
+    if (kura) g.kura = kura;
+    const benim = b.hamleler.get(id);
+    if (benim) g.benimHamlem = benim;
+    if (this.faz === "acilis" || this.faz === "kursu") {
+      if (b.satirlar) g.satirlar = b.satirlar;
+      g.benimSatirlarim = b.kisisel?.get(id) ?? [];
+      if (b.ters.id === "ifsa") g.tumHamleler = [...b.hamleler].map(([a, x]) => ({ a, b: x.hedef, hamle: x.hamle }));
     }
-    const masa = el.masalar[masaNo] as HainMasaPlani;
-    const hain = masa.hainler.includes(id);
-    const g: HainGorunumu = {
-      masa: masaNo,
-      sira: masa.sira,
-      rol: hain ? "hain" : "koylu",
-      kategori: masa.kategori,
-      hainSayisi: masa.hainler.length,
-    };
-    if (!hain) g.kelime = masa.kelime;
-    if (el.oylar[id]) g.benimOyum = el.oylar[id];
-    if (this.faz === "tahmin" && this.yakalananMi(id)) {
-      g.tahminEdiyor = true;
-      g.tahminSecenekleri = masa.secenekler;
+    if (this.faz === "kursu" && b.kursu) {
+      const ku = b.kursu;
+      g.kursu = { sanik: ku.sanik, soru: ku.soru, ...this.kursuSayimi(), toplam: this.kursuculer().length };
+      const oy = ku.oylar.get(id);
+      if (oy) g.kursu.oyum = oy;
+      if (ku.sonuc) g.kursu.sonuc = ku.sonuc;
     }
-    if (el.tahminler[id] !== undefined) g.benimTahminim = el.tahminler[id];
-    if (sonuclar) g.sonuclar = sonuclar;
     return g;
   }
 
@@ -1029,10 +1246,11 @@ export class Oda {
           puan: oyunda ? (this.istatistik.get(o.id)?.puan ?? 0) : 0,
           emoji: o.emoji,
           grup: o.grup,
+          ...(this.hikaye?.karakterler.get(o.id) ? { rol: this.hikaye.karakterler.get(o.id)!.rol } : {}),
           tamam: this.fazdaTamam(o.id),
         })),
       ben: { id: oyuncuId, ad: ben?.ad ?? "", host: oyuncuId === this.hostId, grup: ben?.grup ?? 0 },
-      takimPuanlari: this.takimPuanlari.slice(0, this.ayarlar.grupSayisi),
+      takimPuanlari: this.takimToplamlari(),
       ozelKelimeSayisi: this.ozelKelimeler.size,
       benimKelimelerim: [...this.ozelKelimeler.values()].filter((k) => k.ekleyen === oyuncuId).map((k) => k.kelime),
     };
@@ -1040,12 +1258,12 @@ export class Oda {
       g.kalanMs = Math.max(0, this.bitis - Date.now());
       g.sureMs = this.sure;
     }
-    if (oyunda && this.faz !== "final") {
-      const tur = this.elTurleri[this.elNo] ?? "hain";
+    if (oyunda && this.faz !== "final" && this.faz !== "tanisma") {
+      const tur = this.elTurleri[this.elNo] ?? "hikaye";
       g.el = { no: this.elNo + 1, toplam: this.elTurleri.length, ikiKat: this.sonEl, mod: this.ayarlar.mod, tur };
     }
-    const hain = this.hainGorunumu(oyuncuId);
-    if (hain) g.hain = hain;
+    const hikaye = this.hikayeGorunumu(oyuncuId);
+    if (hikaye) g.hikaye = hikaye;
     const sarki = this.sarkiGorunumu(oyuncuId);
     if (sarki) g.sarki = sarki;
     if (this.faz === "acilis" && this.elPuanlari) g.elPuanlari = this.elPuanlari;

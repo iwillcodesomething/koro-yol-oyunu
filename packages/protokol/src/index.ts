@@ -2,22 +2,23 @@
  * İstemci–sunucu mesaj tipleri ve sabitleri.
  *
  * İki mod var:
- * - hain: "Hain Kim". Herkes gizli kelimeyi görür, hain(ler) görmez. İpuçları sesli verilir,
- *   telefon yalnız kartı, sırayı ve oylamayı tutar. El: anons → kart → ipucu → oy → (tahmin) → acilis.
+ * - hikaye: "Yol Hikâyesi". Herkes saçma bir unvan ve başka birini hedef alan gizli bir görev alır.
+ *   Her bölümde bir sahne çıkar; herkes gizlice birini seçip iyilik, kazık ya da ortaklık yapar.
+ *   Hamleler aynı anda açılır, kısa hikâye satırlarına dönüşür, kazık atan kürsüde sesli savunma yapar.
+ *   Akış: tanisma → (anons → hamle → acilis → kursu?)… → final.
  * - sarki: "Şarkı Savaşı". Takımlar sırayla, ekrandaki kelime geçen bir şarkıdan dize söyler, öbür
- *   takımlar hakemdir. El: anons → (sira ↔ hakem)… → acilis. Mırıldan eli: anons → mirildan → acilis.
+ *   takımlar hakemdir. Takımlı hikâyede bölüm arasına bir "Mırıldan" molası da girer.
  */
 
-export type Mod = "hain" | "sarki";
+export type Mod = "hikaye" | "sarki";
 
 export type OdaFazi =
   | "lobi"
+  | "tanisma"
   | "anons"
-  | "kart"
-  | "ipucu"
-  | "oy"
-  | "tahmin"
+  | "hamle"
   | "acilis"
+  | "kursu"
   | "sira"
   | "hakem"
   | "mirildan"
@@ -27,14 +28,16 @@ export const EN_AZ_OYUNCU = 3;
 export const EN_COK_OYUNCU = 40;
 export const AD_UZUNLUGU = 16;
 export const KELIME_UZUNLUGU = 22;
-/** Bir oyuncunun lobide ekleyebileceği kendi kelimesi. */
+/** Bir oyuncunun lobide ekleyebileceği kendi kelimesi (lakap, iç şaka). */
 export const KISI_BASI_KELIME = 5;
-export const EN_COK_EL = 10;
+export const EN_COK_EL = 8;
 export const EN_AZ_EL = 3;
-export const VARSAYILAN_EL = 5;
+export const VARSAYILAN_EL = 4;
 export const EN_COK_GRUP = 4;
+/** Kürsüde oylama, sanık konuşmaya başladıktan bu kadar sonra açılır. */
+export const KURSU_DINLEME_MS = 8_000;
 
-/** Takım/masa adları. Renkleri istemci verir; sıra aynıdır. */
+/** Takım adları. Renkleri istemci verir; sıra aynıdır. */
 export const GRUPLAR = [
   { ad: "Kırmızı", cogul: "Kırmızılar" },
   { ad: "Mavi", cogul: "Maviler" },
@@ -44,8 +47,9 @@ export const GRUPLAR = [
 
 export interface Ayarlar {
   mod: Mod;
-  /** Hain Kim'de masa, Şarkı Savaşı'nda takım sayısı. */
+  /** Takım sayısı. Hikâyede 1 takımsız demek. */
   grupSayisi: number;
+  /** Hikâyede bölüm, Şarkı Savaşı'nda el sayısı. */
   elSayisi: number;
 }
 
@@ -58,70 +62,98 @@ export interface OyuncuOzeti {
   puan: number;
   emoji: string;
   grup: number;
-  /** Bu fazda yapacağını yaptı mı (kartı gördü, hazır, oy verdi…). */
+  /** Hikâyede herkesin gördüğü unvan. */
+  rol?: string;
+  /** Bu fazda yapacağını yaptı mı. */
   tamam: boolean;
 }
 
-export type HainRolu = "koylu" | "hain" | "izleyici";
+export type Hamle = "iyilik" | "kazik" | "ortak";
 
-export interface HainMasaSonucu {
-  masa: number;
-  kelime: string;
-  kategori: string;
-  hainler: string[];
-  /** Yakalanan hainler. */
-  yakalananlar: string[];
-  /** En çok oy alan ama hain olmayanlar. */
-  suclananlar: string[];
-  /** Oyuncu kimliği → aldığı oy. */
-  oylar: Record<string, number>;
-  /** Yakalanan hainin tahmini. */
-  tahminler: Record<string, { secim?: string; dogru: boolean }>;
+export type OlayTuru =
+  | "ihanet"
+  | "kurtarildi"
+  | "karsilikliKazik"
+  | "ittifak"
+  | "kazik"
+  | "dostluk"
+  | "iyilik"
+  | "yalnizOrtak";
+
+export interface HikayeSatiri {
+  metin: string;
+  tur: OlayTuru | "ozel";
+  /** Satırda adı geçenler. */
+  kisiler: string[];
+  /** Kim kaç puan aldı. */
+  puanlar: Record<string, number>;
 }
 
-export interface HainGorunumu {
-  masa: number;
-  /** Masadakiler, ipucu sırasıyla. */
-  sira: string[];
-  rol: HainRolu;
-  /** Köylüye gizli kelime. */
-  kelime?: string;
-  kategori: string;
-  hainSayisi: number;
-  /** Bu oyuncu tahmin ediyor (yakalanan hain). */
-  tahminEdiyor?: boolean;
-  tahminSecenekleri?: string[];
-  benimOyum?: string;
-  benimTahminim?: string;
-  sonuclar?: HainMasaSonucu[];
+export interface TersKose {
+  id: string;
+  baslik: string;
+  metin: string;
+}
+
+export interface SahneGorunumu {
+  yer: string;
+  resim: string;
+  olay: string;
+  secenekler: Record<Hamle, string>;
+}
+
+export interface KursuGorunumu {
+  sanik: string;
+  soru: string;
+  inandik: number;
+  inanmadik: number;
+  toplam: number;
+  oyum?: "inandik" | "inanmadik";
+  /** Son bölümdeki kürsünün sonucu (anons ekranında). */
+  sonuc?: { inandi: boolean; metin: string };
+}
+
+export interface HikayeGorunumu {
+  sefer: string;
+  /** 1'den başlar; tanışmada 0. */
+  bolum: number;
+  toplam: number;
+  /** Kendi unvanın ve huyun. */
+  karakter?: { rol: string; huy: string };
+  /** Yalnız sahibine: gizli görev. */
+  hedef?: string;
+  sahne?: SahneGorunumu;
+  tersKose?: TersKose;
+  /** "Herkesin gözü üstünde" bölümünün yıldızı. */
+  yildiz?: string;
+  /** Kura bölümünde sana çıkan kişi. */
+  kura?: string;
+  benimHamlem?: { hedef: string; hamle: Hamle };
+  /** Açılış: bölümün öne çıkan satırları. */
+  satirlar?: HikayeSatiri[];
+  /** Açılış: sana olanlar. */
+  benimSatirlarim?: string[];
+  /** İfşa bölümü: herkesin hamlesi. */
+  tumHamleler?: { a: string; b: string; hamle: Hamle }[];
+  kursu?: KursuGorunumu;
 }
 
 export type HakemOyu = "evet" | "hayir";
 
 export interface SarkiGorunumu {
   tur: "kelime" | "mirildan";
-  /** Kelime eli: söylenecek kelime. */
   kelime?: string;
-  /** Sırası gelen takım. */
   sira?: number;
-  /** Bu kelimeden düşmemiş takımlar. */
   ayakta: number[];
-  /** Bu kelimede geçerli sayılan dizeler (takım başına). */
   dizeler: number[];
   dongu: number;
-  /** Hakemlik: oy verebilirim. */
   hakemim?: boolean;
   hakemOyum?: HakemOyu;
   hakem?: { evet: number; hayir: number; toplam: number };
-  /** Son olay: "Maviler yandı", "Kırmızılar geçti"… */
   sonOlay?: { metin: string; iyi: boolean; anahtar: number };
-  /** Mırıldan: takımımda mırıldanan. */
   mirildanan?: string;
-  /** Yalnız mırıldanana: şarkı. */
   sarki?: { ad: string; sanatci: string };
-  /** Mırıldan: bu elde takım başına bilinen. */
   bilinen: number[];
-  /** Açılış: bu eli kazanan takım(lar). */
   kazananlar?: number[];
 }
 
@@ -132,13 +164,22 @@ export interface Odul {
   oyuncuId: string;
 }
 
+export interface GorevSonucu {
+  oyuncuId: string;
+  metin: string;
+  tamam: boolean;
+}
+
 export interface FinalGorunumu {
   mod: Mod;
-  /** Puana göre sıralı oyuncu kimlikleri. */
   siralama: string[];
-  /** Şarkı Savaşı: puana göre sıralı takımlar. */
   takimSiralama: number[];
   oduller: Odul[];
+  /** Hikâye: gizli görevler açılır. */
+  gorevler?: GorevSonucu[];
+  manset?: string;
+  /** Hikâye: her bölümden bir satır. */
+  ozet?: { bolum: number; yer: string; resim: string; metin: string }[];
 }
 
 export interface ElBilgisi {
@@ -146,24 +187,21 @@ export interface ElBilgisi {
   toplam: number;
   ikiKat: boolean;
   mod: Mod;
-  tur: "hain" | "kelime" | "mirildan";
+  tur: "hikaye" | "kelime" | "mirildan";
 }
 
 export interface OdaGorunumu {
   kod: string;
   faz: OdaFazi;
   ayarlar: Ayarlar;
-  /** Bu fazın kalan süresi (sunucu saatinden bağımsız). */
   kalanMs?: number;
   sureMs?: number;
   oyuncular: OyuncuOzeti[];
   ben: { id: string; ad: string; host: boolean; grup: number };
-  /** Takım puanları (Şarkı Savaşı). */
   takimPuanlari: number[];
   el?: ElBilgisi;
-  hain?: HainGorunumu;
+  hikaye?: HikayeGorunumu;
   sarki?: SarkiGorunumu;
-  /** Bu elde kim kaç puan aldı (açılışta). */
   elPuanlari?: Record<string, number>;
   final?: FinalGorunumu;
   ozelKelimeSayisi: number;
@@ -190,12 +228,11 @@ export interface IstemciOlaylari {
   "oda:botCikar": () => void;
   "oda:ayril": () => void;
   "oyun:baslat": (cb: (y: Yanit) => void) => void;
-  /** Kartı gördüm / ipuçları bitti, oylamaya hazırım. */
+  /** Kartımı gördüm. */
   "oyun:hazir": () => void;
-  /** Hain Kim oyu: oyuncu kimliği. */
-  "oyun:oy": (veri: { secim: string }, cb: (y: Yanit) => void) => void;
-  /** Yakalanan hainin kelime tahmini. */
-  "oyun:tahmin": (veri: { kelime: string }, cb: (y: Yanit) => void) => void;
+  /** Bölüm hamlesi; süre bitene kadar değiştirilebilir. */
+  "oyun:hamle": (veri: { hedef: string; hamle: Hamle }, cb: (y: Yanit) => void) => void;
+  "oyun:kursu": (veri: { oy: "inandik" | "inanmadik" }) => void;
   /** Şarkı Savaşı: takımımız söyledi. */
   "oyun:soyledik": () => void;
   "oyun:hakem": (veri: { oy: HakemOyu }) => void;
