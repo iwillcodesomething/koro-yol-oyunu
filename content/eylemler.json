@@ -1,0 +1,178 @@
+[
+  {
+    "id": "ittifak",
+    "ad": "İttifak Kur",
+    "emoji": "🤝",
+    "aciklama": "Hedefinle el sıkış. İkiniz de kazanırsınız, tabii ters tepmezse.",
+    "etki": { "basari": { "yapan": 2, "hedef": 2 }, "ters": { "yapan": 0, "hedef": 1 } },
+    "sablonlar": {
+      "basari": [
+        "{yapan}, {hedef.e} göz kırptı; ikili, ne olursa olsun birbirini kollamaya yemin etti.",
+        "{yapanKim} ile {hedef} el sıkıştı. Bu ittifakın adı bile hazırdı: \"#takim_adi#\".",
+        "{yapan} ve {hedef} #yerde# gizli bir toplantı yaptı. Toplantı tutanağına yalnızca \"#tepki#\" yazıldı.",
+        "{yapan}, {hedef.e} yarım #yiyecek# uzattı. Bu, sarsılmaz bir ittifakın ilk adımıydı.",
+        "{hedef}, {yapan.in} teklifini tam üç saniye düşündü ve \"Tamam ama #bahane#\" diyerek kabul etti."
+      ],
+      "ters": [
+        "{yapan}, {hedef.e} ittifak teklif etti ama {hedef} o sırada bir #nesne# ile meşguldü ve tek kelime duymadı.",
+        "{yapan.in} gizli ittifak teklifi yanlışlıkla herkesin duyacağı bir sesle yapıldı. {hedef} kibarca \"belki sonra\" dedi.",
+        "{yapan} ile {hedef} el sıkıştı ama elleri #yiyecek# yüzünden birbirine yapıştı. İttifak şimdilik ertelendi.",
+        "{hedef}, {yapan.in} teklifine \"#tepki#\" diye cevap verdi ve arkasını döndü."
+      ]
+    }
+  },
+  {
+    "id": "sabotaj",
+    "ad": "Sabotaj",
+    "emoji": "🪤",
+    "aciklama": "Hedefinin işini sinsice boz. İşe yararsa sen kazanırsın, yaramazsa rezil olursun.",
+    "etki": { "basari": { "yapan": 3, "hedef": -1 }, "ters": { "yapan": -1, "hedef": 1 } },
+    "sablonlar": {
+      "basari": [
+        "{yapan}, {hedef.in} ayakkabı bağcıklarını birbirine bağladı. {hedef} ilk adımda \"#tepki#\" diye bağırdı.",
+        "{yapan}, {hedef.in} çayına üç kaşık tuz attı. {hedef} bir yudum aldı ve yüzü #sifat# bir hâl aldı.",
+        "{yapan}, {hedef.in} telefonunun dilini Fince yaptı. {hedef} şu an \"#tepki#\" yazmaya çalışıyor ama klavye izin vermiyor.",
+        "{yapanKim}, {hedef.e} yanlış yolu tarif etti. {hedef} bir anda kendini #yerde# buldu.",
+        "{yapan}, {hedef.in} nota kâğıdını \"#sarki#\" şarkısının sözleriyle değiştirdi. {hedef} büyük bir özgüvenle yanlış şarkıyı söyledi."
+      ],
+      "ters": [
+        "{yapan}, {hedef.in} çantasına bir #nesne# saklamaya çalıştı ama fermuar sıkıştı ve {yapan} on dakika çantaya yapışık kaldı.",
+        "{yapan.in} sabotaj planı kusursuzdu; tek sorun, planı adım adım {hedef.e} anlatmasıydı.",
+        "{yapan}, {hedef.in} ayakkabı bağcıklarını bağlarken kendi bağcıklarını da bağladı. İkisi birlikte yere kapaklandı ama sadece {yapan} utandı.",
+        "{yapan}, {hedef.in} çayına tuz atacaktı ama bardaklar karıştı. Tuzlu çayı kendisi içti ve sadece \"#tepki#\" diyebildi."
+      ]
+    }
+  },
+  {
+    "id": "iltifat",
+    "ad": "İltifat Et",
+    "emoji": "💐",
+    "aciklama": "Hedefini öv. Tatlı dil yılanı deliğinden çıkarır, bazen de dilini sürçtürür.",
+    "etki": { "basari": { "yapan": 1, "hedef": 2 }, "ters": { "yapan": 1, "hedef": 0 } },
+    "sablonlar": {
+      "basari": [
+        "{yapan}, {hedef.e} \"#iltifat#\" dedi. {hedef} gururdan iki santim uzadı.",
+        "{yapanKim}, {hedef.in} sesini #sifat# bir şelaleye benzetti. {hedef} bunu iltifat olarak kabul etti, ki öyleydi.",
+        "{yapan}, {hedef} için kısa bir alkış başlattı. Sebebini kimse bilmiyordu ama herkes katıldı.",
+        "{yapan}, {hedef.e} dönüp \"Sen olmasan bu yolculuk çok sıkıcı geçerdi\" dedi. {hedef.in} gözleri doldu.",
+        "{yapan}, {hedef.in} saç modelini o kadar övdü ki etraftaki üç kişi aynı modeli yaptırmaya karar verdi."
+      ],
+      "ters": [
+        "{yapan}, {hedef.e} \"#iltifat#\" demek istedi ama ağzından \"Sen biraz #hayvan# gibisin\" çıktı. {hedef} hâlâ bunun ne demek olduğunu düşünüyor.",
+        "{yapan.in} iltifatı o kadar uzun sürdü ki {hedef} ortasında uyuyakaldı.",
+        "{yapan}, {hedef.in} sesini övdü. {hedef} teşekkür etmek için şarkı söylemeye başladı ve yirmi dakika susmadı.",
+        "{yapan}, {hedef.e} iltifat ederken yanlışlıkla başka birinin adını söyledi. Ortam bir anda #sifat# bir sessizliğe gömüldü."
+      ]
+    }
+  },
+  {
+    "id": "suclama",
+    "ad": "Suçla",
+    "emoji": "👉",
+    "aciklama": "Olan biteni hedefinin üstüne at. İkna edersen kazanırsın.",
+    "etki": { "basari": { "yapan": 2, "hedef": -1 }, "ters": { "yapan": -1, "hedef": 1 } },
+    "sablonlar": {
+      "basari": [
+        "{yapan}, parmağını {hedef.e} doğrulttu: \"Bir #nesne# kayboldu ve onu son gören sendin!\" Herkes {hedef.e} şüpheyle baktı.",
+        "{yapanKim}, {hedef.in} ceketinde #yiyecek# kırıntıları buldu. Delil kesindi.",
+        "{yapan}, {hedef.in} \"ben bir şey yapmadım\" deyişinin fazla masum olduğunu ilan etti. Herkes ikna oldu.",
+        "{yapan}, beş dakikalık bir konuşmayla her şeyden {hedef.in} sorumlu olduğunu kanıtladı. Kanıt yoktu ama konuşma çok iyiydi.",
+        "{yapan}: \"{hedef} dün gece #yerde# bir şey saklıyordu!\" {hedef} kekeleyerek \"#bahane#\" dedi. Kimse inanmadı."
+      ],
+      "ters": [
+        "{yapan}, {hedef.i} suçladı ama delil olarak gösterdiği #nesne# kendi çantasından çıktı.",
+        "{yapan.in} suçlaması o kadar karmaşıktı ki sonunda herkes {yapan.i} suçlamaya başladı.",
+        "{yapan}, {hedef.e} \"Sen yaptın!\" diye bağırdı. {hedef} sakince \"Neyi?\" diye sordu. {yapan} hatırlayamadı.",
+        "{yapan}, {hedef.i} suçlamak için ayağa kalktı ama tam o anda #ses# duyuldu ve kimse onu dinlemedi."
+      ]
+    }
+  },
+  {
+    "id": "hediye",
+    "ad": "Hediye Ver",
+    "emoji": "🎁",
+    "aciklama": "Hedefini bir hediyeyle mutlu et. Hediye her zaman beklendiği gibi çıkmaz.",
+    "etki": { "basari": { "yapan": 1, "hedef": 2 }, "ters": { "yapan": 0, "hedef": 1 } },
+    "sablonlar": {
+      "basari": [
+        "{yapan}, {hedef.e} bir #nesne# hediye etti. {hedef} hayatında bu kadar #sifat# bir hediye görmemişti.",
+        "{yapan}, {hedef.e} son #yiyecek# parçasını verdi. Bu, gerçek dostluğun ta kendisiydi.",
+        "{yapanKim}, {hedef} için el yapımı bir rozet hazırladı. Rozette \"#takim_adi#\" yazıyordu.",
+        "{yapan}, {hedef.e} kendi termosundan çay doldurdu. {hedef} bu iyiliği ömür boyu unutmayacağına yemin etti.",
+        "{yapan}, {hedef.e} gizlice bir not bıraktı: \"#iltifat#\". {hedef} notu cüzdanında saklamaya karar verdi."
+      ],
+      "ters": [
+        "{yapan}, {hedef.e} bir #nesne# hediye etti. {hedef} kibarca teşekkür etti ve onu hemen başkasına hediye etti.",
+        "{yapan}, {hedef.e} özenle paketlenmiş bir #yiyecek# verdi. Paket açıldığında içinden sadece kırıntılar ve bir özür notu çıktı.",
+        "{yapan}, hediyesini açarken {hedef.in} başına bir kilo konfeti döktü. Konfeti hâlâ temizlenemedi.",
+        "{yapan}, {hedef.e} çok özel bir şarkı hediye etti: \"#sarki#\". Ne yazık ki şarkı dört dakika boyunca tek notadan oluşuyordu."
+      ]
+    }
+  },
+  {
+    "id": "sir-ifsa",
+    "ad": "Sır İfşa Et",
+    "emoji": "🤫",
+    "aciklama": "Hedefinin bir sırrını herkese duyur. Riskli ama getirisi büyük.",
+    "etki": { "basari": { "yapan": 3, "hedef": -2 }, "ters": { "yapan": -2, "hedef": 1 } },
+    "sablonlar": {
+      "basari": [
+        "{yapan}, herkesin önünde açıkladı: \"{hedef} #sir#!\" Ortamda bir uğultu yükseldi.",
+        "{yapanKim}, {hedef} hakkında bir sır biliyordu: {hedef} #sir#. Artık herkes biliyor.",
+        "{yapan}, {hedef.in} gizli çalma listesini ortaya döktü. Listedeki tek şarkı \"#sarki#\" idi ve tam kırk yedi kez çalınmıştı.",
+        "{yapan}, bir pankart açtı. Pankartta kocaman harflerle \"{hedef} #sir#\" yazıyordu.",
+        "{yapan} fısıldadı ama herkes duydu: \"{hedef} #sir#.\" {hedef} sadece \"#tepki#\" diyebildi."
+      ],
+      "ters": [
+        "{yapan}, {hedef} hakkında bir sır açıklayacaktı ama heyecandan kendi sırrını söyledi: {yapan} #sir#.",
+        "{yapan} iddia etti ki {hedef} #sir#. Kanıt istenince sadece omuz silkti ve herkes {yapan.e} dedikoducu gözüyle bakmaya başladı.",
+        "{yapan}, {hedef.in} sırrını açıklamak için ayağa kalktı ama tam o anda #ses# duyuldu ve konu kapandı.",
+        "{yapan}, {hedef.in} sırrını fısıldarken mikrofonun açık olduğunu fark etmedi. Mikrofon, {yapan.in} kendi itiraflarını da yayınladı."
+      ]
+    }
+  },
+  {
+    "id": "kahramanlik",
+    "ad": "Kahramanlık",
+    "emoji": "🦸",
+    "aciklama": "Hedefini bir tehlikeden kurtar. Tehlike gerçek olmayabilir.",
+    "etki": { "basari": { "yapan": 3, "hedef": 1 }, "ters": { "yapan": 0, "hedef": 0 } },
+    "sablonlar": {
+      "basari": [
+        "{yapan}, tam zamanında atılıp {hedef.i} raftan düşen bir #nesne# yağmurundan kurtardı. Alkışlar koptu.",
+        "{yapanKim}, #yerde# mahsur kalan {hedef.i} kurtarmak için kahramanca bir hamle yaptı ve başardı.",
+        "{yapan}, {hedef.e} yaklaşan tehlikeyi fark etti ve onu son anda kenara çekti. Tehlike bir #hayvan# çıktı, ama yine de.",
+        "{yapan}, {hedef} için bütün grubu ikna eden ateşli bir konuşma yaptı. Konuşmanın sonunda iki kişi ağlıyordu.",
+        "{yapan}, {hedef.in} kaybettiği #nesne# için tek kişilik bir arama kurtarma operasyonu düzenledi ve onu buldu."
+      ],
+      "ters": [
+        "{yapan}, {hedef.i} kurtarmak için atıldı ama yerdeki bir #nesne# yüzünden tökezledi. Bu sefer {hedef}, {yapan.i} kurtarmak zorunda kaldı.",
+        "{yapan}, {hedef} için kahramanca bir hamle yaptı. Ne yazık ki {hedef.in} kurtarılmaya hiç ihtiyacı yoktu.",
+        "{yapan}, pelerin niyetine bir battaniye taktı ve {hedef.e} doğru koştu. Battaniye kapıya sıkıştı.",
+        "{yapan.in} kurtarma planı mükemmeldi ama {hedef} kendi kendini çoktan kurtarmıştı."
+      ]
+    }
+  },
+  {
+    "id": "kacis",
+    "ad": "Kaçış",
+    "emoji": "🏃",
+    "aciklama": "Ortamdan sıvış, hedefini olayların ortasında bırak.",
+    "etki": { "basari": { "yapan": 2, "hedef": 0 }, "ters": { "yapan": -1, "hedef": 1 } },
+    "sablonlar": {
+      "basari": [
+        "{yapan}, kimse bakmazken #yerden# sıvıştı ve {hedef.i} olayların ortasında yalnız bıraktı.",
+        "{yapanKim}, \"#bahane#\" deyip ortadan kayboldu. {hedef} arkasından bakakaldı.",
+        "{yapan}, {hedef.i} oyalamak için cebinden bir #nesne# çıkardı ve o bakarken #yere# kaçtı.",
+        "{yapan}, bir ninja sessizliğiyle kaçtı. Geride bıraktığı tek şey {hedef.e} yazılmış bir nottu: \"Sonra açıklarım.\"",
+        "{yapan}, kaçarken {hedef.e} el salladı. {hedef} ne olduğunu ancak beş dakika sonra anladı."
+      ],
+      "ters": [
+        "{yapan} kaçmaya çalıştı ama {hedef} tam kapının önünde #yiyecek# yiyordu ve geçit vermedi.",
+        "{yapan} sessizce kaçacaktı ama ayakkabıları her adımda gıcırdadı. {hedef} onu kolundan tutup geri getirdi.",
+        "{yapan}, \"#bahane#\" deyip kaçmaya kalktı. {hedef} \"Ben de geliyorum\" dedi. Kaçış iptal oldu.",
+        "{yapan}, #yere# kaçtı ama orada zaten {hedef} oturuyordu. İkisi de hiçbir şey olmamış gibi davrandı."
+      ]
+    }
+  }
+]
