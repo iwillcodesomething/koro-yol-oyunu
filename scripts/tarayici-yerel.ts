@@ -73,7 +73,13 @@ sayfa.on("console", (m) => {
 let sira = 0;
 const goruntu = async (ad: string) => {
   sira += 1;
-  await sayfa.screenshot({ path: join(CIKTI, `${String(sira).padStart(2, "0")}-${ad}.png`), fullPage: true });
+  const dosya = `${String(sira).padStart(2, "0")}-${ad}`;
+  await sayfa.screenshot({ path: join(CIKTI, `${dosya}.png`), fullPage: true });
+  // İsteğe bağlı: küçük JPEG'i günlüğe yaz (artifact indirilemeyen ortamlarda gözden geçirmek için).
+  if (process.env.EKRAN_GUNLUK) {
+    const jpeg = await sayfa.screenshot({ type: "jpeg", quality: 55, scale: "css", fullPage: true });
+    console.log(`EKRAN ${dosya} ${jpeg.toString("base64")}`);
+  }
 };
 
 const CEVAPLAR = ["Muavinin gizli playlisti", "Şoförün annesi", "Kayıp mola tostu", "Alto partisi", "Gece 3 korosu"];
@@ -122,7 +128,8 @@ try {
         await girdi.fill(CEVAPLAR[cevapSayisi % CEVAPLAR.length]!);
         if (!turler.has(`yaz:${tur}`)) await goruntu(`yaz-${tur}`);
         await sayfa.getByRole("button", { name: "Gönder" }).click();
-        await sayfa.getByText("Gönderildi").waitFor({ timeout: 3_000 });
+        // Son cevap gelince oylama hemen başlar, "Gönderildi" görünmeyebilir: kutunun kaybolması yeter.
+        await girdi.waitFor({ state: "detached", timeout: 3_000 });
         cevapSayisi += 1;
         turler.add(`yaz:${tur}`);
         yapilan.add(anahtar);
