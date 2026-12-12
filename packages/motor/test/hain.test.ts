@@ -79,6 +79,12 @@ describe("oy sayımı ve puan", () => {
     expect(sayim.suclananlar).toEqual(["b"]);
   });
 
+  it("oylar herkese dağılırsa masa karar veremez, hain kaçar", () => {
+    const sayim = hainOylariniSay(plan, { a: "b", b: "c", c: "d", d: "e", e: "a" });
+    expect(sayim.yakalananlar).toEqual([]);
+    expect(sayim.suclananlar).toEqual([]);
+  });
+
   it("hain kaçarsa 250, iki kat elde 500", () => {
     const oylar = { a: "b", b: "a", c: "a", d: "a", e: "b" };
     const sayim = hainOylariniSay(plan, oylar);

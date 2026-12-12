@@ -123,7 +123,8 @@ export interface HainSayimi {
 
 /**
  * Oyları sayar. Hain sayısı kadar en çok oy alan "suçlanır" (sınırdaki eşitler de dahil).
- * Hiç oy yoksa kimse suçlanmaz.
+ * Hiç oy yoksa kimse suçlanmaz. Oylar o kadar dağılmışsa ki hain sayısının iki katından fazla kişi
+ * suçlanacaksa, masa karar verememiştir: kimse suçlanmaz, hain kaçar.
  */
 export function hainOylariniSay(plan: HainMasaPlani, oylar: Readonly<Record<string, string>>): HainSayimi {
   const sayim: Record<string, number> = Object.fromEntries(plan.sira.map((id) => [id, 0]));
@@ -132,7 +133,8 @@ export function hainOylariniSay(plan: HainMasaPlani, oylar: Readonly<Record<stri
   }
   const sirali = Object.values(sayim).filter((n) => n > 0).sort((a, b) => b - a);
   const esik = sirali[Math.min(plan.hainler.length, sirali.length) - 1];
-  const suclanan = esik === undefined ? [] : plan.sira.filter((id) => (sayim[id] ?? 0) >= esik);
+  let suclanan = esik === undefined ? [] : plan.sira.filter((id) => (sayim[id] ?? 0) >= esik);
+  if (suclanan.length > plan.hainler.length * 2) suclanan = [];
   return {
     oylar: sayim,
     yakalananlar: suclanan.filter((id) => plan.hainler.includes(id)),

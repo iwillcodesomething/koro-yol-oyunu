@@ -1,36 +1,30 @@
 # İçerik rehberi
 
 Oyunun bütün metinleri `content/` altındaki JSON dosyalarındadır. Kod değiştirmeden içerik eklenebilir.
-Her değişiklikten sonra `pnpm icerik:dogrula --rapor` çalıştırın: şema, benzersiz kimlik ve metinler,
-ad eki kuralı ve 10.000 oyunluk tekrar ölçümü denetlenir. Şema: `packages/motor/src/icerik.ts`.
+Her değişiklikten sonra `pnpm icerik:dogrula --rapor` çalıştırın: şema, tekrarlar, yazım ve 10.000 oyunluk
+tekrar ölçümü denetlenir. Şema: `packages/motor/src/icerik.ts`.
 
 ## Dosyalar
 
 | Dosya | İçinde ne var |
 | --- | --- |
-| `doldur.json` | `{id, soru}`: soruda tam bir `___` boşluğu (en çok 110 harf) |
-| `kim-yapar.json` | `{id, soru, rozet, destan}`: "Kim yapar?" sorusu, kazanana verilen rozet, yol defteri satırı (`{ad}` ile) |
-| `kim-yazdi.json` | `{id, soru}`: herkesin cevapladığı soru; bir cevap gösterilip yazanı tahmin edilir |
-| `yol.json` | `duraklar` (tabelada yazan durak adı), `acilislar`, `kapanislar`, `itiraflar` (`{ad}` ve `{cevap}` ile) |
-| `unvanlar.json` | Kadroda herkese verilen unvanlar (40 kişiye yetecek kadar, benzersiz) |
-| `emojiler.json` | Oyuncu emojileri |
-| `bot-cevaplari.json` | Botların ve cevap az gelince "muavin"in kullandığı kısa cevaplar |
+| `kelimeler.json` | Hain Kim kelimeleri: `{kategori, kelimeler[]}`. Hain yalnız kategoriyi görür. Kategori başına en az 12 kelime. |
+| `sarki-kelimeleri.json` | Şarkı Savaşı kelimeleri: Türkçe şarkılarda bolca geçen sözcükler ("Aşk", "Yol", "Deniz"). |
+| `sarkilar.json` | Mırıldan eli şarkıları: `{ad, sanatci}`. Herkesin bildiği, nakaratı tanınan şarkılar. |
+| `emojiler.json` | Oyuncu emojileri. |
 
-Kimlikler: `d-001`, `k-001`, `y-001` biçiminde.
+Grubun kendi kelimeleri lobide eklenir (kişi başı 5, odada en çok 60); 6'yı geçince Hain Kim'de kabaca her üç
+masadan birinde çıkar. Kelimeyi ekleyen o masada hain olamaz.
 
 ## Yazım kuralları
 
-- **Kısa.** Soru tek bakışta okunmalı. Uzun cümle, virgüllü açıklama yok.
-- **Elle yazılmış gibi.** "Hayal edin ki", "maceraya atıldı", "kahkahalar yükseldi" gibi kalıp yok.
-  Sesli okuyunca bir arkadaşın ağzından çıkmış gibi gelmeli.
-- **Oyuncuya alan bırak.** Komediyi soru değil cevap yapar. Boşluk, cevabın komik olabileceği yerde dursun.
-- **Yerli ve tanıdık.** Otobüs, mola yeri, koro, prova, şef, muavin, tost, çay. Herkesin bildiği durumlar.
-- **Ad ekleri:** `{ad}` her zaman yalın kalır (`{ad}'a` yazmayın; ek uyumu adlarda güvenilmez). Cümleyi
-  "{ad} …" diye kurun. Doğrulama bunu reddeder.
-- **Ton temiz:** küfür, cinsellik, romantizm yok. Kimse gerçekten aşağılanmasın; "Kim yapar?" soruları
-  sevimli suçlamalar olsun ("Kim mola yerinde kaybolur?"), incitici olmasın.
+- **Hain Kim kelimesi** ipucu verilebilir, somut ve herkesin bildiği bir şey olsun. Aynı kategorideki kelimeler
+  birbirine yakın olsun ki hain kategoriyle bir şey uydurabilsin, ama karışmasın.
+- **Şarkı kelimesi** en az 5–6 bilinen şarkıda geçmeli. Çok nadir kelime turu öldürür.
+- **Şarkı** gerçekten bilinen, nakaratı mırıldanınca tanınan şarkı olsun. Ad ve sanatçı doğru yazılsın.
+- Kısa: kelime en çok 22 harf. Ton temiz: küfür, cinsellik yok.
 
-## Yeni soru eklemek
+## Yeni içerik eklemek
 
-1. İlgili dosyaya yeni kimlikle ekleyin.
+1. İlgili dosyaya ekleyin.
 2. `pnpm icerik:dogrula --rapor` ve `pnpm test` çalıştırın.

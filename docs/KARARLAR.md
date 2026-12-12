@@ -85,4 +85,25 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
 41. **Skill'ler repoda:** anthropics/skills deposundan `frontend-design` ve `webapp-testing` `.claude/skills/` altına
     kondu (Apache 2.0, kaynak commit `KAYNAK.txt`'te). Tarayıcı denemesi CI'da gerçek Chrome ile çalışır ve her ekranın
     görüntüsünü yükler.
+42. **Üçüncü deneme: yazı oyunu yerine sesli oyun.** apk-5 de beğenilmedi. Araştırma (`ARASTIRMA.md`): 20–40 kişide
+    tutan oyunlar gizli rol (Kurt adam, Spyfall, Undercover) ve takım oyunları; otobüste ortak ekran yok, ortak alan
+    insanların sesi. Telefon yalnızca gizli kart, sayaç ve oy pusulası. 36–41'deki tur türleri ve yol defteri kaldırıldı.
+43. **Hain Kim kuralları:** masa başına hain sayısı ≤6 kişide 1, ≤11'de 2, üstünde 3. Masalar 3 kişiden küçük kalmaz,
+    en çok 4 masa; masalar farklı kelime alır (otobüste yan yana, birbirini duyar). Puan: haine oy veren köylüye 100,
+    kaçan haine 250, yakalanıp kelimeyi bilen haine 150. En çok oy alanlar suçlanır (sınırdaki eşitler dahil); ama
+    hain sayısının iki katından fazla kişi eşit kalırsa masa karar verememiş sayılır ve hain kaçar. İpucu süresi uzun (100 sn) çünkü konuşarak oynanır; herkes
+    "hazırım" deyince biter.
+44. **Şarkı Savaşı kuralları:** sırası gelen takım 15 sn içinde söyleyip "Söyledik"e basar, diğer takımlar 7 sn içinde
+    hakemlik eder (çoğunluk sayılmaz derse yanar). En çok 3 tur dönülür, sonra ayakta kalanlar paylaşır. El türleri
+    sırayla kelime ve mırıldan, son el her zaman kelime ve iki kat. Puan: geçen dize takıma 20, söyleyene 20; kelimede
+    ayakta kalan son takıma 100; mırıldanınca bilinen şarkı takıma 50, mırıldanana 50.
+45. **Aynı kişi üst üste hain olmaz:** bir oyunda hain olmuş kişi, başka aday varken yeniden seçilmez; herkes bir kez
+    olunca liste sıfırlanır.
+46. **Tasarım dili "oyun masası".** Koyu zemin, her takımın kendi rengi, kalın basılan düğmeler (alt gölge basınca
+    çöker), Bungee başlıklar. Hain kırmızı ve siyah kart, köylü krem kâğıt, mırıldan pembe. El anonsları ve açılışlar
+    tam ekran, takım rengiyle dolar. Hareket kısa ve çıkış eğrili; hareket azaltma ayarına uyulur.
+47. **Geri bildirim üç kanaldan:** titreşim tutana, ekran bakana, ses odaya. Nadir olay daha büyük tepki alır
+    (hain açılışında davul, şampiyonda final sesi). Sesler kısık; üstteki düğmeyle kapanır.
+48. **Skill'ler:** araştırmada bulunanlardan oyun hissi, tasarım, hareket, ses ve Türkçe metin için yedi skill daha
+    eklendi (`.claude/skills/KAYNAK.txt`). Dış kaynaklı oldukları için betikleri çalıştırılmaz.
 
