@@ -1469,3 +1469,15 @@ p {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Bungee yalnızca büyük harf çizer. Türkçe büyük harfe çevir (lang="tr": i → İ), yoksa noktasız I görünür. */
+.tabela-yazi,
+.dugme.buyuk,
+.unvan,
+.damga-yazi,
+.damga,
+.kazanan-ad,
+.defter-baslik,
+.sampiyon-ad {
+  text-transform: uppercase;
+}
