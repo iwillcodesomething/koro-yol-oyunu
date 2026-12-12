@@ -2,7 +2,6 @@
  * Bir oyun odası: oyuncular, faz geçişleri, zamanlayıcılar ve botlar.
  * Oyun kuralları motorda; oda yalnızca akışı ve bağlantıları yönetir.
  */
-import { randomUUID } from "node:crypto";
 import {
   eksikleriDoldur,
   hamleKaydet,
@@ -25,6 +24,7 @@ import {
   type OdaGorunumu,
   type Yanit,
 } from "@yol/protokol";
+import { rastgeleKimlik } from "./kimlik";
 import { kufurluMu } from "./kufur";
 
 export interface Sureler {
@@ -70,8 +70,8 @@ export class Oda {
   private readonly oyuncular = new Map<string, OyuncuKaydi>();
   private readonly hazir = new Set<string>();
   private bitis?: number;
-  private zamanlayici?: NodeJS.Timeout;
-  private botZamanlayicilari: NodeJS.Timeout[] = [];
+  private zamanlayici?: ReturnType<typeof setTimeout>;
+  private botZamanlayicilari: ReturnType<typeof setTimeout>[] = [];
   private oyunSayaci = 0;
 
   constructor(
@@ -107,7 +107,7 @@ export class Oda {
       const aday = `${ad.slice(0, AD_UZUNLUGU - 2)} ${i}`;
       if (!adlar.has(aday.toLocaleLowerCase("tr-TR"))) return aday;
     }
-    return `${ad.slice(0, AD_UZUNLUGU - 5)} ${randomUUID().slice(0, 4)}`;
+    return `${ad.slice(0, AD_UZUNLUGU - 5)} ${rastgeleKimlik(2)}`;
   }
 
   /** Yeni oyuncu ekler ya da var olanı yeniden bağlar. */
@@ -173,7 +173,7 @@ export class Oda {
     if (this.oyuncular.size >= EN_COK_OYUNCU) throw new OdaHatasi("Oda dolu");
     const kullanilan = new Set([...this.oyuncular.values()].map((o) => o.ad));
     const ad = BOT_ADLARI.find((a) => !kullanilan.has(a)) ?? this.essizAd("Bot");
-    const botId = `bot-${randomUUID()}`;
+    const botId = `bot-${rastgeleKimlik()}`;
     this.oyuncular.set(botId, { id: botId, ad, bot: true, bagli: true });
     this.dokun();
   }
@@ -194,7 +194,7 @@ export class Oda {
     if (this.faz !== "lobi") throw new OdaHatasi("Oyun zaten başladı");
     if (this.oyuncular.size < EN_AZ_OYUNCU) throw new OdaHatasi(`En az ${EN_AZ_OYUNCU} oyuncu gerekiyor (bot ekleyebilirsin)`);
     this.oyunSayaci++;
-    const tohum = `${this.kod}-${this.oyunSayaci}-${randomUUID()}`;
+    const tohum = `${this.kod}-${this.oyunSayaci}-${rastgeleKimlik()}`;
     this.oyun = oyunOlustur(
       this.icerik,
       { tohum, turSayisi: this.ayarlar.turSayisi },

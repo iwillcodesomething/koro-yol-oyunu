@@ -1,13 +1,117 @@
-import type { IstemciOlaylari, OdaGorunumu, SunucuOlaylari, Yanit } from "@yol/protokol";
+import {
+  HafifSoket,
+  YEREL_WS_YOLU,
+  type IstemciOlaylari,
+  type OdaGorunumu,
+  type SunucuOlaylari,
+  type Tasima,
+  type Yanit,
+} from "@yol/protokol";
 import { useEffect, useState } from "react";
-import { io, type Socket } from "socket.io-client";
-import { sunucuAdresi } from "./sunucu-adresi";
+import { io } from "socket.io-client";
+import { sunucuAdresi, UYGULAMA_ICINDE, YEREL_SAYFA } from "./sunucu-adresi";
 
-export type Soket = Socket<SunucuOlaylari, IstemciOlaylari>;
+type Dinleyici = (...argumanlar: never[]) => void;
+type BaglantiOlayi = "connect" | "disconnect";
 
-const adres = sunucuAdresi();
-const secenekler = { transports: ["websocket", "polling"] };
-export const soket: Soket = adres ? io(adres, secenekler) : io(secenekler);
+/**
+ * Ekranların kullandığı tek soket. Altındaki taşıma değiştirilebilir:
+ * internet sunucusu (Socket.IO), oda sahibinin telefonu (HafifSoket) ya da
+ * bu telefonda açılan oda (bellek). Dinleyiciler taşıma değişince taşınır.
+ */
+class DegisenSoket {
+  private tasima?: Tasima;
+  private readonly dinleyiciler = new Map<string, Set<Dinleyici>>();
+  private readonly ileticiler = new Map<string, Dinleyici>();
+
+  get connected(): boolean {
+    return this.tasima?.connected ?? false;
+  }
+
+  /** Bir bağlantı yolu seçilmiş mi? (Uygulamada oda açılana ya da katılınana kadar yok.) */
+  get tasimaVar(): boolean {
+    return !!this.tasima;
+  }
+
+  kullan(yeni: Tasima | undefined): void {
+    const eski = this.tasima;
+    if (eski === yeni) return;
+    const bagliydi = eski?.connected ?? false;
+    if (eski) {
+      for (const [ad, f] of this.ileticiler) eski.off(ad, f);
+      eski.disconnect();
+    }
+    this.tasima = yeni;
+    if (yeni) for (const [ad, f] of this.ileticiler) yeni.on(ad, f);
+    if (bagliydi) this.yay("disconnect");
+    if (yeni?.connected) this.yay("connect");
+  }
+
+  private yay(ad: string, veri?: unknown) {
+    for (const f of [...(this.dinleyiciler.get(ad) ?? [])]) (f as (v?: unknown) => void)(veri);
+  }
+
+  on<K extends keyof SunucuOlaylari>(ad: K, f: SunucuOlaylari[K]): void;
+  on(ad: BaglantiOlayi, f: () => void): void;
+  on(ad: string, f: Dinleyici): void {
+    let k = this.dinleyiciler.get(ad);
+    if (!k) this.dinleyiciler.set(ad, (k = new Set()));
+    k.add(f);
+    if (!this.ileticiler.has(ad)) {
+      const ilet = ((v?: unknown) => this.yay(ad, v)) as Dinleyici;
+      this.ileticiler.set(ad, ilet);
+      this.tasima?.on(ad, ilet);
+    }
+  }
+
+  off<K extends keyof SunucuOlaylari>(ad: K, f: SunucuOlaylari[K]): void;
+  off(ad: BaglantiOlayi, f: () => void): void;
+  off(ad: string, f: Dinleyici): void {
+    this.dinleyiciler.get(ad)?.delete(f);
+  }
+
+  emit<K extends keyof IstemciOlaylari>(ad: K, ...argumanlar: Parameters<IstemciOlaylari[K]>): void {
+    if (this.tasima) {
+      this.tasima.emit(ad, ...argumanlar);
+      return;
+    }
+    const son = argumanlar[argumanlar.length - 1];
+    if (typeof son === "function") (son as (y: Yanit) => void)({ tamam: false, hata: "Bağlantı yok" });
+  }
+}
+
+export const soket = new DegisenSoket();
+
+function ilkTasima(): Tasima | undefined {
+  if (YEREL_SAYFA) return new HafifSoket(`ws://${location.host}${YEREL_WS_YOLU}`);
+  const adres = sunucuAdresi();
+  // Uygulamada internet sunucusu ayarlı değilse: oda bu telefonda açılınca ya da katılınca bağlanılır.
+  if (UYGULAMA_ICINDE && !adres) return undefined;
+  const secenekler = { transports: ["websocket", "polling"] };
+  return (adres ? io(adres, secenekler) : io(secenekler)) as unknown as Tasima;
+}
+
+soket.kullan(ilkTasima());
+
+/** Başka telefondaki odaya (yerel sunucuya) bağlanır. */
+export function yereleBaglan(wsAdresi: string, beklemeMs = 6000): Promise<boolean> {
+  soket.kullan(new HafifSoket(wsAdresi));
+  return baglanmayiBekle(beklemeMs);
+}
+
+export function baglanmayiBekle(ms: number): Promise<boolean> {
+  if (soket.connected) return Promise.resolve(true);
+  return new Promise((coz) => {
+    const bitti = (sonuc: boolean) => {
+      clearTimeout(t);
+      soket.off("connect", baglandi);
+      coz(sonuc);
+    };
+    const baglandi = () => bitti(true);
+    const t = setTimeout(() => bitti(false), ms);
+    soket.on("connect", baglandi);
+  });
+}
 
 const KIMLIK_ANAHTARI = "yol-oyuncu-id";
 const ODA_ANAHTARI = "yol-oda";

@@ -24,7 +24,9 @@ Telefondan oynanan, çok oyunculu, Türkçe bir parti/hikâye oyunu. Koro otobü
 apps/sunucu      Node + Socket.IO. Odalar, zamanlayıcılar, botlar, oyuncuya özel görünüm. İstemci dosyalarını da sunar.
 apps/istemci     React + Vite, mobil öncelikli arayüz.
 packages/motor   Saf oyun motoru: Rng, gramer motoru, Türkçe ekler, içerik şeması, oyun akışı, puanlama. Ağdan bağımsız.
-packages/protokol İstemci–sunucu mesaj tipleri (yalnızca tipler).
+packages/protokol İstemci–sunucu mesaj tipleri ve istemci taşımaları (HafifSoket, BellekTasima).
+packages/oda     Taşımadan bağımsız oda çekirdeği (OdaYoneticisi): hem Node sunucusu hem telefondaki sunucu kullanır.
+apps/istemci/android  Capacitor projesi; YerelSunucu.java telefonda HTTP + WebSocket sunucusu.
 content/         Tüm metinler (karakterler, eylemler, sözlük, senaryolar).
 scripts/         İçerik doğrulama, bot oyunu, paket boyutu kontrolü.
 docs/            Durum, kararlar, yol haritası, içerik rehberi, kurulum.

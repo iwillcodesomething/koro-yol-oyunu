@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useOda } from "./baglanti";
+import { soket, useOda } from "./baglanti";
 import { Ayarlar } from "./bilesenler/Ayarlar";
 import { Giris } from "./ekranlar/Giris";
 import { Hikaye } from "./ekranlar/Hikaye";
@@ -38,14 +38,11 @@ export function Uygulama() {
         </button>
       </header>
       {ayarAcik && <Ayarlar kapat={() => setAyarAcik(false)} />}
-      {!oda.bagli &&
-        (UYGULAMA_ICINDE && !gorunum ? (
-          <div className="serit uyari">
-            Sunucuya bağlanılıyor… Ücretsiz sunucu uyuyorsa bu bir dakika sürebilir. Adres: {sunucuAdresi() ?? "yok"} (⚙️ ile değiştirebilirsin)
-          </div>
-        ) : (
-          <div className="serit uyari">Bağlantı koptu, yeniden bağlanılıyor…</div>
-        ))}
+      {!oda.bagli && soket.tasimaVar && (
+        <div className="serit uyari">
+          {gorunum ? "Bağlantı koptu, yeniden bağlanılıyor…" : `Sunucuya bağlanılıyor… ${UYGULAMA_ICINDE ? `(${sunucuAdresi() ?? "oda sahibinin telefonu"})` : ""}`}
+        </div>
+      )}
       {oda.bildirim && (
         <div className="serit bilgi" role="status" onClick={oda.bildirimiKapat}>
           {oda.bildirim}

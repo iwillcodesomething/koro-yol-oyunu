@@ -64,13 +64,13 @@ export function Ayarlar({ kapat }: { kapat: () => void }) {
             location.reload();
           }}
         >
-          <label htmlFor="sunucu-adresi">Sunucu adresi</label>
+          <label htmlFor="sunucu-adresi">İnternet sunucusu (isteğe bağlı)</label>
           <input
             id="sunucu-adresi"
             inputMode="url"
             autoCapitalize="off"
             autoCorrect="off"
-            placeholder="https://koro-yol-oyunu.onrender.com"
+            placeholder="Boş bırak: oda telefonda açılır"
             value={adres}
             onChange={(e) => setAdres(e.target.value)}
           />

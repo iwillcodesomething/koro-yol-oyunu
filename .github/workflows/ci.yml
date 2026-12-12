@@ -34,6 +34,10 @@ jobs:
         run: pnpm boyut
       - name: Bot oyunu (uçtan uca)
         run: pnpm bot
+      - name: Bot oyunu, telefondaki yerel sunucu protokolüyle
+        run: pnpm bot:yerel
+      - name: Tarayıcıyla telefondaki odaya katılma (uçtan uca)
+        run: pnpm tarayici
 
   docker:
     runs-on: ubuntu-latest

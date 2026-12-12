@@ -1,6 +1,6 @@
 # Durum
 
-_Son güncelleme: 2026-12-12 — V1 (dal `claude/v1`, taslak PR)_
+_Son güncelleme: 2026-12-12 — V1 + APK + telefon sunucu modu (dal `claude/v1`, taslak PR)_
 
 ## Bitenler (V1)
 
@@ -18,17 +18,21 @@ _Son güncelleme: 2026-12-12 — V1 (dal `claude/v1`, taslak PR)_
   `pnpm bot` (6 telefon + 2 bot, biri hiç basmıyor).
 - CI (GitHub Actions), Dockerfile, `docs/KURULUM.md`, `docs/ICERIK-REHBERI.md`.
 - Android APK: Capacitor ile sarma, Actions'ta derleme ve GitHub Release; uygulamada sunucu adresi ayarı.
-- Render için `render.yaml` ve telefondan kurulum adımları (`docs/KURULUM.md`).
+- Render için `render.yaml` ve telefondan kurulum adımları (`docs/KURULUM.md`); artık isteğe bağlı.
+- Telefon sunucu modu: APK'da "Bu telefonda oda aç"; Java'da yerel HTTP + WebSocket sunucusu (4 JUnit testi),
+  ortak oda çekirdeği `packages/oda` (6 test), lobide QR kod ve adres, arkadaşlar tarayıcıdan katılır.
+  Sunucu testlerine yerel protokolle 3 test, `pnpm bot:yerel`, gerçek Chrome ile `pnpm tarayici` (CI'da) eklendi.
 
 ## Kalanlar / bilinen eksikler
 
 - Gerçek telefonlarla (4–8 kişi) deneme yapılmadı; yalnızca otomatik istemcilerle denendi.
-- Render hesabı Ekrem'in açması gereken bir adım; sunucu henüz yayında değil.
+- Telefon modu gerçek telefonlarda denenmedi: hotspot'tan erişim, ekranın açık kalması, uygulama arka plana geçince
+  ne olduğu, 10'dan fazla bağlantıda pil ve ısınma.
 - Uygulama simgesi Capacitor'ın varsayılanı; V5'te değişecek.
-- Tarayıcıda uçtan uca test (Playwright) yok; V2'de.
+- Oda sahibi uygulamadan çıkarsa oda kapanabilir (arka plan servisi yok, karar 34).
 - Görseller yer tutucu; gerçek görsel kütüphanesi V4'te.
 - Tek senaryo var; tekrar oranı testi (`scripts/tekrar-testi.ts`) V3'te.
 
 ## Sıradaki adım
 
-Ekrem'in V1 PR'ını incelemesi ve birleştirmesi; ardından V2 (karşılıklı hamleler, ilişkiler, oylama).
+APK ile gerçek telefonlarda deneme ve Ekrem'in PR'ı incelemesi, birleştirmesi; ardından V2 (karşılıklı hamleler, ilişkiler, oylama).

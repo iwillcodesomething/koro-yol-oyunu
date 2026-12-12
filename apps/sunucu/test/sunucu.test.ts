@@ -1,7 +1,6 @@
 import { icerikYukle } from "@yol/motor/node";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { kufurluMu } from "../src/kufur";
-import { adTemizle } from "../src/oda";
+import { adTemizle, kufurluMu } from "@yol/oda";
 import { sunucuBaslat, type CalisanSunucu } from "../src/sunucu";
 import { OtomatikOyuncu } from "./otomatik-oyuncu";
 
@@ -66,7 +65,7 @@ describe("oda", () => {
     expect((await ikinci.katil(kod)).tamam).toBe(true);
     const g = await host.bekle((g) => g.oyuncular.length === 2);
     expect(g.oyuncular.map((o) => o.ad)).toEqual(["Ayşe", "ayşe 2"]);
-    const y = await host.soket.emitWithAck("oyun:baslat");
+    const y = await host.istek("oyun:baslat");
     expect(y.tamam).toBe(false);
   });
 
@@ -79,9 +78,8 @@ describe("oda", () => {
     await host.bekle((g) => g.oyuncular.length === 2);
     burak.kapat();
     await host.bekle((g) => g.oyuncular.some((o) => o.ad === "Burak" && !o.bagli));
-    const yeni = new OtomatikOyuncu(url, "Burak");
+    const yeni = new OtomatikOyuncu(url, "Burak", { oyuncuId: burak.oyuncuId });
     istemciler.push(yeni);
-    Object.defineProperty(yeni, "oyuncuId", { value: burak.oyuncuId });
     expect((await yeni.katil(kod)).tamam).toBe(true);
     const g = await host.bekle((g) => g.oyuncular.some((o) => o.ad === "Burak" && o.bagli));
     expect(g.oyuncular).toHaveLength(2);
@@ -93,9 +91,9 @@ describe("oda", () => {
     const kod = await host.olustur();
     const digerleri = [oyuncu(url, "Burak"), oyuncu(url, "Cem"), oyuncu(url, "Deniz", true)];
     for (const d of digerleri) expect((await d.katil(kod)).tamam).toBe(true);
-    host.soket.emit("oda:ayar", { turSayisi: 4 });
+    host.gonder("oda:ayar", { turSayisi: 4 });
     await host.bekle((g) => g.oyuncular.length === 4 && g.ayarlar.turSayisi === 4);
-    expect((await host.soket.emitWithAck("oyun:baslat")).tamam).toBe(true);
+    expect((await host.istek("oyun:baslat")).tamam).toBe(true);
 
     const sonlar = await Promise.all([host, ...digerleri].map((o) => o.bekle((g) => g.faz === "bitti")));
     const sonuc = sonlar[0]!.sonuc!;
@@ -113,13 +111,13 @@ describe("oda", () => {
     const url = await baslat();
     const host = oyuncu(url, "Ayşe");
     await host.olustur();
-    for (let i = 0; i < 3; i++) host.soket.emit("oda:botEkle");
+    for (let i = 0; i < 3; i++) host.gonder("oda:botEkle");
     await host.bekle((g) => g.oyuncular.length === 4);
-    host.soket.emit("oda:ayar", { turSayisi: 4 });
+    host.gonder("oda:ayar", { turSayisi: 4 });
     await host.bekle((g) => g.ayarlar.turSayisi === 4);
-    expect((await host.soket.emitWithAck("oyun:baslat")).tamam).toBe(true);
+    expect((await host.istek("oyun:baslat")).tamam).toBe(true);
     await host.bekle((g) => g.faz === "bitti");
-    host.soket.emit("oyun:lobiyeDon");
+    host.gonder("oyun:lobiyeDon");
     const g = await host.bekle((g) => g.faz === "lobi");
     expect(g.oyuncular.every((o) => o.puan === 0)).toBe(true);
   });

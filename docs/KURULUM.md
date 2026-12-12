@@ -5,23 +5,31 @@
 - Node.js 22 veya üstü
 - pnpm 10 (`corepack enable` yeterli; sürüm `package.json` içindeki `packageManager` alanından gelir)
 
-## Bilgisayar olmadan, yalnızca telefonla
+## Otobüste, internetsiz: oda sahibinin telefonu sunucu olur (önerilen)
 
-1. **Sunucuyu Render'da aç (bir kez):** Telefonun tarayıcısında render.com'a girip GitHub hesabıyla kaydol.
-   "New" → "Web Service" → GitHub'ı bağla ve yalnızca `koro-yol-oyunu` reposuna izin ver → repoyu seç.
-   Branch: `claude/v1` (birleştirildikten sonra `main`), Language: Docker, Instance Type: **Free**,
-   Name: `koro-yol-oyunu` → "Deploy". İlk derleme birkaç dakika sürer. Adres `https://koro-yol-oyunu.onrender.com` olur
-   (ad alınmışsa Render sonuna ek koyar). İstersen "New" → "Blueprint" ile repodaki `render.yaml` da kullanılabilir.
-2. **APK'yı indir:** GitHub'a giriş yapmış tarayıcıda
+Hesap, internet ya da bilgisayar gerekmez. Oyun sunucusu oda açan telefonun içinde çalışır.
+
+1. **APK'yı indir (bir kez, internet varken):** GitHub'a giriş yapmış tarayıcıda
    https://github.com/iwillcodesomething/koro-yol-oyunu/releases/latest/download/yol-hikayesi.apk adresini aç.
    İnen dosyayı açınca Android "bilinmeyen kaynak" izni ister; tarayıcıya bir kez izin ver.
-3. **Bağlan:** Uygulama varsayılan olarak `https://koro-yol-oyunu.onrender.com` adresine bağlanır.
-   Render farklı bir adres verdiyse ⚙️ → "Sunucu adresi" alanına yazıp kaydet.
-4. **Arkadaşlar:** APK'yı paylaşmak zorunda değilsin. Sunucu adresi tarayıcıda açılınca oyun orada da çalışır;
-   lobideki "Bağlantıyı paylaş" düğmesi bu adresi oda koduyla birlikte gönderir.
+   Yalnızca oda açacak telefona kurmak yeterli.
+2. **Hotspot'u aç:** Oda açacak telefonda Ayarlar → Kişisel erişim noktası (hotspot). Mobil veri kapalı olabilir;
+   oyun internet kullanmaz. Herkes aynı Wi-Fi'a bağlıysa (ör. otobüs Wi-Fi'ı) hotspot da gerekmez.
+3. **Oda aç:** Uygulamada adını yaz → "📡 Bu telefonda oda aç". Lobide bir QR kod ve adres (ör. `192.168.43.1:8080`) çıkar.
+4. **Arkadaşlar:** Telefonlarını o hotspot'a bağlayıp kameralarıyla QR kodu okutur; tarayıcıda oyun açılır, oda kodu
+   hazır gelir, adlarını yazıp "Katıl"a basarlar. Uygulama gerekmez. APK'sı olan biri "Başka telefondaki odaya katıl"
+   bölümüne adresi ve kodu da yazabilir.
 
-Render'ın ücretsiz planı 15 dakika boşta kalınca uyur; uyanması bir dakika kadar sürer. Yolculuktan önce adresi bir kez açın.
+Oyun boyunca oda sahibinin telefonunda uygulama açık ve ekranda kalmalı (uygulama ekranı kendisi açık tutar);
+uygulama kapanırsa oda kapanır. Hotspot'u oda açmadan önce açmak en sağlamı; sonradan açılırsa adres birkaç saniye içinde lobiye gelir.
 Her yeni APK (GitHub Actions'taki "Android APK" işi) bir öncekinin üzerine kurulur, kaldırmaya gerek yoktur.
+
+## İsteğe bağlı: internet sunucusu (Render)
+
+Telefon modu yetiyorsa bu bölüm gerekmez. Herkesin kendi internetinden katılacağı bir sunucu istenirse:
+render.com'da GitHub hesabıyla kaydolup "New" → "Web Service" → bu repo → Branch: `claude/v1` (birleştirildikten sonra `main`),
+Language: Docker, Instance Type: Free → "Deploy" (ya da "Blueprint" ile `render.yaml`). Sonra APK'da ⚙️ →
+"İnternet sunucusu" alanına adresi yaz. Ücretsiz plan 15 dakika boşta kalınca uyur; ilk açılış bir dakika sürebilir.
 
 ## Bilgisayarda geliştirme
 
@@ -54,8 +62,9 @@ pnpm --filter @yol/istemci build:android
 cd apps/istemci/android && ./gradlew assembleDebug
 ```
 
-Derlemede `VITE_SUNUCU_ADRESI` verilirse APK o adrese bağlanır. GitHub'da depo değişkeni `SUNUCU_ADRESI`
-tanımlanırsa Actions onu kullanır.
+Derlemede `VITE_SUNUCU_ADRESI` verilirse APK'da internet sunucusu seçeneği de açılır (varsayılan boş: yalnızca telefon modu).
+GitHub'da depo değişkeni `SUNUCU_ADRESI` tanımlanırsa Actions onu kullanır. Yerel sunucunun Java birim testleri:
+`./gradlew testDebugUnitTest`.
 
 ## Ortam değişkenleri
 
@@ -93,6 +102,8 @@ pnpm typecheck
 pnpm icerik:dogrula --rapor   # içerik şeması + 200 simülasyon
 pnpm test                      # motor ve sunucu testleri
 pnpm bot                       # 6 telefon + 2 botla uçtan uca tam oyun
+pnpm bot:yerel                 # aynısı, telefondaki yerel sunucu protokolüyle
+pnpm tarayici                  # gerçek Chrome QR bağlantısıyla odaya katılıp oyunu bitirir (önce pnpm build)
 pnpm boyut                     # istemci paketi < 1 MB
 ```
 

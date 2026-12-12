@@ -5,7 +5,7 @@ name: Android APK
 on:
   push:
     branches: [main, claude/v1]
-    paths: ["apps/istemci/**", "packages/protokol/**", ".github/workflows/android.yml", "pnpm-lock.yaml"]
+    paths: ["apps/istemci/**", "packages/**", "content/**", ".github/workflows/android.yml", "pnpm-lock.yaml"]
   workflow_dispatch:
 
 permissions:
@@ -20,8 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      # Depo değişkeni SUNUCU_ADRESI tanımlıysa o kullanılır; yoksa Render'daki varsayılan ad.
-      SUNUCU_ADRESI: ${{ vars.SUNUCU_ADRESI || 'https://koro-yol-oyunu.onrender.com' }}
+      # Varsayılan olarak boş: oda, oda sahibinin telefonunda açılır (internet gerekmez).
+      # İnternet sunucusu isteyen, depo değişkeni SUNUCU_ADRESI tanımlayabilir.
+      SUNUCU_ADRESI: ${{ vars.SUNUCU_ADRESI || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -45,6 +46,7 @@ jobs:
         working-directory: apps/istemci/android
         run: |
           chmod +x gradlew
+          ./gradlew --no-daemon testDebugUnitTest
           ./gradlew --no-daemon assembleDebug -PsurumKodu=${{ github.run_number }} -PsurumAdi=0.1.${{ github.run_number }}
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/yol-hikayesi.apk"
       - uses: actions/upload-artifact@v4
@@ -59,5 +61,5 @@ jobs:
           gh release create "$etiket" yol-hikayesi.apk \
             --target "${{ github.sha }}" \
             --title "Test APK ${{ github.run_number }} (${{ github.ref_name }})" \
-            --notes "Dal: ${{ github.ref_name }} · Sunucu: ${SUNUCU_ADRESI}. Telefona kurmak için yol-hikayesi.apk dosyasını indirip açın." \
+            --notes "Dal: ${{ github.ref_name }} · İnternet sunucusu: ${SUNUCU_ADRESI:-yok (oda telefonda açılır)}. Telefona kurmak için yol-hikayesi.apk dosyasını indirip açın." \
             --latest

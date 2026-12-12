@@ -8,6 +8,7 @@ COPY apps/sunucu/package.json apps/sunucu/
 COPY apps/istemci/package.json apps/istemci/
 COPY packages/motor/package.json packages/motor/
 COPY packages/protokol/package.json packages/protokol/
+COPY packages/oda/package.json packages/oda/
 RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build

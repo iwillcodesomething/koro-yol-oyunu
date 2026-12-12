@@ -1,15 +1,22 @@
 import { EN_AZ_OYUNCU, type OdaGorunumu } from "@yol/protokol";
 import { useState } from "react";
 import { odadanAyril, soket } from "../baglanti";
+import { QrKod } from "../bilesenler/QrKod";
 import { webAdresi } from "../sunucu-adresi";
+import { useYerelOda } from "../yerel-durum";
 
 export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
   const [hata, setHata] = useState<string>();
   const host = g.ben.host;
   const yeterli = g.oyuncular.length >= EN_AZ_OYUNCU;
-  const baglanti = `${webAdresi()}/?oda=${g.kod}`;
+  const yerel = useYerelOda();
+  const yerelAdresler = yerel ? yerel.adresler.map((a) => `${a}:${yerel.port}`) : [];
+  const baglanti = yerel
+    ? yerelAdresler[0] && `http://${yerelAdresler[0]}/?oda=${g.kod}`
+    : `${webAdresi()}/?oda=${g.kod}`;
 
   const paylas = async () => {
+    if (!baglanti) return;
     const metin = `Yol Hikâyesi'ne gel! Oda kodu: ${g.kod}`;
     if (navigator.share) {
       await navigator.share({ title: "Yol Hikâyesi", text: metin, url: baglanti }).catch(() => {});
@@ -24,8 +31,28 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
       <section className="kart oda-kodu">
         <span className="etiket">Oda kodu</span>
         <strong className="kod">{g.kod}</strong>
-        <button className="dugme ikincil" onClick={() => void paylas()}>Bağlantıyı paylaş</button>
-        <p className="ipucu">Uygulaması olmayanlar tarayıcıdan katılabilir: {webAdresi().replace(/^https?:\/\//, "")}</p>
+        {yerel ? (
+          baglanti ? (
+            <>
+              <QrKod metin={baglanti} />
+              <p className="ipucu">
+                Arkadaşların önce bu telefonun hotspot'una (ya da aynı Wi-Fi'a) bağlansın, sonra QR kodu kamerayla okutsun.
+                Uygulama gerekmez, tarayıcı yeter.
+              </p>
+              <p className="ipucu">Adres: <strong>{yerelAdresler.join("  ·  ")}</strong></p>
+              <p className="ipucu">Oyun boyunca bu ekranı açık tut; uygulamayı kapatırsan oda kapanır.</p>
+            </>
+          ) : (
+            <p className="ipucu">
+              Telefonun bir ağa bağlı değil. Hotspot'u ya da Wi-Fi'ı aç; adres ve QR kod birkaç saniye içinde burada görünür.
+            </p>
+          )
+        ) : (
+          <>
+            <button className="dugme ikincil" onClick={() => void paylas()}>Bağlantıyı paylaş</button>
+            <p className="ipucu">Uygulaması olmayanlar tarayıcıdan katılabilir: {webAdresi().replace(/^https?:\/\//, "")}</p>
+          </>
+        )}
       </section>
 
       <section className="kart">

@@ -36,7 +36,7 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
 17. **Yer tutucu görsel:** Sahne etiketlerinden (duygu, zaman) renk geçişi + sahneye özel emojiler + basit SVG zemin;
     duyguya göre CSS efekt katmanı (yağmur, konfeti, duman, yıldız).
 18. **Küfür filtresi:** Küçük bir kök listesi, Türkçe harf normalizasyonu (ı→i, ş→s, rakam→harf) ile ad parçalarında arama.
-    Liste `apps/sunucu/src/kufur.ts` içinde; içerik değil, güvenlik kodu olduğu için.
+    Liste `packages/oda/src/kufur.ts` içinde; içerik değil, güvenlik kodu olduğu için.
 19. **Oda kodu alfabesi:** Karışabilecek harfler yok: `ABCDEFGHJKLMNPRSTUVYZ`.
 20. **Sunucu portu:** `PORT` ortam değişkeni, varsayılan 3000. Süreler test için `SECIM_SURESI_MS`, `TANISMA_SURESI_MS`, `BOT_GECIKME_MS` ile kısaltılabilir.
 21. **Aynı ad:** Aynı adla ikinci kişi girerse reddedilmez, adının sonuna numara eklenir ("Ayşe 2").
@@ -47,8 +47,25 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
     her derleme bir GitHub Release olur; `releases/latest/download/yol-hikayesi.apk` hep en yenisini indirir.
 25. **Test imza anahtarı repoda:** `apps/istemci/android/app/yol-test.keystore` yalnızca test APK'ları içindir; sabit olduğu için
     yeni APK eskisinin üzerine kurulur. Play Store'a çıkarken yeni bir anahtar üretilip GitHub secret olarak saklanmalı.
-26. **Sunucu adresi:** Web sürümü kendisini sunan sunucuya bağlanır. APK derlemede verilen adrese (varsayılan
-    `https://koro-yol-oyunu.onrender.com`) bağlanır; adres uygulamanın ayarlarından değiştirilebilir.
+26. **Sunucu adresi:** Web sürümü kendisini sunan sunucuya bağlanır. APK varsayılan olarak internete bağlanmaz (karar 28);
+    ayarlardan bir internet sunucusu adresi girilirse o da kullanılabilir.
 27. **Barındırma:** Render ücretsiz web servisi (Docker). Bilgisayarsız kurulabildiği ve WebSocket desteklediği için seçildi.
-    Tek örnek çalışmalı; uyuma süresi yolculuk öncesi bir kez açılarak aşılır. İnternetsiz otobüs için telefonun kendisinin
-    sunucu olduğu bir mod ileride düşünülebilir.
+    Tek örnek çalışmalı; uyuma süresi yolculuk öncesi bir kez açılarak aşılır. Karar 28'den sonra isteğe bağlı.
+28. **Oda sahibinin telefonu sunucu:** Ekrem barındırma kurmak istemedi ve otobüste internet zayıf. APK'da "Bu telefonda oda aç"
+    sunucuyu telefonda başlatır; arkadaşlar hotspot'a (ya da aynı Wi-Fi'a) bağlanıp QR kodu okutur ve tarayıcıdan katılır.
+    Hesap, internet ve kurulum gerekmez.
+29. **Ağ kısmı Java'da, oyun mantığı WebView'de:** Android eklentisi `YerelSunucu` (NanoHTTPD 2.3.1 + WebSocket) web dosyalarını
+    sunar ve `/ws` mesajlarını WebView'e taşır. Oyun mantığı Node sunucusuyla aynı TypeScript kodu (`packages/oda`) olarak
+    WebView'de çalışır. nodejs-mobile yerine bu seçildi: APK küçük kalır (~4 MB), tek kod tabanı, ek çalışma zamanı yok.
+30. **Ortak oda çekirdeği `packages/oda`:** `OdaYoneticisi` taşımadan bağımsızdır; Socket.IO sunucusu, telefondaki sunucu ve
+    testler aynı kodu kullanır. Socket.IO'ya bağımlı değildir.
+31. **Yerel protokol:** Düz WebSocket + JSON. İstemci → `{ad, veri?, ack?}`, sunucu → `{ad, veri}` ya da `{ack, veri}`.
+    Socket.IO'nun telefonda yeniden yazılmasından kaçınmak için. İstemcide `HafifSoket` (yeniden bağlanan) ve oda sahibinin
+    kendi ekranı için `BellekTasima` var; ekranlar aynı `soket` nesnesini kullanır, altındaki taşıma değişir.
+32. **Telefondan sunulan sayfa uygulama değildir:** Java sunucusu `index.html`'e `window.YOL_YEREL=1` ekler; sayfa bunu görünce
+    aynı adresteki `/ws`'ye bağlanır ve "oda aç" düğmesini göstermez.
+33. **Uygulama `http://localhost` şemasında:** WebView'in yerel ağdaki `ws://` adreslerine karışık içerik engeline takılmadan
+    bağlanabilmesi için (`androidScheme: http`, `usesCleartextTraffic`).
+34. **Ekran açık, uygulama önde:** Oda açılınca ekran kapanmaz (FLAG_KEEP_SCREEN_ON). Arka plan servisi (foreground service)
+    henüz yok: oda sahibi uygulamadan çıkarsa Android süreci durdurabilir ve oda kapanır. Gerçek telefon denemesine göre V2'de eklenebilir.
+35. **Port:** 8080'den başlar, doluysa 8090'a kadar sıradakini dener. Adres listesinde hotspot arayüzü (ap/swlan) önce gelir.

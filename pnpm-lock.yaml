@@ -17,6 +17,9 @@ importers:
       '@yol/motor':
         specifier: workspace:*
         version: link:packages/motor
+      '@yol/oda':
+        specifier: workspace:*
+        version: link:packages/oda
       '@yol/protokol':
         specifier: workspace:*
         version: link:packages/protokol
@@ -32,6 +35,9 @@ importers:
       globals:
         specifier: ^17.15.0
         version: 17.15.0
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
       socket.io-client:
         specifier: ^4.8.4
         version: 4.8.4
@@ -53,6 +59,15 @@ importers:
       '@capacitor/core':
         specifier: 8.7.1
         version: 8.7.1
+      '@yol/motor':
+        specifier: workspace:*
+        version: link:../../packages/motor
+      '@yol/oda':
+        specifier: workspace:*
+        version: link:../../packages/oda
+      qrcode-generator:
+        specifier: 2.0.4
+        version: 2.0.4
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -90,6 +105,9 @@ importers:
       '@yol/motor':
         specifier: workspace:*
         version: link:../../packages/motor
+      '@yol/oda':
+        specifier: workspace:*
+        version: link:../../packages/oda
       '@yol/protokol':
         specifier: workspace:*
         version: link:../../packages/protokol
@@ -100,6 +118,9 @@ importers:
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
+      '@types/ws':
+        specifier: ^8.18.2
+        version: 8.18.2
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
@@ -115,6 +136,9 @@ importers:
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
+      ws:
+        specifier: ^8.23.2
+        version: 8.23.2
 
   packages/motor:
     dependencies:
@@ -125,6 +149,22 @@ importers:
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.15))
+
+  packages/oda:
+    dependencies:
+      '@yol/motor':
+        specifier: workspace:*
+        version: link:../motor
+      '@yol/protokol':
+        specifier: workspace:*
+        version: link:../protokol
+    devDependencies:
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -1305,6 +1345,11 @@ packages:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
+  playwright-core@1.63.0:
+    resolution: {integrity: sha512-rYCsBF/M5HjUch52bbtVONEFjv6Xu8sm8h72dNlR5bzIE1fvC/bxgspzkjSfU+MweEMmPM8KJebG6nnyxo5mCg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
   plist@3.1.1:
     resolution: {integrity: sha512-ZIfcLJC+7E7FBFnDxm9MPmt7D+DidyQ26lewieO75AdhA2ayMtsJSES0iWzqJQbcVRSrTufQoy0DR94xHue0oA==}
     engines: {node: '>=10.4.0'}
@@ -1328,6 +1373,9 @@ packages:
   qified@0.10.1:
     resolution: {integrity: sha512-+Owyggi9IxT1ePKGafcI87ubSmxol6smwJ+RAHDQlx9+9cPwFWDiKFFCPuWhr9ignlGpZ9vDQLw67N4dcTVFEA==}
     engines: {node: '>=20'}
+
+  qrcode-generator@2.0.4:
+    resolution: {integrity: sha512-mZSiP6RnbHl4xL2Ap5HfkjLnmxfKcPWpWe/c+5XxCuetEenqmNFf1FH/ftXPCtFG5/TDobjsjz6sSNL0Sr8Z9g==}
 
   react-dom@19.3.1:
     resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
@@ -2795,6 +2843,8 @@ snapshots:
 
   picomatch@4.0.7: {}
 
+  playwright-core@1.63.0: {}
+
   plist@3.1.1:
     dependencies:
       '@xmldom/xmldom': 0.9.12
@@ -2819,6 +2869,8 @@ snapshots:
   qified@0.10.1:
     dependencies:
       hookified: 2.2.0
+
+  qrcode-generator@2.0.4: {}
 
   react-dom@19.3.1(react@19.3.1):
     dependencies:

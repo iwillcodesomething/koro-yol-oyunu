@@ -132,3 +132,4 @@ export interface SunucuOlaylari {
   durum: (g: OdaGorunumu) => void;
   bildirim: (b: { metin: string }) => void;
 }
+export * from "./tasima";
