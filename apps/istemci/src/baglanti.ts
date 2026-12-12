@@ -1,10 +1,13 @@
 import type { IstemciOlaylari, OdaGorunumu, SunucuOlaylari, Yanit } from "@yol/protokol";
 import { useEffect, useState } from "react";
 import { io, type Socket } from "socket.io-client";
+import { sunucuAdresi } from "./sunucu-adresi";
 
 export type Soket = Socket<SunucuOlaylari, IstemciOlaylari>;
 
-export const soket: Soket = io({ transports: ["websocket", "polling"] });
+const adres = sunucuAdresi();
+const secenekler = { transports: ["websocket", "polling"] };
+export const soket: Soket = adres ? io(adres, secenekler) : io(secenekler);
 
 const KIMLIK_ANAHTARI = "yol-oyuncu-id";
 const ODA_ANAHTARI = "yol-oda";

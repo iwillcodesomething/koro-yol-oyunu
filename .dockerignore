@@ -4,3 +4,4 @@
 .github
 coverage
 *.log
+apps/istemci/android

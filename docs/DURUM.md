@@ -17,10 +17,14 @@ _Son güncelleme: 2026-12-12 — V1 (dal `claude/v1`, taslak PR)_
 - Testler: motor (55 test, altın kayıt dahil), sunucu (8 test, gerçek Socket.IO istemcileriyle tam oyun),
   `pnpm bot` (6 telefon + 2 bot, biri hiç basmıyor).
 - CI (GitHub Actions), Dockerfile, `docs/KURULUM.md`, `docs/ICERIK-REHBERI.md`.
+- Android APK: Capacitor ile sarma, Actions'ta derleme ve GitHub Release; uygulamada sunucu adresi ayarı.
+- Render için `render.yaml` ve telefondan kurulum adımları (`docs/KURULUM.md`).
 
 ## Kalanlar / bilinen eksikler
 
 - Gerçek telefonlarla (4–8 kişi) deneme yapılmadı; yalnızca otomatik istemcilerle denendi.
+- Render hesabı Ekrem'in açması gereken bir adım; sunucu henüz yayında değil.
+- Uygulama simgesi Capacitor'ın varsayılanı; V5'te değişecek.
 - Tarayıcıda uçtan uca test (Playwright) yok; V2'de.
 - Görseller yer tutucu; gerçek görsel kütüphanesi V4'te.
 - Tek senaryo var; tekrar oranı testi (`scripts/tekrar-testi.ts`) V3'te.

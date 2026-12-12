@@ -5,6 +5,24 @@
 - Node.js 22 veya üstü
 - pnpm 10 (`corepack enable` yeterli; sürüm `package.json` içindeki `packageManager` alanından gelir)
 
+## Bilgisayar olmadan, yalnızca telefonla
+
+1. **Sunucuyu Render'da aç (bir kez):** Telefonun tarayıcısında render.com'a girip GitHub hesabıyla kaydol.
+   "New" → "Web Service" → GitHub'ı bağla ve yalnızca `koro-yol-oyunu` reposuna izin ver → repoyu seç.
+   Branch: `claude/v1` (birleştirildikten sonra `main`), Language: Docker, Instance Type: **Free**,
+   Name: `koro-yol-oyunu` → "Deploy". İlk derleme birkaç dakika sürer. Adres `https://koro-yol-oyunu.onrender.com` olur
+   (ad alınmışsa Render sonuna ek koyar). İstersen "New" → "Blueprint" ile repodaki `render.yaml` da kullanılabilir.
+2. **APK'yı indir:** GitHub'a giriş yapmış tarayıcıda
+   https://github.com/iwillcodesomething/koro-yol-oyunu/releases/latest/download/yol-hikayesi.apk adresini aç.
+   İnen dosyayı açınca Android "bilinmeyen kaynak" izni ister; tarayıcıya bir kez izin ver.
+3. **Bağlan:** Uygulama varsayılan olarak `https://koro-yol-oyunu.onrender.com` adresine bağlanır.
+   Render farklı bir adres verdiyse ⚙️ → "Sunucu adresi" alanına yazıp kaydet.
+4. **Arkadaşlar:** APK'yı paylaşmak zorunda değilsin. Sunucu adresi tarayıcıda açılınca oyun orada da çalışır;
+   lobideki "Bağlantıyı paylaş" düğmesi bu adresi oda koduyla birlikte gönderir.
+
+Render'ın ücretsiz planı 15 dakika boşta kalınca uyur; uyanması bir dakika kadar sürer. Yolculuktan önce adresi bir kez açın.
+Her yeni APK (GitHub Actions'taki "Android APK" işi) bir öncekinin üzerine kurulur, kaldırmaya gerek yoktur.
+
 ## Bilgisayarda geliştirme
 
 ```bash
@@ -26,6 +44,18 @@ pnpm start          # http://localhost:3000
 ```
 
 Sunucu derlenmiş istemciyi de sunar; ayrı bir web sunucusu gerekmez.
+
+## Android APK'yı elle derlemek
+
+Android Studio (veya Android SDK + Java 21) gerekir:
+
+```bash
+pnpm --filter @yol/istemci build:android
+cd apps/istemci/android && ./gradlew assembleDebug
+```
+
+Derlemede `VITE_SUNUCU_ADRESI` verilirse APK o adrese bağlanır. GitHub'da depo değişkeni `SUNUCU_ADRESI`
+tanımlanırsa Actions onu kullanır.
 
 ## Ortam değişkenleri
 

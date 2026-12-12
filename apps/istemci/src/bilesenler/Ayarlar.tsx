@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { sunucuAdresi, sunucuAdresiniKaydet, UYGULAMA_ICINDE } from "../sunucu-adresi";
 
 type Tema = "sistem" | "acik" | "koyu";
 
@@ -18,6 +19,7 @@ export function Ayarlar({ kapat }: { kapat: () => void }) {
   const [tema, setTema] = useState<Tema>(oku("yol-tema", "sistem"));
   const [yazi, setYazi] = useState(Number(oku("yol-yazi", "1")));
   const [titresim, setTitresim] = useState(oku("yol-titresim", "acik") === "acik");
+  const [adres, setAdres] = useState(sunucuAdresi() ?? "");
 
   useEffect(() => {
     localStorage.setItem("yol-tema", tema);
@@ -53,6 +55,28 @@ export function Ayarlar({ kapat }: { kapat: () => void }) {
           </button>
         </div>
       </div>
+      {UYGULAMA_ICINDE && (
+        <form
+          className="alan"
+          onSubmit={(e) => {
+            e.preventDefault();
+            sunucuAdresiniKaydet(adres);
+            location.reload();
+          }}
+        >
+          <label htmlFor="sunucu-adresi">Sunucu adresi</label>
+          <input
+            id="sunucu-adresi"
+            inputMode="url"
+            autoCapitalize="off"
+            autoCorrect="off"
+            placeholder="https://koro-yol-oyunu.onrender.com"
+            value={adres}
+            onChange={(e) => setAdres(e.target.value)}
+          />
+          <button className="dugme" type="submit">Kaydet ve yeniden bağlan</button>
+        </form>
+      )}
       <button className="dugme ikincil" onClick={kapat}>Kapat</button>
     </div>
   );

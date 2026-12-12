@@ -1,0 +1,9 @@
+# Render "Blueprint" tanımı: oyun sunucusunu ücretsiz planda Docker ile çalıştırır.
+# Render PORT değişkenini kendisi verir; sunucu onu okur. Odalar bellekte durduğu için tek örnek yeterli.
+services:
+  - type: web
+    name: koro-yol-oyunu
+    runtime: docker
+    plan: free
+    healthCheckPath: /saglik
+    autoDeploy: true

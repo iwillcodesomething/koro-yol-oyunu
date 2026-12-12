@@ -7,6 +7,7 @@ import { Lobi } from "./ekranlar/Lobi";
 import { Secim } from "./ekranlar/Secim";
 import { Sonuc } from "./ekranlar/Sonuc";
 import { Tanisma } from "./ekranlar/Tanisma";
+import { sunucuAdresi, UYGULAMA_ICINDE } from "./sunucu-adresi";
 
 export function Uygulama() {
   const oda = useOda();
@@ -37,7 +38,14 @@ export function Uygulama() {
         </button>
       </header>
       {ayarAcik && <Ayarlar kapat={() => setAyarAcik(false)} />}
-      {!oda.bagli && <div className="serit uyari">Bağlantı koptu, yeniden bağlanılıyor…</div>}
+      {!oda.bagli &&
+        (UYGULAMA_ICINDE && !gorunum ? (
+          <div className="serit uyari">
+            Sunucuya bağlanılıyor… Ücretsiz sunucu uyuyorsa bu bir dakika sürebilir. Adres: {sunucuAdresi() ?? "yok"} (⚙️ ile değiştirebilirsin)
+          </div>
+        ) : (
+          <div className="serit uyari">Bağlantı koptu, yeniden bağlanılıyor…</div>
+        ))}
       {oda.bildirim && (
         <div className="serit bilgi" role="status" onClick={oda.bildirimiKapat}>
           {oda.bildirim}

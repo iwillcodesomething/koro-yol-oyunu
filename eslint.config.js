@@ -4,7 +4,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["**/dist/**", "**/node_modules/**", "**/__snapshots__/**", "coverage/**"] },
+  { ignores: ["**/dist/**", "**/android/**", "**/node_modules/**", "**/__snapshots__/**", "coverage/**"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

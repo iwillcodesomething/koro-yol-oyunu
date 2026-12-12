@@ -1,12 +1,13 @@
 import { EN_AZ_OYUNCU, type OdaGorunumu } from "@yol/protokol";
 import { useState } from "react";
 import { odadanAyril, soket } from "../baglanti";
+import { webAdresi } from "../sunucu-adresi";
 
 export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
   const [hata, setHata] = useState<string>();
   const host = g.ben.host;
   const yeterli = g.oyuncular.length >= EN_AZ_OYUNCU;
-  const baglanti = `${location.origin}/?oda=${g.kod}`;
+  const baglanti = `${webAdresi()}/?oda=${g.kod}`;
 
   const paylas = async () => {
     const metin = `Yol Hikâyesi'ne gel! Oda kodu: ${g.kod}`;
@@ -24,6 +25,7 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
         <span className="etiket">Oda kodu</span>
         <strong className="kod">{g.kod}</strong>
         <button className="dugme ikincil" onClick={() => void paylas()}>Bağlantıyı paylaş</button>
+        <p className="ipucu">Uygulaması olmayanlar tarayıcıdan katılabilir: {webAdresi().replace(/^https?:\/\//, "")}</p>
       </section>
 
       <section className="kart">

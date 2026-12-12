@@ -1,0 +1,63 @@
+name: Android APK
+
+# Telefona kurulabilen test APK'sını derler ve GitHub Releases'e koyar.
+# Sabit indirme adresi: https://github.com/<sahip>/<repo>/releases/latest/download/yol-hikayesi.apk
+on:
+  push:
+    branches: [main, claude/v1]
+    paths: ["apps/istemci/**", "packages/protokol/**", ".github/workflows/android.yml", "pnpm-lock.yaml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Depo değişkeni SUNUCU_ADRESI tanımlıysa o kullanılır; yoksa Render'daki varsayılan ad.
+      SUNUCU_ADRESI: ${{ vars.SUNUCU_ADRESI || 'https://koro-yol-oyunu.onrender.com' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: pnpm install --frozen-lockfile
+      - name: İstemciyi uygulama için derle
+        working-directory: apps/istemci
+        env:
+          VITE_UYGULAMA: android
+          VITE_SUNUCU_ADRESI: ${{ env.SUNUCU_ADRESI }}
+        run: pnpm build && pnpm exec cap sync android
+      - name: APK'yı derle
+        working-directory: apps/istemci/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug -PsurumKodu=${{ github.run_number }} -PsurumAdi=0.1.${{ github.run_number }}
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/yol-hikayesi.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yol-hikayesi-apk
+          path: yol-hikayesi.apk
+      - name: Release'e koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          etiket="apk-${{ github.run_number }}"
+          gh release create "$etiket" yol-hikayesi.apk \
+            --target "${{ github.sha }}" \
+            --title "Test APK ${{ github.run_number }} (${{ github.ref_name }})" \
+            --notes "Dal: ${{ github.ref_name }} · Sunucu: ${SUNUCU_ADRESI}. Telefona kurmak için yol-hikayesi.apk dosyasını indirip açın." \
+            --latest

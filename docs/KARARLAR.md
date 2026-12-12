@@ -43,3 +43,12 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
 22. **Ad filtresi kapsamı:** Küfürlerin yanında "salak", "aptal", "gerizekalı" gibi hafif hakaretler de ad olarak kabul edilmez.
 23. **Otomatik test istemcisi:** `apps/sunucu/test/otomatik-oyuncu.ts` gerçek bir telefon gibi Socket.IO ile bağlanır;
     hem sunucu testleri hem `pnpm bot` bunu kullanır.
+24. **Android APK:** İstemci Capacitor 8 ile sarılır (`apps/istemci/android`, proje repoda). APK GitHub Actions'ta derlenir ve
+    her derleme bir GitHub Release olur; `releases/latest/download/yol-hikayesi.apk` hep en yenisini indirir.
+25. **Test imza anahtarı repoda:** `apps/istemci/android/app/yol-test.keystore` yalnızca test APK'ları içindir; sabit olduğu için
+    yeni APK eskisinin üzerine kurulur. Play Store'a çıkarken yeni bir anahtar üretilip GitHub secret olarak saklanmalı.
+26. **Sunucu adresi:** Web sürümü kendisini sunan sunucuya bağlanır. APK derlemede verilen adrese (varsayılan
+    `https://koro-yol-oyunu.onrender.com`) bağlanır; adres uygulamanın ayarlarından değiştirilebilir.
+27. **Barındırma:** Render ücretsiz web servisi (Docker). Bilgisayarsız kurulabildiği ve WebSocket desteklediği için seçildi.
+    Tek örnek çalışmalı; uyuma süresi yolculuk öncesi bir kez açılarak aşılır. İnternetsiz otobüs için telefonun kendisinin
+    sunucu olduğu bir mod ileride düşünülebilir.
