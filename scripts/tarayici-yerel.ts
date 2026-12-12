@@ -155,9 +155,14 @@ async function oyna(oyun: string) {
         await hedefler.nth(sayac.hamle % n).click();
         const tur = ["iyilik", "kazik", "ortak"][sayac.hamle % 3];
         await sayfa.locator(`.hamle-dugme.h-${tur}`).click();
-        await sayfa.locator(".hamle-dugme.secili").waitFor({ timeout: 3_000 });
         sayac.hamle += 1;
-        if (sayac.hamle === 1) await birKezGoruntu(`${oyun}-hamle-secildi`, `${oyun}-hamle-secildi`, 300);
+        // Son hamleyi tarayıcı yaparsa faz hemen açılışa geçer; seçili düğmeyi görmek şart değil.
+        const secildi = await sayfa
+          .locator(".hamle-dugme.secili")
+          .waitFor({ timeout: 1_500 })
+          .then(() => true)
+          .catch(() => false);
+        if (secildi && sayac.hamle === 1) await birKezGoruntu(`${oyun}-hamle-secildi`, `${oyun}-hamle-secildi`, 200);
       }
       yapilan.add(anahtar);
     } else if (faz === "acilis" && (await sayfa.locator(".hikaye-acilis").count())) {

@@ -1,34 +1,37 @@
 # Durum
 
-_Son güncelleme: 2026-12-12 — Üçüncü deneme: Hain Kim ve Şarkı Savaşı (dal `claude/v1`, taslak PR #1)_
+_Son güncelleme: 2026-12-12 — Dördüncü deneme: Yol Hikâyesi ve Şarkı Savaşı (dal `claude/v1`, taslak PR #1)_
 
 ## Neden yeniden yapıldı
 
-Ekrem apk-2'yi (hikâye oyunu) "aşırı sıkıcı, fazla yapay zekâ" buldu; apk-5'i (yazıp oylanan parti oyunu)
-"berbat" buldu. Bu sefer önce araştırma yapıldı (`docs/ARASTIRMA.md`): kalabalık grupta tutan oyunlar gizli
-rol ve takım oyunları, ortak ekran insanların sesi, telefon kart. Yazı okutan ve yazdıran oyun bırakıldı.
+apk-2 (hikâye) "aşırı sıkıcı, fazla yapay zekâ", apk-5 (yazılı parti oyunu) "berbat" bulundu. apk-8'deki Hain Kim
+var olan bir oyuna ("Imposter Who") fazla benziyordu; kaldırıldı. Bu sefer Ekrem'in ilk fikrine dönüldü
+(herkes bir karakter, etkileşimler hikâyeyi yazar, duruma uygun görsel) ve araştırmadaki dersler eklendi:
+sesli anlar, kısa yazı, birbirine yönelik gizli seçimler, gizli görevler, aynı anda açılış, takım rekabeti.
 
 ## Bitenler
 
-- **Hain Kim:** masalara bölme (40 kişiye kadar 4 masa), basılı tutunca açılan gizli kart, sesli ipucu sırası,
-  telefondan oy, yakalanan hainin son şans tahmini, davullu açılış, oy dağılımı, el puanı.
-- **Şarkı Savaşı:** 2–4 takım, kelime eli (sıra, "Söyledik", hakem oyu, yanma), mırıldan eli (şarkı kartı,
-  "Bildiler" / "Pas"), son el iki kat, şampiyon takım.
-- Lobi: oyun seçimi, takım/masa seçimi ve karıştırma, el sayısı, bot ekleme, grubun kendi kelimeleri.
-- Final: podyum, ödüller (mümkünse farklı kişilere), sıralama, "Bir el daha".
-- İçerik: 14 kategoride 345 kelime, 157 şarkı kelimesi, 116 şarkı, 60 emoji. 10.000 oyunda aynı kelime setine
-  denk gelme 0.
-- Arayüz baştan: "oyun masası" tasarımı, takım renkleri, tam ekran el anonsları, kart çevirme, mühürler,
-  sayı animasyonları, WebAudio sesleri, titreşim, oyun sırasında ekran açık kalır.
-- Skill'ler: `.claude/skills/` altında 9 skill (bkz. `KAYNAK.txt`).
-- Testler: motor 41, oda 13, sunucu 11; `pnpm bot` ve `pnpm bot:yerel` iki oyunu da oynar; `pnpm tarayici`
-  gerçek Chrome'da iki oyunu da oynayıp her ekranın görüntüsünü CI'a yükler.
-- Telefon sunucu modu ve QR katılım aynen duruyor; APK aynı bağlantıda.
+- **Yol Hikâyesi:** tanışma (unvan + huy + gizli görev), bölüm anonsu (yer, çizim, ters köşe), hamle ekranı
+  (kime + iyilik/ortaklık/kazık, süre bitene kadar değişir), aynı anda açılış (flaş, davul, satırlar tek tek, puan
+  çipleri, sana olanlar), kürsü (sanık sesli savunur, diğerleri 8 sn sonra oy verir, damgalı karar), final
+  (manşet, gizli görevler ✓/✗, yolun hikâyesi, podyum, ödüller, takım sırası).
+- 8 ters köşe: Pazarlık (ilk bölüm, +20 sn konuşma), Çifte kazık, Bayram, Herkesin gözü üstünde, Kura, İfşa,
+  İntikam saati, Son bölüm (iki kat).
+- 9 gizli görev türü (ör. "X sana kazık atsın, kışkırt ama belli etme", "Kürsüye çık ve otobüsü kendine inandır").
+- Takımlı oyunda hikâyenin ortasında mırıldan molası; hikâye puanlarını ezmesin diye az puanlı.
+- İçerik: 55 sahne (12 yer çizimi), 72 unvan, 20 sefer, 245 hikâye satırı, 10 kürsü sorusu, 10 manşet;
+  şarkı tarafı aynı (157 kelime, 116 şarkı). Rastgele iki oyunun dört sahnesi birden aynı olma ihtimali %0,02.
+- Grubun kendi isimleri ve şakaları hikâyenin ortasına satır olarak girer.
+- Şarkı Savaşı aynen duruyor; mırıldanda "Bildiler"e arka arkaya basıp puan toplanamıyor (2,5 sn ara).
+- Testler: motor 42, oda 13, sunucu 11; `pnpm bot` ve `pnpm bot:yerel` iki modu da oynar; `pnpm tarayici`
+  gerçek Chrome'da iki modu da oynayıp her ekranın görüntüsünü CI'a yükler.
+- Telefon sunucu modu, QR katılım ve APK bağlantısı aynen duruyor.
 
 ## Kalanlar / bilinen eksikler
 
 - Gerçek telefonlarla (4–8 kişi) deneme yapılmadı. Süreler ve puanlar otobüste denenip ayarlanmalı.
 - Telefon modu gerçek telefonlarda denenmedi: hotspot'tan erişim, uygulama arka plana geçince oda kapanabilir (karar 34).
+- Sahne çizimleri özgün ama yer tutucu kalitesinde; ileride elle çizilmiş görsellerle değiştirilebilir.
 - Uygulama simgesi Capacitor'ın varsayılanı.
 
 ## Sıradaki adım

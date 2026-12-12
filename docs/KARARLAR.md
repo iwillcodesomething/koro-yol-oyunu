@@ -106,4 +106,23 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
     (hain açılışında davul, şampiyonda final sesi). Sesler kısık; üstteki düğmeyle kapanır.
 48. **Skill'ler:** araştırmada bulunanlardan oyun hissi, tasarım, hareket, ses ve Türkçe metin için yedi skill daha
     eklendi (`.claude/skills/KAYNAK.txt`). Dış kaynaklı oldukları için betikleri çalıştırılmaz.
-
+49. **Hain Kim kaldırıldı, kopya yok.** apk-8'deki Hain Kim var olan bir oyuna ("Imposter Who") fazla benziyordu.
+    Var olan bir oyunun adı, kuralı ya da görünümü alınmaz. 43, 45 ve 46'daki Hain Kim'e ait kısımlar geçersiz.
+50. **Dördüncü deneme: Ekrem'in ilk fikri, sesli ve kısa.** Herkes bir karakter (unvan + huy, yüksek sesle okunur) ve
+    gizli görev alır. Her bölüm herkes gizlice birine iyilik, ortaklık ya da kazık seçer; hamleler aynı anda çözülür ve
+    bütün telefonlarda birlikte açılır. Hikâye satırları içerikten seçilir, adlarla doldurulur; sahneye özel satır bir
+    oyunda bir kez kullanılır, sonra genel satırlara düşülür. Öne çıkan 2–4 olay herkese, kalanı sahiplerine gösterilir.
+51. **Çözüm ve puan:** karşılıklı ortaklık ittifak (+40/+40), karşılıklı iyilik/ortaklık dostluk (+30/+30), iyiliğe
+    kazık ihanet (yapan +50, yiyen −20), karşılıklı kazık (−10/−10), tek yönlü kazık (+30/−20), tek yönlü iyilik
+    (+10/+20), karşılıksız ortaklık teklifi (0/+10). Kazık yiyene o bölüm başka biri iyilik yaptıysa kazık "kurtarıldı" olur (kazıkçı −10, kurtaran +15).
+    Gizli görev tutarsa +60. Kürsüde inanılırsa +20, inanılmazsa −30. Son bölüm iki kat.
+52. **Ters köşeler:** ilk bölüm her zaman Pazarlık (+20 sn konuşma), son bölüm her zaman Son bölüm; aradakiler
+    Çifte kazık, Bayram, Herkesin gözü üstünde, Kura, İfşa, İntikam saati arasından tekrarsız. İntikam için kimse
+    kazık yememişse Çifte kazık gelir.
+53. **Kürsü:** bölümün sanığı önce ihanet eden, yoksa en çok kazık atan, yoksa karşılıklı kazıkçılardan biri. Sanık
+    sesli savunur; diğerleri ilk 8 saniye oy veremez (önce dinlesinler), sonra "İnandım / İnanmadım". Eşitlikte inanılır.
+54. **Süreler:** tanışma 45 sn, anons 4 sn, hamle 35 sn, açılış 16 sn, kürsü 30 sn, karar 4,5 sn. Herkes hazırsa erken biter.
+55. **Takımlı hikâye:** takım puanı üyelerin puanı artı moladan gelen puan. Ortadaki mırıldan molasında bilinen
+    şarkı takıma yalnız 15 (hikâye puanlarını ezmesin). Mırıldanda iki "Bildiler" arası en az 2,5 sn.
+56. **Görseller:** sahneler 12 yer etiketine bağlı özgün SVG çizimler (kalın çizgi, düz renk, gece paleti, küçük
+    döngüsel hareketler). Emoji görsel yerine kullanılmaz.

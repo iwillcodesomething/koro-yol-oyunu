@@ -126,7 +126,7 @@
   "tersler": {
     "pazarlik": {
       "baslik": "Pazarlık",
-      "metin": "Seçmeden önce 30 saniye yüksek sesle pazarlık yapın. Söz verin. Tutup tutmamak size kalmış."
+      "metin": "Seçmeden önce yüksek sesle pazarlık yapın. Söz verin. Tutup tutmamak size kalmış."
     },
     "cifteKazik": {
       "baslik": "Şoför uyuyor",
@@ -137,7 +137,7 @@
       "metin": "Bu bölüm iyilikler ve ortaklıklar iki kat."
     },
     "yildiz": {
-      "baslik": "Herkesin gözü {y} üstünde",
+      "baslik": "Herkesin gözü {y:in} üstünde",
       "metin": "{y:e} yapılan her şey bu bölüm iki kat sayılır."
     },
     "kura": {

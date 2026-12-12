@@ -1,30 +1,35 @@
 # İçerik rehberi
 
 Oyunun bütün metinleri `content/` altındaki JSON dosyalarındadır. Kod değiştirmeden içerik eklenebilir.
-Her değişiklikten sonra `pnpm icerik:dogrula --rapor` çalıştırın: şema, tekrarlar, yazım ve 10.000 oyunluk
+Her değişiklikten sonra `pnpm icerik:dogrula --rapor` çalıştırın: şema, tekrarlar, yer tutucular, uzun tire ve
 tekrar ölçümü denetlenir. Şema: `packages/motor/src/icerik.ts`.
 
 ## Dosyalar
 
 | Dosya | İçinde ne var |
 | --- | --- |
-| `kelimeler.json` | Hain Kim kelimeleri: `{kategori, kelimeler[]}`. Hain yalnız kategoriyi görür. Kategori başına en az 12 kelime. |
-| `sarki-kelimeleri.json` | Şarkı Savaşı kelimeleri: Türkçe şarkılarda bolca geçen sözcükler ("Aşk", "Yol", "Deniz"). |
-| `sarkilar.json` | Mırıldan eli şarkıları: `{ad, sanatci}`. Herkesin bildiği, nakaratı tanınan şarkılar. |
+| `sahneler.json` | Bölüm sahneleri: `{yer, resim, olay, iyilik, kazik, ortak, satirlar}`. `resim` çizim etiketi (otobus, yol, mola, benzinlik, otel, prova, sahne, yemek, sehir, doga, kar, pazar). `iyilik/kazik/ortak` hamle düğmelerinin yazısı. `satirlar` bu sahneye özel açılış satırları: `iyilik`, `kazik`, `ihanet`, `ittifak`; `{a}` yapan, `{b}` yapılan. |
+| `roller.json` | Unvanlar: `{ad, huy}`. Saçma, kısa, herkesin güleceği ("Çekirdek Baronu"). |
+| `hikaye.json` | `seferler` (oyun başı cümlesi), `genel` (sahnede satır yoksa ya da kullanıldıysa), `kursu` ve `kursuSonuc`, `ozel` (grubun ismi `{o}`), `manset` (`{k}` en kazıkçı, `{m}` en melek, `{v}` en çok kazık yiyen), `hedefler` (gizli görevler, `{x}` hedef kişi), `tersler` (ters köşe başlık ve metinleri). |
+| `sarki-kelimeleri.json` | Şarkı Savaşı kelimeleri. |
+| `sarkilar.json` | Mırıldan şarkıları: `{ad, sanatci}`. |
 | `emojiler.json` | Oyuncu emojileri. |
 
-Grubun kendi kelimeleri lobide eklenir (kişi başı 5, odada en çok 60); 6'yı geçince Hain Kim'de kabaca her üç
-masadan birinde çıkar. Kelimeyi ekleyen o masada hain olamaz.
+Ek gerekiyorsa yer tutucuya yazılır: `{a:e}` → "Ayşe'ye", `{b:i}` → "Burak'ı". Ekler: e, i, in, de, den, le.
+
+Grubun kendi isimleri lobide eklenir (kişi başı 5, odada en çok 60); her bölüm yüksek ihtimalle biri bir satır
+olarak hikâyeye girer.
 
 ## Yazım kuralları
 
-- **Hain Kim kelimesi** ipucu verilebilir, somut ve herkesin bildiği bir şey olsun. Aynı kategorideki kelimeler
-  birbirine yakın olsun ki hain kategoriyle bir şey uydurabilsin, ama karışmasın.
-- **Şarkı kelimesi** en az 5–6 bilinen şarkıda geçmeli. Çok nadir kelime turu öldürür.
-- **Şarkı** gerçekten bilinen, nakaratı mırıldanınca tanınan şarkı olsun. Ad ve sanatçı doğru yazılsın.
-- Kısa: kelime en çok 22 harf. Ton temiz: küfür, cinsellik yok.
+- **Satır** tek nefeste okunur: en çok iki kısa cümle, adlar önde, son kelimede küçük bir ters köşe.
+  Açıklama yok, ders yok. Kötü örnek: "Bu durum herkesi şaşırttı." İyi örnek: "Ayşe bardağı Burak'a uzattı. Burak çayı bir dikişte bitirdi."
+- **Hamle yazısı** düğmeye sığar (en çok ~40 harf) ve sahneye bağlı olur ("Bardağı paylaş", "Bardağı kap").
+- **Unvan** iki üç kelime; huy tek cümle.
+- **Şarkı kelimesi** en az 5–6 bilinen şarkıda geçmeli; **şarkı** nakaratı mırıldanınca tanınmalı.
+- Ton temiz: küfür, cinsellik, romantik içerik yok. Uzun tire kullanılmaz.
 
 ## Yeni içerik eklemek
 
-1. İlgili dosyaya ekleyin.
+1. İlgili dosyaya ekleyin. Yeni bir yer için önce `Sahne.tsx`'e çizim, `SAHNE_RESIMLERI`'ne etiket.
 2. `pnpm icerik:dogrula --rapor` ve `pnpm test` çalıştırın.

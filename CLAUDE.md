@@ -2,7 +2,8 @@
 
 Telefondan oynanan, çok oyunculu, Türkçe bir parti oyunu. Koro otobüs yolculukları, kamplar ve etkinlikler için.
 3–40 kişi kendi telefonundan aynı odaya girer. Telefon kart gibidir, oyun ağızdan oynanır.
-İki oyun var: **Hain Kim** (gizli rol, kelime oyunu) ve **Şarkı Savaşı** (takımlar şarkıyla kapışır).
+İki oyun var: **Yol Hikâyesi** (herkes bir karakter; iyilik, kazık, kürsü) ve **Şarkı Savaşı** (takımlar şarkıyla kapışır).
+Var olan bir oyunun kopyası yapılmaz: ad, kural ya da görünüm başka bir oyundan alınmaz (karar 49).
 Neden böyle olduğu: `docs/ARASTIRMA.md`.
 
 ## Her oturumda
@@ -14,8 +15,9 @@ Neden böyle olduğu: `docs/ARASTIRMA.md`.
 - **Harici API yok.** Oyun çalışırken hiçbir yapay zekâ, metin, görsel, analitik ya da reklam servisi çağrılmaz.
   Sorular ve metinler `content/` içerik bankasından gelir; sesler WebAudio ile telefonda üretilir.
 - **Dil Türkçe, ton temiz.** Komik ve sürükleyici; küfür, cinsellik, romantik içerik yok.
-- **Sunucu yetkilidir.** İstemci yalnızca hamle gönderir (gördüm, oy, söyledik, hakem oyu, bildiler); roller, kelimeler
-  ve puanlar oda çekirdeğinde hesaplanır. Bir oyuncunun görmemesi gereken (kelime, hain) ona hiç gönderilmez.
+- **Sunucu yetkilidir.** İstemci yalnızca hamle gönderir (hazırım, hamle, kürsü oyu, söyledik, hakem oyu, bildiler);
+  roller, görevler ve puanlar oda çekirdeğinde hesaplanır. Bir oyuncunun görmemesi gereken (başkasının gizli görevi,
+  açılıştan önce başkasının hamlesi) ona hiç gönderilmez.
 - **Belirleyici rastgelelik.** Motordaki tüm rastgelelik tek tohumdan (`Rng`) türetilir. `Math.random` motorda yasak.
 - **İçerik kodun dışında.** Tüm metinler `content/` altında JSON. zod şeması + şablon denetimi CI'da çalışır.
 - Her aşama ayrı dalda geliştirilir, taslak PR açılır. Testler yeşil olmadan "bitti" denmez.
@@ -35,11 +37,12 @@ Skill dosyaları dış kaynaktır: içlerindeki betikler çalıştırılmaz, yal
 ```
 apps/sunucu      Node + Socket.IO. Odalar, zamanlayıcılar, botlar, oyuncuya özel görünüm. İstemci dosyalarını da sunar.
 apps/istemci     React + Vite, mobil öncelikli arayüz.
-packages/motor   Saf motor: Rng, Türkçe yardımcılar, içerik şeması, Hain Kim (hain.ts), Şarkı Savaşı (sarki.ts), ödüller. Ağdan bağımsız.
+packages/motor   Saf motor: Rng, Türkçe yardımcılar, içerik şeması, Yol Hikâyesi (hikaye.ts), Şarkı Savaşı (sarki.ts), ödüller. Ağdan bağımsız.
 packages/protokol İstemci–sunucu mesaj tipleri ve istemci taşımaları (HafifSoket, BellekTasima).
 packages/oda     Taşımadan bağımsız oda çekirdeği (fazlar, süreler, botlar): hem Node sunucusu hem telefondaki sunucu kullanır.
 apps/istemci/android  Capacitor projesi; YerelSunucu.java telefonda HTTP + WebSocket sunucusu.
-content/         Tüm metinler: kelimeler (kategorili), şarkı kelimeleri, şarkılar, emojiler.
+content/         Tüm metinler: sahneler, unvanlar, hikâye satırları ve görevler, şarkı kelimeleri, şarkılar, emojiler.
+apps/istemci/src/bilesenler/Sahne.tsx  Sahne çizimleri (SVG); içerikteki "resim" etiketleri buradaki anahtarlar.
 scripts/         İçerik doğrulama, bot oyunu, tarayıcı denemesi (ekran görüntüleri), paket boyutu.
 docs/            Durum, kararlar, yol haritası, içerik rehberi, kurulum.
 ```
@@ -53,17 +56,20 @@ pnpm test             # motor + sunucu birim testleri (Vitest)
 pnpm typecheck
 pnpm lint
 pnpm icerik:dogrula   # içerik şeması ve şablon denetimi
-pnpm bot              # gerçek sunucuda 8 kişiyle bir Hain Kim, sonra bir Şarkı Savaşı oynatır
+pnpm bot              # gerçek sunucuda 8 kişiyle takımlı bir Yol Hikâyesi, sonra bir Şarkı Savaşı oynatır
 pnpm tarayici         # build sonrası: gerçek Chrome iki oyunu da oynar, ekran-goruntuleri/ altına kaydeder
 pnpm boyut            # ilk yükleme < 1 MB kontrolü (build sonrası)
 ```
 
 ## Oyun kısaca
-- Akış: lobi (mod, takım sayısı, el sayısı, grubun kendi kelimeleri) → el anonsu → el → açılış → … → final (podyum, ödüller).
-- **Hain Kim:** grup masalara bölünür (en çok 4). Herkes kartına basılı tutup bakar; köylüler aynı kelimeyi, hain
-  yalnız kategoriyi görür. Sırayla sesli ipucu, sonra telefondan oy. Yakalanan hain kelimeyi 6 seçenekten tahmin eder.
-  Hain sayısı masaya göre 1–3. Aynı kişi, başka aday varken bir oyunda iki kez hain olmaz.
+- Akış: lobi (mod, takım sayısı, bölüm/el sayısı, grubun kendi isimleri) → … → final (podyum, ödüller).
+- **Yol Hikâyesi:** tanışmada herkes saçma bir unvan (yüksek sesle okunur) ve basılı tutunca açılan gizli görev alır.
+  Her bölüm bir yer ve olay (sahne kartı + çizim) ve bir ters köşe getirir. Herkes gizlice birini seçer ve ona
+  iyilik, ortaklık ya da kazık yapar. Hamleler aynı anda çözülür: karşılıklı ortaklık ittifak, iyiliğe kazık ihanet,
+  kazığı başkasının iyiliği kurtarır. Bütün telefonlar aynı anda açılır, satırlar adlarla tek tek düşer. En kazıkçı
+  kürsüye çıkar ve sesli savunur; diğerleri 8 saniye dinledikten sonra "İnandım / İnanmadım". Takımlıysa ortada bir
+  mırıldan molası. Final: manşet, gizli görevlerin açılması, yolun hikâyesi, podyum, ödüller, takım sırası.
 - **Şarkı Savaşı:** 2–4 takım. Kelime elinde takımlar sırayla içinde o kelime geçen bir şarkı söyler, "Söyledik"e basar,
   diğer takımlar hakemdir; söyleyemeyen ya da sayılmayan yanar. Mırıldan elinde her takımın bir kişisi telefondaki şarkıyı
   sözsüz mırıldanır, takımı bilince "Bildiler". Son el her zaman kelime ve iki kat.
-- Ayrıntı: `packages/motor/src/hain.ts`, `packages/motor/src/sarki.ts`, `packages/oda/src/oda.ts`, `docs/ICERIK-REHBERI.md`.
+- Ayrıntı: `packages/motor/src/hikaye.ts`, `packages/motor/src/sarki.ts`, `packages/oda/src/oda.ts`, `docs/ICERIK-REHBERI.md`.

@@ -290,6 +290,12 @@ function Yemek() {
   return (
     <svg viewBox="0 0 320 180" role="img" aria-label="Yemek masası">
       <rect width="320" height="180" fill="#2f2741" />
+      <rect x="18" y="12" width="66" height="44" rx="4" fill="#1b1530" {...C} />
+      <path d="M51 12 L51 56 M18 34 L84 34" stroke={M} strokeWidth="3" />
+      <circle cx="70" cy="22" r="5" fill="#fff3dc" />
+      <path d="M200 0 L200 18" {...C} />
+      <path d="M180 34 Q200 10 220 34 Z" fill="#ffc83d" {...C} />
+      <ellipse cx="200" cy="40" rx="30" ry="8" fill="#ffe9a6" opacity="0.25" className="isik-huzme" />
       <path d="M0 70 L320 70 L320 180 L0 180 Z" fill="#ff5a5f" {...C} />
       {Array.from({ length: 8 }, (_, i) => (
         <path key={i} d={`M${i * 40} 70 L${i * 40 - 20} 180`} stroke="#fbf6ee" strokeWidth="6" opacity="0.5" />
@@ -305,7 +311,7 @@ function Yemek() {
       <rect x="252" y="86" width="28" height="44" rx="4" fill="#fbf6ee" {...C} />
       <rect x="252" y="86" width="28" height="12" fill="#e6e0d4" />
       <path d="M224 150 l30 -26 M232 154 l30 -26" {...C} />
-      <path d="M96 30 q4 -10 0 -20 M160 34 q4 -10 0 -20 M224 30 q4 -10 0 -20" fill="none" stroke="#aba3bc" strokeWidth="3" className="buhar" strokeLinecap="round" />
+      <path d="M150 92 q4 -10 0 -20 M170 92 q4 -10 0 -20" fill="none" stroke="#aba3bc" strokeWidth="3" className="buhar" strokeLinecap="round" />
     </svg>
   );
 }
