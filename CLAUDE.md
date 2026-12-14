@@ -2,7 +2,8 @@
 
 Telefondan oynanan, çok oyunculu, Türkçe bir parti oyunu. Koro otobüs yolculukları, kamplar ve etkinlikler için.
 3–40 kişi kendi telefonundan aynı odaya girer. Telefon kart gibidir, oyun ağızdan oynanır.
-İki oyun var: **Yol Hikâyesi** (herkes bir karakter; iyilik, kazık, kürsü) ve **Şarkı Savaşı** (takımlar şarkıyla kapışır).
+Ana oyun **Yol Hikâyesi**: oyuncular kendisidir, sorular grubun kendisi hakkındadır, cevaplar yolculuğun hikâyesini yazar
+(kavram: `docs/KONSEPT.md`). **Şarkı Savaşı** lobide ek oyun olarak durur.
 Var olan bir oyunun kopyası yapılmaz: ad, kural ya da görünüm başka bir oyundan alınmaz (karar 49).
 Neden böyle olduğu: `docs/ARASTIRMA.md`.
 
@@ -15,9 +16,10 @@ Neden böyle olduğu: `docs/ARASTIRMA.md`.
 - **Harici API yok.** Oyun çalışırken hiçbir yapay zekâ, metin, görsel, analitik ya da reklam servisi çağrılmaz.
   Sorular ve metinler `content/` içerik bankasından gelir; sesler WebAudio ile telefonda üretilir.
 - **Dil Türkçe, ton temiz.** Komik ve sürükleyici; küfür, cinsellik, romantik içerik yok.
-- **Sunucu yetkilidir.** İstemci yalnızca hamle gönderir (hazırım, hamle, kürsü oyu, söyledik, hakem oyu, bildiler);
-  roller, görevler ve puanlar oda çekirdeğinde hesaplanır. Bir oyuncunun görmemesi gereken (başkasının gizli görevi,
-  açılıştan önce başkasının hamlesi) ona hiç gönderilmez.
+- **Sunucu yetkilidir.** İstemci yalnızca seçim gönderir (tanışma cevabı, seçim, hamle, söyledik, hakem oyu, bildiler);
+  puanlar oda çekirdeğinde hesaplanır. Açılıştan önce kaptanın cevabı ya da başkasının tahmini kimseye gönderilmez.
+- **Ekran kaymaz.** Her ekran telefona sığar (360×640 dahil); `pnpm tarayici` her görüntüde taşmayı denetler.
+  Görünüm sade: koyu zemin, tek vurgu rengi, emoji süsü yok, hikâye satırları serif.
 - **Belirleyici rastgelelik.** Motordaki tüm rastgelelik tek tohumdan (`Rng`) türetilir. `Math.random` motorda yasak.
 - **İçerik kodun dışında.** Tüm metinler `content/` altında JSON. zod şeması + şablon denetimi CI'da çalışır.
 - Her aşama ayrı dalda geliştirilir, taslak PR açılır. Testler yeşil olmadan "bitti" denmez.
@@ -27,7 +29,7 @@ Neden böyle olduğu: `docs/ARASTIRMA.md`.
 ## Skill'ler
 `.claude/skills/` altında (kaynaklar ve lisanslar: `.claude/skills/KAYNAK.txt`, seçim gerekçesi: `docs/ARASTIRMA.md`):
 - `game-feel-party`, `randroid-game-feel`: oyun hissi, geri bildirim, parti oyunu ilkeleri. Oyun işinde önce bunlar.
-- `frontend-design`, `emil-design-eng`: arayüz. Tasarım dili "oyun masası" (bkz. `docs/KARARLAR.md` 42–47).
+- `frontend-design`, `emil-design-eng`: arayüz. Tasarım dili sade ve kaydırmasız (bkz. `docs/KARARLAR.md` son kararlar).
 - `choreograph`, `animation-performance`: hareket, geçiş, akıcılık. `ui-sound-design`: sesler.
 - `turkish-humanizer`: Türkçe metinler makine gibi kokmasın.
 - `webapp-testing`: tarayıcıyla deneme. Bu projede `pnpm tarayici` ile CI'da çalışır.
@@ -41,7 +43,7 @@ packages/motor   Saf motor: Rng, Türkçe yardımcılar, içerik şeması, Yol H
 packages/protokol İstemci–sunucu mesaj tipleri ve istemci taşımaları (HafifSoket, BellekTasima).
 packages/oda     Taşımadan bağımsız oda çekirdeği (fazlar, süreler, botlar): hem Node sunucusu hem telefondaki sunucu kullanır.
 apps/istemci/android  Capacitor projesi; YerelSunucu.java telefonda HTTP + WebSocket sunucusu.
-content/         Tüm metinler: sahneler, unvanlar, hikâye satırları ve görevler, şarkı kelimeleri, şarkılar, emojiler.
+content/         Tüm metinler: duraklar (giriş, sorular, hamleler), tanışma, şarkı kelimeleri, şarkılar, emojiler.
 apps/istemci/src/bilesenler/Sahne.tsx  Sahne çizimleri (SVG); içerikteki "resim" etiketleri buradaki anahtarlar.
 scripts/         İçerik doğrulama, bot oyunu, tarayıcı denemesi (ekran görüntüleri), paket boyutu.
 docs/            Durum, kararlar, yol haritası, içerik rehberi, kurulum.
@@ -56,20 +58,21 @@ pnpm test             # motor + sunucu birim testleri (Vitest)
 pnpm typecheck
 pnpm lint
 pnpm icerik:dogrula   # içerik şeması ve şablon denetimi
-pnpm bot              # gerçek sunucuda 8 kişiyle takımlı bir Yol Hikâyesi, sonra bir Şarkı Savaşı oynatır
-pnpm tarayici         # build sonrası: gerçek Chrome iki oyunu da oynar, ekran-goruntuleri/ altına kaydeder
+pnpm bot              # gerçek sunucuda 8 kişiyle iki otobüslü bir Yol Hikâyesi, sonra bir Şarkı Savaşı oynatır
+pnpm tarayici         # build sonrası: gerçek Chrome iki oyunu da oynar, iki ekran boyunda görüntü alır ve taşmayı denetler
 pnpm boyut            # ilk yükleme < 1 MB kontrolü (build sonrası)
 ```
 
 ## Oyun kısaca
-- Akış: lobi (mod, takım sayısı, bölüm/el sayısı, grubun kendi isimleri) → … → final (podyum, ödüller).
-- **Yol Hikâyesi:** tanışmada herkes saçma bir unvan (yüksek sesle okunur) ve basılı tutunca açılan gizli görev alır.
-  Her bölüm bir yer ve olay (sahne kartı + çizim) ve bir ters köşe getirir. Herkes gizlice birini seçer ve ona
-  iyilik, ortaklık ya da kazık yapar. Hamleler aynı anda çözülür: karşılıklı ortaklık ittifak, iyiliğe kazık ihanet,
-  kazığı başkasının iyiliği kurtarır. Bütün telefonlar aynı anda açılır, satırlar adlarla tek tek düşer. En kazıkçı
-  kürsüye çıkar ve sesli savunur; diğerleri 8 saniye dinledikten sonra "İnandım / İnanmadım". Takımlıysa ortada bir
-  mırıldan molası. Final: manşet, gizli görevlerin açılması, yolun hikâyesi, podyum, ödüller, takım sırası.
-- **Şarkı Savaşı:** 2–4 takım. Kelime elinde takımlar sırayla içinde o kelime geçen bir şarkı söyler, "Söyledik"e basar,
+- Akış: lobi (oyun, durak sayısı, bot) → tanışma → durak durak soru ve açılış → final (hikâye sayfaları, sonuç).
+- **Yol Hikâyesi:** tanışmada herkes bir eşya yazar ("çantandan ilk ne çıkar?"), hikâyede bir yerde çıkar.
+  Her durakta çizim ve bir açılış cümlesi gelir, sonra grup hakkında bir soru:
+  *kim* (kaptan gizlice birini seçer, diğerleri tahmin eder), *sırala* (kaptan ilk üçü sıralar, diğerleri bir numarayı
+  tahmin eder), *herkes* (herkes oy verir). Kaptan soruyu sesli okur; tartışma ağızdan olur. Açılışta cevap ve onun
+  hikâye satırı gelir; durağın yıldızı iki hamleden birini seçer, bu da bir satır yazar. Yıldız sonraki durağın kaptanı
+  olur. 12 kişiden kalabalıkta oyun otobüslere bölünür; her otobüsün kendi hikâyesi olur.
+  Final: otobüsün yolculuğu durak durak (her sayfada çizim ve üç satır), sonra ilk beş, ödüller, otobüs sırası.
+- **Şarkı Savaşı (ek oyun):** 2–4 takım. Kelime elinde takımlar sırayla içinde o kelime geçen bir şarkı söyler, "Söyledik"e basar,
   diğer takımlar hakemdir; söyleyemeyen ya da sayılmayan yanar. Mırıldan elinde her takımın bir kişisi telefondaki şarkıyı
   sözsüz mırıldanır, takımı bilince "Bildiler". Son el her zaman kelime ve iki kat.
-- Ayrıntı: `packages/motor/src/hikaye.ts`, `packages/motor/src/sarki.ts`, `packages/oda/src/oda.ts`, `docs/ICERIK-REHBERI.md`.
+- Ayrıntı: `docs/KONSEPT.md`, `packages/motor/src/hikaye.ts`, `packages/motor/src/sarki.ts`, `packages/oda/src/oda.ts`, `docs/ICERIK-REHBERI.md`.

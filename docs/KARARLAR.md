@@ -126,3 +126,21 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
     şarkı takıma yalnız 15 (hikâye puanlarını ezmesin). Mırıldanda iki "Bildiler" arası en az 2,5 sn.
 56. **Görseller:** sahneler 12 yer etiketine bağlı özgün SVG çizimler (kalın çizgi, düz renk, gece paleti, küçük
     döngüsel hareketler). Emoji görsel yerine kullanılmaz.
+57. **Beşinci deneme: oyuncular kendisi.** apk-10'un unvanları, gizli görevleri, kazık ve kürsüsü kaldırıldı (50–55
+    geçersiz). Karakterler oyuncuların kendisi; hikâye grubun birbiri hakkındaki cevaplarından yazılır (`docs/KONSEPT.md`).
+58. **Soru türleri ve puan:** kim, sırala, herkes. Kim: doğru tahmin 100, kaptana bilen başına 50 (en çok 250).
+    Sırala: bir numarayı bilen 100, ilk üçten birini bilen 40, kaptana tam bilen başına 50. Herkes: en çok oyu alanı
+    seçen 100. İlk durak her zaman herkes sorusu; sırala en az 4 kişilik otobüste ve iki kez üst üste gelmez. Son durak iki kat.
+59. **Kaptan:** ilk durağın kaptanı rastgele, sonra her durağın yıldızı (kaptanın seçtiği ya da en çok oy alan)
+    sonraki kaptan olur; ama aynı kişi üst üste kaptan olmaz ve kaptanlık sayısı en az olanın bir fazlasını geçmez.
+60. **Otobüsler:** 12 kişiden kalabalıkta ceil(n/12) otobüs (en çok 4, her biri en az 3 kişi). Otobüs puanı kişi
+    başı ortalama. Takım sayısını hikâyede oda sahibi seçmez.
+61. **Ses:** oyun ağızdan oynanır ama zorla ses çıkartan anlar yok ("şimdi şarkı söyle" gibi). Kaptan soruyu sesli
+    okur; tartışma kendiliğinden olur. Telefon sesleri kısık ve az.
+62. **Arayüz:** her ekran 100dvh içinde; sayfa hiç kaymaz. Büyüyen parça (kişi ızgarası, sonuç, final sayfası)
+    kalan alanı alır, yazılar dvh'ye göre küçülür. Koyu düz zemin, tek sarı vurgu, gölge ve gradyan yok, emoji süsü
+    yok, oyuncular baş harfli yuvarlak. Hikâye satırları serif, arayüz Rubik. Bungee kaldırıldı. Tarayıcı denemesi
+    her görüntüde taşmayı denetler ve taşma varsa CI'ı düşürür.
+63. **Final sayfalı:** önce otobüsün hikâyesi durak durak, en son sonuç; ileri geri düğmeyle. 40 kişide de sığsın
+    diye sonuçta ilk beş ve oyuncunun kendi sırası gösterilir.
+

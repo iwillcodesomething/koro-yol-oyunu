@@ -1,38 +1,35 @@
 # Durum
 
-_Son güncelleme: 2026-12-12 — Dördüncü deneme: Yol Hikâyesi ve Şarkı Savaşı (dal `claude/v1`, taslak PR #1)_
+_Son güncelleme: 2026-12-14 — Beşinci deneme: oyuncuların kendisiyle Yol Hikâyesi (dal `claude/v1`, taslak PR #1)_
 
 ## Neden yeniden yapıldı
 
-apk-2 (hikâye) "aşırı sıkıcı, fazla yapay zekâ", apk-5 (yazılı parti oyunu) "berbat" bulundu. apk-8'deki Hain Kim
-var olan bir oyuna ("Imposter Who") fazla benziyordu; kaldırıldı. Bu sefer Ekrem'in ilk fikrine dönüldü
-(herkes bir karakter, etkileşimler hikâyeyi yazar, duruma uygun görsel) ve araştırmadaki dersler eklendi:
-sesli anlar, kısa yazı, birbirine yönelik gizli seçimler, gizli görevler, aynı anda açılış, takım rekabeti.
+apk-10'da Ekrem fikrin uygulanışını, akışı, metinleri ve arayüzü beğenmedi: "aşırı yapay zekâ" görünüyor, ekran
+aşağı yukarı kayıyordu. İlk fikri duruyor (herkes bir karakter, etkileşimler görselli bir hikâye yazar, oyunlar
+tekrar etmez) ve karakterlerin **oyuncuların kendisi** olmasını seçti. Kavram: `docs/KONSEPT.md`.
 
 ## Bitenler
 
-- **Yol Hikâyesi:** tanışma (unvan + huy + gizli görev), bölüm anonsu (yer, çizim, ters köşe), hamle ekranı
-  (kime + iyilik/ortaklık/kazık, süre bitene kadar değişir), aynı anda açılış (flaş, davul, satırlar tek tek, puan
-  çipleri, sana olanlar), kürsü (sanık sesli savunur, diğerleri 8 sn sonra oy verir, damgalı karar), final
-  (manşet, gizli görevler ✓/✗, yolun hikâyesi, podyum, ödüller, takım sırası).
-- 8 ters köşe: Pazarlık (ilk bölüm, +20 sn konuşma), Çifte kazık, Bayram, Herkesin gözü üstünde, Kura, İfşa,
-  İntikam saati, Son bölüm (iki kat).
-- 9 gizli görev türü (ör. "X sana kazık atsın, kışkırt ama belli etme", "Kürsüye çık ve otobüsü kendine inandır").
-- Takımlı oyunda hikâyenin ortasında mırıldan molası; hikâye puanlarını ezmesin diye az puanlı.
-- İçerik: 55 sahne (12 yer çizimi), 72 unvan, 20 sefer, 245 hikâye satırı, 10 kürsü sorusu, 10 manşet;
-  şarkı tarafı aynı (157 kelime, 116 şarkı). Rastgele iki oyunun dört sahnesi birden aynı olma ihtimali %0,02.
-- Grubun kendi isimleri ve şakaları hikâyenin ortasına satır olarak girer.
-- Şarkı Savaşı aynen duruyor; mırıldanda "Bildiler"e arka arkaya basıp puan toplanamıyor (2,5 sn ara).
-- Testler: motor 42, oda 13, sunucu 11; `pnpm bot` ve `pnpm bot:yerel` iki modu da oynar; `pnpm tarayici`
-  gerçek Chrome'da iki modu da oynayıp her ekranın görüntüsünü CI'a yükler.
-- Telefon sunucu modu, QR katılım ve APK bağlantısı aynen duruyor.
+- **Akış:** lobi → tanışma (herkes bir eşya yazar) → durak durak soru ve açılış → final.
+- **Soru türleri:** kim (kaptan gizlice birini seçer, diğerleri tahmin eder), sırala (kaptan ilk üçü sıralar,
+  diğerleri bir numarayı tahmin eder), herkes (herkes oy verir). Kaptan soruyu sesli okur.
+- **Açılış:** cevap, onun hikâye satırı, bilenler ve puan; durağın yıldızı iki hamleden birini seçer (bazısı birini
+  seçtirir), bu da bir satır yazar. Yıldız sonraki durağın kaptanı olur.
+- **Kalabalık:** 12 kişiden fazlası otomatik olarak otobüslere bölünür (en çok 4); her otobüs aynı durağı yaşar,
+  kendi sorusunu cevaplar, kendi hikâyesini yazar. Geç gelen en küçük otobüse girer, sonraki duraktan oynar.
+- **Final:** otobüsün yolculuğu durak durak sayfalar (çizim ve üç satır), sonra ilk beş, dört ödül, otobüs sırası.
+- **İçerik:** 34 durak (kalkış, yol, varış), her durakta 2 giriş, 10 soru, 3 hamle; 6 tanışma sorusu, 18 yedek eşya.
+  Rastgele iki oyunda soruların yarıdan fazlasının ortak olma ihtimali ölçümde %0.
+- **Arayüz:** her ekran telefona sığar, sayfa kaymaz; koyu zemin, tek vurgu rengi, baş harfli yuvarlaklar,
+  hikâye satırları serif, emoji süsü yok. Şarkı Savaşı lobide ek oyun.
+- **Denemeler:** motor 43, oda 12, sunucu 11 test; `pnpm bot` ve `pnpm bot:yerel` iki modu da oynar.
+  `pnpm tarayici` gerçek Chrome'da tam oyun oynar, her ekranı 390×844 ve 360×640 boyunda çeker ve taşma denetler.
 
 ## Kalanlar / bilinen eksikler
 
-- Gerçek telefonlarla (4–8 kişi) deneme yapılmadı. Süreler ve puanlar otobüste denenip ayarlanmalı.
+- Gerçek telefonlarla deneme yapılmadı. Süreler (soru 60 sn, açılış 40 sn) otobüste ayarlanmalı.
 - Telefon modu gerçek telefonlarda denenmedi: hotspot'tan erişim, uygulama arka plana geçince oda kapanabilir (karar 34).
-- Sahne çizimleri özgün ama yer tutucu kalitesinde; ileride elle çizilmiş görsellerle değiştirilebilir.
-- Uygulama simgesi Capacitor'ın varsayılanı.
+- Sahne çizimleri özgün SVG ama basit.
 
 ## Sıradaki adım
 
