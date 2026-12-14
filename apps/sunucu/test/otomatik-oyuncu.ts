@@ -43,7 +43,7 @@ export class OtomatikOyuncu {
         : (io(url, { transports: ["websocket"], forceNew: true, reconnection: false }) as unknown as Tasima));
     this.soket.on("durum", (g: OdaGorunumu) => {
       this.son = g;
-      if (g.faz === "acilis" && g.el) this.acilislar.set(g.el.no, g);
+      if (g.faz === "acilis" && g.el && (!g.hikaye || g.hikaye.acilis?.hamle)) this.acilislar.set(g.el.no, g);
       this.tepkiVer(g);
       for (const d of this.dinleyiciler) d(g);
     });
@@ -130,22 +130,30 @@ export class OtomatikOyuncu {
     const rastgele = this.secenekler.rastgele ?? Math.random;
     const ben = g.ben.id;
     const hikaye = g.hikaye;
-    if (g.faz === "tanisma" && hikaye?.karakter) {
-      this.birKez(`tanisma:${g.kod}:${hikaye.sefer}`, () => this.sonra(() => this.gonder("oyun:hazir")));
+    if (g.faz === "tanisma" && hikaye?.tanisma && hikaye.tanisma.cevabim === undefined) {
+      this.birKez(`tanisma:${g.kod}:${hikaye.tanisma.soru}`, () =>
+        this.sonra(() => this.istekVeKaydet("oyun:cevap", { metin: rastgele() < 0.5 ? "" : "kırmızı termos" })),
+      );
       return;
     }
     if (!g.el) return;
     const el = `${g.kod}:${g.el.no}`;
     const sarki = g.sarki;
-    if (g.faz === "hamle" && hikaye?.karakter && !hikaye.benimHamlem) {
-      this.birKez(`hamle:${el}`, () => {
-        const adaylar = g.oyuncular.filter((o) => o.id !== ben && o.rol).map((o) => o.id);
-        const hedef = hikaye.kura ?? adaylar[Math.floor(rastgele() * adaylar.length)];
-        const hamle = (["iyilik", "kazik", "ortak"] as const)[Math.floor(rastgele() * 3)];
-        if (hedef) this.sonra(() => this.istekVeKaydet("oyun:hamle", { hedef, hamle }));
+    const soru = hikaye?.soru;
+    const acilis = hikaye?.acilis;
+    if (g.faz === "soru" && soru && soru.rolum !== "izle" && !soru.secimim) {
+      this.birKez(`soru:${el}`, () => {
+        const n = soru.rolum === "kaptan" && soru.tur === "sirala" ? Math.min(3, soru.adaylar.length) : 1;
+        const kisiler = [...soru.adaylar].sort(() => rastgele() - 0.5).slice(0, n);
+        this.sonra(() => this.istekVeKaydet("oyun:sec", { kisiler }));
       });
-    } else if (g.faz === "kursu" && hikaye?.kursu && hikaye.kursu.sanik !== ben && !hikaye.kursu.oyum && !hikaye.kursu.sonuc) {
-      this.birKez(`kursu:${el}`, () => this.sonra(() => this.gonder("oyun:kursu", { oy: rastgele() < 0.5 ? "inandik" : "inanmadik" })));
+    } else if (g.faz === "acilis" && acilis?.secenekler && !acilis.hamle) {
+      this.birKez(`hamle:${el}`, () => {
+        const s = acilis.secenekler![Math.floor(rastgele() * acilis.secenekler!.length)]!;
+        const digerleri = g.oyuncular.filter((o) => o.id !== ben && o.grup === g.ben.grup).map((o) => o.id);
+        const kisi = s.kisi ? digerleri[Math.floor(rastgele() * digerleri.length)] : undefined;
+        this.sonra(() => this.istekVeKaydet("oyun:hamle", { no: s.no, ...(kisi ? { kisi } : {}) }));
+      });
     } else if (g.faz === "sira" && sarki && sarki.sira === g.ben.grup) {
       // Takım sırası bende: söyledik der (bazen yanar).
       this.birKez(`sira:${el}:${sarki.sonOlay?.anahtar ?? 0}`, () => {

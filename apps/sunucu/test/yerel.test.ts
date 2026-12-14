@@ -17,7 +17,7 @@ afterEach(async () => {
   sunucu = undefined;
 });
 
-const SURELER = { tanismaMs: 400, anonsMs: 30, hamleMs: 400, pazarlikEkMs: 0, acilisMs: 40, kursuMs: 300, kararMs: 20, siraMs: 400, hakemMs: 300, mirildanMs: 300, sarkiAcilisMs: 40, botGecikmeMs: 10 };
+const SURELER = { tanismaMs: 400, soruMs: 400, acilisMs: 400, hamleSonMs: 40, anonsMs: 30, siraMs: 400, hakemMs: 300, mirildanMs: 300, sarkiAcilisMs: 40, botGecikmeMs: 10 };
 
 describe("telefondaki yerel sunucu protokolü", () => {
   it("oda sahibi bellekten, diğerleri WebSocket'ten bağlanıp oyunu bitirir", async () => {
@@ -30,8 +30,8 @@ describe("telefondaki yerel sunucu protokolü", () => {
       istemciler.push(o);
       expect((await o.katil(kod)).tamam).toBe(true);
     }
-    host.gonder("oda:ayar", { elSayisi: 3 });
-    await host.bekle((g) => g.oyuncular.length === 4 && g.ayarlar.elSayisi === 3);
+    host.gonder("oda:ayar", { mod: "hikaye", elSayisi: 4 });
+    await host.bekle((g) => g.oyuncular.length === 4 && g.ayarlar.elSayisi === 4);
     expect((await host.istek("oyun:baslat")).tamam).toBe(true);
     const sonlar = await Promise.all(istemciler.map((o) => o.bekle((g) => g.faz === "final")));
     const final = sonlar[0]!.final!;

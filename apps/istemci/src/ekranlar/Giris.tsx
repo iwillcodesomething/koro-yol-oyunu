@@ -59,17 +59,11 @@ export function Giris() {
   };
 
   return (
-    <div className="giris">
-      <div className="logo" aria-label="Yol Hikâyesi">
-        <span className="logo-kart k1">🕵️</span>
-        <span className="logo-kart k2">🎤</span>
-        <h1>
-          Yol
-          <br />
-          Hikâyesi
-        </h1>
-        <p>Otobüste koca grupla oynanır. Telefon senin kartın, oyun ağızdan.</p>
-      </div>
+    <div className="ekran giris">
+      <header className="giris-basi">
+        <h1>Yol Hikâyesi</h1>
+        <p>Otobüste grupça oynanır. Sorular sizin hakkınızda, cevaplar yolculuğun hikâyesini yazar.</p>
+      </header>
 
       <label className="alan ad-alani">
         <span>Adın</span>
@@ -139,16 +133,6 @@ export function Giris() {
         </p>
       )}
 
-      <div className="oyun-tanitim">
-        <div className="tanitim hikaye">
-          <b>🚌 Yol Hikâyesi</b>
-          <span>Herkes saçma bir unvan ve gizli bir görev alır. Her bölüm birine iyilik ya da kazık. Hikâye sizi yazar.</span>
-        </div>
-        <div className="tanitim sarki">
-          <b>🎤 Şarkı Savaşı</b>
-          <span>Takımlar sırayla içinde o kelime geçen bir şarkı söyler. Takılan yanar.</span>
-        </div>
-      </div>
     </div>
   );
 }

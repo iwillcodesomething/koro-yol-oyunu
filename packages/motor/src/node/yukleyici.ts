@@ -2,9 +2,8 @@
  * content/ klasörünü diskten okur ve denetler. Yalnızca Node ortamında kullanılır.
  *
  * Beklenen yapı:
- *   content/sahneler.json           sahne + hikâye satırları       (Yol Hikâyesi)
- *   content/roller.json             { ad, huy }[]                  (unvanlar)
- *   content/hikaye.json             seferler, genel satırlar, kürsü, görevler, ters köşeler
+ *   content/duraklar.json           duraklar: girişler, sorular, hamleler (Yol Hikâyesi)
+ *   content/tanisma.json            { sorular, esyalar }
  *   content/sarki-kelimeleri.json   string[]                      (Şarkı Savaşı)
  *   content/sarkilar.json           { ad, sanatci }[]             (Mırıldan)
  *   content/emojiler.json           string[]
@@ -26,9 +25,8 @@ function jsonOku(yol: string): unknown {
 
 export function hamIcerikOku(dizin: string): unknown {
   return hamIcerikBirlestir({
-    sahneler: jsonOku(join(dizin, "sahneler.json")),
-    roller: jsonOku(join(dizin, "roller.json")),
-    hikaye: jsonOku(join(dizin, "hikaye.json")),
+    duraklar: jsonOku(join(dizin, "duraklar.json")),
+    tanisma: jsonOku(join(dizin, "tanisma.json")),
     sarkiKelimeleri: jsonOku(join(dizin, "sarki-kelimeleri.json")),
     sarkilar: jsonOku(join(dizin, "sarkilar.json")),
     emojiler: jsonOku(join(dizin, "emojiler.json")),
@@ -40,7 +38,7 @@ export function icerikDizininiBul(baslangic?: string): string {
   let d = baslangic ?? dirname(fileURLToPath(import.meta.url));
   for (let i = 0; i < 8; i++) {
     const aday = join(d, "content");
-    if (existsSync(join(aday, "sahneler.json"))) return aday;
+    if (existsSync(join(aday, "duraklar.json"))) return aday;
     const ust = dirname(d);
     if (ust === d) break;
     d = ust;

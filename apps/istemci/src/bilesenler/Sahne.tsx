@@ -44,7 +44,7 @@ function Ay({ x, y, r = 16 }: { x: number; y: number; r?: number }) {
 /** Önden otobüs: tanışmada ve seferin başında. */
 function OtobusOnden({ yazi = "YOL HİKÂYESİ" }: { yazi?: string }) {
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Gece yolunda otobüs">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gece yolunda otobüs">
       <Gok id="on" ust="#1b1530" alt="#3d2c5c" />
       <Yildizlar n={12} tohum={3} />
       <Ay x={270} y={34} />
@@ -77,7 +77,7 @@ function OtobusOnden({ yazi = "YOL HİKÂYESİ" }: { yazi?: string }) {
 
 function OtobusIci() {
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Otobüsün içi, gece">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Otobüsün içi, gece">
       <rect width="320" height="180" fill="#2a2140" />
       <path d="M0 0 L320 0 L240 60 L80 60 Z" fill="#3d3354" {...C} />
       {[0, 1, 2].map((i) => (
@@ -114,7 +114,7 @@ function OtobusIci() {
 
 function Yol() {
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Gece yolu">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gece yolu">
       <Gok id="yol" ust="#120f22" alt="#4a2f5e" />
       <Yildizlar n={14} tohum={5} />
       <Ay x={60} y={36} r={14} />
@@ -139,7 +139,7 @@ function Yol() {
 
 function Mola() {
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Mola yeri">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mola yeri">
       <Gok id="mola" ust="#1b1530" alt="#3a2a55" />
       <Yildizlar n={8} tohum={7} />
       <rect x="40" y="56" width="200" height="88" fill="#ff7ac8" {...C} />
@@ -169,7 +169,7 @@ function Mola() {
 
 function Benzinlik() {
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Benzinlik">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Benzinlik">
       <Gok id="benz" ust="#120f22" alt="#2d2448" />
       <Yildizlar n={10} tohum={11} />
       <rect x="30" y="40" width="260" height="22" fill="#ff5a5f" {...C} />
@@ -207,7 +207,7 @@ function Otel() {
       );
     }
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Otel">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Otel">
       <Gok id="otel" ust="#141029" alt="#3a2a55" />
       <Yildizlar n={12} tohum={13} />
       <Ay x={272} y={36} r={13} />
@@ -231,7 +231,7 @@ function Otel() {
 
 function Prova() {
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Prova odası">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Prova odası">
       <rect width="320" height="180" fill="#2f2741" />
       <rect x="0" y="0" width="320" height="110" fill="#3d3354" />
       <rect x="20" y="20" width="120" height="70" fill="#fbf6ee" {...C} />
@@ -264,7 +264,7 @@ function Prova() {
 
 function SahneCizim() {
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Konser sahnesi">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Konser sahnesi">
       <rect width="320" height="180" fill="#120e18" />
       <path d="M0 0 L60 0 Q40 70 60 150 L0 150 Z" fill="#b8373b" {...C} />
       <path d="M320 0 L260 0 Q280 70 260 150 L320 150 Z" fill="#b8373b" {...C} />
@@ -288,7 +288,7 @@ function SahneCizim() {
 
 function Yemek() {
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Yemek masası">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Yemek masası">
       <rect width="320" height="180" fill="#2f2741" />
       <rect x="18" y="12" width="66" height="44" rx="4" fill="#1b1530" {...C} />
       <path d="M51 12 L51 56 M18 34 L84 34" stroke={M} strokeWidth="3" />
@@ -318,7 +318,7 @@ function Yemek() {
 
 function Sehir() {
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Şehir">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Şehir">
       <Gok id="sehir" ust="#141029" alt="#5a3460" />
       <Yildizlar n={10} tohum={17} />
       <Ay x={40} y={34} r={13} />
@@ -349,7 +349,7 @@ function Sehir() {
 
 function Doga() {
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Göl kenarı, ateş">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Göl kenarı, ateş">
       <Gok id="doga" ust="#101a2e" alt="#2c3e5a" />
       <Yildizlar n={16} tohum={19} />
       <Ay x={250} y={30} r={14} />
@@ -375,7 +375,7 @@ function Doga() {
 
 function Kar() {
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Karlı dağ yolu">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Karlı dağ yolu">
       <Gok id="kar" ust="#1b2340" alt="#5a6a8c" />
       <path d="M0 120 L70 50 L120 96 L190 30 L260 100 L320 70 L320 140 L0 140 Z" fill="#aba3bc" {...C} />
       <path d="M60 60 L70 50 L82 62 L74 60 L66 66 Z M180 40 L190 30 L204 44 L194 40 L186 48 Z" fill="#fbf6ee" />
@@ -412,7 +412,7 @@ function Pazar() {
     </g>
   );
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Pazar yeri">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pazar yeri">
       <Gok id="pazar" ust="#3d6fb8" alt="#ffb36b" />
       <circle cx="270" cy="34" r="18" fill="#ffc83d" {...C} />
       {tezgah(18, "#ff5a5f", "#ff8a3d")}
@@ -429,7 +429,7 @@ function Pazar() {
 
 function Kursu() {
   return (
-    <svg viewBox="0 0 320 180" role="img" aria-label="Kürsü">
+    <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kürsü">
       <rect width="320" height="180" fill="#120e18" />
       <path className="isik-huzme" d="M140 0 L180 0 L240 180 L80 180 Z" fill="#ffe9a6" opacity="0.2" />
       <path d="M0 150 L320 150 L320 180 L0 180 Z" fill="#3d3354" />

@@ -6,50 +6,39 @@ import { EKLER } from "./turkce";
 
 const kisa = (en: number) => z.string().trim().min(1).max(en);
 
-export const HEDEF_TURLERI = ["iyilikIki", "ittifak", "kazikAt", "kazikYe", "ucKisi", "temiz", "kursu", "karsilikli", "ihanet"] as const;
-export type HedefTuru = (typeof HEDEF_TURLERI)[number];
-
-export const TERS_KOSELER = ["pazarlik", "cifteKazik", "bayram", "yildiz", "kura", "ifsa", "intikam", "final"] as const;
-export type TersKoseId = (typeof TERS_KOSELER)[number];
-
 /** İstemcide çizimi olan sahne resimleri. Yeni bir yer eklemek için önce istemciye çizim eklenir. */
 export const SAHNE_RESIMLERI = ["otobus", "yol", "mola", "benzinlik", "otel", "prova", "sahne", "yemek", "sehir", "doga", "kar", "pazar"] as const;
 export type SahneResmi = (typeof SAHNE_RESIMLERI)[number];
 
-const GENEL_TURLER = ["iyilik", "kazik", "ihanet", "ittifak", "dostluk", "karsilikliKazik", "kurtarildi", "yalnizOrtak"] as const;
+export const SORU_TURLERI = ["kim", "sirala", "herkes"] as const;
+export const ASAMALAR = ["kalkis", "yol", "varis"] as const;
 
-export const SahneSemasi = z.object({
-  yer: kisa(20),
-  /** İstemcideki çizimin etiketi. */
-  resim: z.enum(SAHNE_RESIMLERI),
-  olay: kisa(80),
-  iyilik: kisa(22),
-  kazik: kisa(22),
-  ortak: kisa(22),
-  satirlar: z.object({
-    iyilik: kisa(140),
-    kazik: kisa(140),
-    ihanet: kisa(140),
-    ittifak: kisa(140),
-  }),
+export const SoruSemasi = z.object({
+  tur: z.enum(SORU_TURLERI),
+  /** Kaptanın sesli okuduğu soru. */
+  soru: kisa(64),
+  /** Sonuç satırı. {x} seçilen; sırala'da {y} ve {z} ikinci ve üçüncü; herkes'te {n} oy sayısı. */
+  satir: kisa(160),
 });
 
-const satirListesi = z.array(kisa(140)).min(3);
+export const HamleSemasi = z.object({
+  /** Yıldızın düğmesi. */
+  metin: kisa(24),
+  satir: kisa(160),
+  /** Yıldız bir kişi de seçer: {k}. */
+  kisi: z.boolean().optional(),
+});
 
-export const HikayeSemasi = z.object({
-  seferler: z.array(kisa(120)).min(10),
-  genel: z.object(Object.fromEntries(GENEL_TURLER.map((t) => [t, satirListesi])) as Record<(typeof GENEL_TURLER)[number], typeof satirListesi>),
-  kursu: z.array(kisa(120)).min(6),
-  kursuSonuc: z.object({ inandi: satirListesi, inanmadi: satirListesi }),
-  ozel: z.array(kisa(120)).min(6),
-  manset: z.array(kisa(120)).min(6),
-  hedefler: z.object(Object.fromEntries(HEDEF_TURLERI.map((t) => [t, kisa(80)])) as Record<HedefTuru, ReturnType<typeof kisa>>),
-  tersler: z.object(
-    Object.fromEntries(TERS_KOSELER.map((t) => [t, z.object({ baslik: kisa(40), metin: kisa(120) })])) as Record<
-      TersKoseId,
-      z.ZodObject<{ baslik: ReturnType<typeof kisa>; metin: ReturnType<typeof kisa> }>
-    >,
-  ),
+export const DurakSemasi = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  yer: kisa(24),
+  resim: z.enum(SAHNE_RESIMLERI),
+  asama: z.enum(ASAMALAR),
+  /** Yolculuktaki sırası: küçük olan önce gelir. */
+  saat: z.number().int().min(1).max(9),
+  girisler: z.array(kisa(120)).min(1),
+  sorular: z.array(SoruSemasi).min(4),
+  hamleler: z.array(HamleSemasi).min(3),
 });
 
 export const Sarki = z.object({
@@ -58,9 +47,13 @@ export const Sarki = z.object({
 });
 
 export const IcerikSemasi = z.object({
-  sahneler: z.array(SahneSemasi).min(30),
-  roller: z.array(z.object({ ad: kisa(26), huy: kisa(70) })).min(40),
-  hikaye: HikayeSemasi,
+  duraklar: z.array(DurakSemasi).min(30),
+  tanisma: z.object({
+    /** Oyun başında herkese sorulan, cevabı bir eşya olan sorular. */
+    sorular: z.array(kisa(50)).min(4),
+    /** Cevap vermeyen ya da bot için. */
+    esyalar: z.array(kisa(30)).min(12),
+  }),
   /** Şarkı Savaşı: içinde geçen bir şarkı dizesi söylenecek kelimeler. */
   sarkiKelimeleri: z.array(kisa(22)).min(60),
   /** Mırıldan: herkesin bildiği şarkılar. */
@@ -69,7 +62,8 @@ export const IcerikSemasi = z.object({
 });
 
 export type Icerik = z.infer<typeof IcerikSemasi>;
-export type Sahne = z.infer<typeof SahneSemasi>;
+export type Durak = z.infer<typeof DurakSemasi>;
+export type Soru = z.infer<typeof SoruSemasi>;
 export type Sarki = z.infer<typeof Sarki>;
 
 export interface DenetimSonucu {
@@ -107,31 +101,37 @@ export function icerikDenetle(ham: unknown): DenetimSonucu {
     for (const y of yerler) {
       if (!izinli.includes(y.ad) || y.ad.length !== 1) hatalar.push(`${alan}: {${y.ad}} burada kullanılamaz "${metin}"`);
       if (y.ek && !(EKLER as readonly string[]).includes(y.ek)) hatalar.push(`${alan}: bilinmeyen ek "${y.ek}"`);
+      if (y.ek && (y.ad === "e" || y.ad === "n")) hatalar.push(`${alan}: {${y.ad}} ek almaz "${metin}"`);
     }
     for (const g of gerekli) if (!yerler.some((y) => y.ad === g)) hatalar.push(`${alan}: {${g}} eksik "${metin}"`);
   };
-  icerik.sahneler.forEach((s, i) => {
-    sablon(`sahneler.${i}.olay`, s.olay, "");
-    for (const [t, m] of Object.entries(s.satirlar)) sablon(`sahneler.${i}.${t}`, m, "ab", "ab");
+  const izin = { kim: ["xpe", "x"], sirala: ["xyzp", "xyz"], herkes: ["xne", "x"] } as const;
+  const idler = new Set<string>();
+  icerik.duraklar.forEach((d, i) => {
+    const yer = `duraklar.${i} (${d.id})`;
+    if (idler.has(d.id)) hatalar.push(`${yer}: tekrar eden id`);
+    idler.add(d.id);
+    d.girisler.forEach((m, j) => sablon(`${yer}.girisler.${j}`, m, ""));
+    d.sorular.forEach((s, j) => {
+      sablon(`${yer}.sorular.${j}.soru`, s.soru, "");
+      sablon(`${yer}.sorular.${j}.satir`, s.satir, izin[s.tur][0], izin[s.tur][1]);
+    });
+    const say = (t: string) => d.sorular.filter((s) => s.tur === t).length;
+    if (say("kim") < 2 || say("sirala") < 1 || say("herkes") < 1) hatalar.push(`${yer}: en az 2 kim, 1 sırala, 1 herkes sorusu olmalı`);
+    d.hamleler.forEach((h, j) => {
+      sablon(`${yer}.hamleler.${j}.metin`, h.metin, "");
+      sablon(`${yer}.hamleler.${j}.satir`, h.satir, h.kisi ? "xke" : "xe", h.kisi ? "xk" : "x");
+    });
+    if (!d.hamleler.some((h) => h.kisi)) hatalar.push(`${yer}: kişi seçilen bir hamle olmalı`);
   });
-  tekrar("sahne olayları", icerik.sahneler.map((s) => s.olay));
-  tekrar("sahne satırları", icerik.sahneler.flatMap((s) => Object.values(s.satirlar)));
-  tekrar("roller", icerik.roller.map((r) => r.ad));
-  const h = icerik.hikaye;
-  for (const [t, liste] of Object.entries(h.genel)) {
-    liste.forEach((m, i) => sablon(`genel.${t}.${i}`, m, t === "kurtarildi" ? "abc" : "ab", t === "kurtarildi" ? "abc" : "ab"));
-    tekrar(`genel.${t}`, liste);
-  }
-  h.kursu.forEach((m, i) => sablon(`kursu.${i}`, m, "sb", "s"));
-  for (const [t, liste] of Object.entries(h.kursuSonuc)) liste.forEach((m, i) => sablon(`kursuSonuc.${t}.${i}`, m, "sb", "s"));
-  h.ozel.forEach((m, i) => sablon(`ozel.${i}`, m, "o", "o"));
-  h.manset.forEach((m, i) => sablon(`manset.${i}`, m, "kmv"));
-  for (const [t, m] of Object.entries(h.hedefler)) sablon(`hedefler.${t}`, m, "x");
-  for (const [t, m] of Object.entries(h.tersler)) {
-    sablon(`tersler.${t}.baslik`, m.baslik, "y");
-    sablon(`tersler.${t}.metin`, m.metin, "y");
-  }
-  tekrar("seferler", h.seferler);
+  tekrar("girişler", icerik.duraklar.flatMap((d) => d.girisler));
+  tekrar("sorular", icerik.duraklar.flatMap((d) => d.sorular.map((s) => s.soru)));
+  tekrar("soru satırları", icerik.duraklar.flatMap((d) => d.sorular.map((s) => s.satir)));
+  tekrar("hamle satırları", icerik.duraklar.flatMap((d) => d.hamleler.map((h) => h.satir)));
+  for (const a of ASAMALAR) if (!icerik.duraklar.some((d) => d.asama === a)) hatalar.push(`"${a}" aşamasında durak yok`);
+  if (icerik.duraklar.filter((d) => d.asama === "varis").length < 3) hatalar.push("en az 3 varış durağı olmalı");
+  tekrar("tanışma soruları", icerik.tanisma.sorular);
+  tekrar("varsayılan eşyalar", icerik.tanisma.esyalar);
   tekrar("sarkiKelimeleri", icerik.sarkiKelimeleri);
   tekrar("sarkilar", icerik.sarkilar.map((s) => `${s.ad} / ${s.sanatci}`));
   if (new Set(icerik.emojiler).size !== icerik.emojiler.length) hatalar.push("tekrar eden emoji var");
@@ -139,23 +139,22 @@ export function icerikDenetle(ham: unknown): DenetimSonucu {
 }
 
 export function icerikSayilari(i: Icerik): Record<string, number> {
-  const h = i.hikaye;
+  const d = i.duraklar;
   return {
-    sahneler: i.sahneler.length,
-    sahneResimleri: new Set(i.sahneler.map((s) => s.resim)).size,
-    hikayeSatirlari: i.sahneler.length * 4 + Object.values(h.genel).reduce((t, l) => t + l.length, 0),
-    roller: i.roller.length,
-    seferler: h.seferler.length,
-    kursu: h.kursu.length,
+    duraklar: d.length,
+    sahneResimleri: new Set(d.map((x) => x.resim)).size,
+    girisler: d.reduce((t, x) => t + x.girisler.length, 0),
+    sorular: d.reduce((t, x) => t + x.sorular.length, 0),
+    hamleler: d.reduce((t, x) => t + x.hamleler.length, 0),
+    tanismaSorulari: i.tanisma.sorular.length,
     sarkiKelimeleri: i.sarkiKelimeleri.length,
     sarkilar: i.sarkilar.length,
   };
 }
 
 export interface HamIcerikDosyalari {
-  sahneler: unknown;
-  roller: unknown;
-  hikaye: unknown;
+  duraklar: unknown;
+  tanisma: unknown;
   sarkiKelimeleri: unknown;
   sarkilar: unknown;
   emojiler: unknown;

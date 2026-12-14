@@ -4,32 +4,33 @@ import type { Mod, Odul } from "@yol/protokol";
 export interface OyuncuIstatistigi {
   id: string;
   puan: number;
-  kazikAtti: number;
-  iyilikYapti: number;
-  kazikYedi: number;
-  ihanetEtti: number;
-  ikna: number;
-  gorev: number;
+  /** Hikâye: kaç durağın yıldızı oldu. */
+  yildiz: number;
+  /** Hikâye: kaç kez tam bildi. */
+  dogru: number;
+  /** Hikâye: kaptanken onu bilenlerin toplamı. */
+  bilindi: number;
+  /** Hikâye: kaptanken onu bilemeyenlerin toplamı. */
+  bilinmedi: number;
+  /** Şarkı Savaşı. */
   dize: number;
   mirildandi: number;
 }
 
 export function bosIstatistik(id: string): OyuncuIstatistigi {
-  return { id, puan: 0, kazikAtti: 0, iyilikYapti: 0, kazikYedi: 0, ihanetEtti: 0, ikna: 0, gorev: 0, dize: 0, mirildandi: 0 };
+  return { id, puan: 0, yildiz: 0, dogru: 0, bilindi: 0, bilinmedi: 0, dize: 0, mirildandi: 0 };
 }
 
-const ODULLER: Record<Mod, { alan: keyof OyuncuIstatistigi; baslik: string; aciklama: string; emoji: string }[]> = {
+const ODULLER: Record<Mod, { alan: keyof OyuncuIstatistigi; baslik: string; aciklama: string }[]> = {
   hikaye: [
-    { alan: "ihanetEtti", baslik: "Yılan", aciklama: "iyiliğe kazıkla karşılık veren", emoji: "🐍" },
-    { alan: "kazikAtti", baslik: "Kazıkçı", aciklama: "en çok kazık atan", emoji: "🪓" },
-    { alan: "iyilikYapti", baslik: "Melek", aciklama: "en çok iyilik yapan", emoji: "😇" },
-    { alan: "kazikYedi", baslik: "Kurban", aciklama: "en çok kazık yiyen", emoji: "🥲" },
-    { alan: "ikna", baslik: "Hatip", aciklama: "kürsüde otobüsü inandıran", emoji: "🎙️" },
-    { alan: "mirildandi", baslik: "Arı Maya", aciklama: "mırıldanınca en çok bildirten", emoji: "🐝" },
+    { alan: "yildiz", baslik: "Otobüsün dilinde", aciklama: "hikâyede adı en çok geçen" },
+    { alan: "dogru", baslik: "Herkesi tanıyan", aciklama: "en çok tam bilen" },
+    { alan: "bilindi", baslik: "Açık kitap", aciklama: "kaptanken herkesin okuduğu" },
+    { alan: "bilinmedi", baslik: "Kapalı kutu", aciklama: "kaptanken kimsenin çözemediği" },
   ],
   sarki: [
-    { alan: "dize", baslik: "Solist", aciklama: "en çok dizeyi başlatan", emoji: "🎤" },
-    { alan: "mirildandi", baslik: "Arı Maya", aciklama: "mırıldanınca en çok bildirten", emoji: "🐝" },
+    { alan: "dize", baslik: "Solist", aciklama: "en çok dizeyi başlatan" },
+    { alan: "mirildandi", baslik: "Mırıltı ustası", aciklama: "mırıldanınca en çok bildirten" },
   ],
 };
 
@@ -46,7 +47,7 @@ export function odulleriHesapla(mod: Mod, ist: readonly OyuncuIstatistigi[]): Od
     if (!enIyi || (enIyi[o.alan] as number) <= 0) continue;
     const aday = sirali.find((s) => s[o.alan] === enIyi[o.alan] && !alanlar.has(s.id)) ?? enIyi;
     alanlar.add(aday.id);
-    sonuc.push({ baslik: o.baslik, aciklama: o.aciklama, emoji: o.emoji, oyuncuId: aday.id });
+    sonuc.push({ baslik: o.baslik, aciklama: o.aciklama, oyuncuId: aday.id });
   }
   return sonuc;
 }

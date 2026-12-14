@@ -1,6 +1,6 @@
 /**
  * Uçtan uca bot oyunu: sunucuyu bu süreçte başlatır, 6 "telefon" (biri hiç basmıyor)
- * ve 2 sunucu botuyla önce iki takımlı bir Yol Hikâyesi, sonra iki takımlı bir Şarkı Savaşı oynatır.
+ * ve 2 sunucu botuyla önce iki otobüslü bir Yol Hikâyesi, sonra iki takımlı bir Şarkı Savaşı oynatır.
  * Sorun varsa hata koduyla çıkar.
  *
  *   pnpm bot              # internet sunucusu (Socket.IO)
@@ -24,12 +24,10 @@ function hata(mesaj: string): never {
 const icerik = icerikYukle();
 const sureler = {
   tanismaMs: 800,
+  soruMs: 1_000,
+  acilisMs: 1_000,
+  hamleSonMs: 150,
   anonsMs: 150,
-  hamleMs: 1_000,
-  pazarlikEkMs: 200,
-  acilisMs: 200,
-  kursuMs: 600,
-  kararMs: 100,
   siraMs: 800,
   hakemMs: 600,
   mirildanMs: 900,
@@ -84,7 +82,7 @@ async function oyna(mod: Mod, grupSayisi: number): Promise<OdaGorunumu> {
   const final = g.final;
   if (!final || final.mod !== mod) hata(`${mod}: final gelmedi`);
   if (final.siralama.length !== 8) hata(`sıralamada ${final.siralama.length} kişi var, 8 bekleniyordu`);
-  const beklenen = mod === "hikaye" && grupSayisi > 1 ? EL + 1 : EL;
+  const beklenen = EL;
   if (host.acilislar.size !== beklenen) hata(`${mod}: ${host.acilislar.size} el açılışı görüldü, ${beklenen} bekleniyordu`);
   for (const s of sonlar) if (JSON.stringify(s.final?.siralama) !== JSON.stringify(final.siralama)) hata("oyuncular farklı sıralama gördü");
   for (const o of oyuncular) {
@@ -95,24 +93,22 @@ async function oyna(mod: Mod, grupSayisi: number): Promise<OdaGorunumu> {
 }
 
 const hikaye = await oyna("hikaye", 2);
-console.log("\nYol Hikâyesi:");
+console.log("\nYol Hikâyesi (Ayşe'nin otobüsü):");
 for (const [no, a] of host.acilislar) {
   const h = a.hikaye;
-  if (a.el?.tur !== "hikaye" || !h) {
-    console.log(`  El ${no}: mırıldan molası`);
-    continue;
-  }
-  if (!h.sahne || !h.satirlar?.length) hata(`bölüm ${h.bolum}: sahne ya da satır yok`);
-  console.log(`  Bölüm ${h.bolum}, ${h.sahne.yer}${h.tersKose ? ` [${h.tersKose.baslik}]` : ""}: ${h.sahne.olay}`);
-  for (const s of h.satirlar) console.log(`    ${s.metin}`);
+  if (!h?.durak || !h.acilis) hata(`durak ${no}: durak ya da açılış yok`);
+  const ac = h.acilis;
+  if (/[{}]/.test(ac.satir) || (ac.hamle && /[{}]/.test(ac.hamle.satir))) hata(`durak ${no}: doldurulmamış yer tutucu`);
+  console.log(`  ${h.durak.no}. ${h.durak.yer} (${ac.tur}${h.durak.ikiKat ? ", iki kat" : ""}): ${ac.soru}`);
+  console.log(`    ${ac.satir}`);
+  if (ac.hamle) console.log(`    ${ac.hamle.satir}`);
 }
 const f = hikaye.final!;
-if (f.gorevler?.length !== 8) hata(`${f.gorevler?.length ?? 0} gizli görev açıldı, 8 bekleniyordu`);
-if (!f.manset) hata("manşet yok");
-console.log(`  Manşet: ${f.manset}`);
-for (const g of f.gorevler) console.log(`  ${g.tamam ? "✓" : "✗"} ${ad(hikaye, g.oyuncuId)}: ${g.metin}`);
-for (const o of f.oduller) console.log(`  ${o.emoji} ${o.baslik}: ${ad(hikaye, o.oyuncuId)}`);
-console.log(`  Takım puanları: ${hikaye.takimPuanlari.join(" - ")}`);
+if (!f.hikaye?.sayfalar.length) hata("finalde hikâye yok");
+if (f.hikaye.sayfalar.length !== EL) hata(`${f.hikaye.sayfalar.length} sayfa var, ${EL} bekleniyordu`);
+console.log(`  ${f.hikaye.baslik}: ${f.hikaye.sayfalar.length} sayfa`);
+for (const o of f.oduller) console.log(`  ${o.baslik}: ${ad(hikaye, o.oyuncuId)}`);
+console.log(`  Otobüs sırası: ${f.takimSiralama.map((t) => ["Kırmızı", "Mavi", "Sarı", "Yeşil"][t]).join(", ")}`);
 
 host.gonder("oyun:lobiyeDon");
 await Promise.all(oyuncular.map((o) => o.bekle((g) => g.faz === "lobi")));
@@ -124,7 +120,7 @@ for (const [no, a] of host.acilislar) {
   const kazanan = s.kazananlar?.map((t) => ["Kırmızılar", "Maviler", "Sarılar", "Yeşiller"][t]).join(", ") || "kimse";
   console.log(`  El ${no} (${s.tur === "kelime" ? `"${s.kelime}"` : "mırıldan"}): kazanan ${kazanan}`);
 }
-console.log(`  Takım puanları: ${sarki.takimPuanlari.join(" - ")}`);
+console.log(`  Takım sırası: ${sarki.final!.takimSiralama.map((t) => ["Kırmızılar", "Maviler", "Sarılar", "Yeşiller"][t]).join(", ")}`);
 
 clearTimeout(zamanAsimi);
 console.log("\n✓ İki oyun da sorunsuz bitti.");

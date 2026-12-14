@@ -125,7 +125,7 @@ export function Sira({ g }: { g: OdaGorunumu }) {
   }
 
   return (
-    <div className={`sira-ekrani g${s.sira} ${g.faz} ${sizde ? "sizde" : ""}`}>
+    <div className={`ekran sira-ekrani g${s.sira} ${g.faz} ${sizde ? "sizde" : ""}`}>
       <div className="kelime-karti">
         <span>Kelime</span>
         <strong>{s.kelime}</strong>
@@ -146,7 +146,7 @@ export function Mirildan({ g }: { g: OdaGorunumu }) {
   const ben = s.mirildanan === g.ben.id;
   const kim = s.mirildanan ? adBul(g, s.mirildanan) : "Biri";
   return (
-    <div className={`mirildan-ekrani g${g.ben.grup}`}>
+    <div className={`ekran mirildan-ekrani g${g.ben.grup}`}>
       {ben && s.sarki ? (
         <>
           <div className="sarki-karti" key={`${s.sarki.ad}/${s.sarki.sanatci}`}>
@@ -198,7 +198,7 @@ export function SarkiAcilis({ g }: { g: OdaGorunumu }) {
   if (!s) return null;
   const tekKazanan = kazananlar.length === 1 ? kazananlar[0] : undefined;
   return (
-    <div className={`sarki-acilis ${tekKazanan !== undefined ? `g${tekKazanan}` : "berabere"}`}>
+    <div className={`ekran sarki-acilis ${tekKazanan !== undefined ? `g${tekKazanan}` : "berabere"}`}>
       <p className="acilis-ust">{s.tur === "kelime" ? `“${s.kelime}” bitti` : "Mırıldan bitti"}</p>
       <h1 className="kazanan-yazi">
         {kazananlar.length === 0 ? "Kimse alamadı" : `${adlariBagla(kazananlar.map(takimAdi))} ${kazananlar.length > 1 ? "paylaştı" : "kazandı"}`}

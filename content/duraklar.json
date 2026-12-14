@@ -1,0 +1,954 @@
+[
+  {
+    "id": "okul-onu",
+    "yer": "Okulun önü",
+    "resim": "otobus",
+    "asama": "kalkis",
+    "saat": 1,
+    "girisler": [
+      "Saat 23.40. Otobüs okulun önünden kalktı. Arkada bir poşet hışırdıyor.",
+      "Gece yarısına yirmi var. Şef son kez saydı: biri eksik. Sonra eksik koşarak geldi."
+    ],
+    "sorular": [
+      { "tur": "herkes", "soru": "Bu gece yanına kimi oturtursun?", "satir": "{x} için {n} kişi yer tuttu. Koltuk tek." },
+      { "tur": "kim", "soru": "Otobüse en son kim yetişir?", "satir": "Kapı kapanırken {x} koşarak geldi. Elinde yarım simit vardı." },
+      { "tur": "kim", "soru": "Daha kalkmadan kim uyur?", "satir": "Otobüs daha park yerinden çıkmamıştı. {x} çoktan uyumuştu." },
+      { "tur": "sirala", "soru": "Kim otobüse en çok eşya getirdi?", "satir": "Bagaj kapanmadı. Suçlular belli: {x}, {y} ve {z}." },
+      { "tur": "kim", "soru": "Yola çıkar çıkmaz kim 'bir şey unuttum' der?", "satir": "Otobüs kalktı. {x} cebini yokladı ve 'bir şey unuttum' dedi. Ne unuttuğunu hâlâ bilmiyoruz." },
+      { "tur": "kim", "soru": "Kim uğurlamaya gelen ailesine en uzun el sallar?", "satir": "Otobüs köşeyi döndü. {x} hâlâ arka camdan el sallıyordu. Annesi çoktan eve gitmişti." },
+      { "tur": "kim", "soru": "Kim yanlış koltuğa oturup kalkmamakta direnir?", "satir": "{x} başkasının koltuğuna oturdu. Bilet gösterildi, {x} 'burası daha rahat' dedi." },
+      { "tur": "kim", "soru": "Kalkıştan önce grup fotoğrafı için kim ısrar eder?", "satir": "{x} kalkıştan önce grup fotoğrafı istedi. Şoför de girdi, otobüs on dakika geç kalktı." },
+      { "tur": "sirala", "soru": "Kim bu geziye en çok hazırlandı?", "satir": "Hazırlık sıralaması: {x} liste yapmış, {y} listeyi çoğaltmış. {z} listeyi şimdi duydu." },
+      { "tur": "herkes", "soru": "Kalkışta kimin enerjisine güvenirsin?", "satir": "Gecenin pili {x}. {n} kişi ona güvendi, {x} ilk virajda uyudu." }
+    ],
+    "hamleler": [
+      { "metin": "Cam kenarını kaptı", "satir": "{x} cam kenarına yerleşti. Perdeyi de kimseye sormadan kapattı." },
+      { "metin": "Birini yanına çağırdı", "kisi": true, "satir": "{x}, {k:i} yanına çağırdı. Arkada iki kişi küstü." },
+      { "metin": "Çantasını açtı", "satir": "{x} çantasını açtı, {e} çıkardı. Yolculuk resmen başladı." }
+    ]
+  },
+  {
+    "id": "yoklama",
+    "yer": "Yoklama",
+    "resim": "otobus",
+    "asama": "kalkis",
+    "saat": 1,
+    "girisler": [
+      "Şef elinde listeyle koridorda yürüdü. 'Herkes burada mı?' Cevap veren olmadı.",
+      "Otobüs kalkalı on dakika oldu. Şef yoklama aldı, iki kişi iki kez 'burada' dedi."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Yoklamada kim 'burada' demeyi unutur?", "satir": "Şef {x} diye üç kez seslendi. {x} kulaklıkla şarkı söylüyordu." },
+      { "tur": "kim", "soru": "Şoförün mikrofonunu ilk kim alır?", "satir": "{x} şoförün mikrofonunu aldı ve 'sayın yolcularımız' diye başladı. Kimse susturamadı." },
+      { "tur": "herkes", "soru": "Telefonun ölürse şarjı kimden istersin?", "satir": "Otobüsün şarj istasyonu belli oldu: {x}. {n} kişi kuyruğa girdi." },
+      { "tur": "sirala", "soru": "Kim ilk saatte en çok konuşur?", "satir": "İlk saatin raporu: {x} konuştu, {y} konuştu, {z} araya girmeye çalıştı." },
+      { "tur": "kim", "soru": "Bu gezi için en çok kim heyecanlı?", "satir": "{x} bu geziyi üç haftadır bekliyordu. Belli oluyordu." },
+      { "tur": "kim", "soru": "Kim yoklamada başkasının yerine 'burada' der?", "satir": "{x} iki kez 'burada' dedi. Biri kendisi için, biri yanında uyuyan için." },
+      { "tur": "kim", "soru": "Şef kimin adını listede yanlış okur?", "satir": "Şef {x:in} adını üç farklı şekilde okudu. {x} üçüne de 'efendim' dedi." },
+      { "tur": "kim", "soru": "Yoklama biter bitmez kim tuvalete gitmek ister?", "satir": "Yoklama bitti, şef oturdu. {x} elini kaldırdı: 'Tuvalete gidebilir miyim?'" },
+      { "tur": "sirala", "soru": "Kim şefi en çok güldürür?", "satir": "Şefin gülme raporu: {x} iki kez, {y} bir kez güldürdü. {z} denedi, şef sadece baktı." },
+      { "tur": "herkes", "soru": "Şef olmasa yoklamayı kime verirsin?", "satir": "Yedek şef {x}. {n} kişi listeyi ona uzattı, {x} kalem aradı." }
+    ],
+    "hamleler": [
+      { "metin": "Yoklamayı devraldı", "satir": "{x} şefin listesini aldı ve yoklamayı baştan yaptı. Bu sefer herkes buradaydı." },
+      { "metin": "Birine şeker uzattı", "kisi": true, "satir": "{x}, {k:e} bir şeker uzattı. Gerisi 'bize yok mu' diye baktı." },
+      { "metin": "Ön sıraya geçti", "satir": "{x} şefin hemen arkasına oturdu. Yol boyunca her duyuruyu ilk o duydu." }
+    ]
+  },
+  {
+    "id": "posetler",
+    "yer": "Poşetler açıldı",
+    "resim": "otobus",
+    "asama": "kalkis",
+    "saat": 1,
+    "girisler": [
+      "Otobüs şehirden çıkarken poşetler açıldı. Koku öne kadar geldi.",
+      "İlk yarım saat doldu. Biri 'kimde ne var' diye sordu."
+    ],
+    "sorular": [
+      { "tur": "herkes", "soru": "Yiyeceğini kimle paylaşırsın?", "satir": "Paylaşmanın adresi {x} çıktı. {n} kişi elini uzattı." },
+      { "tur": "kim", "soru": "Yolun ilk yarım saatinde kim her şeyini bitirir?", "satir": "{x} evden getirdiği her şeyi yarım saatte bitirdi. Yol daha yedi saat." },
+      { "tur": "kim", "soru": "Kim evden kendi yastığını getirmiştir?", "satir": "{x} evden yastığını getirmiş. Bir de battaniyesini." },
+      { "tur": "sirala", "soru": "Kimin çantasından en güzel koku çıkar?", "satir": "Burunlar karar verdi: {x} birinci, {y} ikinci, {z} üçüncü." },
+      { "tur": "kim", "soru": "Kim 'aç değilim' deyip herkesin cipsinden alır?", "satir": "{x} 'aç değilim' dedi. Sonra dört kişinin cipsinden birer avuç aldı." },
+      { "tur": "kim", "soru": "Kim poşetten annesinin köftesini çıkarır?", "satir": "{x} poşetten folyoya sarılı köfte çıkardı. Bütün otobüs bir anda acıktı." },
+      { "tur": "kim", "soru": "Kim yemeğini vermemek için uyuyor numarası yapar?", "satir": "{x} poşeti kucağına alıp gözlerini kapattı. Uyuyordu ama poşeti hiç bırakmadı." },
+      { "tur": "kim", "soru": "Kim evden termosla çay getirmiştir?", "satir": "{x} çantadan bir termos çıkardı. Bardak yoktu, kapağından sırayla içtik." },
+      { "tur": "sirala", "soru": "Kim koltuğa en çok kırıntı döker?", "satir": "Koltuk temizliği raporu: {x:in} altından simit, {y:in} altından cips, {z:in} altından bütün bir kurabiye çıktı." },
+      { "tur": "herkes", "soru": "Poşetler bitince kimin çantasını yoklarsın?", "satir": "Son umut {x:in} çantası. {n} kişi içine baktı, çıka çıka {e} çıktı." }
+    ],
+    "hamleler": [
+      { "metin": "Poşetini açtı", "satir": "{x} poşetini açtı, içinden {e} çıktı. Herkes yemek bekliyordu." },
+      { "metin": "Birinin sandviçine baktı", "kisi": true, "satir": "{x}, {k:in} sandviçine uzun uzun baktı. {k} yarısını verdi." },
+      { "metin": "Kimseye vermedi", "satir": "{x} poşetini sıkıca kapattı. 'Sonra' dedi. Sonra hiç gelmedi." }
+    ]
+  },
+  {
+    "id": "muzik",
+    "yer": "Otobüsün müziği",
+    "resim": "otobus",
+    "asama": "kalkis",
+    "saat": 1,
+    "girisler": [
+      "Biri hoparlörü açtı. Otobüsün müziği kimde olacak, belli değil.",
+      "Şoförün radyosunda türkü çalıyor. Arkadan itiraz sesleri geliyor."
+    ],
+    "sorular": [
+      { "tur": "herkes", "soru": "Otobüsün müziğini kime bırakırsın?", "satir": "Müzik {x:e} emanet edildi. {n} kişi buna güvendi." },
+      { "tur": "kim", "soru": "Kim şarkı sözünü yanlış söyleyip ısrar eder?", "satir": "{x} sözü yanlış söyledi. Düzeltenlere 'asıl söz bu' dedi." },
+      { "tur": "kim", "soru": "Kim kulaklıkla tek başına konser verir?", "satir": "{x} kulaklıkla şarkı söylüyordu. Kendini duymuyordu. Biz duyuyorduk." },
+      { "tur": "sirala", "soru": "Kimin şarkı listesi en karışık?", "satir": "Liste karıştı: önce {x:in} arabeski, sonra {y:in} operası, en son {z:in} çocuk şarkısı." },
+      { "tur": "kim", "soru": "Şoförle müzik pazarlığını kim yapar?", "satir": "{x} şoförün yanına gitti. On dakika sonra radyo onundu." },
+      { "tur": "kim", "soru": "Kim her şarkıyı dört sese bölmeye kalkar?", "satir": "{x} pop şarkısını dört sese böldü. Tenorlar itiraz ederken şarkı bitti." },
+      { "tur": "kim", "soru": "Kim aynı şarkıyı üst üste açar?", "satir": "{x} aynı şarkıyı dördüncü kez açtı. Beşincide şoför de ezberlemişti." },
+      { "tur": "kim", "soru": "Şoförün türküsüne kim eşlik eder?", "satir": "Arkada itiraz vardı. {x} ise öne geçti, türküye ikinci sesten girdi." },
+      { "tur": "sirala", "soru": "Kim en yüksek sesle eşlik eder?", "satir": "Ses ölçümü: {x} en yüksek, {y} hemen arkasında. {z} sesi kısmaya gitti, o da söylemeye başladı." },
+      { "tur": "herkes", "soru": "Kimin kulaklığında ne çaldığını merak edersin?", "satir": "Herkes {x:in} kulaklığını merak etti. {n} kişi sırayla dinledi. Çalan bir dil dersiydi." }
+    ],
+    "hamleler": [
+      { "metin": "Sesi açtı", "satir": "{x} sesi sonuna kadar açtı. Ön sıradaki hoca döndü baktı." },
+      { "metin": "Biriyle düet yaptı", "kisi": true, "satir": "{x}, {k:le} düete başladı. İkisi de başka şarkıyı söylüyordu." },
+      { "metin": "Kulaklığını taktı", "satir": "{x} kulaklığını taktı, gözlerini kapattı. Otobüs onun için bitti." }
+    ]
+  },
+  {
+    "id": "sehir-cikisi",
+    "yer": "Şehir çıkışı",
+    "resim": "yol",
+    "asama": "kalkis",
+    "saat": 1,
+    "girisler": [
+      "Şehrin ışıkları geride kaldı. Otobüste ilk sessizlik oldu.",
+      "Otoyola çıktık. Biri 'daha ne kadar var' diye sordu. Cevap: yedi saat."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "İlk kim 'daha ne kadar var' diye sorar?", "satir": "Daha on beş dakika olmuştu. {x} 'daha ne kadar var' diye sordu." },
+      { "tur": "herkes", "soru": "Uzun yolda kimin hikâyelerini dinlemek istersin?", "satir": "Hikâye saati başladı. Anlatıcı {x}. {n} kişi dönüp dinledi." },
+      { "tur": "kim", "soru": "Yola çıktığını evdekilere kim beş kez yazar?", "satir": "{x} eve 'yola çıktık' yazdı. Sonra 'çıktık ama' yazdı. Sonra bir fotoğraf attı." },
+      { "tur": "sirala", "soru": "Kim en çabuk uyur?", "satir": "Uyku yarışı: {x} birinci, {y} ikinci. {z} uyuyacaktı ama {x:in} horlaması bırakmadı." },
+      { "tur": "kim", "soru": "Gece otobüste kim felsefe yapmaya başlar?", "satir": "Saat birde {x} 'sence biz neden şarkı söylüyoruz' diye sordu. Kimse uyuyamadı." },
+      { "tur": "kim", "soru": "Şehrin ışıklarına bakıp kim duygulanır?", "satir": "{x} cama yaslanıp şehrin ışıklarına baktı. 'Daha iki gün' dedik, dinlemedi." },
+      { "tur": "kim", "soru": "Kim daha şehirden çıkmadan terliklerini giyer?", "satir": "{x} ayakkabılarını çıkardı, çantadan terlik çıkardı. Yol yedi saat, hazırlıklıydı." },
+      { "tur": "kim", "soru": "Kim kalan süreyi herkese durmadan duyurur?", "satir": "{x} kalan süreyi her on dakikada okudu. Bir ara süre arttı, {x} kimseye söylemedi." },
+      { "tur": "sirala", "soru": "Kim en çok 'ben bu gece uyumam' der?", "satir": "Uyumayacağına yemin edenler: {x}, {y} ve {z}. Üçü de ilk molayı göremedi." },
+      { "tur": "herkes", "soru": "Gece yolunda kimin sesini dinlemek istersin?", "satir": "Otobüsün gece radyosu {x}. {n} kişi onu dinleyerek uyumak istedi. {x} susmadı, kimse uyuyamadı." }
+    ],
+    "hamleler": [
+      { "metin": "Perdeyi açtı", "satir": "{x} perdeyi açıp ışıklara baktı. Biraz duygulandı, kimse görmedi sandı." },
+      { "metin": "Birini arkaya çekti", "kisi": true, "satir": "{x} arka sıraya geçti, {k:i} de yanına çekti. Arka sıra bir anda kalabalıklaştı." },
+      { "metin": "Uyumaya karar verdi", "satir": "{x} 'ben uyuyorum' dedi. Üç dakika sonra herkesin sohbetine karışıyordu." }
+    ]
+  },
+  {
+    "id": "kurallar",
+    "yer": "Otobüs kuralları",
+    "resim": "otobus",
+    "asama": "kalkis",
+    "saat": 1,
+    "girisler": [
+      "Şef mikrofonu aldı ve otobüs kurallarını okudu. Madde bir: gece gürültü yok.",
+      "Kalkıştan önce kurallar okundu. Kimse dinlemedi, herkes alkışladı."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Kuralları ilk kim çiğner?", "satir": "Kural iki: otobüste yemek yok. {x} kural okunurken börek yiyordu." },
+      { "tur": "kim", "soru": "Kurallara kim yeni bir madde ekler?", "satir": "{x} 'madde on bir: herkes bana çikolata verir' dedi. Oy birliğiyle kabul edildi." },
+      { "tur": "herkes", "soru": "Otobüsün başkanı kim olsun?", "satir": "Otobüs başkanı {x}. {n} oyla seçildi. İlk kararı: mola sayısı artacak." },
+      { "tur": "sirala", "soru": "Şefe en çok kim soru sorar?", "satir": "Şefin kulağı doldu: {x} 'kaçta varıyoruz', {y} 'kaçta varıyoruz', {z} 'şimdi kaçta varıyoruz'." },
+      { "tur": "kim", "soru": "Bu yolculukta kim bir şey kırar?", "satir": "Daha yola çıkmadan {x} koltuğun ayarını kırdı. Yolun sonuna kadar yatık gitti." },
+      { "tur": "kim", "soru": "Kim kuralları tek tek not alır?", "satir": "{x} kuralları madde madde not aldı. Gece ikide herkese tekrar okudu." },
+      { "tur": "kim", "soru": "Kim her kurala 'neden' diye sorar?", "satir": "{x} her maddeye 'neden' diye sordu. Şef sekizinci maddede 'çünkü ben şefim' dedi." },
+      { "tur": "kim", "soru": "Kurallar okunurken kim uyuyakalır?", "satir": "Şef kuralların üçüncü maddesindeydi. {x} birinci maddede uyumuştu." },
+      { "tur": "sirala", "soru": "Kim kurallara en sadık kalır?", "satir": "Kurallara uyanlar: {x} hepsine, {y} yarısına. {z} 'ben duymadım' dedi." },
+      { "tur": "herkes", "soru": "Kuralları uygulatmayı kime verirsin?", "satir": "Otobüsün bekçisi {x}. {n} oyla seçildi, ilk cezayı kendine yazdı." }
+    ],
+    "hamleler": [
+      { "metin": "Kuralları alkışladı", "satir": "{x} kuralları ayakta alkışladı. Tek başına." },
+      { "metin": "Yardımcı seçti", "kisi": true, "satir": "{x}, {k:i} kendine yardımcı ilan etti. {k} ilk iş olarak istifa etti." },
+      { "metin": "Listeyi sakladı", "satir": "{x} kural listesini cebine koydu. Bir daha kimse göremedi." }
+    ]
+  },
+  {
+    "id": "ilk-mola",
+    "yer": "İlk mola",
+    "resim": "mola",
+    "asama": "yol",
+    "saat": 2,
+    "girisler": [
+      "Gece 01.15. İlk mola. Herkes aynı anda tuvalet kuyruğunda.",
+      "Otobüs dinlenme tesisine girdi. Şoför 'yirmi dakika' dedi, kimse inanmadı."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Molada otobüsü kim kaçırır?", "satir": "Otobüs hareket etti. {x} elinde tostla koşuyordu. Son anda bindi." },
+      { "tur": "kim", "soru": "Tesisten kim gereksiz bir şey satın alır?", "satir": "{x} tesisten çam kokulu bir anahtarlık aldı. Neden aldığını kendisi de bilmiyor." },
+      { "tur": "herkes", "soru": "Molada çayı kime ısmarlarsın?", "satir": "{x:in} masasına çay üstüne çay geldi. Hepsini içti, sonra otobüste uyuyamadı." },
+      { "tur": "sirala", "soru": "Molada en çok kim oyalanır?", "satir": "Şoför kornaya bastı. Hâlâ içeride olanlar: {x}, {y} ve {z}." },
+      { "tur": "kim", "soru": "Gece birde kim mercimek çorbası içer?", "satir": "Saat birde {x} mercimek çorbası istedi. Yanına limon, ekmek, bir de ayran." },
+      { "tur": "kim", "soru": "Molada kim yüzünü yıkayıp tamamen uyanır?", "satir": "{x} soğuk suyla yüzünü yıkadı. Uykusu kaçtı, sabaha kadar herkesi konuşturdu." },
+      { "tur": "kim", "soru": "Tuvalet kuyruğunda kim sohbet başlatır?", "satir": "{x} tuvalet kuyruğunda yanındakiyle sohbete daldı. Sıra geldi, hikâye bitmemişti." },
+      { "tur": "kim", "soru": "Kim otoparkta ses açma egzersizi yapar?", "satir": "{x} otoparkta gerinip ses açma egzersizi yaptı. Bir tır şoförü alkışladı." },
+      { "tur": "sirala", "soru": "Molada en çok kim yer?", "satir": "Masada ilk üç: {x} iki tost, {y} bir çorba, {z} herkesin patatesinden birer tane." },
+      { "tur": "herkes", "soru": "Molada kiminle aynı masaya oturursun?", "satir": "Molanın en kalabalık masası {x:in} masası. {n} kişi sandalye çekti, masa iki kişilikti." }
+    ],
+    "hamleler": [
+      { "metin": "Herkese çay aldı", "satir": "{x} herkese çay aldı. Bardaklar sayılınca iki kişi açıkta kaldı." },
+      { "metin": "Birini kuyrukta bekledi", "kisi": true, "satir": "{x}, {k:i} tuvalet kuyruğunda bekledi. İkisi de otobüse en son bindi." },
+      { "metin": "Otobüste kaldı", "satir": "{x} otobüsten inmedi, boş koltuklara yayıldı. Sahipleri dönünce hiçbir şey olmamış gibi yaptı." }
+    ]
+  },
+  {
+    "id": "bolu-dagi",
+    "yer": "Bolu Dağı",
+    "resim": "yol",
+    "asama": "yol",
+    "saat": 3,
+    "girisler": [
+      "Gece 02.10. Otobüs Bolu Dağı'nda durdu. Şoför 'beş dakika' dedi.",
+      "Yokuşun ortasında motor öksürdü. Otobüs yavaşça kenara çekti."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "İlk kim 'biz burada mı kalacağız' der?", "satir": "{x} otuz saniye dayandı. Sonra 'biz burada mı kalacağız' dedi." },
+      { "tur": "kim", "soru": "Kim inip motora bakmaya kalkar?", "satir": "{x} inip motora baktı. Hiçbir şey anlamadı ama çok ciddi baktı." },
+      { "tur": "herkes", "soru": "Burada kalsak kimin yanında olmak istersin?", "satir": "Kalırsak plan belli: herkes {x:in} yanına. {n} kişi şimdiden yer kaptı." },
+      { "tur": "sirala", "soru": "Kim böyle bir anda en sakin kalır?", "satir": "Paniğin ortasında üç sakin insan: {x}, {y} ve {z}. {x} esniyordu bile." },
+      { "tur": "kim", "soru": "Kim durumu hemen internete koyar?", "satir": "{x} karanlık bir yolun fotoğrafını paylaştı. Altına 'son mesajım olabilir' yazdı." },
+      { "tur": "kim", "soru": "Kim şoförün 'beş dakika'sına gerçekten inanır?", "satir": "Şoför 'beş dakika' dedi. {x} saatini kurdu. Yarım saat sonra hâlâ saate bakıyordu." },
+      { "tur": "kim", "soru": "Kim karanlıkta telefon fenerini ilk yakar?", "satir": "{x} telefonunun fenerini yaktı. Otobüsü aydınlattı, kendi şarjını bitirdi." },
+      { "tur": "kim", "soru": "Kim bu beklemeyi fırsat bilip uykuya dalar?", "satir": "Otobüs durdu, herkes tedirgin oldu. {x} için bu sadece daha rahat bir uykuydu." },
+      { "tur": "sirala", "soru": "Kim en çok 'şimdi ne olacak' diye sorar?", "satir": "Soru sayacı: {x} on iki kez, {y} sekiz kez sordu. {z} bir kez sordu, şoföre." },
+      { "tur": "herkes", "soru": "Yolda kalsak moral için kime güvenirsin?", "satir": "Moral bakanı {x}. {n} oyla seçildi, ilk işi şoföre çay bulmak oldu." }
+    ],
+    "hamleler": [
+      { "metin": "Şoföre gitti", "satir": "{x} şoföre gitti. Şoför ona çay verdi. Motoru hiç konuşmadılar." },
+      { "metin": "Birini dışarı çıkardı", "kisi": true, "satir": "{x}, {k:i} kolundan tutup dışarı çıkardı. Yıldızlara baktılar. Soğuktu, geri girdiler." },
+      { "metin": "Çantasını açtı", "satir": "{x} çantasından {e} çıkardı. Motora faydası olmadı ama moral oldu." }
+    ]
+  },
+  {
+    "id": "gece-uc",
+    "yer": "Gece üç",
+    "resim": "otobus",
+    "asama": "yol",
+    "saat": 3,
+    "girisler": [
+      "Saat 03.00. Otobüs karanlık. Arka sıradan fısıltılar geliyor.",
+      "Işıklar söndü. Bir telefon ekranı yandı, sonra bir tane daha."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Saat üçte kim hâlâ uyumuyor?", "satir": "Saat üç. Bütün otobüs uyuyor. {x} ise sessizce bir paket bisküvi açıyor." },
+      { "tur": "kim", "soru": "Kim uykusunda konuşur?", "satir": "{x} uykusunda 'si bemol' dedi. Sonra 'hayır, do' dedi." },
+      { "tur": "herkes", "soru": "Gece yarısı kime sır verirsin?", "satir": "Gecenin sır küpü {x}. {n} kişi kulağına bir şey fısıldadı." },
+      { "tur": "sirala", "soru": "Kim en gürültülü uyur?", "satir": "Gece konseri: {x} bas, {y} tenor, {z} arada bir soprano." },
+      { "tur": "kim", "soru": "Gece otobüste kim korku hikâyesi anlatır?", "satir": "{x} korku hikâyesi anlattı. Sonunda kendisi korktu, ışığı açtırdı." },
+      { "tur": "kim", "soru": "Kimin telefonu gece en parlak ayarda yanar?", "satir": "{x:in} telefonu en parlak ayarda yandı. Üç sıra uyandı, {x} parlaklık ayarını bulamadı." },
+      { "tur": "kim", "soru": "Kim fısıldarken herkesten yüksek konuşur?", "satir": "{x} 'şşt' diyerek fısıldamaya başladı. Fısıltısı şoföre kadar duyuldu." },
+      { "tur": "kim", "soru": "Kim gece yanındakinin battaniyesini alır?", "satir": "Sabah {x} iki battaniyeyle uyandı. Yanındaki montuna sarınmıştı." },
+      { "tur": "sirala", "soru": "Kim gece en çok yer değiştirir?", "satir": "Gece göçü: {x} dört koltuk, {y} üç koltuk değiştirdi. {z} koridorda uyudu." },
+      { "tur": "herkes", "soru": "Uyuyamazsan kimi uyandırırsın?", "satir": "Gece nöbetçisi {x} oldu. {n} kişi dürttü, {x} sabah hiçbirini hatırlamıyordu." }
+    ],
+    "hamleler": [
+      { "metin": "Lambayı açtı", "satir": "{x} okuma lambasını açtı. Yedi kişi aynı anda 'kapat' dedi." },
+      { "metin": "Birini dürttü", "kisi": true, "satir": "{x}, {k:i} dürtüp uyandırdı. 'Uyuyor musun' diye sordu." },
+      { "metin": "Battaniyeye sarındı", "satir": "{x} battaniyeye sarındı, sadece gözleri kaldı. Sabaha kadar herkesi izledi." }
+    ]
+  },
+  {
+    "id": "benzinlik",
+    "yer": "Benzinlik",
+    "resim": "benzinlik",
+    "asama": "yol",
+    "saat": 2,
+    "girisler": [
+      "Otobüs bir benzinlikte durdu. Market açık, kasiyer uykulu.",
+      "Depo dolarken herkes markete daldı. Kasiyer bu kadar insanı beklemiyordu."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Marketten en saçma atıştırmalığı kim alır?", "satir": "{x} kasaya acılı cips ve limonlu gofretle geldi. Beraber yiyecekmiş." },
+      { "tur": "kim", "soru": "Kasiyerle kim sohbete dalar?", "satir": "{x} kasiyerle sohbete daldı. Kasiyer artık koroya katılmak istiyor." },
+      { "tur": "herkes", "soru": "Paran bitse kimden borç istersin?", "satir": "Otobüsün bankası {x}. {n} kişinin borcu var. Faiz yok, umut da yok." },
+      { "tur": "sirala", "soru": "Markette en uzun kim kalır?", "satir": "Şoför üçüncü kez çağırdı. Reyonda kalanlar: {x}, {y}, {z}." },
+      { "tur": "kim", "soru": "Kim 'bir şey isteyen var mı' deyip sadece kendine alır?", "satir": "{x} 'bir şey isteyen var mı' diye sordu. Kimse cevap veremeden kendine üç şey aldı." },
+      { "tur": "kim", "soru": "Kim kahve makinesinin bütün düğmelerini dener?", "satir": "{x} kahve makinesinin bütün düğmelerine bastı. Sıcak çikolata çıktı, onu içti." },
+      { "tur": "kim", "soru": "Kim benzin kokusunu sevdiğini itiraf eder?", "satir": "{x} pompanın yanında derin bir nefes aldı. 'Ben bu kokuyu severim' dedi, kimse yanında durmadı." },
+      { "tur": "kim", "soru": "Marketten çıkarken kim alarmı öttürür?", "satir": "{x} kapıdan çıkarken alarm öttü. Kasiyer uyandı, suçlu montundaki eski etiketti." },
+      { "tur": "sirala", "soru": "Kasaya en dolu kim gelir?", "satir": "Kasada ilk üç: {x:in} kolu dolu, {y:in} cebi dolu, {z:in} ağzı dolu." },
+      { "tur": "herkes", "soru": "Markette kimin seçtiği atıştırmalığa güvenirsin?", "satir": "Atıştırmalık uzmanı {x}. {n} kişi ne aldıysa aynısını aldı. Raf boşaldı." }
+    ],
+    "hamleler": [
+      { "metin": "Herkese sakız aldı", "satir": "{x} herkese birer sakız aldı. Otobüs on dakika nane koktu." },
+      { "metin": "Birine dondurma aldı", "kisi": true, "satir": "{x}, {k:e} dondurma ısmarladı. Kış ortasında. {k} yine de yedi." },
+      { "metin": "Fişleri topladı", "satir": "{x} herkesin fişini topladı. 'Sonra hesaplaşırız' dedi. Hesaplaşmadık." }
+    ]
+  },
+  {
+    "id": "orman",
+    "yer": "Orman yolu",
+    "resim": "doga",
+    "asama": "yol",
+    "saat": 4,
+    "girisler": [
+      "Otobüs ormanın içinden geçiyor. Telefonlar çekmiyor.",
+      "Sinyal gitti. Otobüste kırk kişi, sıfır çizgi."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Telefon çekmeyince en çok kim dertlenir?", "satir": "{x} telefonu cama dayadı, havaya kaldırdı, salladı. Tek çizgi bile gelmedi." },
+      { "tur": "kim", "soru": "Kim 'eskiden telefon yoktu' nutku atar?", "satir": "{x} 'eskiden telefon yoktu, insanlar konuşurdu' dedi. Sonra telefonuna yine baktı." },
+      { "tur": "herkes", "soru": "Telefonlar çekmezken kiminle sohbet edersin?", "satir": "Çizgisiz otobüsün en kalabalık koltuğu {x:in} yanı. {n} kişi oraya döndü." },
+      { "tur": "sirala", "soru": "Kim telefonsuz en uzun dayanır?", "satir": "{x} telefona hiç bakmadı. {y} bir kez baktı, {z} iki kez. Gerisini saymadık." },
+      { "tur": "kim", "soru": "Kim ormanda ayı gördüğüne yemin eder?", "satir": "{x} ağaçların arasında ayı gördüğüne yemin etti. Muhtemelen bir çalıydı." },
+      { "tur": "kim", "soru": "Kim çekim bulmak için otobüsün en arkasına gider?", "satir": "{x} telefonla koridorun en arkasına gitti. Orada da çekmiyordu ama daha umutluydu." },
+      { "tur": "kim", "soru": "Kimin telefonunda indirilmiş bir dizi bölümü çıkar?", "satir": "{x:in} telefonunda indirilmiş tek bir bölüm vardı. Altı kişi aynı ekrana sığdı." },
+      { "tur": "kim", "soru": "Çekim gidince kim eski fotoğraflarına dalar?", "satir": "{x} çekim gidince eski fotoğraflara daldı. Üç yıl öncesine indi, bir fotoğrafı sessizce sildi." },
+      { "tur": "sirala", "soru": "Çekim gelince mesajlara en hızlı kim döner?", "satir": "Çizgi geldi. İlk cevap {x:den}, ikinci {y:den}. {z} hâlâ dünkü mesajı okuyordu." },
+      { "tur": "herkes", "soru": "Ormanda kaybolsak kimin peşine takılırsın?", "satir": "Orman rehberi {x}. {n} kişi peşine takıldı, {x} pusulayı telefonda açmaya çalıştı." }
+    ],
+    "hamleler": [
+      { "metin": "Kelime oyunu açtı", "satir": "{x} bir kelime oyunu başlattı. Kurallarını oynarken değiştirdi." },
+      { "metin": "Kulaklık istedi", "kisi": true, "satir": "{x}, {k:den} kulaklığın tekini istedi. Aynı şarkıyı dinlediler, ikisi de beğenmedi." },
+      { "metin": "Ağaçları izledi", "satir": "{x} uzun uzun ağaçları seyretti. Sonra 'hepsi aynı ağaç' dedi." }
+    ]
+  },
+  {
+    "id": "kar",
+    "yer": "Karlı yol",
+    "resim": "kar",
+    "asama": "yol",
+    "saat": 4,
+    "girisler": [
+      "Kar başladı. Şoför zincir taktı, otobüs ağır ağır ilerliyor.",
+      "Camın dışı bembeyaz. Yol görünmüyor, şoför yine de ıslık çalıyor."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Kar görünce ilk kim inmek ister?", "satir": "{x} 'iki dakika' deyip indi. Döndüğünde montu bembeyazdı." },
+      { "tur": "herkes", "soru": "Kartopu savaşında takımına ilk kimi alırsın?", "satir": "Kartopu savaşının ilk seçimi {x}. {n} kişi onu takımına istedi." },
+      { "tur": "kim", "soru": "Kim üşüdüğünü saklamaya çalışır?", "satir": "{x} 'hiç üşümüyorum' dedi. Dişleri takırdıyordu." },
+      { "tur": "sirala", "soru": "Kara en hazırlıksız kim geldi?", "satir": "Kar bastırdı. {x} ceketsiz, {y} eldivensiz. {z:in} ayağında terlik vardı." },
+      { "tur": "kim", "soru": "Buğulu cama kim bir şey yazar?", "satir": "{x} buğulu cama bir şey yazdı. Okumaya kalkınca hemen sildi." },
+      { "tur": "kim", "soru": "Kim camdaki kar tanelerini fotoğraflar?", "satir": "{x} camdaki kar tanesini yakından çekmeye çalıştı. Yirmi fotoğraf, yirmi bulanık nokta." },
+      { "tur": "kim", "soru": "Kim 'bu karda konser iptal olur' diye korkutur?", "satir": "{x} 'bu karda konser iptal olur' dedi. Şef döndü baktı, {x} 'şaka' dedi." },
+      { "tur": "kim", "soru": "Kar başlayınca kim kış şarkısı mırıldanır?", "satir": "Kar başlar başlamaz {x} kış şarkısı mırıldandı. İkinci kıtada bütün sopranolar katıldı." },
+      { "tur": "sirala", "soru": "Karda kim en çok kayar?", "satir": "Otobüse dönerken {x} iki kez düştü, {y} bir kez. {z} düşmedi, {x:i} kaldırırken kaydı." },
+      { "tur": "herkes", "soru": "Soğukta kime eldiveninin tekini verirsin?", "satir": "Eldiven bağışının adresi {x}. {n} kişi birer tek verdi, {x:in} hepsi sol eldiven çıktı." }
+    ],
+    "hamleler": [
+      { "metin": "Montunu paylaştı", "kisi": true, "satir": "{x} montunu {k:le} paylaştı. İkisi de yarım ısındı." },
+      { "metin": "Kar fotoğrafı çekti", "satir": "{x} karın fotoğrafını çekti. Fotoğrafta sadece kendi yansıması vardı." },
+      { "metin": "Battaniyeyi kaptı", "satir": "{x} otobüsteki tek battaniyeyi kaptı. Sabaha kadar kimseye vermedi." }
+    ]
+  },
+  {
+    "id": "yagmur",
+    "yer": "Sağanak",
+    "resim": "yol",
+    "asama": "yol",
+    "saat": 4,
+    "girisler": [
+      "Bardaktan boşalırcasına yağmur. Silecekler son hızda.",
+      "Yağmur bastırdı. Otobüsün tavanından bir damla düştü."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Tavandan damlayan su kimin kafasına düşer?", "satir": "Damla tam {x:in} kafasına düştü. Yer değiştirdi, damla da değiştirdi." },
+      { "tur": "kim", "soru": "Kim şemsiye getirdiğiyle övünür?", "satir": "{x} şemsiyesini çıkardı. Otobüsün içinde açtı." },
+      { "tur": "herkes", "soru": "Yağmurlu gecede kiminle çay içersin?", "satir": "Yağmurun en sevilen misafiri {x}. {n} kişi ona çay doldurdu." },
+      { "tur": "sirala", "soru": "Yağmurda en çok kim ıslanır?", "satir": "Islaklık tablosu: {x} sırılsıklam, {y} yarı ıslak, {z:in} sadece ayakları." },
+      { "tur": "kim", "soru": "Camdaki damlaları kim yarıştırır?", "satir": "{x} camdaki iki damlayı yarıştırdı. Kaybeden damla için üzüldü." },
+      { "tur": "kim", "soru": "Kim yağmuru dinlemek için kulaklığını çıkarır?", "satir": "{x} kulaklığını çıkarıp yağmuru dinledi. Arkada biri cips açınca vazgeçti." },
+      { "tur": "kim", "soru": "Kim ıslak ayakkabısını koltuğun altına saklar?", "satir": "{x} ıslak ayakkabılarını koltuğun altına itti. Koku iki sıra öne gitti." },
+      { "tur": "kim", "soru": "Kim parmaklarıyla yağmur sesi yapmaya başlar?", "satir": "{x} parmaklarıyla yağmur sesi yapmaya başladı. Yarım otobüs katıldı, şoför camı kontrol etti." },
+      { "tur": "sirala", "soru": "Kim en çok peçete dağıtır?", "satir": "Peçete dağıtımı: {x} bir paket, {y} yarım paket. {z} sadece kendi gözlüğünü sildi." },
+      { "tur": "herkes", "soru": "Yağmurda kimin şemsiyesinin altına girersin?", "satir": "Tek şemsiye {x:de}. {n} kişi altına girmeye çalıştı, en çok {x} ıslandı." }
+    ],
+    "hamleler": [
+      { "metin": "Bardak koydu", "satir": "{x} damlanın altına bir bardak koydu. Bardak doldu, bir tane daha koydu." },
+      { "metin": "Şemsiye tuttu", "kisi": true, "satir": "{x}, {k:e} şemsiye tuttu. Kendisi sırılsıklam oldu." },
+      { "metin": "Camı açtı", "satir": "{x} camı açıp elini yağmura uzattı. Arka sıra ıslandı." }
+    ]
+  },
+  {
+    "id": "lastik",
+    "yer": "Patlak lastik",
+    "resim": "yol",
+    "asama": "yol",
+    "saat": 5,
+    "girisler": [
+      "Bir patlama sesi. Arka lastik gitti.",
+      "Otobüs bir yana yattı. Şoför 'sakin' dedi ve indi."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Lastik patlayınca en yüksek kim bağırır?", "satir": "Lastik patladı. {x:in} çığlığı lastikten yüksekti." },
+      { "tur": "kim", "soru": "Kim 'yardım edeyim' deyip sadece izler?", "satir": "{x} 'yardım edeyim' deyip indi. Yarım saat elleri cebinde izledi." },
+      { "tur": "herkes", "soru": "Kriz anında kimin aklına güvenirsin?", "satir": "Kriz masasının başı {x}. {n} kişi ona baktı. O da şoföre baktı." },
+      { "tur": "sirala", "soru": "Tamir işinden en çok kim anlar?", "satir": "Teknik ekip kuruldu: {x} kriko, {y} el feneri, {z} moral." },
+      { "tur": "kim", "soru": "Kim olaydan sonra lastik uzmanı kesilir?", "satir": "Lastik değişti. {x} yol boyunca lastik çeşitlerini anlattı." },
+      { "tur": "kim", "soru": "Lastik patlayınca kim uyumaya devam eder?", "satir": "Patlama oldu, otobüs yattı, şoför indi. {x} sadece yan döndü." },
+      { "tur": "kim", "soru": "Beklerken herkese suyu kim dağıtır?", "satir": "{x} çantadaki suları sırayla dağıttı. Kendisine son yudum kaldı." },
+      { "tur": "kim", "soru": "Kim patlamayı her anlatışında büyütür?", "satir": "{x} sabah patlamayı anlattı. Her anlatışta ses biraz daha büyüdü." },
+      { "tur": "sirala", "soru": "Yol kenarında beklerken kim en çok üşür?", "satir": "Yol kenarında üşüme sırası: {x} titredi, {y} zıpladı, {z} otobüse geri kaçtı." },
+      { "tur": "herkes", "soru": "Beklerken kimin şakalarına gülersin?", "satir": "Lastik değişene kadar sahne {x:in}. {n} kişi güldü, şoför bile bir kez güldü." }
+    ],
+    "hamleler": [
+      { "metin": "Fener tuttu", "satir": "{x} telefonunun fenerini tuttu. Yanlış tarafa tuttu ama niyeti iyiydi." },
+      { "metin": "Birini sakinleştirdi", "kisi": true, "satir": "{x}, {k:i} sakinleştirdi. Sonra kendisi panik yaptı, bu sefer {k} onu sakinleştirdi." },
+      { "metin": "Moral müziği açtı", "satir": "{x} telefondan moral müziği açtı. Lastik değişene kadar aynı şarkı dört kez çaldı." }
+    ]
+  },
+  {
+    "id": "gise",
+    "yer": "Gişe kuyruğu",
+    "resim": "yol",
+    "asama": "yol",
+    "saat": 5,
+    "girisler": [
+      "Gişelerde kuyruk var. Otobüs adım adım ilerliyor.",
+      "Trafik durdu. Önümüzde bir tır, arkamızda bir düğün konvoyu."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Düğün konvoyuna kim el sallar?", "satir": "{x} düğün konvoyuna el salladı. Davul durdu, gelin el salladı." },
+      { "tur": "kim", "soru": "Trafikte kim 'yürüsek daha hızlı' der?", "satir": "{x} 'yürüsek daha hızlı varırdık' dedi. Kimse karşı çıkamadı." },
+      { "tur": "herkes", "soru": "Trafikte sıkılınca kimin yanına geçersin?", "satir": "Trafik çilesinde herkes {x:in} yanına toplandı. {n} kişi, iki koltuk." },
+      { "tur": "sirala", "soru": "Sabırsızlıktan en çok kim söylenir?", "satir": "Söylenme sırası: {x} şoföre, {y} tıra, {z} hayata." },
+      { "tur": "kim", "soru": "Kim şoföre telefondan yol tarif eder?", "satir": "{x} telefondan yol tarif etmeye başladı. Şoför 'otuz yıldır bu yoldayım' dedi." },
+      { "tur": "kim", "soru": "Kim yan otobüsle bakışma yarışına girer?", "satir": "{x} yan otobüsteki çocukla bakışma yarışına girdi. Trafik açıldı, kazanan belli olmadı." },
+      { "tur": "kim", "soru": "Kim sıkıntıdan öndeki araçları sayar?", "satir": "{x} öndeki araçları saydı. Yüz yirmi üçte bıraktı, otobüs iki metre ilerlemişti." },
+      { "tur": "kim", "soru": "Kim şoföre 'yan şerit daha hızlı' der?", "satir": "{x} 'yan şerit daha hızlı' dedi. Şoför geçti, eski şerit açıldı." },
+      { "tur": "sirala", "soru": "Trafikte kim en çok uyur?", "satir": "Kuyruk saatinin uyku tablosu: {x} hepsini, {y} yarısını uyudu. {z} uyumadı, ikisini izledi." },
+      { "tur": "herkes", "soru": "Uzun kuyrukta kimin sohbetine katılırsın?", "satir": "{x} gişeye varana kadar üç konu açtı. {n} kişi dinledi, gişedeki memur da." }
+    ],
+    "hamleler": [
+      { "metin": "Koltukta davul çaldı", "satir": "{x} koltuğun arkasında davul çaldı. Düğün konvoyu bizi de düğüne çağırdı." },
+      { "metin": "Birine masal anlattı", "kisi": true, "satir": "{x}, {k:e} masal anlattı. Masal bitmedi, kuyruk bitti." },
+      { "metin": "Hemen uyudu", "satir": "{x} trafiği beklemedi, uyudu. Uyandığında trafik aynı yerdeydi." }
+    ]
+  },
+  {
+    "id": "oyun",
+    "yer": "Dördüncü saat",
+    "resim": "otobus",
+    "asama": "yol",
+    "saat": 5,
+    "girisler": [
+      "Yolun dördüncü saati. Otobüste herkes sıkıldı.",
+      "Hiçbir şey olmuyor. Biri 'bir oyun oynayalım' dedi."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Oyunun kurallarını en uzun kim anlatır?", "satir": "{x} kuralları yirmi dakika anlattı. Oynamaya vakit kalmadı." },
+      { "tur": "kim", "soru": "Kim kaybedince 'bu oyun saçma' der?", "satir": "{x} iki el kaybetti ve 'bu oyun zaten saçma' dedi." },
+      { "tur": "herkes", "soru": "Bir oyunda kaptanın kim olsun?", "satir": "Otobüsün kaptanı {x} seçildi, {n} oyla. İlk icraatı mola istemek oldu." },
+      { "tur": "sirala", "soru": "Kim en kötü kaybeder?", "satir": "Kaybetme ligi: {x} küstü, {y} itiraz etti, {z} rövanş istedi." },
+      { "tur": "kim", "soru": "Kim hile yapar ama yakalanmaz?", "satir": "{x} hile yaptı. Kimse yakalayamadı. Şu an bunu okuyunca öğrendiniz." },
+      { "tur": "kim", "soru": "Kim 'son bir el daha' deyip bırakmaz?", "satir": "Saat dörtte {x} 'son bir el' dedi. Altıncı son eldeydik." },
+      { "tur": "kim", "soru": "Kelime oyununda kim hep nota terimiyle gelir?", "satir": "{x} her harfe bir nota terimi buldu. F harfinde 'fermata' dedi, kimse itiraz edemedi." },
+      { "tur": "kim", "soru": "Kim oyunun ortasında takım değiştirir?", "satir": "{x} oyunun ortasında takım değiştirdi. Eski takımı hâlâ konuşmuyor." },
+      { "tur": "sirala", "soru": "Tabuda en iyi kim anlatır?", "satir": "Tabu sıralaması: {x} tek kelimeyle anlattı, {y} el kol hareketiyle. {z} yasaklı kelimeyi söyledi." },
+      { "tur": "herkes", "soru": "Tabu oynasak kimi takımına alırsın?", "satir": "Takımların gözdesi {x}. {n} kişi istedi, kura çekildi, itirazlar hâlâ sürüyor." }
+    ],
+    "hamleler": [
+      { "metin": "Yeni oyun uydurdu", "satir": "{x} yeni bir oyun uydurdu. Adı yok, kuralı yok, çok eğlenceli." },
+      { "metin": "Birini takımına aldı", "kisi": true, "satir": "{x}, {k:i} takımına aldı. İlk elde birlikte kaybettiler." },
+      { "metin": "Hakem oldu", "satir": "{x} hakem oldu. Her kararına itiraz geldi, hiçbirini dinlemedi." }
+    ]
+  },
+  {
+    "id": "kedi",
+    "yer": "Tesisin kedisi",
+    "resim": "mola",
+    "asama": "yol",
+    "saat": 5,
+    "girisler": [
+      "Mola yerinde bir kedi var. Herkes kediyle ilgileniyor.",
+      "Tesisin önünde bir köpek. Otobüsü görünce kuyruk salladı."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Kediyi otobüse kim gizlice almak ister?", "satir": "{x} kediyi montunun içine koymaya çalıştı. Kedi istemedi." },
+      { "tur": "kim", "soru": "Hayvanlarla bebek sesiyle kim konuşur?", "satir": "{x} köpeğe 'kim güzel çocuk' dedi. On dakika boyunca." },
+      { "tur": "herkes", "soru": "Sence hayvanlar en çok kimi sever?", "satir": "Hayvanlar seçimini yaptı: {x}. {n} kişi aynı fikirde, kedi de." },
+      { "tur": "sirala", "soru": "Hayvanlardan en çok kim çekinir?", "satir": "Kedi yaklaştı. {x} geri çekildi, {y} arkasına saklandı, {z} masanın üstüne çıktı." },
+      { "tur": "kim", "soru": "Kim tostunu hayvana verip aç kalır?", "satir": "{x} tostunu köpeğe verdi. Otobüste karnı guruldadı." },
+      { "tur": "kim", "soru": "Kim kediyle fotoğraf için yere çömelir?", "satir": "{x} kediyle fotoğraf için yere çömeldi. Kedi kalkıp gitti, {x} çömelmiş kaldı." },
+      { "tur": "kim", "soru": "Kim köpeğe ninni söyler?", "satir": "{x} köpeğe ninni söyledi. Köpek uyudu, yanında iki kişi daha." },
+      { "tur": "kim", "soru": "Kim kedinin sahibini bulmaya kalkar?", "satir": "{x} kedinin sahibini sordu. Garson 'herkesin' dedi, {x} ikna olmadı." },
+      { "tur": "sirala", "soru": "Kediye en çok kim yemek verir?", "satir": "Kedinin besleyicileri: {x} tost, {y} peynir verdi. {z:in} poğaçasını kedi kendisi aldı." },
+      { "tur": "herkes", "soru": "Hayvanları kime emanet edersin?", "satir": "Otobüsün hayvan bakıcısı {x}. {n} oyla seçildi, köpek de kuyruk salladı." }
+    ],
+    "hamleler": [
+      { "metin": "Kediye isim koydu", "satir": "{x} kediye 'Solist' adını koydu. Kedi döndü baktı." },
+      { "metin": "Kediyle tanıştırdı", "kisi": true, "satir": "{x}, {k:i} kediyle tanıştırdı. Kedi {k:i} seçti. {x} kıskandı." },
+      { "metin": "Mama aldı", "satir": "{x} marketten kedi maması aldı. Kedi yemedi, tost istedi." }
+    ]
+  },
+  {
+    "id": "otogar",
+    "yer": "Otogar",
+    "resim": "sehir",
+    "asama": "yol",
+    "saat": 5,
+    "girisler": [
+      "Otobüs bir otogara girdi. Anonslar, simitçiler, koşan insanlar.",
+      "Otogarda on dakika mola. Her perondan başka bir şehre otobüs kalkıyor."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Otogar anonsunu kim taklit eder?", "satir": "{x} 'Ankara yolcuları on iki numaralı perona' diye bağırdı. İki yabancı yanlış perona gitti." },
+      { "tur": "kim", "soru": "Kim yanlış otobüse binmeye kalkar?", "satir": "{x} yanlış otobüse bindi. Muavin bilet sorunca anladı." },
+      { "tur": "herkes", "soru": "Kalabalıkta kimin peşinden gidersin?", "satir": "Otogarın rehberi {x}. {n} kişi arkasından tren gibi yürüdü." },
+      { "tur": "sirala", "soru": "Kalabalıkta kim en çabuk kaybolur?", "satir": "Kayıp listesi: {x} tuvalette, {y} büfede, {z} başka bir otobüsün içinde." },
+      { "tur": "kim", "soru": "Otogarda kim bir tanıdığa rastlar?", "satir": "{x} otogarda ilkokul öğretmenine rastladı. Yirmi dakika konuştular." },
+      { "tur": "kim", "soru": "Kim otogarda memleketine giden otobüsü bulur?", "satir": "{x} peronlara bakıp 'buradan bizim köye de otobüs varmış' dedi. Şef kolundan çekti." },
+      { "tur": "kim", "soru": "Kim simitçiden on simit birden alır?", "satir": "{x} simitçiden on simit aldı. Otobüse varmadan altısı bitmişti." },
+      { "tur": "kim", "soru": "Kim her 'son çağrı' anonsunda panikler?", "satir": "Anons 'son çağrı' dedi. {x} koşmaya başladı. Anons başka otobüs içindi." },
+      { "tur": "sirala", "soru": "Otogarda kim en çok çay içer?", "satir": "On dakikalık molada çay sayımı: {x} üç, {y} iki. {z:in} çayı otobüse binerken döküldü." },
+      { "tur": "herkes", "soru": "Otogarda çantanı kime emanet edersin?", "satir": "Emanet masası {x} oldu. {n} kişinin çantası başında bekledi, kendi çantasını unuttu." }
+    ],
+    "hamleler": [
+      { "metin": "Herkesi saydı", "satir": "{x} herkesi tek tek saydı. Bir kişi fazla çıktı. Kim olduğunu hâlâ bilmiyoruz." },
+      { "metin": "Birini aradı", "kisi": true, "satir": "{x} kaybolan {k:i} her yerde aradı. {k} baştan beri otobüsteydi." },
+      { "metin": "Büfeye koştu", "satir": "{x} büfeye koşup iki ayran aldı. Otobüs kalkmıştı. Şoför geri döndü." }
+    ]
+  },
+  {
+    "id": "ders",
+    "yer": "Seyyar kütüphane",
+    "resim": "otobus",
+    "asama": "yol",
+    "saat": 6,
+    "girisler": [
+      "Ön sırada biri kitap açtı. Otobüs bir anda sessizleşti.",
+      "Pazartesi sınav var. Otobüsün yarısı kitap, yarısı vicdan azabı."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Yolda ders çalışmaya kim kalkar?", "satir": "{x} kitabını açtı. Dört sayfa sonra kitap yüzüne düşmüştü." },
+      { "tur": "kim", "soru": "Ödevini otobüste kim yazar?", "satir": "{x} ödevini telefondan yazdı. Otobüs her sarsıldığında bir harf fazla." },
+      { "tur": "herkes", "soru": "Sınavdan önce kimden not istersin?", "satir": "Notların sahibi {x}. {n} kişi fotoğrafını çekti." },
+      { "tur": "sirala", "soru": "Kim en düzenli not tutar?", "satir": "Düzen sıralaması: {x} renkli kalemle, {y} fosforluyla, {z} peçeteye." },
+      { "tur": "kim", "soru": "Kim 'hiç çalışmadım' deyip en yüksek notu alır?", "satir": "{x} 'hiç çalışmadım' dedi. Herkes biliyor, üç kez tekrar etti." },
+      { "tur": "kim", "soru": "Kim kitap okuyan yanındakine durmadan soru sorar?", "satir": "{x} kitap okuyan yanındakine her sayfada bir soru sordu. Yanındaki kitabı ona verdi." },
+      { "tur": "kim", "soru": "Kim kitabı açıp sadece fotoğrafını çeker?", "satir": "{x} kitabın fotoğrafını çekip paylaştı: 'Yolda bile.' Kitap bir daha açılmadı." },
+      { "tur": "kim", "soru": "Kim ders notlarını nota defterine yazmıştır?", "satir": "{x} sınav notlarını nota defterinin arkasına yazmış. Provada armoni yerine tarih okudu." },
+      { "tur": "sirala", "soru": "Yolda en çok sayfayı kim okur?", "satir": "Okuma yarışı: {x} kırk sayfa, {y} on sayfa. {z} kapağı okudu, uyudu." },
+      { "tur": "herkes", "soru": "Sınava birlikte çalışmak için kimi seçersin?", "satir": "Çalışma grubunun hocası {x}. {n} kişi başına toplandı, ders yarım saatte sohbete döndü." }
+    ],
+    "hamleler": [
+      { "metin": "Konuyu anlattı", "satir": "{x} herkese konuyu anlattı. Anlatırken kendisi de anladı." },
+      { "metin": "Birinden not istedi", "kisi": true, "satir": "{x}, {k:den} not istedi. Notlar geldi, {k:in} yazısı okunmadı." },
+      { "metin": "Kitabı kapattı", "satir": "{x} kitabı kapattı. 'Sabah bakarım' dedi. Sabah otobüste uyudu." }
+    ]
+  },
+  {
+    "id": "otobus-provasi",
+    "yer": "Otobüste prova",
+    "resim": "prova",
+    "asama": "yol",
+    "saat": 6,
+    "girisler": [
+      "Şef ayağa kalktı: 'Otobüste bir prova yapalım.'",
+      "Konser yaklaşıyor. Şef koridorda notaları dağıttı."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Provada notasını kim unutur?", "satir": "{x} notasını bavula koymuş. Bavul bagajda." },
+      { "tur": "kim", "soru": "Otobüs provasında kim tonu kaçırır?", "satir": "{x} tonu kaçırdı. Şef duydu, otobüsün sarsıntısına verdi." },
+      { "tur": "herkes", "soru": "Provada kimin sesine yaslanırsın?", "satir": "Herkesin dayandığı ses {x}. {n} kişi onun yanında durmak istedi." },
+      { "tur": "sirala", "soru": "En çok kim solo ister?", "satir": "Solo kuyruğu: {x}, {y}, {z}. Şef üçüne de 'bir dahakine' dedi." },
+      { "tur": "kim", "soru": "Şefin el hareketlerini gizlice kim taklit eder?", "satir": "{x} arkadan şefi taklit etti. Şef döndü. {x} esniyormuş gibi yaptı." },
+      { "tur": "kim", "soru": "Otobüs sarsılınca kimin sesi vibrato olur?", "satir": "Otobüs çukura girdi. {x:in} sesi titredi, şef 'güzel vibrato' dedi." },
+      { "tur": "kim", "soru": "Şef 'prova' deyince kim uyuyor numarası yapar?", "satir": "Şef 'prova' dedi. {x} hemen gözlerini kapattı. Şef adıyla çağırınca uyandı." },
+      { "tur": "kim", "soru": "Kim kendi partisini bırakıp yandakini söyler?", "satir": "{x} bir sayfa boyunca yan partiyi söyledi. Fark edince 'deniyordum' dedi." },
+      { "tur": "sirala", "soru": "Kim notaları en hızlı ezberler?", "satir": "Ezber sıralaması: {x} bir okumada, {y} iki okumada. {z} hâlâ notaya bakıyor, ters tutarak." },
+      { "tur": "herkes", "soru": "Provada partini kime sorarsın?", "satir": "Partinin canlı kaydı {x}. {n} kişi ona döndü, {x} kendi partisini şaşırdı." }
+    ],
+    "hamleler": [
+      { "metin": "Ritim tuttu", "satir": "{x} koltuğa vurarak ritim tuttu. Şef bir süre onun ritmine uydu." },
+      { "metin": "Partisini öğretti", "kisi": true, "satir": "{x}, {k:e} partisini öğretti. {k} artık iki partiyi karıştırıyor." },
+      { "metin": "Notaya not düştü", "satir": "{x} notasının kenarına 'burada nefes' yazdı. Her yere yazdı." }
+    ]
+  },
+  {
+    "id": "sabah-kahvalti",
+    "yer": "Sabah kahvaltısı",
+    "resim": "mola",
+    "asama": "yol",
+    "saat": 6,
+    "girisler": [
+      "Sabah 07.00. Güneş doğuyor. Otobüs bir kahvaltıcıda durdu.",
+      "Herkes uykulu. Kahvaltıcının önünde çay kokusu var."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Sabah en geç kim uyanır?", "satir": "Herkes kahvaltıdaydı. {x} hâlâ otobüste uyuyordu. Şoför uyandırmaya kıyamadı." },
+      { "tur": "kim", "soru": "Gün doğumu fotoğrafı için herkesi kim dizer?", "satir": "{x} güneş doğarken herkesi dizdi. On beş deneme, tek fotoğraf." },
+      { "tur": "herkes", "soru": "Sabah ilk kime günaydın dersin?", "satir": "Sabahın ilk günaydını {x:e}. {n} kişi aynı anda söyledi." },
+      { "tur": "sirala", "soru": "Sabah en huysuz kim?", "satir": "Sabah sınavını geçemeyenler: {x}, {y} ve {z}. Çaydan sonra düzeldiler." },
+      { "tur": "kim", "soru": "Menemen tartışmasını kim başlatır?", "satir": "{x} 'menemene soğan konmaz' dedi. Masa ikiye bölündü." },
+      { "tur": "kim", "soru": "Kahvaltıda çayı en çok kim tazeletir?", "satir": "{x} çayı yedinci kez tazeletti. Garson artık demliği masaya bıraktı." },
+      { "tur": "kim", "soru": "Kim 'ses için' deyip çayına bal katar?", "satir": "{x} çayına iki kaşık bal kattı. 'Ses için' dedi, sonra reçeli de kattı." },
+      { "tur": "kim", "soru": "Masadaki son sigara böreğini kim kapar?", "satir": "Masada tek sigara böreği kaldı. {x:in} çatalı hepsinden önce oradaydı." },
+      { "tur": "sirala", "soru": "Kim sabah en hızlı kendine gelir?", "satir": "Kendine gelme sıralaması: {x} ilk çayda, {y} ikinci çayda, {z} öğleye doğru." },
+      { "tur": "herkes", "soru": "Uykulu sabahta kimin neşesi seni uyandırır?", "satir": "Otobüsün sabah güneşi {x}. {n} kişi onun sesiyle uyandı, bazıları istemeden." }
+    ],
+    "hamleler": [
+      { "metin": "Çay taşıdı", "satir": "{x} tepsiyle herkese çay taşıdı. İkisini döktü, yine de alkış aldı." },
+      { "metin": "Birine yer açtı", "kisi": true, "satir": "{x} masada {k:e} yer açtı. {k} oturur oturmaz {x:in} simidini kaptı." },
+      { "metin": "Çantasını açtı", "satir": "{x} çantasından {e} çıkardı. Kahvaltıya hiç uymadı ama masaya kondu." }
+    ]
+  },
+  {
+    "id": "koy-pazari",
+    "yer": "Köy pazarı",
+    "resim": "pazar",
+    "asama": "yol",
+    "saat": 7,
+    "girisler": [
+      "Otobüs bir köy pazarının yanında durdu. Bal, peynir, yün çorap.",
+      "Yol kenarında bir pazar. Teyzeler otobüsü görünce fiyatları değiştirdi."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Pazarlık yaparken kim fiyatı artırır?", "satir": "{x} pazarlık yaptı. Bal on lira pahalıya kaldı. Teyze çok sevdi." },
+      { "tur": "kim", "soru": "Eve şimdiden hediye kim alır?", "satir": "{x} bütün aileye birer yün çorap aldı. Ölçüleri tahminen." },
+      { "tur": "herkes", "soru": "Pazarlığa kimi gönderirsin?", "satir": "Pazarlık heyetinin başkanı {x}. {n} kişi parasını ona emanet etti." },
+      { "tur": "sirala", "soru": "Pazarda en çok kim harcar?", "satir": "Otobüse dönüş: {x} dört poşetle, {y} üç poşetle, {z} koca bir kavanoz turşuyla." },
+      { "tur": "kim", "soru": "Her tezgâhta tadımlık kim ister?", "satir": "{x} her tezgâhtan bir tadım istedi. Hiçbir şey almadı, doydu." },
+      { "tur": "kim", "soru": "Kim teyzeye tarif sorup yarım saat dinler?", "satir": "{x} teyzeye tarhananın tarifini sordu. Teyze yarım saat anlattı, {x} hepsini not aldı." },
+      { "tur": "kim", "soru": "Kim pazardan koro için bal alır?", "satir": "{x} koro için bir kavanoz bal aldı. 'Sesler için' dedi. Otobüste yarısı bitti." },
+      { "tur": "kim", "soru": "Kim pazarda dolaşırken köyün öbür ucuna varır?", "satir": "{x} tezgâhtan tezgâha gitti. Otobüs kornaya bastığında köyün öbür ucundaydı." },
+      { "tur": "sirala", "soru": "Pazarda en çok kim sohbet eder?", "satir": "Pazar sohbeti sıralaması: {x} dört tezgâh, {y} iki tezgâh. {z} tek tezgâhta kaldı, teyze onu yemeğe çağırdı." },
+      { "tur": "herkes", "soru": "Pazarda kimin seçtiği peynire güvenirsin?", "satir": "Peynir jürisinin başı {x}. {n} kişi ona sordu, {x} her tezgâhta 'bir daha tadayım' dedi." }
+    ],
+    "hamleler": [
+      { "metin": "Bal aldı", "satir": "{x} bir kavanoz bal aldı. Yolun kalanında kavanozu bebek gibi taşıdı." },
+      { "metin": "Birine şapka aldı", "kisi": true, "satir": "{x}, {k:e} pazardan bir şapka aldı. {k} hâlâ takıyor." },
+      { "metin": "Teyzeye türkü söyledi", "satir": "{x} teyzeye bir türkü söyledi. Teyze peyniri bedavaya verdi." }
+    ]
+  },
+  {
+    "id": "gol",
+    "yer": "Göl kenarı",
+    "resim": "doga",
+    "asama": "yol",
+    "saat": 7,
+    "girisler": [
+      "Yol göl kıyısına indi. Şoför 'beş dakika manzara' dedi.",
+      "Otobüs bir gölün kenarında durdu. Su dümdüz, hava buz gibi."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Suya ilk kim elini sokar?", "satir": "{x} elini göle soktu. 'Hiç soğuk değil' dedi. Sesi titriyordu." },
+      { "tur": "kim", "soru": "Manzaraya bakıp kim şiir okur?", "satir": "{x} göle bakıp bir şiir okudu. Son dizeyi uydurdu, kimse fark etmedi." },
+      { "tur": "herkes", "soru": "Göl kenarında kiminle fotoğraf çekilirsin?", "satir": "Göl kenarında en çok fotoğrafı çekilen {x}. {n} kişi sıraya girdi." },
+      { "tur": "sirala", "soru": "En güzel fotoğrafı kim çeker?", "satir": "Fotoğraf jürisi karar verdi: {x} birinci, {y} ikinci. {z:in} fotoğrafında parmak var." },
+      { "tur": "kim", "soru": "Kim taş sektirmeye çalışıp hep batırır?", "satir": "{x} on taş attı. Dokuzu ilk seferde battı. Onuncusu biraz sekti sayılır." },
+      { "tur": "kim", "soru": "Kim göle karşı ses denemesi yapar?", "satir": "{x} göle karşı bir nota uzattı. Karşı kıyıdan yankı geldi, bir de ördek." },
+      { "tur": "kim", "soru": "Kim beş dakikalık manzarayı uzatmak için pazarlık eder?", "satir": "Şoför 'beş dakika' dedi. {x} çimenlere oturdu ve 'bir yarım saat' diye pazarlığa girdi." },
+      { "tur": "kim", "soru": "Kim ördeklere ekmek atar?", "satir": "{x} cebindeki ekmeği ördeklere attı. Arkadan bir kaz da geldi, {x} otobüse koştu." },
+      { "tur": "sirala", "soru": "Göl kenarında soğuğa en çok kim dayanır?", "satir": "Göl kenarında son kalanlar: {x} montsuz, {y} eldivensiz. {z} otobüsün camından izledi." },
+      { "tur": "herkes", "soru": "Taş sektirme yarışında kime oynarsın?", "satir": "Taş sektirme yarışının favorisi {x}. {n} kişi ona oynadı, taş iki kez sekti." }
+    ],
+    "hamleler": [
+      { "metin": "Taş topladı", "satir": "{x} gölden yassı bir taş aldı. 'Hatıra' dedi. Taş otelde kayboldu." },
+      { "metin": "Fotoğrafını çekti", "kisi": true, "satir": "{x}, {k:in} fotoğrafını çekti. {k} beğenmedi, on kez daha çekti." },
+      { "metin": "Sessizce izledi", "satir": "{x} hiçbir şey söylemeden göle baktı. Beş dakika boyunca ilk kez sessizdi." }
+    ]
+  },
+  {
+    "id": "yayla",
+    "yer": "Yayla yolu",
+    "resim": "doga",
+    "asama": "yol",
+    "saat": 7,
+    "girisler": [
+      "Yolu bir sürü koyun kesti. Otobüs durdu, çoban el salladı.",
+      "Otobüs bir yayladan geçiyor. İnekler yol kenarında bizi izliyor."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Koyunları sayarak kim uyumaya çalışır?", "satir": "{x} koyunları saymaya başladı. Kırkıncıda uyudu, koyunlar bitmemişti." },
+      { "tur": "kim", "soru": "Çobanla sohbet için kim iner?", "satir": "{x} inip çobanla konuştu. Döndüğünde elinde bir kalıp peynir vardı." },
+      { "tur": "herkes", "soru": "Köyde bir hafta kalsan kimi yanına alırsın?", "satir": "Köy hayatına en çok yakışan {x}. {n} kişi onunla gitmek istedi." },
+      { "tur": "sirala", "soru": "Köy hayatına en zor kim alışır?", "satir": "Köyde bir gün dayanamayacaklar: {x} şarjsız, {y} kahvesiz, {z} horozla uyanamaz." },
+      { "tur": "kim", "soru": "İneğe kim 'mö' diye seslenir?", "satir": "{x} ineğe 'mö' dedi. İnek cevap verdi. İkisi anlaştı." },
+      { "tur": "kim", "soru": "Kim koyunların arasına girip fotoğraf çeker?", "satir": "{x} koyunların arasına girip özçekim yaptı. Fotoğrafta sadece bir koyunun kulağı var." },
+      { "tur": "kim", "soru": "Kim camı açıp yayla havası nutku atar?", "satir": "{x} camı açıp derin nefes aldı. 'İşte hava bu' dedi. Sonra ahırın kokusu geldi." },
+      { "tur": "kim", "soru": "Kim çobanı konsere davet eder?", "satir": "{x} çobanı konsere çağırdı. Çoban 'koyunları kime bırakayım' dedi." },
+      { "tur": "sirala", "soru": "Kim inekle en uzun bakışır?", "satir": "İnekle bakışma yarışı: {x} beş dakika, {y} iki dakika. {z} ilk saniyede gözünü kaçırdı." },
+      { "tur": "herkes", "soru": "Yaylada bir gece kalsak ateşi kim yaksın?", "satir": "Ateş görevi {x:e} verildi. {n} kişi güvendi, {x} kibriti otobüste unuttu." }
+    ],
+    "hamleler": [
+      { "metin": "Çobana el salladı", "satir": "{x} çobana el salladı. Çoban kavalıyla kısa bir parça çaldı." },
+      { "metin": "Birine koyun gösterdi", "kisi": true, "satir": "{x}, {k:e} 'bak, şu sana benziyor' deyip bir koyunu gösterdi. {k} küstü." },
+      { "metin": "Peynir aldı", "satir": "{x} çobandan peynir aldı. Otobüs akşama kadar peynir koktu." }
+    ]
+  },
+  {
+    "id": "sehir-gecisi",
+    "yer": "Şehrin ortası",
+    "resim": "sehir",
+    "asama": "yol",
+    "saat": 7,
+    "girisler": [
+      "Otobüs bir şehrin ortasından geçiyor. Kırmızı ışıklar, simitçiler.",
+      "Şehre girdik. Herkes cama yapıştı."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Dışarıdakilere en çok kim el sallar?", "satir": "{x} her kırmızı ışıkta yan arabaya el salladı. Bir kişi karşılık verdi." },
+      { "tur": "kim", "soru": "Kim 'burada mutlaka bir şey yemeliyiz' der?", "satir": "{x} şehrin meşhur yemeklerini ezbere saydı. Durmadık." },
+      { "tur": "herkes", "soru": "Bu şehirde kaybolsan kimi ararsın?", "satir": "Kaybolunca aranacak numara belli: {x}. {n} kişi rehbere kaydetti." },
+      { "tur": "sirala", "soru": "Yol tarifinde en kötü kim?", "satir": "Yol tarifi şampiyonası: {x} sola dedi, {y} sağa dedi, {z} 'ben buradan hiç geçmedim' dedi." },
+      { "tur": "kim", "soru": "Bütün tabelaları sesli kim okur?", "satir": "{x} her tabelayı sesli okudu. 'Eczane. Fırın. Yine eczane.'" },
+      { "tur": "kim", "soru": "Kim bu şehirde bir akrabası olduğunu söyler?", "satir": "{x} 'burada teyzemin oğlu oturuyor' dedi. Hangi mahalle diye sorduk, bilmiyordu." },
+      { "tur": "kim", "soru": "Kim meydandaki heykelin duruşunu taklit eder?", "satir": "{x} meydandaki heykelin duruşunu taklit etti. Işık yeşile döndü, {x} hâlâ öyle duruyordu." },
+      { "tur": "kim", "soru": "Kim geçtiğimiz her kafeyi listesine yazar?", "satir": "{x} geçtiğimiz her kafenin adını not aldı. Dönüşte uğrayacakmış. Dönüş başka yoldan." },
+      { "tur": "sirala", "soru": "Kim şehri en çok merak eder?", "satir": "Cama yapışma sıralaması: {x:in} burnu camda, {y:in} alnı camda, {z:in} telefonu camda." },
+      { "tur": "herkes", "soru": "Bu şehirde ev tutsan kimi komşu istersin?", "satir": "Herkes {x:in} komşusu olmak istedi. {n} kişi aynı apartmana taşınıyor, apartman dört katlı." }
+    ],
+    "hamleler": [
+      { "metin": "Camdan simit aldı", "satir": "{x} kırmızı ışıkta camdan simit aldı. Para üstünü almaya vakit kalmadı." },
+      { "metin": "Birine şehri anlattı", "kisi": true, "satir": "{x}, {k:e} şehri anlattı. Hiç gelmemiş ama çok emin anlattı." },
+      { "metin": "Fotoğraf çekti", "satir": "{x} cama yapışıp fotoğraf çekti. Hepsinde camdaki yansıma çıktı." }
+    ]
+  },
+  {
+    "id": "lokanta",
+    "yer": "Yol lokantası",
+    "resim": "yemek",
+    "asama": "yol",
+    "saat": 8,
+    "girisler": [
+      "Öğle oldu. Otobüs yol kenarındaki bir lokantada durdu.",
+      "Lokantanın önüne masalar çekildi. Garson menüyü üç kez anlattı."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Siparişi en son kim verir?", "satir": "Herkes yemeğini bitirmişti. {x} hâlâ 'bir dakika' diyordu." },
+      { "tur": "kim", "soru": "Kim 'sadece tadına bakacağım' deyip yarısını yer?", "satir": "{x} 'sadece tadına bakacağım' dedi. Tabağın yarısı gitti." },
+      { "tur": "herkes", "soru": "Hesap kime kalsın?", "satir": "Masa kararını verdi: hesap {x:de}. {n} kişi aynı anda gösterdi." },
+      { "tur": "sirala", "soru": "Garsonla en iyi kim anlaşır?", "satir": "Garsonun favorileri: {x}, {y} ve {z}. Bu üçüne tatlı ikram edildi." },
+      { "tur": "kim", "soru": "Kim 'hiç acı değil' deyip gözü yaşararak yer?", "satir": "{x} 'hiç acı değil' dedi. Gözünden yaş geliyordu." },
+      { "tur": "kim", "soru": "Kim garsona her yemeğin içini sorar?", "satir": "{x} garsona her yemeğin içinde ne olduğunu sordu. Sonunda yine köfte söyledi." },
+      { "tur": "kim", "soru": "Kim 'çok doydum' deyip tatlıya yer bulur?", "satir": "{x} 'çok doydum' dedi. Kazandibi gelince 'ama bu tatlı' dedi." },
+      { "tur": "kim", "soru": "Kim yan masanın tabağını önüne çeker?", "satir": "{x} gelen tabağı hemen önüne çekti. Tabak yan masanın siparişiydi, yarısı gitmişti." },
+      { "tur": "sirala", "soru": "Kim yemeğini en hızlı bitirir?", "satir": "Tabak yarışı: {x} beş dakikada, {y} yedi dakikada bitirdi. {z} hâlâ ilk lokmayı soğutuyordu." },
+      { "tur": "herkes", "soru": "Ne yiyeceğine karar veremezsen kime sorarsın?", "satir": "Menünün danışmanı {x}. {n} kişi ne yiyeceğini sordu, {x} kendine karar veremedi." }
+    ],
+    "hamleler": [
+      { "metin": "Hesabı ödedi", "satir": "{x} kimseye söylemeden hesabı ödedi. Sonra herkese tek tek söyledi." },
+      { "metin": "Tatlısını paylaştı", "kisi": true, "satir": "{x} tatlısını {k:le} paylaştı. Kaşıkla sınır çizdiler." },
+      { "metin": "Garsona şiir okudu", "satir": "{x} garsona bir şiir okudu. Garson gülümsedi, çayları tazeledi." }
+    ]
+  },
+  {
+    "id": "duz-yol",
+    "yer": "Dümdüz yol",
+    "resim": "yol",
+    "asama": "yol",
+    "saat": 8,
+    "girisler": [
+      "Dümdüz bir yol. İki saattir hiçbir şey değişmedi.",
+      "Sağda tarla, solda tarla. Ortada bir otobüs dolusu sıkıntı."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Sıkıntıdan koridorda kim spor yapar?", "satir": "{x} koridorda esneme hareketleri yaptı. Otobüs fren yapınca bitti." },
+      { "tur": "kim", "soru": "Kim 'şu inek az önce de vardı' der?", "satir": "{x} 'bu inek az önce de vardı' dedi. Haklı olabilir." },
+      { "tur": "herkes", "soru": "Sıkıntıdan patlarken kimden eğlence beklersin?", "satir": "Eğlence görevi {x:e} verildi. {n} kişi gözünü ona dikti. Baskı büyük." },
+      { "tur": "sirala", "soru": "Telefona en çok kim bakar?", "satir": "Ekran süresi raporu: {x} altı saat, {y} beş saat. {z:in} şarjı bitti, sayılmadı." },
+      { "tur": "kim", "soru": "Plaka oyununu kim başlatır?", "satir": "{x} plaka oyunu başlattı. Yoldan tek bir araba geçti." },
+      { "tur": "kim", "soru": "Kim iki saat boyunca aynı ezgiyi mırıldanır?", "satir": "{x} iki saattir aynı dört ölçüyü mırıldanıyordu. Şimdi bütün otobüs mırıldanıyor." },
+      { "tur": "kim", "soru": "Kim tavandaki bütün düğmelere basar?", "satir": "{x} tavandaki bütün düğmelere bastı. Bir lamba yandı, muavin geldi, {x} su istedi." },
+      { "tur": "kim", "soru": "Kim her tarlada ne ekildiğini tahmin eder?", "satir": "{x} her tarlaya bir isim verdi. Buğday, ayçiçeği, 'bu da kesin buğday'." },
+      { "tur": "sirala", "soru": "Sıkıntıdan kim en çok esner?", "satir": "Esneme zinciri {x} ile başladı, {y:den} geçti, {z:de} bitti. Çünkü {z} uyudu." },
+      { "tur": "herkes", "soru": "Sıkıntıdan kime bilmece sorarsın?", "satir": "Bilmece hedefi {x}. {n} kişi sordu, {x} hepsini bildi ve kendi bilmecesini sordu. Kimse bilemedi." }
+    ],
+    "hamleler": [
+      { "metin": "Hikâye anlattı", "satir": "{x} bir hikâye anlatmaya başladı. Sonunu hiç bağlamadı." },
+      { "metin": "Biriyle yer değiştirdi", "kisi": true, "satir": "{x}, {k:le} yer değiştirdi. Manzara aynıydı ama yine de iyi geldi." },
+      { "metin": "Çantasını açtı", "satir": "{x} çantasından {e} çıkardı. Sıkıntıya iyi geldi." }
+    ]
+  },
+  {
+    "id": "varis-sabahi",
+    "yer": "Hoş geldiniz",
+    "resim": "sehir",
+    "asama": "varis",
+    "saat": 1,
+    "girisler": [
+      "Sabah 08.30. Tabela göründü: 'Hoş geldiniz.' Otobüste alkış koptu.",
+      "Vardık. Herkes yüzünü yıkamak istiyor, kimse kalkmıyor."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Varınca ilk kim 'hiç uyumadım' der?", "satir": "{x} 'hiç uyumadım' dedi. Bütün otobüs onun horlamasını dinlemişti." },
+      { "tur": "kim", "soru": "Tabelanın önünde fotoğraf için kim ısrar eder?", "satir": "{x} tabelanın önünde fotoğraf istedi. Çekildi, herkesin gözü kapalı." },
+      { "tur": "herkes", "soru": "Varınca kiminle kahvaltı edersin?", "satir": "Kahvaltı masasının başı {x}. {n} kişi aynı masaya sığdı." },
+      { "tur": "sirala", "soru": "Yolculuktan en perişan kim çıktı?", "satir": "Perişanlık sıralaması: {x:in} saçı, {y:in} yüzü, {z:in} ruhu." },
+      { "tur": "kim", "soru": "Varınca duşu ilk kim kapar?", "satir": "{x} odaya ilk girdi, duşu kaptı. Kırk dakika çıkmadı." },
+      { "tur": "kim", "soru": "Kim inince kendi bavulunu en son bulur?", "satir": "Bagaj boşaldı. {x} hâlâ kendi bavulunu arıyordu. Bavul elindeydi." },
+      { "tur": "kim", "soru": "Kim otobüsten iner inmez kahve arar?", "satir": "{x} otobüsten inip ilk iş kahve sordu. Kahveci daha kepengi açıyordu." },
+      { "tur": "kim", "soru": "Kim uyku sersemi ayakkabılarını ters giyer?", "satir": "{x} uyku sersemi indi. Ayakkabılarının teki yer değiştirmişti, yarım saat fark etmedi." },
+      { "tur": "sirala", "soru": "Otobüsten en son kim iner?", "satir": "İnme sırası tersten: {x} en son, {y} ondan önce indi. {z} indi, sonra uyumak için geri bindi." },
+      { "tur": "herkes", "soru": "Gezinin fotoğraflarını kime emanet edersin?", "satir": "Gezinin fotoğrafçısı {x} seçildi. {n} kişi poz verdi, {x} kendini hiç çekmedi." }
+    ],
+    "hamleler": [
+      { "metin": "Bavulları indirdi", "satir": "{x} herkesin bavulunu indirdi. Kendi bavulu en sonda çıktı." },
+      { "metin": "Birini uyandırdı", "kisi": true, "satir": "{x}, {k:i} uyandırdı. 'Vardık' dedi. {k} 'nereye' dedi." },
+      { "metin": "Şoföre teşekkür etti", "satir": "{x} şoföre teşekkür etti. Şoför 'dönüşte görüşürüz' dedi. Tehdit gibiydi." }
+    ]
+  },
+  {
+    "id": "otel-lobisi",
+    "yer": "Otelin lobisi",
+    "resim": "otel",
+    "asama": "varis",
+    "saat": 2,
+    "girisler": [
+      "Otele vardık. Resepsiyonda tek kişi var, biz kırk kişiyiz.",
+      "Anahtarlar masaya dizildi. Kimse kiminle kalacağını bilmiyor."
+    ],
+    "sorular": [
+      { "tur": "herkes", "soru": "Odanı kimle paylaşmak istersin?", "satir": "Oda kurasının gözdesi {x}. {n} kişi onunla kalmak istedi. Oda iki kişilik." },
+      { "tur": "kim", "soru": "Asansörde kim mahsur kalır?", "satir": "{x} asansöre bindi. Asansör iki kat arasında durdu. {x} beş dakika şarkı söyledi." },
+      { "tur": "kim", "soru": "Odayı görünce hemen kim şikâyet eder?", "satir": "{x} odaya girdi, perdeyi açtı ve 'manzara duvar' dedi." },
+      { "tur": "sirala", "soru": "Tek büyük oda kaldı. Kim hak eder?", "satir": "Büyük oda {x:e} gitti. {y} ikinci oldu, {z} hâlâ itiraz ediyor." },
+      { "tur": "kim", "soru": "Otelin terliklerini eve kim götürür?", "satir": "{x} otelin terliklerini çantasına koydu. Şampuanları da." },
+      { "tur": "kim", "soru": "Kim resepsiyondaki zile durmadan basar?", "satir": "{x} resepsiyon ziline bir kez bastı, sonra bir daha. Görevli geldiğinde ritim tutuyordu." },
+      { "tur": "kim", "soru": "Kim oda kartını ilk beş dakikada kaybeder?", "satir": "{x} oda kartını beş dakikada kaybetti. Kart telefonunun kılıfındaydı." },
+      { "tur": "kim", "soru": "Kim lobide hemen internet şifresini sorar?", "satir": "{x} bavulu bırakmadan resepsiyona internet şifresini sordu. Sonra odasını sordu." },
+      { "tur": "sirala", "soru": "Kim odasına en çabuk yerleşir?", "satir": "Yerleşme yarışı: {x} on dakikada, {y} yarım saatte. {z:in} bavulu hâlâ kapıda." },
+      { "tur": "herkes", "soru": "Asansörde kiminle mahsur kalmak istersin?", "satir": "Asansör arkadaşı seçildi: {x}. {n} kişi onunla kalmak istedi, asansör altı kişilik." }
+    ],
+    "hamleler": [
+      { "metin": "Anahtarları dağıttı", "satir": "{x} anahtarları dağıttı. Herkes yanlış odaya gitti." },
+      { "metin": "Biriyle oda değişti", "kisi": true, "satir": "{x}, {k:le} oda değiştirdi. İki oda da aynıydı." },
+      { "metin": "Hemen yattı", "satir": "{x} odaya girer girmez yattı. Ayakkabılarıyla." }
+    ]
+  },
+  {
+    "id": "serbest-zaman",
+    "yer": "Serbest zaman",
+    "resim": "sehir",
+    "asama": "varis",
+    "saat": 3,
+    "girisler": [
+      "Konserden önce iki saat serbest. Şehir bizim.",
+      "Şef 'iki saat serbest' dedi. Kırk kişi kırk yöne dağıldı."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "İki saatte tek bir kafeden çıkmayan kim?", "satir": "{x} iki saat bir kafede oturdu. Sonra 'şehri gezdim' dedi." },
+      { "tur": "kim", "soru": "Herkesi müzeye götürmeye kim çalışır?", "satir": "{x} müze planı yaptı. Müze pazartesi kapalıydı." },
+      { "tur": "herkes", "soru": "Serbest zamanda kiminle gezersin?", "satir": "En kalabalık grup {x:in} grubu. {n} kişi arkasından gitti. {x} nereye gittiğini bilmiyordu." },
+      { "tur": "sirala", "soru": "Toplanma saatine en geç kim gelir?", "satir": "Toplanma saati geçti. Yoldakiler: {x}, {y} ve telefonu kapalı {z}." },
+      { "tur": "kim", "soru": "Hediyelik dükkânında kim kaybolur?", "satir": "{x} hediyelik dükkânına girdi. Kırk dakika sonra elinde bir magnetle çıktı." },
+      { "tur": "kim", "soru": "Kim 'şehri gezeceğim' deyip otelde uyur?", "satir": "{x} 'şehri gezeceğim' deyip çıktı. Beş dakika sonra otelde uyuyordu." },
+      { "tur": "kim", "soru": "Kim meşhur yemek için şehrin öbür ucuna gider?", "satir": "{x} meşhur yemeği yemek için şehrin öbür ucuna gitti. Döndüğünde konser kıyafetine beş dakika kalmıştı." },
+      { "tur": "kim", "soru": "Kim bütün oteli dolaşıp ütü bulur?", "satir": "{x} bütün oteli dolaşıp ütü buldu. Önce kendi gömleğini ütüledi, sonra altı kişininkini." },
+      { "tur": "sirala", "soru": "Kim en çok hediyelik eşya alır?", "satir": "Hediyelik sıralaması: {x} on magnet, {y} beş kartpostal. {z} bir kar küresi aldı, otobüste kırıldı." },
+      { "tur": "herkes", "soru": "Serbest zamanda kimin önerdiği yere gidersin?", "satir": "Herkes {x:in} bulduğu yere gitti. {n} kişi vardı, yer bir kitapçıydı. İki saat çıkmadık." }
+    ],
+    "hamleler": [
+      { "metin": "Kafe buldu", "satir": "{x} şehrin en iyi kafesini buldu. Sonra kimseye söylemedi." },
+      { "metin": "Birine yol gösterdi", "kisi": true, "satir": "{x}, {k:e} yolu gösterdi. İkisi birlikte kayboldu." },
+      { "metin": "Magnet aldı", "satir": "{x} her köşeden bir magnet aldı. Buzdolabı o kadar büyük değil." }
+    ]
+  },
+  {
+    "id": "son-prova",
+    "yer": "Son prova",
+    "resim": "prova",
+    "asama": "varis",
+    "saat": 4,
+    "girisler": [
+      "Konserden önce son prova. Şef ciddi.",
+      "Salonun akustiği güzel. Şef 'bir kere de baştan' dedi."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Son provada kim gülme krizine girer?", "satir": "{x} gülme krizine girdi. Bulaştı. Şef de güldü, sonra kızdı." },
+      { "tur": "kim", "soru": "Şef kime 'biraz daha sessiz' der?", "satir": "Şef {x:e} döndü ve 'biraz daha sessiz' dedi. {x} zaten sessiz söylüyordu." },
+      { "tur": "herkes", "soru": "Konserde kimin yanında durmak istersin?", "satir": "Herkes {x:in} yanını istedi. {n} kişi, tek bir sıra." },
+      { "tur": "sirala", "soru": "Provada en çok kim soru sorar?", "satir": "Soru yağmuru: {x} 'burası piyano mu', {y} 'nerede nefes alıyoruz', {z} 'kaçta bitiyor'." },
+      { "tur": "kim", "soru": "Provada su şişesini kim devirir?", "satir": "{x:in} su şişesi devrildi. Notalar ıslandı, şef sakin kaldı." },
+      { "tur": "kim", "soru": "Kim 'ezbere' denince hâlâ notaya bakar?", "satir": "Şef 'ezbere' dedi. {x} notayı öndeki sandalyenin arkasına sıkıştırmıştı." },
+      { "tur": "kim", "soru": "Kim şefin her cümlesini notaya yazar?", "satir": "{x} şefin her cümlesini notaya yazdı. Bir yere 'gülümse' yazmış, altını iki kez çizmiş." },
+      { "tur": "kim", "soru": "Isınmada en garip sesi kim çıkarır?", "satir": "Isınmada şef 'brrr' dedi. {x} öyle bir ses çıkardı ki salon görevlisi kapıyı açıp baktı." },
+      { "tur": "sirala", "soru": "Kim provada şefe en çok bakar?", "satir": "Şefe bakma sıralaması: {x} gözünü hiç ayırmadı, {y} çoğu zaman. {z} saate baktı." },
+      { "tur": "herkes", "soru": "Konserden önce kimin moral konuşmasını dinlersin?", "satir": "Moral konuşmasını {x} yaptı. {n} kişi dinledi, sonunda {x:in} kendi sesi titredi." }
+    ],
+    "hamleler": [
+      { "metin": "Isınma yaptırdı", "satir": "{x} herkese ısınma yaptırdı. Salon dudak titretme sesiyle doldu." },
+      { "metin": "Birine cesaret verdi", "kisi": true, "satir": "{x}, {k:in} omzuna dokunup 'sen harikasın' dedi. {k} bir nota yukarı çıktı." },
+      { "metin": "Notaları sıraladı", "satir": "{x} herkesin notasını sıraya koydu. Bir sayfa fazla çıktı." }
+    ]
+  },
+  {
+    "id": "konser",
+    "yer": "Konser",
+    "resim": "sahne",
+    "asama": "varis",
+    "saat": 5,
+    "girisler": [
+      "Perde açılmak üzere. Salon dolu.",
+      "Kulis. Beş dakika kaldı. Herkesin elleri buz gibi."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Kuliste en çok kim heyecanlanır?", "satir": "{x} kuliste üç kez tuvalete gitti. Dördüncüye şef izin vermedi." },
+      { "tur": "kim", "soru": "Konserde kim yanlış yerde başlar?", "satir": "{x} bir ölçü erken başladı. Sonra hiçbir şey olmamış gibi devam etti." },
+      { "tur": "herkes", "soru": "Konserden sonra ilk kime sarılırsın?", "satir": "Konser bitti. Herkes {x:e} sarıldı. {n} kişi, tek bir kucak." },
+      { "tur": "sirala", "soru": "Konserin yıldızı kim?", "satir": "Gecenin yıldızları: {x}, {y} ve {z}. Alkış onlar için biraz daha uzun sürdü." },
+      { "tur": "kim", "soru": "Sahnede seyircide tanıdık kim arar?", "satir": "{x} sahneden seyirciye bakıp ailesini aradı. En öndeydiler, ağlıyorlardı." },
+      { "tur": "kim", "soru": "Selamda kim herkesten önce eğilir?", "satir": "Selam zamanı. {x} herkesten bir saniye önce eğildi, bir saniye sonra kalktı." },
+      { "tur": "kim", "soru": "Kim konser videosunu otelde yirmi kez izler?", "satir": "{x} konserin videosunu otelde yirmi kez izledi. Kendi sesini her seferinde biraz daha yüksek duydu." },
+      { "tur": "kim", "soru": "Kuliste kim papyonunu bağlayamaz?", "satir": "Beş dakika kaldı. {x:in} papyonu hâlâ elindeydi, üç kişi aynı anda bağlamaya çalıştı." },
+      { "tur": "sirala", "soru": "Sahnede kim en çok gülümser?", "satir": "Sahnede gülümseme sayımı: {x} hiç bırakmadı, {y} nakaratta. {z} sadece selamda." },
+      { "tur": "herkes", "soru": "Konserden sonra kime 'harikaydın' dersin?", "satir": "Kulisin en çok tebrik alanı {x}. {n} kişi 'harikaydın' dedi, {x} 'ben mi' dedi." }
+    ],
+    "hamleler": [
+      { "metin": "Bir selam daha verdi", "satir": "{x} sahnede bir selam daha verdi. Herkes çoktan inmişti." },
+      { "metin": "Birine çiçek verdi", "kisi": true, "satir": "{x}, {k:e} seyirciden gelen çiçeği verdi. {k} çiçeği sahnede unuttu." },
+      { "metin": "Şefe teşekkür etti", "satir": "{x} şefe gidip teşekkür etti. Şef ilk kez gülümsedi." }
+    ]
+  },
+  {
+    "id": "otel-gecesi",
+    "yer": "Otelde gece",
+    "resim": "otel",
+    "asama": "varis",
+    "saat": 6,
+    "girisler": [
+      "Otelde son gece. Koridorda ayak sesleri.",
+      "Saat gece biri. Bir odadan kahkaha geliyor."
+    ],
+    "sorular": [
+      { "tur": "kim", "soru": "Gece koridorda pijamayla kim dolaşır?", "satir": "{x} gece pijamayla koridora çıktı. Şefle karşılaştı. İkisi de pijamalıydı." },
+      { "tur": "kim", "soru": "Gece herkesi odasına kim toplar?", "satir": "Gece toplantısı {x:in} odasındaydı. Komşu oda duvara vurdu." },
+      { "tur": "herkes", "soru": "Gece sohbeti için kimin odasına gidersin?", "satir": "Gecenin en kalabalık odası {x:in} odası. {n} kişi sığdı. Yatak dayanamadı." },
+      { "tur": "sirala", "soru": "Sabah kahvaltıyı kim kaçırır?", "satir": "Kahvaltıyı kaçıranlar: {x}, {y} ve son peynire bir dakikayla yetişemeyen {z}." },
+      { "tur": "kim", "soru": "Uyuyamayıp gece herkese kim mesaj atar?", "satir": "{x} saat üçte gruba 'uyuyan var mı' yazdı. On iki kişi 'hayır' dedi." },
+      { "tur": "kim", "soru": "Kim gece yarısı lobiye yiyecek aramaya iner?", "satir": "{x} gece yarısı lobiye indi. Resepsiyondaki görevliyle bir paket bisküvi paylaştı." },
+      { "tur": "kim", "soru": "Kim gece odada konser kaydını tekrar tekrar açar?", "satir": "{x} konser kaydını gece üç kez açtı. Üçüncüde odadakiler eşlik ediyordu." },
+      { "tur": "kim", "soru": "Kim odanın kapısını kartsız kapatıp dışarıda kalır?", "satir": "{x} buz almaya çıktı, kapı arkasından kapandı. Kart içerideydi, resepsiyona terlikle indi." },
+      { "tur": "sirala", "soru": "Son gece en geç kim yatar?", "satir": "Gece sıralaması: {x} dörtte, {y} üçte yattı. {z} yattı ama sabaha kadar mesaj attı." },
+      { "tur": "herkes", "soru": "Sabah seni kimin uyandırmasını istersin?", "satir": "Otelin çalar saati {x}. {n} kişi kapısının çalınmasını istedi, sabah {x:i} kimse uyandıramadı." }
+    ],
+    "hamleler": [
+      { "metin": "Birinin kapısını çaldı", "kisi": true, "satir": "{x} gece {k:in} kapısını çaldı. 'Su var mı' diye sordu. Su vardı, sohbet de." },
+      { "metin": "Işıkları söndürdü", "satir": "{x} koridorun ışığını söndürdü. Herkes odasına kaçtı." },
+      { "metin": "Oda servisi istedi", "satir": "{x} oda servisi istedi. Otelde oda servisi yoktu. Resepsiyon yine de çay getirdi." }
+    ]
+  },
+  {
+    "id": "donus",
+    "yer": "Dönüş yolu",
+    "resim": "otobus",
+    "asama": "varis",
+    "saat": 9,
+    "girisler": [
+      "Dönüş yolu. Otobüs sessiz, herkes yorgun.",
+      "Eve dönüyoruz. Arka sıra son kez şarkı söylüyor."
+    ],
+    "sorular": [
+      { "tur": "herkes", "soru": "Bu yolculukta en iyi arkadaşın kimdi?", "satir": "Yolculuğun en iyi arkadaşı {x}. {n} kişi aynı şeyi düşündü, kimse söylemedi." },
+      { "tur": "kim", "soru": "Dönüşte kim gizlice duygulanır?", "satir": "Otobüs şehre girdi. {x} 'ben ağlamıyorum' dedi. Ağlıyordu." },
+      { "tur": "kim", "soru": "Bir sonraki geziyi şimdiden kim planlar?", "satir": "{x} daha eve varmadan bir sonraki gezinin planını yaptı. Tarihi bile belli." },
+      { "tur": "sirala", "soru": "Bu gezinin en komiği kimdi?", "satir": "Gezinin komedi ödülleri: {x} birinci, {y} ikinci, {z} kendini birinci sanıyor." },
+      { "tur": "kim", "soru": "Otobüste bir şeyini kim unutur?", "satir": "Herkes indi. Koltukta {x:in} şarjı, montu ve tek bir çorabı kaldı." },
+      { "tur": "kim", "soru": "Dönüşte gruba bütün fotoğrafları kim atar?", "satir": "{x} gruba üç yüz fotoğraf attı. Herkesin telefonu doldu, en güzeli bulanık." },
+      { "tur": "kim", "soru": "Kim dönüşte hâlâ konser şarkısını mırıldanır?", "satir": "Konser bitti, otel bitti. {x} hâlâ ikinci şarkının nakaratını mırıldanıyordu." },
+      { "tur": "kim", "soru": "Kim eve varınca ne yiyeceğini anlatır?", "satir": "{x} eve varınca ne yiyeceğini saydı. Mercimek, pilav, iki dilim börek. Bütün otobüs acıktı." },
+      { "tur": "sirala", "soru": "Bu gezide en çok kim uyudu?", "satir": "Uyku toplamı: {x} on dört saat, {y} on bir saat. {z} 'hiç uyumadım' diyor, fotoğraflar başka diyor." },
+      { "tur": "herkes", "soru": "Bir sonraki gezide yanına kimi oturtursun?", "satir": "Bir sonraki gezide {x:in} yanı çoktan doldu. {n} kişi yer ayırttı, gezinin tarihi bile yok." }
+    ],
+    "hamleler": [
+      { "metin": "Herkese teşekkür etti", "satir": "{x} mikrofonu alıp herkese teşekkür etti. Şoföre ayrıca." },
+      { "metin": "Birine sarıldı", "kisi": true, "satir": "{x} inerken {k:e} sarıldı. 'Seneye yine' dedi." },
+      { "metin": "Çantasını açtı", "satir": "{x} çantasından {e} çıkardı. Yolculuğun başından beri oradaydı, hiç kullanılmadı." }
+    ]
+  }
+]

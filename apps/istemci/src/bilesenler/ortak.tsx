@@ -66,6 +66,11 @@ export function Sayi({ deger, sure = 900, onEk = "" }: { deger: number; sure?: n
   );
 }
 
+/** Benim otobüsümdeki ya da takımımdaki oyuncular. */
+export function grubum(g: OdaGorunumu): OyuncuOzeti[] {
+  return g.oyuncular.filter((o) => o.grup === g.ben.grup);
+}
+
 /** Ekranın ana başlık bloğu. */
 export function Baslik({ ust, children, alt }: { ust?: ReactNode; children: ReactNode; alt?: ReactNode }) {
   return (

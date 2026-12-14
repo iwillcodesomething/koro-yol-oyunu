@@ -1,161 +1,142 @@
-import type { OdaGorunumu } from "@yol/protokol";
+/**
+ * Final: önce yolculuğun hikâyesi sayfa sayfa (çizimiyle), sonra sıralama ve ödüller.
+ * Her sayfa ekrana sığar; ileri geri düğmeyle gezilir.
+ */
+import { GRUPLAR, type OdaGorunumu } from "@yol/protokol";
 import { useEffect, useState } from "react";
 import { soket } from "../baglanti";
-import { adBul, oyuncuBul, Sayi, takimAdi } from "../bilesenler/ortak";
+import { Bas } from "../bilesenler/Oyuncu";
+import { adBul, oyuncuBul, takimAdi } from "../bilesenler/ortak";
 import { SahneResmi } from "../bilesenler/Sahne";
 import { ses } from "../ses";
 
-export function Final({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
+function Sonuclar({ g }: { g: OdaGorunumu }) {
   const f = g.final!;
-  const [acik, setAcik] = useState(false);
-  useEffect(() => {
-    ses.final();
-    const t = setTimeout(() => setAcik(true), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 400);
-    return () => clearTimeout(t);
-  }, []);
-
-  const podyum = f.siralama.slice(0, 3).map((id) => oyuncuBul(g, id));
-  const kazananTakim = f.takimSiralama[0];
-  const bizKazandik = kazananTakim !== undefined && kazananTakim === g.ben.grup;
-
+  const ilkler = f.siralama.slice(0, 5);
+  const benimSiram = f.siralama.indexOf(g.ben.id) + 1;
+  const otobus = f.mod === "hikaye";
   return (
-    <div className={`final ${acik ? "acik" : ""}`}>
-      {f.manset && (
-        <section className="gazete">
-          <p className="gazete-ad">Yol Gazetesi · Son baskı</p>
-          <h1 className="manset">{f.manset}</h1>
-        </section>
+    <div className="sonuclar">
+      {f.takimSiralama.length > 1 && (
+        <p className="takim-sonucu">
+          {otobus ? `${GRUPLAR[f.takimSiralama[0]!]?.ad ?? ""} otobüs` : takimAdi(f.takimSiralama[0]!)} birinci
+          {f.takimSiralama[0] === g.ben.grup ? ", siz de varsınız." : "."}
+        </p>
       )}
-
-      {f.gorevler && f.gorevler.length > 0 && (
-        <section className="gorevler" aria-label="Gizli görevler">
-          <h2>Gizli görevler açıldı</h2>
-          <ul>
-            {f.gorevler.map((gv, i) => (
-              <li key={gv.oyuncuId} className={`${gv.tamam ? "tuttu" : "tutmadi"} ${gv.oyuncuId === g.ben.id ? "ben" : ""}`} style={{ animationDelay: `${600 + i * 220}ms` }}>
-                <span className="gorev-isaret" aria-label={gv.tamam ? "tuttu" : "tutmadı"}>
-                  {gv.tamam ? "✓" : "✗"}
-                </span>
-                <span>
-                  <b>{adBul(g, gv.oyuncuId)}</b> {gv.metin}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {kazananTakim !== undefined ? (
-        <section className={`sampiyon-takim g${kazananTakim}`}>
-          <p className="final-ust">Şampiyon</p>
-          <h1>{takimAdi(kazananTakim)}</h1>
-          {bizKazandik && <p className="biz-kazandik">Siz kazandınız</p>}
-          <ol className="takim-sirasi">
-            {f.takimSiralama.map((t, i) => (
-              <li key={t} className={`g${t}`}>
-                <span>
-                  {i + 1}. {takimAdi(t)}
-                </span>
-                <Sayi deger={acik ? (g.takimPuanlari[t] ?? 0) : 0} sure={1200} />
-              </li>
-            ))}
-          </ol>
-        </section>
-      ) : (
-        !f.manset && <p className="final-ust tek">Oyun bitti</p>
-      )}
-
-      <section className="podyum" aria-label="İlk üç">
-        {[1, 0, 2].map((i) => {
-          const o = podyum[i];
-          if (!o) return <div key={i} className="basamak bos" />;
-          return (
-            <div key={o.id} className={`basamak b${i + 1} ${o.id === g.ben.id ? "ben" : ""}`}>
-              <span className="basamak-emoji" aria-hidden>
-                {o.emoji}
-              </span>
-              <span className="basamak-ad">{o.ad}</span>
-              <span className="basamak-puan">
-                <Sayi deger={acik ? o.puan : 0} sure={1200} />
-              </span>
-              <span className="basamak-blok">{i + 1}</span>
-            </div>
-          );
-        })}
-      </section>
-
-      {f.oduller.length > 0 && (
-        <section className="oduller">
-          {f.oduller.map((od) => {
-            const o = oyuncuBul(g, od.oyuncuId);
-            return (
-              <div key={od.baslik} className="odul">
-                <span className="odul-emoji" aria-hidden>
-                  {od.emoji}
-                </span>
-                <div>
-                  <b>{od.baslik}</b>
-                  <span>
-                    {o?.ad ?? "Biri"} · {od.aciklama}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </section>
-      )}
-
-      {f.ozet && f.ozet.length > 0 && (
-        <section className="yol-ozeti" aria-label="Yolun hikâyesi">
-          <h2>Yolun hikâyesi</h2>
-          <ol>
-            {f.ozet.map((o) => (
-              <li key={o.bolum}>
-                <SahneResmi resim={o.resim} kucuk />
-                <div>
-                  <span className="ozet-yer">
-                    {o.bolum}. {o.yer}
-                  </span>
-                  <p>{o.metin}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
       <ol className="siralama">
-        {f.siralama.slice(3).map((id, i) => {
+        {ilkler.map((id, i) => {
           const o = oyuncuBul(g, id);
           if (!o) return null;
           return (
             <li key={id} className={id === g.ben.id ? "ben" : ""}>
-              <span className="sira-no">{i + 4}</span>
-              <span aria-hidden>{o.emoji}</span>
-              <span className="sira-ad">{o.ad}</span>
-              <span className="sira-puan">{o.puan}</span>
+              <span className="no">{i + 1}</span>
+              <Bas o={o} boy="kucuk" />
+              <span className="ad">{o.ad}</span>
+              <span className="puan">{o.puan}</span>
             </li>
           );
         })}
       </ol>
+      {benimSiram > 5 && (
+        <p className="benim-siram">
+          Sen {benimSiram}. oldun, {oyuncuBul(g, g.ben.id)?.puan ?? 0} puan.
+        </p>
+      )}
+      {f.oduller.length > 0 && (
+        <ul className="oduller">
+          {f.oduller.map((od) => (
+            <li key={od.baslik}>
+              <b>{od.baslik}</b>
+              <span>
+                {adBul(g, od.oyuncuId)}, {od.aciklama}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
 
-      <div className="final-dugmeler">
-        {g.ben.host && (
-          <button
-            className="dugme ana genis buyuk"
-            onClick={() => {
-              ses.tik();
-              soket.emit("oyun:lobiyeDon");
-            }}
-          >
-            Bir el daha
-          </button>
+export function Final({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
+  const f = g.final!;
+  const sayfalar = f.hikaye?.sayfalar ?? [];
+  const toplam = sayfalar.length + 1;
+  const [no, setNo] = useState(0);
+  useEffect(() => {
+    ses.final();
+  }, []);
+  const sayfa = sayfalar[no];
+  const sonSayfa = no === toplam - 1;
+  const git = (n: number) => {
+    ses.kart();
+    setNo(Math.max(0, Math.min(toplam - 1, n)));
+  };
+
+  return (
+    <div className="ekran final">
+      <header className="final-basi">
+        <p className="etiket">{sayfa ? f.hikaye!.baslik : "Sonuç"}</p>
+        {toplam > 1 && (
+          <div className="sayfa-noktalari" aria-label={`${toplam} sayfadan ${no + 1}.`}>
+            {Array.from({ length: toplam }, (_, i) => (
+              <span key={i} className={i === no ? "acik" : ""} />
+            ))}
+          </div>
         )}
-        {!g.ben.host && <p className="not orta">Oda sahibi yeni oyunu açınca buradan devam.</p>}
-        <button className="dugme sade" onClick={cikis}>
-          Odadan çık
-        </button>
-      </div>
+      </header>
+
+      {sayfa ? (
+        <article className="sayfa" key={sayfa.no}>
+          <SahneResmi resim={sayfa.resim} />
+          <p className="durak-ad">
+            <span className="durak-no">{sayfa.no}</span>
+            <span>{sayfa.yer}</span>
+          </p>
+          <div className="sayfa-metni">
+            {sayfa.satirlar.map((s, i) => (
+              <p key={i} className="hikaye-satiri">
+                {s}
+              </p>
+            ))}
+          </div>
+        </article>
+      ) : (
+        <Sonuclar g={g} />
+      )}
+
+      <footer className="alt">
+        {toplam > 1 && (
+          <div className="sayfa-dugmeler">
+            <button className="dugme ikincil" disabled={no === 0} onClick={() => git(no - 1)}>
+              Geri
+            </button>
+            <button className="dugme ana" disabled={sonSayfa} onClick={() => git(no + 1)}>
+              {no === toplam - 2 ? "Sonuç" : "İleri"}
+            </button>
+          </div>
+        )}
+        {(sonSayfa || toplam === 1) && (
+          <div className="sayfa-dugmeler">
+            {g.ben.host ? (
+              <button
+                className="dugme ana"
+                onClick={() => {
+                  ses.tik();
+                  soket.emit("oyun:lobiyeDon");
+                }}
+              >
+                Yeni oyun
+              </button>
+            ) : (
+              <p className="aciklama">Yeni oyunu oda sahibi açar.</p>
+            )}
+            <button className="dugme sade" onClick={cikis}>
+              Odadan çık
+            </button>
+          </div>
+        )}
+      </footer>
     </div>
   );
 }

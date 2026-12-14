@@ -12,7 +12,7 @@ export function ayarlariUygula() {
 
 ayarlariUygula();
 
-export function Ayarlar({ kapat }: { kapat: () => void }) {
+export function Ayarlar({ kapat, cikis }: { kapat: () => void; cikis?: () => void }) {
   const [yazi, setYazi] = useState(Number(oku("yol-yazi", "1")));
   const [titresim, setTitresim] = useState(oku("yol-titresim", "acik") === "acik");
   const [adres, setAdres] = useState(sunucuAdresi() ?? "");
@@ -62,7 +62,16 @@ export function Ayarlar({ kapat }: { kapat: () => void }) {
           <button className="dugme" type="submit">Kaydet ve yeniden bağlan</button>
         </form>
       )}
-      <button className="dugme sade" onClick={kapat}>Kapat</button>
+      <div className="sayfa-dugmeler">
+        {cikis && (
+          <button className="dugme ikincil" onClick={cikis}>
+            Odadan çık
+          </button>
+        )}
+        <button className="dugme ana" onClick={kapat}>
+          Kapat
+        </button>
+      </div>
     </div>
   );
 }

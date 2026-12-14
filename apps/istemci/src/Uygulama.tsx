@@ -1,4 +1,4 @@
-import type { OdaGorunumu } from "@yol/protokol";
+import { GRUPLAR, type OdaGorunumu } from "@yol/protokol";
 import { useEffect, useRef, useState } from "react";
 import { odadanAyril, soket, useOda } from "./baglanti";
 import { Ayarlar } from "./bilesenler/Ayarlar";
@@ -6,7 +6,7 @@ import { Sayac, SureSeridi } from "./bilesenler/Sayac";
 import { Anons } from "./ekranlar/Anons";
 import { Final } from "./ekranlar/Final";
 import { Giris } from "./ekranlar/Giris";
-import { HamleEkrani, HikayeAcilis, Kursu, Tanisma } from "./ekranlar/Hikaye";
+import { Acilis, Soru, Tanisma } from "./ekranlar/Hikaye";
 import { Lobi } from "./ekranlar/Lobi";
 import { Mirildan, SarkiAcilis, Sira } from "./ekranlar/Sarki";
 import { ses, sesiUyandir } from "./ses";
@@ -50,13 +50,13 @@ function useGelenSesi(g?: OdaGorunumu) {
 
 function ustYazi(g?: OdaGorunumu): string {
   if (!g) return "";
-  if (g.faz === "lobi") return g.ayarlar.mod === "hikaye" ? "Yol Hikâyesi" : "Şarkı Savaşı";
-  if (g.faz === "final") return "Final";
-  if (g.faz === "tanisma") return "Tanışma";
-  if (g.faz === "kursu") return "Kürsü";
+  if (g.faz === "lobi") return "Lobi";
+  if (g.faz === "final") return g.ayarlar.mod === "hikaye" ? "Yolculuk bitti" : "Şarkı Savaşı bitti";
+  if (g.faz === "tanisma") return "Yol Hikâyesi";
+  const h = g.hikaye;
+  if (g.ayarlar.mod === "hikaye") return h && h.grupSayisi > 1 ? `${GRUPLAR[h.grup]?.ad ?? ""} otobüs` : "Yol Hikâyesi";
   if (!g.el) return "";
-  if (g.el.mod === "hikaye") return g.el.tur === "hikaye" && g.hikaye ? `Bölüm ${g.hikaye.bolum}/${g.hikaye.toplam}` : "Mola";
-  return `El ${g.el.no}/${g.el.toplam}`;
+  return `Şarkı Savaşı, el ${g.el.no}/${g.el.toplam}`;
 }
 
 export function Uygulama() {
@@ -92,40 +92,51 @@ export function Uygulama() {
     oda.sifirla();
   };
 
-  const sureli = g && !["lobi", "final", "acilis", "anons"].includes(g.faz);
+  const sureli = g && !["lobi", "final", "anons"].includes(g.faz) && !(g.faz === "acilis" && g.ayarlar.mod === "sarki");
   const elAnahtari = `${g?.el?.no ?? 0}`;
   let ekran;
   if (!g) ekran = <Giris />;
   else if (g.faz === "lobi") ekran = <Lobi g={g} cikis={oda.sifirla} />;
   else if (g.faz === "anons") ekran = <Anons key={`a${elAnahtari}`} g={g} />;
   else if (g.faz === "tanisma") ekran = <Tanisma g={g} />;
-  else if (g.faz === "hamle") ekran = <HamleEkrani key={`h${elAnahtari}`} g={g} />;
-  else if (g.faz === "acilis" && g.el?.tur === "hikaye") ekran = <HikayeAcilis key={`ha${elAnahtari}`} g={g} />;
-  else if (g.faz === "kursu") ekran = <Kursu key={`k${elAnahtari}`} g={g} alinma={alinma} />;
+  else if (g.faz === "soru") ekran = <Soru key={`q${elAnahtari}`} g={g} />;
+  else if (g.faz === "acilis" && g.ayarlar.mod === "hikaye") ekran = <Acilis key={`ha${elAnahtari}`} g={g} />;
   else if (g.faz === "acilis") ekran = <SarkiAcilis key={`s${elAnahtari}`} g={g} />;
   else if (g.faz === "sira" || g.faz === "hakem") ekran = <Sira key={`r${elAnahtari}`} g={g} />;
   else if (g.faz === "mirildan") ekran = <Mirildan key={`m${elAnahtari}`} g={g} />;
   else ekran = <Final g={g} cikis={cik} />;
 
   return (
-    <div className={`uygulama faz-${g?.faz ?? "giris"} mod-${g?.ayarlar.mod ?? "yok"}`}>
+    <div className={`uygulama faz-${g?.faz ?? "giris"} mod-${g?.ayarlar.mod ?? "yok"} ${g && g.ayarlar.grupSayisi > 1 ? "cok-grup" : "tek-grup"}`}>
       <header className="ust">
         <span className="ust-yazi">
           {ustYazi(g)}
-          {g?.el?.ikiKat && g.faz !== "final" && g.faz !== "tanisma" && <span className="iki-kat">iki kat</span>}
+          {g?.el?.ikiKat && g.ayarlar.mod === "sarki" && g.faz !== "final" && <span className="iki-kat">iki kat</span>}
         </span>
         <span className="ust-sag">
           {sureli && <Sayac kalanMs={g.kalanMs} alinma={alinma} />}
           <button className="kucuk-dugme" aria-label={sesAcik ? "Sesi kapat" : "Sesi aç"} onClick={sesDegistir}>
-            {sesAcik ? "🔊" : "🔇"}
+            {sesAcik ? "Ses açık" : "Ses kapalı"}
           </button>
-          <button className="kucuk-dugme" aria-label="Ayarlar" onClick={() => setAyarAcik((x) => !x)}>
-            ⚙️
+          <button className="kucuk-dugme" aria-label="Ayarlar" aria-expanded={ayarAcik} onClick={() => setAyarAcik((x) => !x)}>
+            Ayarlar
           </button>
         </span>
         {sureli && <SureSeridi kalanMs={g.kalanMs} sureMs={g.sureMs} alinma={alinma} />}
       </header>
-      {ayarAcik && <Ayarlar kapat={() => setAyarAcik(false)} />}
+      {ayarAcik && (
+        <Ayarlar
+          kapat={() => setAyarAcik(false)}
+          cikis={
+            g
+              ? () => {
+                  setAyarAcik(false);
+                  cik();
+                }
+              : undefined
+          }
+        />
+      )}
       {!oda.bagli && soket.tasimaVar && (
         <div className="serit uyari" role="status">
           {g ? "Bağlantı koptu, yeniden bağlanıyorum" : `Sunucu aranıyor ${UYGULAMA_ICINDE ? (sunucuAdresi() ?? "") : ""}`}

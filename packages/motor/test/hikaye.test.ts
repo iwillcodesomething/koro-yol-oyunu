@@ -1,131 +1,125 @@
 import { describe, expect, it } from "vitest";
 import {
-  bolumuCoz,
   doldur,
-  eslestir,
-  hedefDagit,
-  hedefTuttuMu,
-  karakterDagit,
-  olaylariSirala,
-  sahneSec,
-  sanikSec,
-  tersKoseleriSec,
-  type HamleKaydi,
-  type OyunKaydi,
+  durakPlani,
+  hamleSecenekleri,
+  herkesSonucu,
+  HIKAYE_PUAN,
+  kaptanSec,
+  kimSonucu,
+  siralaSonucu,
+  soruSec,
+  soruTurPlani,
 } from "../src/hikaye";
+import { odulleriHesapla, bosIstatistik } from "../src/oduller";
 import { icerikYukle } from "../src/node/yukleyici";
 import { Rng } from "../src/rng";
 
 const icerik = icerikYukle();
-const h = (a: string, b: string, hamle: HamleKaydi["hamle"]): HamleKaydi => ({ a, b, hamle });
-const tur = (hs: HamleKaydi[]) => bolumuCoz(hs).map((o) => o.tur).sort();
 
 describe("şablon", () => {
-  it("adlara ek getirir", () => {
-    expect(doldur("{a} son tostu {b:e} verdi, {b:in} günü güzel geçti.", { a: "Ayşe", b: "Can" })).toBe(
+  it("adlara ek getirir, eşyaya dokunmaz", () => {
+    expect(doldur("{x} son tostu {k:e} verdi, {k:in} günü güzel geçti.", { x: "Ayşe", k: "Can" })).toBe(
       "Ayşe son tostu Can'a verdi, Can'ın günü güzel geçti.",
     );
     expect(doldur("{x:i} gördüm", { x: "Selin 2" })).toBe("Selin 2'yi gördüm");
+    expect(doldur("{x} çantasından {e} çıkardı.", { x: "Murat", e: "nota defteri" })).toBe("Murat çantasından nota defteri çıkardı.");
   });
 });
 
-describe("bölüm çözümü", () => {
-  it("karşılıklı ortaklık ittifak, iyiliğe kazık ihanet", () => {
-    expect(tur([h("a", "b", "ortak"), h("b", "a", "ortak")])).toEqual(["ittifak"]);
-    expect(tur([h("a", "b", "iyilik"), h("b", "a", "ortak")])).toEqual(["dostluk"]);
-    expect(tur([h("a", "b", "kazik"), h("b", "a", "kazik")])).toEqual(["karsilikliKazik"]);
-    const ihanet = bolumuCoz([h("a", "b", "ortak"), h("b", "a", "kazik")]);
-    expect(ihanet).toHaveLength(1);
-    expect(ihanet[0]).toMatchObject({ tur: "ihanet", a: "b", b: "a", puanlar: { b: 50, a: -20 } });
-  });
-
-  it("kazık yiyeni başkası iyilikle kurtarır", () => {
-    const o = bolumuCoz([h("a", "b", "kazik"), h("c", "b", "iyilik")]);
-    expect(o.map((x) => x.tur).sort()).toEqual(["iyilik", "kurtarildi"]);
-    const k = o.find((x) => x.tur === "kurtarildi")!;
-    expect(k).toMatchObject({ a: "a", b: "b", c: "c" });
-    expect(k.puanlar.a).toBeLessThan(0);
-    expect(k.puanlar.c).toBeGreaterThan(0);
-  });
-
-  it("ters köşeler puanı katlar", () => {
-    const hs = [h("a", "b", "kazik")];
-    expect(bolumuCoz(hs)[0]!.puanlar.a).toBe(30);
-    expect(bolumuCoz(hs, { id: "cifteKazik" })[0]!.puanlar.a).toBe(60);
-    expect(bolumuCoz(hs, { id: "bayram" })[0]!.puanlar.a).toBe(30);
-    expect(bolumuCoz(hs, { id: "yildiz", yildiz: "b" })[0]!.puanlar.b).toBe(-40);
-    expect(bolumuCoz(hs, { id: "intikam", intikamcilar: new Set(["a"]) })[0]!.puanlar.a).toBe(60);
-    expect(bolumuCoz(hs, { id: "final" }, 2)[0]!.puanlar.a).toBe(60);
-  });
-
-  it("kendine hamle sayılmaz, her yönlü hamle tek olaya girer", () => {
-    const o = bolumuCoz([h("a", "a", "kazik"), h("a", "b", "iyilik"), h("b", "c", "kazik"), h("c", "a", "ortak")]);
-    expect(o).toHaveLength(3);
-  });
-
-  it("öne çıkanlar: ihanet en önde, kürsüye hain çıkar", () => {
-    const o = bolumuCoz([h("a", "b", "iyilik"), h("c", "d", "ortak"), h("d", "c", "kazik"), h("e", "a", "kazik")]);
-    expect(olaylariSirala(o)[0]!.tur).toBe("ihanet");
-    expect(sanikSec(Rng.tohumdan("k"), o)).toEqual({ sanik: "d", b: "c" });
-    expect(sanikSec(Rng.tohumdan("k"), bolumuCoz([h("a", "b", "iyilik")]))).toBeUndefined();
-  });
-});
-
-describe("dağıtım", () => {
-  const kisiler = Array.from({ length: 12 }, (_, i) => `o${i}`);
-
-  it("eşleştirmede kimse kendine düşmez, herkes bir kez hedef olur", () => {
-    for (let t = 0; t < 50; t++) {
-      const m = eslestir(Rng.tohumdan(`e${t}`), kisiler);
-      expect([...m.entries()].every(([a, b]) => a !== b)).toBe(true);
-      expect(new Set(m.values()).size).toBe(kisiler.length);
-    }
-  });
-
-  it("herkese farklı unvan ve bir görev", () => {
-    const k = karakterDagit(Rng.tohumdan("r"), kisiler, icerik.roller);
-    expect(new Set([...k.values()].map((x) => x.rol)).size).toBe(kisiler.length);
-    const g = hedefDagit(Rng.tohumdan("g"), kisiler, 4);
-    expect(g.size).toBe(kisiler.length);
-    for (const [id, hd] of g) expect(hd.x).not.toBe(id);
-  });
-
-  it("sahneler: tekrarsız, art arda aynı yer yok", () => {
+describe("durak planı", () => {
+  it("kalkışla başlar, varışla biter, yol sırası korunur, durak tekrarlanmaz", () => {
     for (let t = 0; t < 200; t++) {
-      const s = sahneSec(Rng.tohumdan(`s${t}`), icerik.sahneler, 6, new Set());
-      expect(new Set(s).size).toBe(6);
-      for (let i = 1; i < s.length; i++) expect(icerik.sahneler[s[i]!]!.resim).not.toBe(icerik.sahneler[s[i - 1]!]!.resim);
+      for (const adet of [4, 6, 8, 12]) {
+        const plan = durakPlani(Rng.tohumdan(`p${t}/${adet}`), icerik.duraklar, adet);
+        const d = plan.map((i) => icerik.duraklar[i]!);
+        expect(plan).toHaveLength(adet);
+        expect(new Set(plan).size).toBe(adet);
+        expect(d[0]!.asama).toBe("kalkis");
+        expect(d.at(-1)!.asama).toBe("varis");
+        const yol = d.filter((x) => x.asama === "yol");
+        expect(yol.length).toBe(adet - 1 - (adet >= 7 ? 2 : 1));
+        for (let i = 1; i < yol.length; i++) expect(yol[i]!.saat).toBeGreaterThanOrEqual(yol[i - 1]!.saat);
+      }
     }
   });
 
-  it("ters köşeler: pazarlıkla başlar, finalle biter, ortada tekrar yok", () => {
-    const t = tersKoseleriSec(Rng.tohumdan("t"), 6);
-    expect(t[0]).toBe("pazarlik");
-    expect(t.at(-1)).toBe("final");
-    expect(new Set(t).size).toBe(6);
+  it("kullanılmış duraklar sona kalır", () => {
+    const ilk = durakPlani(Rng.tohumdan("a"), icerik.duraklar, 8);
+    const kullanilan = new Set(ilk.map((i) => icerik.duraklar[i]!.id));
+    const ikinci = durakPlani(Rng.tohumdan("b"), icerik.duraklar, 8, kullanilan);
+    const yolIkinci = ikinci.filter((i) => icerik.duraklar[i]!.asama === "yol");
+    expect(yolIkinci.some((i) => kullanilan.has(icerik.duraklar[i]!.id))).toBe(false);
   });
 });
 
-describe("görevler", () => {
-  const kayit = (hamleler: HamleKaydi[][], kursuler: OyunKaydi["kursuler"] = []): OyunKaydi => ({
-    hamleler,
-    olaylar: hamleler.map((b) => bolumuCoz(b)),
-    kursuler,
+describe("soru türleri", () => {
+  it("ilk soru herkese; herkes art arda gelmez; kalabalıkta sırala olur; küçükte olmaz", () => {
+    for (let t = 0; t < 300; t++) {
+      const tur = soruTurPlani(Rng.tohumdan(`t${t}`), 8, 6);
+      expect(tur[0]).toBe("herkes");
+      for (let i = 1; i < tur.length; i++) expect(tur[i] === "herkes" && tur[i - 1] === "herkes").toBe(false);
+      expect(tur).toContain("sirala");
+      expect(soruTurPlani(Rng.tohumdan(`k${t}`), 8, 3)).not.toContain("sirala");
+    }
   });
 
-  it("görevler tutar ya da tutmaz", () => {
-    const k = kayit([[h("a", "b", "iyilik"), h("b", "a", "iyilik"), h("c", "a", "kazik")], [h("a", "b", "ortak"), h("d", "c", "iyilik")]]);
-    expect(hedefTuttuMu("a", { tur: "iyilikIki", x: "b" }, k)).toBe(true);
-    expect(hedefTuttuMu("a", { tur: "karsilikli", x: "b" }, k)).toBe(true);
-    expect(hedefTuttuMu("a", { tur: "ittifak", x: "b" }, k)).toBe(false);
-    // c'nin kazığını b'nin iyiliği boşa çıkardı: a temiz, c'nin kazığı tutmadı.
-    expect(hedefTuttuMu("a", { tur: "temiz" }, k)).toBe(true);
-    expect(hedefTuttuMu("c", { tur: "kazikAt", x: "a" }, k)).toBe(false);
-    expect(hedefTuttuMu("c", { tur: "kazikAt", x: "a" }, kayit([[h("c", "a", "kazik")]]))).toBe(true);
-    expect(hedefTuttuMu("a", { tur: "temiz" }, kayit([[h("c", "a", "kazik")]]))).toBe(false);
-    expect(hedefTuttuMu("a", { tur: "kazikYe", x: "c" }, k)).toBe(true);
-    expect(hedefTuttuMu("d", { tur: "ucKisi" }, k)).toBe(false);
-    expect(hedefTuttuMu("c", { tur: "kursu" }, kayit([], [{ sanik: "c", inandi: true }]))).toBe(true);
-    expect(hedefTuttuMu("b", { tur: "ihanet" }, kayit([[h("a", "b", "iyilik"), h("b", "a", "kazik")]]))).toBe(true);
+  it("her durakta her türden soru var", () => {
+    for (const d of icerik.duraklar) for (const t of ["kim", "sirala", "herkes"] as const) expect(soruSec(Rng.tohumdan(d.id), d, t).tur).toBe(t);
+  });
+
+  it("yıldıza iki farklı hamle gösterilir", () => {
+    const d = icerik.duraklar[0]!;
+    const s = hamleSecenekleri(Rng.tohumdan("h"), d);
+    expect(s).toHaveLength(2);
+    expect(s[0]).not.toBe(s[1]);
+  });
+});
+
+describe("puanlar", () => {
+  it("kim: bilen 100, kaptan bilen başına 50", () => {
+    const r = kimSonucu("k", "b", new Map([["a", "b"], ["b", "b"], ["c", "a"]]));
+    expect(r.yildiz).toBe("b");
+    expect(r.dogrular.sort()).toEqual(["a", "b"]);
+    expect(r.puanlar).toEqual({ a: HIKAYE_PUAN.dogru, b: HIKAYE_PUAN.dogru, k: 2 * HIKAYE_PUAN.kaptanBasina });
+    expect(kimSonucu("k", "b", new Map([["a", "b"]]), 2).puanlar.a).toBe(200);
+  });
+
+  it("kaptan puanı tavanlı", () => {
+    const t = new Map(Array.from({ length: 10 }, (_, i) => [`o${i}`, "x"] as const));
+    expect(kimSonucu("k", "x", t).puanlar.k).toBe(HIKAYE_PUAN.kaptanEnCok);
+  });
+
+  it("sırala: birinci 100, ilk üç 40", () => {
+    const r = siralaSonucu("k", ["a", "b", "c"], new Map([["a", "a"], ["b", "c"], ["c", "d"], ["d", "a"]]));
+    expect(r.yildiz).toBe("a");
+    expect(r.ikinci).toBe("b");
+    expect(r.puanlar).toEqual({ a: 100, d: 100, b: 40, k: 100 });
+  });
+
+  it("herkes: en çok oy alan yıldız, kendine oy sayılmaz", () => {
+    const r = herkesSonucu(Rng.tohumdan("h"), new Map([["a", "c"], ["b", "c"], ["c", "c"], ["d", "a"]]));
+    expect(r.yildiz).toBe("c");
+    expect(r.oylar?.[0]).toEqual({ id: "c", sayi: 2 });
+    expect(r.puanlar).toEqual({ a: 100, b: 100 });
+    expect(herkesSonucu(Rng.tohumdan("h"), new Map()).yildiz).toBeUndefined();
+  });
+});
+
+describe("kaptan", () => {
+  it("yıldız kaptan olur; ama kaptanlık bir kişide toplanmaz", () => {
+    const uyeler = ["a", "b", "c", "d"];
+    expect(kaptanSec(Rng.tohumdan("k"), uyeler, "b", new Map())).toBe("b");
+    expect(kaptanSec(Rng.tohumdan("k"), uyeler, "b", new Map([["b", 2]]))).not.toBe("b");
+    expect(kaptanSec(Rng.tohumdan("k"), uyeler, "b", new Map(), "b")).not.toBe("b");
+  });
+});
+
+describe("ödüller", () => {
+  it("ödüller farklı kişilere dağılır", () => {
+    const a = { ...bosIstatistik("a"), yildiz: 3, dogru: 3 };
+    const b = { ...bosIstatistik("b"), dogru: 3 };
+    const o = odulleriHesapla("hikaye", [a, b]);
+    expect(o.find((x) => x.baslik === "Herkesi tanıyan")?.oyuncuId).toBe("b");
   });
 });
