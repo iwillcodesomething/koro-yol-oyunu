@@ -24,17 +24,33 @@ function yanitla(setHata: (h?: string) => void) {
 /** Kalabalıkta uzun ad listesi yerine kısa: "Ayşe, Burak ve 12 kişi". */
 function adlarKisa(adlar: string[], enCok = 3): string {
   if (adlar.length <= 1) return adlar[0] ?? "";
-  if (adlar.length <= enCok) return `${adlar.slice(0, -1).join(", ")} ve ${adlar.at(-1)}`;
+  if (adlar.length <= enCok)
+    return `${adlar.slice(0, -1).join(", ")} ve ${adlar.at(-1)}`;
   return `${adlar.slice(0, enCok - 1).join(", ")} ve ${adlar.length - enCok + 1} kişi`;
 }
 
 /** Kişi seçme ızgarası. Satırlar alanı paylaşır, kaydırma yok. */
-function KisiIzgarasi({ g, adaylar, secili, sec }: { g: OdaGorunumu; adaylar: string[]; secili?: string; sec: (id: string) => void }) {
-  const kisiler = adaylar.map((id) => oyuncuBul(g, id)).filter((o): o is OyuncuOzeti => !!o);
+function KisiIzgarasi({
+  g,
+  adaylar,
+  secili,
+  sec,
+}: {
+  g: OdaGorunumu;
+  adaylar: string[];
+  secili?: string;
+  sec: (id: string) => void;
+}) {
+  const kisiler = adaylar
+    .map((id) => oyuncuBul(g, id))
+    .filter((o): o is OyuncuOzeti => !!o);
   const sutun = kisiler.length <= 4 ? 2 : 3;
   const satir = Math.max(1, Math.ceil(kisiler.length / sutun));
   return (
-    <div className={`izgara s${sutun}`} style={{ gridTemplateRows: `repeat(${satir}, minmax(0, 1fr))` }}>
+    <div
+      className={`izgara s${sutun}`}
+      style={{ gridTemplateRows: `repeat(${satir}, minmax(0, 1fr))` }}
+    >
       {kisiler.map((o) => (
         <button
           key={o.id}
@@ -66,7 +82,9 @@ function SahneBasi({ g, kisa }: { g: OdaGorunumu; kisa?: boolean }) {
             {s.no}/{s.toplam}
           </span>
           <span>{s.yer}</span>
-          {s.ikiKat && <span className="iki-kat">son sahne, puanlar iki kat</span>}
+          {s.ikiKat && (
+            <span className="iki-kat">son sahne, puanlar iki kat</span>
+          )}
         </p>
         {!kisa && <p className="hikaye-satiri giris">{s.anlatim}</p>}
       </div>
@@ -78,11 +96,27 @@ function yonerge(g: OdaGorunumu): { etiket: string; aciklama: string } {
   const s = g.hikaye!.sahne!;
   const r = g.hikaye!.secim!;
   const kahraman = adBul(g, s.kahraman);
-  if (r.rolum === "izle") return { etiket: "İzliyorsun", aciklama: "Sonraki kararda sen de varsın." };
-  if (s.tur === "grup") return { etiket: "Otobüs karar veriyor", aciklama: "Çoğunluk ne derse hikâye o yöne gider." };
-  if (s.tur === "kim") return { etiket: "Herkes birini seçiyor", aciklama: "En çok oyu alan hikâyenin yeni kahramanı olur." };
-  if (r.rolum === "kahraman") return { etiket: "Kahraman sensin", aciklama: "Kimseye göstermeden seç. Herkes seni tahmin ediyor." };
-  return { etiket: `Kahraman: ${kahraman}`, aciklama: `${kahraman} ne yapar? Tahmin et, bilirsen puan.` };
+  if (r.rolum === "izle")
+    return { etiket: "İzliyorsun", aciklama: "Sonraki kararda sen de varsın." };
+  if (s.tur === "grup")
+    return {
+      etiket: "Otobüs karar veriyor",
+      aciklama: "Çoğunluk ne derse hikâye o yöne gider.",
+    };
+  if (s.tur === "kim")
+    return {
+      etiket: "Herkes birini seçiyor",
+      aciklama: "En çok oyu alan hikâyenin yeni kahramanı olur.",
+    };
+  if (r.rolum === "kahraman")
+    return {
+      etiket: "Kahraman sensin",
+      aciklama: "Kimseye göstermeden seç. Herkes seni tahmin ediyor.",
+    };
+  return {
+    etiket: `Kahraman: ${kahraman}`,
+    aciklama: `${kahraman} ne yapar? Tahmin et, bilirsen puan.`,
+  };
 }
 
 export function Secim({ g }: { g: OdaGorunumu }) {
@@ -96,7 +130,8 @@ export function Secim({ g }: { g: OdaGorunumu }) {
     else ses.el();
   }, [kahramanim, no]);
   if (!s || !r) return null;
-  const sec = (secim: string) => soket.emit("oyun:sec", { secim }, yanitla(setHata));
+  const sec = (secim: string) =>
+    soket.emit("oyun:sec", { secim }, yanitla(setHata));
   const y = yonerge(g);
   return (
     <div className={`ekran secim tur-${s.tur}`}>
@@ -104,7 +139,11 @@ export function Secim({ g }: { g: OdaGorunumu }) {
       <div className="soru-blok">
         <p className="etiket">{y.etiket}</p>
         <h1 className="soru-metni">{s.soru}</h1>
-        <p className="aciklama">{r.secimim !== undefined ? "Seçtin. Süre bitene kadar değiştirebilirsin." : y.aciklama}</p>
+        <p className="aciklama">
+          {r.secimim !== undefined
+            ? "Seçtin. Süre bitene kadar değiştirebilirsin."
+            : y.aciklama}
+        </p>
       </div>
       {r.rolum === "izle" ? (
         <div className="izgara-bos" />
@@ -146,18 +185,30 @@ interface Cubuk {
 }
 
 /** Oy dağılımı: her seçenek bir çubuk, kazanan vurgulu. */
-function Cubuklar({ satirlar }: { satirlar: Cubuk[] }) {
-  const toplam = Math.max(1, satirlar.reduce((t, x) => t + x.sayi, 0));
+function Cubuklar({ satirlar, baslik }: { satirlar: Cubuk[]; baslik: string }) {
+  const toplam = Math.max(
+    1,
+    satirlar.reduce((t, x) => t + x.sayi, 0),
+  );
   return (
-    <ul className="cubuklar">
-      {satirlar.map((x) => (
-        <li key={x.ad} className={`${x.kazanan ? "kazanan" : ""} ${x.benim ? "benim" : ""}`}>
-          <span className="cubuk" style={{ width: `${Math.round((x.sayi / toplam) * 100)}%` }} />
-          <span className="cubuk-ad">{x.ad}</span>
-          <span className="cubuk-sayi">{x.sayi}</span>
-        </li>
-      ))}
-    </ul>
+    <>
+      <p className="cubuk-baslik">{baslik}</p>
+      <ul className="cubuklar">
+        {satirlar.map((x) => (
+          <li
+            key={x.ad}
+            className={`${x.kazanan ? "kazanan" : ""} ${x.benim ? "benim" : ""}`}
+          >
+            <span
+              className="cubuk"
+              style={{ width: `${Math.round((x.sayi / toplam) * 100)}%` }}
+            />
+            <span className="cubuk-ad">{x.ad}</span>
+            <span className="cubuk-sayi">{x.sayi}</span>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -185,7 +236,12 @@ export function Sonuc({ g }: { g: OdaGorunumu }) {
       benim: d.anahtar === r.secimim,
     }));
     ust = "Otobüs seçti";
-    alt = r.kisi === g.ben.id ? "Hikâyenin kahramanı artık sensin." : r.secimim && r.secimim === r.kisi ? "Sen de onu seçtin." : "";
+    alt =
+      r.kisi === g.ben.id
+        ? "Hikâyenin kahramanı artık sensin."
+        : r.secimim && r.secimim === r.kisi
+          ? "Sen de onu seçtin."
+          : "";
     govde = (
       <>
         {o && (
@@ -194,7 +250,9 @@ export function Sonuc({ g }: { g: OdaGorunumu }) {
             <span>{o.ad}</span>
           </p>
         )}
-        {ilkler.length > 1 && <Cubuklar satirlar={ilkler} />}
+        {ilkler.length > 1 && (
+          <Cubuklar satirlar={ilkler} baslik="En çok oy alanlar" />
+        )}
       </>
     );
   } else {
@@ -208,16 +266,26 @@ export function Sonuc({ g }: { g: OdaGorunumu }) {
     }));
     if (r.tur === "grup") {
       ust = "Otobüs seçti";
-      alt = r.secimim === undefined ? "" : r.secimim === String(r.secilen) ? "Çoğunluktaydın." : "Azınlıkta kaldın.";
+      alt =
+        r.secimim === undefined
+          ? ""
+          : r.secimim === String(r.secilen)
+            ? "Çoğunluktaydın."
+            : "Azınlıkta kaldın.";
     } else {
       ust = benKahraman ? "Sen seçtin" : `${kahraman} seçti`;
       const bilenler = r.dogrular.map((id) => adBul(g, id));
-      alt = bilenler.length ? `Bilen: ${adlarKisa(bilenler)}` : `Kimse ${ekle(kahraman, "i", true)} bilemedi.`;
+      alt = bilenler.length
+        ? `Bilen: ${adlarKisa(bilenler)}`
+        : `Kimse ${ekle(kahraman, "i", true)} bilemedi.`;
     }
     govde = (
       <>
         <p className="secilen">{secenekler[r.secilen] ?? ""}</p>
-        <Cubuklar satirlar={satirlar} />
+        <Cubuklar
+          satirlar={satirlar}
+          baslik={r.tur === "grup" ? "Oylar" : "Tahminler"}
+        />
       </>
     );
   }
@@ -240,7 +308,10 @@ export function Sonuc({ g }: { g: OdaGorunumu }) {
             Sonraki sahnenin kahramanı: <b>{sonraki}</b>
           </p>
         )}
-        <GecDugmesi g={g} yazi={s.no >= s.toplam ? "Sona geç" : "Sonraki sahne"} />
+        <GecDugmesi
+          g={g}
+          yazi={s.no >= s.toplam ? "Sona geç" : "Sonraki sahne"}
+        />
       </footer>
     </div>
   );

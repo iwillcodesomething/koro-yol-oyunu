@@ -936,11 +936,16 @@ input:focus {
 
 .cubuklar li.kazanan {
   color: var(--yazi);
+  box-shadow: inset 0 0 0 1px var(--vurgu);
 }
 
 .cubuklar li.kazanan .cubuk {
   background: var(--vurgu-zemin);
-  box-shadow: inset 0 0 0 1px var(--vurgu);
+}
+
+.cubuk-baslik {
+  color: var(--soluk);
+  font-size: 13px;
 }
 
 .cubuklar li.benim .cubuk-ad::after {
