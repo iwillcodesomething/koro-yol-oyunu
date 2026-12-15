@@ -9,6 +9,7 @@ import { Giris } from "./ekranlar/Giris";
 import { Secim, Sonuc } from "./ekranlar/Hikaye";
 import { Lobi } from "./ekranlar/Lobi";
 import { Mirildan, SarkiAcilis, Sira } from "./ekranlar/Sarki";
+import { profilGonder } from "./profil";
 import { ses, sesiUyandir } from "./ses";
 import { sunucuAdresi, UYGULAMA_ICINDE } from "./sunucu-adresi";
 
@@ -66,6 +67,12 @@ export function Uygulama() {
   const [ayarAcik, setAyarAcik] = useState(false);
   const [sesAcik, setSesAcik] = useState(localStorage.getItem("yol-ses") !== "kapali");
   useGelenSesi(g);
+  // Odaya her girişte (ve bağlantı yenilenince) kişilik testinin cevapları gider.
+  const kod = g?.kod;
+  const bagli = oda.bagli;
+  useEffect(() => {
+    if (kod && bagli) profilGonder();
+  }, [kod, bagli]);
   useEkranAcik(!!g && g.faz !== "lobi");
 
   useEffect(() => {

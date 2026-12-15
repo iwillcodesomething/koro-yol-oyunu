@@ -1,0 +1,100 @@
+{
+  "soz": [
+    "{a} ayağa kalktı ve '{m}' dedi. Otobüsün yarısı katıldı, öbür yarısı zaten söylüyordu.",
+    "Arka sıradan {a} '{m}' diye seslendi. Şoför ne demek olduğunu bilmiyor ama aynadan başını salladı.",
+    "{a} kimse sormadan '{m}' dedi. {k} gözlerini kapadı, çünkü bundan sonra ne olacağını biliyordu.",
+    "Sessizliği {a} bozdu, '{m}' dedi. Kırk kişi aynı anda güldü, şef dahil.",
+    "{a} mikrofona uzanıp '{m}' dedi. Hoparlör cızırdadı ama mesaj yerine ulaştı.",
+    "Bir virajda {a} yine '{m}' dedi. {r} 'Bu kaçıncı?' diye sordu, kimse saymamıştı.",
+    "{a} molada otobüse binerken '{m}' dedi. Kapıda bekleyen şoför bile tekrar etti.",
+    "{k} tam bir şey söyleyecekti ki {a} '{m}' dedi. Söylenecek başka bir şey kalmadı.",
+    "{a} camı açıp dışarıya '{m}' diye seslendi. Yan şeritteki arabadan biri el salladı, {r} geri salladı.",
+    "Şef bir şey soracaktı ki {a} '{m}' dedi. Şef sorusundan vazgeçti ve oturdu."
+  ],
+  "sozHerkes": [
+    "{k} durumu tek cümleyle özetledi: '{m}'",
+    "{r} '{m}' dedi ve kimse itiraz etmedi. Bu otobüste o cümleye itiraz edilmez.",
+    "Ön sıradan biri başladı, {k} tamamladı: '{m}'",
+    "{r} ilk kez söylüyormuş gibi '{m}' dedi. Otobüs bunu kırkıncı kez duydu ve yine güldü.",
+    "{k} '{m}' deyince şoför bile kornaya hafifçe bastı. O da öğrenmiş.",
+    "Bir mola tabelası göründü ve {r} '{m}' dedi. Neden tam o an olduğunu kimse sormadı.",
+    "{k} bir şey demedi, sadece arkaya döndü. Arka sıra hep bir ağızdan '{m}' dedi.",
+    "Koro grubuna otobüsün öbür ucundan '{m}' yazıldı. {r} mesajı sesli okudu, gerek yoktu.",
+    "{k} şefe dönüp '{m}' dedi. Şef bu lafı yıllar önce kendisinin başlattığını hatırlamadı.",
+    "Kırk kişi aynı anda '{m}' dedi. {r} bir saniye geç kaldı ve tek başına tekrarlamak zorunda kaldı."
+  ],
+  "huy": [
+    "Bu arada değişmeyen bir şey var. {m}",
+    "Otobüs değişti, yol değişti, bazı şeyler hiç değişmedi. {m}",
+    "{k} bunu yolculuğun başında tahmin etmişti. {m}",
+    "Kimse şaşırmadı. {m}",
+    "{r} bunu herkese ayrı ayrı hatırlattı, hiç gerek yoktu. {m}",
+    "Bir saat geçti ve beklenen oldu. {m}",
+    "Molada da yolda da aynı, konserde de aynı olacak. {m}",
+    "{k} camdan dışarı bakarken içinden saydı, bugün üçüncüydü. {m}",
+    "Şoför bile artık bunu biliyor. {m}",
+    "Gelenek bu yolculukta da bozulmadı. {m}"
+  ],
+  "ani": [
+    "{k:e} bu an çok tanıdık geldi. {m}",
+    "{r} camdan bakarken bir şey hatırladı ve yüksek sesle söyledi. {m}",
+    "Biri 'Bu bana bir şeyi hatırlattı' dedi ve otobüstekilerin hepsi aynı şeyi hatırladı. {m}",
+    "{k} anlatmaya başladığında arka sıra çoktan gülüyordu. {m}",
+    "Bu yolculuk eskisine benzemesin diye {r} tahtaya vurdu. {m}",
+    "Şoför 'Bu yolu bilirim' dedi. {r} 'Biz de' dedi. {m}",
+    "{r} bu anıyı üçüncü kez anlatıyor ve her seferinde biraz uzatıyor. {m}",
+    "Bir mola tabelası görünce {k} bir an durdu. {m}",
+    "Şef bu konunun açılmasını istemezdi, ama açıldı. {m}",
+    "Koroya yeni katılanlar bu hikâyeyi ilk kez {r:den} duydu. {m}"
+  ],
+  "koroSahnesi": [
+    {
+      "tur": "soz",
+      "anlatim": "Otobüs uzun süredir sessiz. {r} arka sıradan herkese bakıp eliyle bir işaret yapıyor. Ne istediği belli: '{m}'",
+      "soru": "Otobüse '{m}' diye kim seslensin?",
+      "sonuc": "{x} ayağa kalktı, boğazını temizledi ve '{m}' dedi. Otobüs kırk kişilik bir koro gibi cevap verdi, çünkü öyleydi."
+    },
+    {
+      "tur": "soz",
+      "anlatim": "Mola bitti ama kimse otobüse binmiyor. {k} kapıda bekliyor. Herkesi tek cümleyle toplamanın bir yolu var ve o cümleyi herkes biliyor.",
+      "soru": "Molayı '{m}' diyerek kim bitirsin?",
+      "sonuc": "{x} otobüsün basamağına çıkıp '{m}' dedi. Otopark iki dakikada boşaldı ve herkes yerine oturdu. Şoför bunu bir kenara not etti."
+    },
+    {
+      "tur": "soz",
+      "anlatim": "Şef konser öncesi bir şey söylemek istiyor ama kelimeyi bulamıyor. {r} kulağına eğilip '{m}' diye fısıldadı. Şef bunu kendi ağzıyla söylemek istemiyor.",
+      "soru": "Şefin yerine '{m}' cümlesini kim söylesin?",
+      "sonuc": "{x} şefin yanına geçip '{m}' dedi. Şef başını salladı, sanki baştan beri kendi fikriymiş gibi."
+    },
+    {
+      "tur": "soz",
+      "anlatim": "Kuliste herkes gergin. {k} aynanın önünde, {r} kapıda. Bu gerginliği bozacak tek şey koronun kendi lafı.",
+      "soru": "Kuliste '{m}' diye kim seslensin?",
+      "sonuc": "{x} kulisin ortasında '{m}' dedi. Gerginlik dağıldı, kapı görevlisi bile güldü. Sahneye herkes biraz daha rahat çıktı."
+    },
+    {
+      "tur": "soz",
+      "anlatim": "Yan şeritteki minibüs camını açtı. İçindekiler otobüsün camındaki koro yazısını okumuş. {r} onlara koroyu tek cümleyle anlatmak istiyor.",
+      "soru": "Yan araca '{m}' diye kim seslensin?",
+      "sonuc": "{x} camı açıp '{m}' diye seslendi. Minibüstekiler hiçbir şey anlamadı ama alkışladı. {r} bunu yeterli buldu."
+    },
+    {
+      "tur": "ani",
+      "anlatim": "Yol uzadı, sohbet tükendi. {r} 'Hani o zaman' diye başladı ve durdu. Hangi zamanı kastettiğini herkes biliyor. {m}",
+      "soru": "Bu anıyı otobüse kim anlatsın?",
+      "sonuc": "{x} anıyı baştan anlattı ve birkaç ayrıntı ekledi. Ayrıntıların yarısı doğruydu. {k} öbür yarısını düzeltmedi, hikâye böyle daha iyiydi."
+    },
+    {
+      "tur": "ani",
+      "anlatim": "Mola yerinde bir masanın etrafındasınız. {k} çayını karıştırırken gülümsedi, çünkü aklına bir şey geldi. {m}",
+      "soru": "Bu hikâyeyi masaya kim anlatsın?",
+      "sonuc": "{x} hikâyeyi anlattı. Masadakilerin yarısı o gün oradaydı, yarısı değildi. Hikâye bitince orada olmayan kimse kalmadı."
+    },
+    {
+      "tur": "ani",
+      "anlatim": "Konser sonrası yemekte şef çay bardağını kaldırıp eski yolculukları andı. {r} bir tanesini hatırlattı. {m}",
+      "soru": "Bu yolculuğu şefe kim hatırlatsın?",
+      "sonuc": "{x} anıyı anlattı ve şef ilk kez sesli güldü. Şefin böyle güldüğünü bu masada {r} dışında kimse daha önce görmemişti."
+    }
+  ]
+}

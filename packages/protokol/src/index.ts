@@ -50,6 +50,45 @@ export interface OyuncuOzeti {
   grup: number;
   /** Bu fazda yapacağını yaptı mı. */
   tamam: boolean;
+  /** Lobide: kişilik testini bitirdi mi. */
+  testli?: boolean;
+  /** Oyunda: yol tipinin adı ("Kaptan"). */
+  tip?: string;
+}
+
+// ---------- Kişilik testi ve gönderme defteri ----------
+
+/** Telefonda saklanan kişilik testi: soru kimliği → seçenek sırası; ayar oyunların düzeltmesi. */
+export interface Profil {
+  cevaplar: Record<string, number>;
+  ayar?: Record<string, number>;
+}
+
+export type GondermeTuru = "soz" | "huy" | "ani" | "lakap";
+
+export interface DefterOgesi {
+  id: string;
+  tur: GondermeTuru;
+  metin: string;
+  kisi?: string;
+  yazan: string;
+  /** Ben yazdım. */
+  benim: boolean;
+  /** Benim hakkımda. */
+  hakkimda: boolean;
+}
+
+export interface DefterGorunumu {
+  toplam: number;
+  /** Benim yazdıklarım ve benim hakkımda yazılanlar. */
+  ogeler: DefterOgesi[];
+}
+
+/** Oyuncunun yalnız kendi telefonunda gördüğü. */
+export interface GizliDilek {
+  metin: string;
+  /** Şu anki bayraklarla dilek tutuyor mu. */
+  tutuyor: boolean;
 }
 
 export type SecimTuru = "grup" | "kahraman" | "kim";
@@ -67,6 +106,12 @@ export interface SahneGorunumu {
   soru: string;
   /** Sahnenin kahramanı (kahraman kararını o verir). */
   kahraman: string;
+  /** Bu sahne önceki bir karar yüzünden geldiyse o karar: "3. sahnede otobüs 'Kestirmeden gidelim' demişti." */
+  hatirlatma?: string;
+  /** Koronun defterinden işlenen satır. */
+  gonderme?: string;
+  /** Koronun defterinden kurulan özel sahne. */
+  koro?: boolean;
 }
 
 export interface SecimGorunumu {
@@ -81,6 +126,8 @@ export interface SecimGorunumu {
   /** Kaç kişi seçti / kaç kişi seçecek. */
   secen: number;
   toplam: number;
+  /** Seçeneklerin benim gizli dileğime etkisi (yalnız bana). */
+  isaretler?: ("yarar" | "ters" | null)[];
 }
 
 export interface SonucGorunumu {
@@ -102,9 +149,16 @@ export interface SonucGorunumu {
   puanlar: Record<string, number>;
   /** Sonraki sahnenin kahramanı. */
   kahraman: string;
+  /** Bu karar sonraki sahnelerde geri dönebilir. */
+  hatirlanacak?: boolean;
+  /** Karar benim dileğimi değiştirdi mi (yalnız bana). */
+  dilegim?: "yaklasti" | "uzaklasti";
 }
 
 export interface HikayeGorunumu {
+  /** Bu sahnede yalnız benim telefonumda: o an ne yaptığım. */
+  an?: string;
+  dilek?: GizliDilek;
   sahne?: SahneGorunumu;
   secim?: SecimGorunumu;
   sonuc?: SonucGorunumu;
@@ -142,6 +196,29 @@ export interface HikayeSayfasi {
   satirlar: string[];
   /** Verilen karar, kısaca: "Otobüs: Yola çıkalım", "Ayşe: Şoföre söyler", "Seçilen: Burak". */
   karar?: string;
+  hatirlatma?: string;
+}
+
+/** Finalde herkese açılan gizli dilek. */
+export interface AcilanDilek {
+  oyuncuId: string;
+  tip: string;
+  metin: string;
+  tuttu: boolean;
+}
+
+/** Finalde yalnız bana: kişisel kapanış ve oyunun beni nasıl tanıdığı. */
+export interface KisiselFinal {
+  tip: { ad: string; ozet: string };
+  /** Test çözülmediyse tip kurayla verildi. */
+  kurayla: boolean;
+  belirgin: string[];
+  dilek?: { metin: string; tuttu: boolean; satir: string };
+  kapanis: string;
+  gozlem: string;
+  /** Telefonun profile ekleyeceği düzeltme. oyun aynı düzeltme iki kez eklenmesin diye. */
+  ayar: Record<string, number>;
+  oyun: string;
 }
 
 export interface FinalGorunumu {
@@ -151,7 +228,8 @@ export interface FinalGorunumu {
   takimSiralama: number[];
   oduller: Odul[];
   /** Hikâye: sahne sahne yolculuk ve son. */
-  hikaye?: { baslik: string; sayfalar: HikayeSayfasi[]; son: { baslik: string; satirlar: string[] } };
+  hikaye?: { baslik: string; sayfalar: HikayeSayfasi[]; son: { baslik: string; satirlar: string[] }; dilekler: AcilanDilek[] };
+  benim?: KisiselFinal;
 }
 
 export interface ElBilgisi {
@@ -169,7 +247,7 @@ export interface OdaGorunumu {
   kalanMs?: number;
   sureMs?: number;
   oyuncular: OyuncuOzeti[];
-  ben: { id: string; ad: string; host: boolean; grup: number };
+  ben: { id: string; ad: string; host: boolean; grup: number; tip?: { ad: string; ozet: string } };
   takimPuanlari: number[];
   el?: ElBilgisi;
   hikaye?: HikayeGorunumu;
@@ -178,12 +256,16 @@ export interface OdaGorunumu {
   final?: FinalGorunumu;
   /** Lobide, hikâye modunda: bu odada oynanabilecek farklı hikâye sayısı (okunur yazı). */
   olasilik?: string;
+  /** Lobide: gönderme defteri (benim yazdıklarım ve benim hakkımdakiler). */
+  defter?: DefterGorunumu;
 }
 
 export interface Yanit {
   tamam: boolean;
   hata?: string;
   kod?: string;
+  /** defter:liste yanıtı. */
+  ogeler?: DefterOgesi[];
 }
 
 export interface IstemciOlaylari {
@@ -198,6 +280,14 @@ export interface IstemciOlaylari {
   "oda:botCikar": () => void;
   "oda:ayril": () => void;
   "oyun:baslat": (cb: (y: Yanit) => void) => void;
+  /** Kişilik testi cevapları (telefonda saklanır, odaya her girişte gönderilir). */
+  "oyuncu:profil": (veri: Profil) => void;
+  /** Gönderme defterine yaz. */
+  "defter:ekle": (veri: { tur: GondermeTuru; metin: string; kisi?: string }, cb: (y: Yanit) => void) => void;
+  /** Kendi yazdığını, kendi hakkındakini ya da (oda sahibi) herhangi birini sil. */
+  "defter:sil": (veri: { id: string }, cb: (y: Yanit) => void) => void;
+  /** Oda sahibi: bütün defter. */
+  "defter:liste": (cb: (y: Yanit) => void) => void;
   /** Karar: seçenek sırası (grup, kahraman, tahmin) ya da kişi kimliği (kim). Süre bitene kadar değişebilir. */
   "oyun:sec": (veri: { secim: string }, cb: (y: Yanit) => void) => void;
   /** Şarkı Savaşı: takımımız söyledi. */

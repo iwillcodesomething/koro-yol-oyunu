@@ -132,3 +132,56 @@ Yapılabilecekler, etkisine göre:
 - **Görsel çeşitliliği (4):** çizim sayısını 12'den en az 30'a çıkarmak; aynı bölümde aynı çizimin iki kez
   gelmemesi.
 - **Kişisel final (5):** her oyuncuya kendi telefonunda iki satırlık bir kapanış.
+
+## Yedinci sürüm: kişilik testi, gizli dilek, koronun defteri
+
+_2026-12-15. Ekrem beş eksiğin hepsini istedi; ayrıca koronun bildiği göndermelerin ("Faruk, Ada'nın her mesajına
+emoji yapıştırır", "Hadi kızılcık tınlatalım") oyuna girmesini ve başta kapsamlı bir kişilik testi istedi._
+
+**Kişilik testi.** Lobide "Kişilik testi" düğmesi. 18 kısa, otobüse özgü soru, her biri tek dokunuş, iki dakika.
+Sorular altı eksene puan verir: atılgan, sosyal, düzenli, şakacı, duygusal, lider. Puanlardan 12 yol tipinden biri
+çıkar (Kaptan, Nota Polisi, Termos Bakanı, Gece DJ'i, Kaos Ustası, Sessiz Gözlemci, Uykucu, Diplomat, Sahne Işığı,
+Kayıp Eşya Bürosu, Atıştırmalık Bakanı, Cam Kenarı Şairi). Eşleştirme, rastgele cevaplanan testin ortalaması
+çıkarılıp yön benzerliğiyle yapılır; böylece hiçbir tip baskın olmaz (rastgele cevaplarda en sık tip %14).
+Cevaplar oyuncunun kendi telefonunda kalır, odaya her girişte gider; oyun ortasında kilitlenmez, sonra da çözülür.
+Testi çözmeyenin tipi kurayla gelir, oyun yine çalışır. Lobide "12/20 testi çözdü" görünür.
+
+Test oyunu şöyle değiştirir:
+- **Gizli dilek.** Tip, hikâyedeki 20 bayraktan hangilerini isteyeceğini belirler ("Şoför yol boyunca koroya
+  bir kez bile kırılmasın"). Oyun başında herkese bir dilek düşer; aynı dilek az kişiye verilir. Karar
+  ekranında dileğine yarayan ya da ters düşen seçenek yalnız onun telefonunda işaretlenir; altta "Gizli dileğin
+  şu an tutuyor" yazar. Dilek, bayrakların son haline göre tutar ya da tutmaz; tutarsa +150 puan.
+- **Yalnız sana gelen satır.** Her sahnede telefonunda kendi tipine ve sahnenin yerine (otobüs, dışarı, sahne)
+  göre bir satır: "Sen: cebindeki kâğıda listeyi yeniden yazıyorsun, Burak da bakıyor." Başka bir oyuncunun adı geçer.
+- **Adaylarda ve kahramanda tip.** Kim kararında adayların altında tipleri, kahraman tahmininde kahramanın tipi
+  yazar. "Kaptan bu durumda ne yapar?" tahmini kolaylaştırır; test böylece oyunun içine girer.
+- **Kişisel final.** Finalde "Senin yolculuğun" sayfası: tipin, dileğin ve tutup tutmadığı, tipine göre bir kapanış,
+  oyunda nasıl davrandığın ("5 otobüs oylamasının 4'ünde çoğunlukla gittin, bir kez kahraman oldun").
+- **Seni tanıması.** Oyun davranışından eksenlere küçük düzeltme çıkar (hep çoğunlukla giden biraz daha sosyal,
+  çok kahraman olan biraz daha lider) ve telefondaki profile bir kez eklenir. Oynadıkça tip kendini düzeltir.
+  Instagram'ın algoritması kadar değil: o milyonlarca tıklamayla öğrenir, bu 18 soru ve oynadığın oyunlarla. Ama
+  her oyunla biraz daha isabetli olur.
+
+**Koronun defteri.** Lobide "Koro defteri" düğmesi. Dört tür kayıt: söz ("Hadi kızılcık tınlatalım", kim der),
+huy ("Faruk, Ada'nın her mesajına emoji yapıştırır"), anı ("Geçen yıl otobüs yanlış şehre gitti"), lakap
+("Emoji Bakanı", kimin). Defter odayı açan telefonda kalır ve oyunlar arasında birikir: bir kez yazılan her
+yolculukta işe yarar, binlerce kayda kadar (kişi başı 60, toplam 3000). İnternet ya da dış servis yok.
+- **Sahnelere işlenir.** Sahnelerin yaklaşık yarısına defterden bir satır eklenir, adlarla: "Bot Nihat tam bir şey
+  söyleyecekti ki Şef 'Hadi kızılcık tınlatalım' dedi." Odadakilerden söz eden ve az kullanılan kayıt öne çıkar.
+- **Koro sahnesi.** Bölümün ortasında bir kez, defterdeki bir anı ya da söz üzerine kurulmuş özel bir sahne gelir;
+  herkes birini seçer.
+- **Lakaplar.** Lakabı olan, anlatımda ara sıra lakabıyla anılır: "Emoji Bakanı Faruk sözleri aramaya başladı."
+- **Gerçek kişiler hakkında olduğu için:** herkes kendi yazdığını ve kendisi hakkında yazılanı (adı geçen ya da söz,
+  lakap sahibi) lobide görür ve tek dokunuşla kaldırır. Oda sahibi bütün defteri görür, istediğini kaldırır. Küfür
+  süzgeci kayıtlara da uygulanır.
+
+**Beş eksiğin karşılığı.**
+1. Kendine ait bir şey: gizli dilek, yalnız sana gelen satır, tipin.
+2. Kararların dönmesi: önceki karara bağlı sahne gelince üstte "3. sahnedeki karar geri döndü: otobüs,
+   'Kestirmeden'" yazar; bayrak açan kararda sonuç ekranı "Bu karar hatırlanacak" der. Karşılığı olmayan bütün
+   bayraklara sahne ve son bağlandı: 11 yeni sahne, 6 yeni son (97 sahne, 22 son).
+3. Gerilim: sonuç önce "18 oy sayılıyor" ile bir buçuk saniye bekler, sonra açılır; dileğin yaklaştıysa ya da
+   uzaklaştıysa yalnız sana söyler.
+4. Görseller: 12 çizimden 31'e. Bir sahne bir önceki sahneyle aynı çizimi taşıyorsa seçilme şansı onda bire,
+   bölümde daha önce kullanılmışsa yarıdan aza iner.
+5. Final: herkesin gizli dileği açılır (kim neyi istedi, kiminki tuttu), sonra herkese kendi kapanışı.

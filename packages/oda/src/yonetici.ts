@@ -5,6 +5,7 @@
  */
 import type { Icerik } from "@yol/motor";
 import type { SunucuOlaylari, Yanit } from "@yol/protokol";
+import { Defter } from "./defter";
 import { odaKoduUret } from "./kimlik";
 import { guvenli, Oda, OdaHatasi, VARSAYILAN_SURELER, type Sureler } from "./oda";
 
@@ -28,6 +29,8 @@ export class OdaYoneticisi {
   constructor(
     private readonly icerik: Icerik,
     sureler: Partial<Sureler> = {},
+    /** Verilirse bütün odalar aynı gönderme defterini kullanır (oda sahibinin telefonunda kalıcı). */
+    private readonly defter?: Defter,
   ) {
     this.sureler = { ...VARSAYILAN_SURELER, ...sureler };
   }
@@ -66,7 +69,7 @@ export class OdaYoneticisi {
   /** @internal */
   odaKur(hostId: string, ad: string): Oda {
     const kod = odaKoduUret((k) => this.odalar.has(k));
-    const oda = new Oda(kod, hostId, ad, this.icerik, this.sureler, (o) => this.yayinla(o));
+    const oda = new Oda(kod, hostId, ad, this.icerik, this.sureler, (o) => this.yayinla(o), this.defter ?? new Defter());
     oda.duyuru = (metin) => this.duyur(oda, metin);
     this.odalar.set(kod, oda);
     return oda;
@@ -210,6 +213,22 @@ export class Oturum {
         return islem((oda, id) => oda.hakem(id, veri.oy));
       case "oyun:bildi":
         return islem((oda, id) => oda.bildi(id, veri.bildi));
+      case "oyuncu:profil":
+        return islem((oda, id) => oda.profil(id, veri));
+      case "defter:ekle":
+        cevap(guvenli(() => this.odaAl().defterEkle(this.oyuncuId!, veri)));
+        return;
+      case "defter:sil":
+        cevap(guvenli(() => this.odaAl().defterSil(this.oyuncuId!, veri.id)));
+        return;
+      case "defter:liste": {
+        let ogeler: ReturnType<Oda["defterListesi"]> = [];
+        const y = guvenli(() => {
+          ogeler = this.odaAl().defterListesi(this.oyuncuId!);
+        });
+        cevap(y.tamam ? { ...y, ogeler } : y);
+        return;
+      }
       default:
         cevap({ tamam: false, hata: "Bilinmeyen istek" });
     }

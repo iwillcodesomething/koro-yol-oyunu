@@ -9,6 +9,7 @@
  * Seçenekler bayrak açar ya da kapatır; sonraki sahneler ve son bu bayraklara göre gelir.
  */
 import type { Dizi, Kosul, Sahne, Son } from "./icerik";
+import { sahneDilegeDokunur } from "./kisilik";
 import type { Rng } from "./rng";
 import { ekle, ekMi } from "./turkce";
 
@@ -74,6 +75,10 @@ export interface SahneSecimi {
   /** Önceki oyunlarda gelmiş sahneler: mümkünse gelmez. */
   eskiler?: ReadonlySet<string>;
   gecmis: readonly SecimTuru[];
+  /** Oyuncuların gizli dileklerindeki bayraklar: bunlara dokunan sahneler öne çıkar, dileklerin şansı olsun. */
+  dilekBayraklari?: ReadonlySet<string>;
+  /** Bu oyunda gelmiş çizimler: aynı çizim üst üste gelmesin. */
+  resimler?: readonly string[];
 }
 
 /**
@@ -90,6 +95,11 @@ export function sahneSec(rng: Rng, dizi: Dizi, s: SahneSecimi): Sahne {
   return rng.agirlikliSec(son, (x) => {
     let a = 1;
     if (x.kosul?.var?.length) a *= 12;
+    if (s.dilekBayraklari && sahneDilegeDokunur(x, s.dilekBayraklari)) a *= 2.5;
+    if (s.resimler?.length) {
+      if (s.resimler[s.resimler.length - 1] === x.resim) a *= 0.1;
+      else if (s.resimler.includes(x.resim)) a *= 0.4;
+    }
     if (tercih && x.secim.tur === tercih) a *= 3;
     else if (s.gecmis.length && x.secim.tur === s.gecmis[s.gecmis.length - 1]) a *= 0.4;
     return a;

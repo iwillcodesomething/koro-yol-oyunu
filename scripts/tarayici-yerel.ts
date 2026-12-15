@@ -188,6 +188,12 @@ async function oyna(oyun: string) {
     } else if (faz === "sonuc") {
       const sinif = (await sayfa.locator(".sonuc-ekrani").getAttribute("class").catch(() => "")) ?? "";
       const tur = sinif.match(/tur-(\w+)/)?.[1] ?? "";
+      // Sonuç önce bir an bekletilir ("oylar sayılıyor"), sonra açılır.
+      if (sinif.includes("bekliyor")) {
+        await birKezGoruntu(`${oyun}-sonuc-bekliyor`, `${oyun}-sonuc-bekliyor`, 200);
+        await sayfa.locator(".sonuc .hikaye-satiri").waitFor({ timeout: 4_000 }).catch(() => {});
+        continue;
+      }
       const satir = ((await sayfa.locator(".sonuc .hikaye-satiri").textContent().catch(() => "")) ?? "").trim();
       if (!satir || /[{}]/.test(satir)) hata(`Sonuç satırı bozuk: ${JSON.stringify(satir)}`);
       if (!yapilan.has(`sonuc${anahtar}`)) {
@@ -253,27 +259,77 @@ try {
   await sayfa.waitForTimeout(600);
   await goruntu("lobi-hikaye");
 
+  // Kişilik testi: on sekiz soru, sonra yol tipi.
+  await sayfa.getByRole("button", { name: /Kişilik testi/ }).click();
+  await sayfa.locator(".test-ekrani .secenek").first().waitFor({ timeout: 3_000 });
+  await goruntu("test-soru");
+  for (let i = 0; i < 30 && (await sayfa.locator(".test-ekrani .secenek").count()); i++) {
+    await sayfa.locator(".test-ekrani .secenek").nth(i % 4).click();
+    await sayfa.waitForTimeout(60);
+  }
+  const tipAdi = ((await sayfa.locator(".tip-ad").textContent({ timeout: 3_000 })) ?? "").trim();
+  if (!tipAdi || tipAdi === "Yarım kaldı") hata(`Test sonucu çıkmadı: ${tipAdi}`);
+  await goruntu("test-sonuc");
+  await sayfa.getByRole("button", { name: "Tamam", exact: true }).click();
+  await sayfa.locator(".lobi-araclar", { hasText: `Tipin: ${tipAdi}` }).waitFor({ timeout: 3_000 });
+  await sayfa.locator(".testli-sayi", { hasText: /^1\// }).waitFor({ timeout: 3_000 });
+  console.log(`✓ Kişilik testi çözüldü: ${tipAdi}.`);
+
+  // Koro defteri: üç kayıt, biri kendisi hakkında.
+  await sayfa.getByRole("button", { name: /Koro defteri/ }).click();
+  await sayfa.locator(".defter-ekrani").waitFor({ timeout: 3_000 });
+  await goruntu("defter-bos");
+  const yaz = async (tur: string, metin: string, kisi?: string) => {
+    await sayfa.getByRole("button", { name: tur, exact: true }).click();
+    await sayfa.locator(".defter-girdi").first().fill(metin);
+    if (kisi) await sayfa.locator(".defter-girdi").nth(1).fill(kisi);
+    await sayfa.getByRole("button", { name: "Deftere yaz" }).click();
+    await sayfa.getByText("Deftere yazıldı.").waitFor({ timeout: 3_000 });
+  };
+  await yaz("Söz", "Hadi kızılcık tınlatalım", "Şef");
+  await yaz("Huy", "Tülay her molada herkese çay ısmarlar");
+  await yaz("Anı", "Geçen yıl otobüs yanlış şehre gitti");
+  const kayitlar = await sayfa.locator(".defter-oge").count();
+  if (kayitlar < 3) hata(`Defterde ${kayitlar} kayıt görünüyor, 3 bekleniyordu`);
+  await goruntu("defter-dolu");
+  await sayfa.getByRole("button", { name: "Lobiye dön" }).click();
+  await sayfa.locator(".lobi-araclar", { hasText: "3 kayıt" }).waitFor({ timeout: 3_000 });
+  console.log("✓ Koro defterine yazıldı.");
+
   let y = await host.istek("oyun:baslat");
   if (!y.tamam) hata(`Yol Hikâyesi başlamadı: ${y.hata}`);
   const hikaye = await oyna("hikaye");
   if (hikaye.secim < 4 || hikaye.sonuc < 4) hata(`Tarayıcı Yol Hikâyesi oynayamadı: ${JSON.stringify(hikaye)}`);
   const noktalar = await sayfa.locator(".sayfa-noktalari span").count();
-  if (noktalar !== 7) hata(`Finalde ${noktalar} sayfa var, 7 bekleniyordu (son, 5 sahne ve puanlar)`);
+  if (noktalar !== 9) hata(`Finalde ${noktalar} sayfa var, 9 bekleniyordu (son, 5 sahne, dilekler, benim yolculuğum ve puanlar)`);
   const sonBaslik = ((await sayfa.locator(".son-baslik").textContent()) ?? "").trim();
   const sonSatirlar = await sayfa.locator(".son-sayfa .hikaye-satiri").allTextContents();
   if (!sonBaslik || !sonSatirlar.length || sonSatirlar.some((x) => /[{}]/.test(x))) hata(`Son sayfası bozuk: ${sonBaslik} ${JSON.stringify(sonSatirlar)}`);
   await sayfa.getByRole("button", { name: "Yolculuğu oku", exact: true }).click();
   await sayfa.waitForTimeout(250);
-  for (let i = 1; i < noktalar - 1; i++) {
+  const ileri = () => sayfa.getByRole("button", { name: /^(İleri|Puanlar|Dilekleri aç)$/ }).click();
+  for (let i = 1; i <= 5; i++) {
     const satirlar = await sayfa.locator(".sayfa .hikaye-satiri").allTextContents();
     const karar = ((await sayfa.locator(".sayfa .karar").textContent().catch(() => "")) ?? "").trim();
     if (satirlar.length < 2 || satirlar.some((x) => /[{}]/.test(x)) || !karar) hata(`Final sayfası ${i}: ${JSON.stringify(satirlar)} karar: ${karar}`);
     if (i <= 2) await goruntu(`hikaye-final-sayfa-${i}`);
-    await sayfa.getByRole("button", { name: /^(İleri|Puanlar)$/ }).click();
+    await ileri();
     await sayfa.waitForTimeout(250);
   }
+  const dilekler = await sayfa.locator(".dilekler li").count();
+  if (!dilekler || !(await sayfa.locator(".dilekler li.ben").count())) hata(`Dilekler sayfasında benim dileğim yok (${dilekler} satır)`);
+  await goruntu("hikaye-final-dilekler");
+  await ileri();
+  await sayfa.waitForTimeout(250);
+  const benimTip = ((await sayfa.locator(".benim-sayfam .son-baslik").textContent().catch(() => "")) ?? "").trim();
+  if (benimTip !== tipAdi) hata(`Kişisel sayfada tip ${benimTip}, testte ${tipAdi} çıkmıştı`);
+  const kapanis = ((await sayfa.locator(".benim-sayfam .hikaye-satiri").textContent()) ?? "").trim();
+  if (!kapanis || /[{}]/.test(kapanis)) hata(`Kişisel kapanış bozuk: ${kapanis}`);
+  await goruntu("hikaye-final-benim");
+  await ileri();
+  await sayfa.waitForTimeout(250);
   await goruntu("hikaye-final-sonuc");
-  if ((await sayfa.getByRole("button", { name: /^(İleri|Puanlar)$/ }).count()) !== 0) hata("Son sayfada İleri düğmesi kalmış");
+  if ((await sayfa.getByRole("button", { name: /^(İleri|Puanlar|Dilekleri aç)$/ }).count()) !== 0) hata("Son sayfada İleri düğmesi kalmış");
   const oduller = await sayfa.locator(".oduller li").count();
   if (oduller < 3) hata(`Finalde ${oduller} ödül var`);
   if ((await sayfa.locator(".siralama li").count()) !== 5) hata("Finalde ilk beş görünmüyor");

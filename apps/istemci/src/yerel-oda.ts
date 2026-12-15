@@ -6,9 +6,11 @@
  */
 import { registerPlugin } from "@capacitor/core";
 import { hamIcerikBirlestir, icerikDenetle } from "@yol/motor";
-import { metinKoprusu, OdaYoneticisi } from "@yol/oda";
+import { Defter, metinKoprusu, OdaYoneticisi } from "@yol/oda";
 import { BellekTasima } from "@yol/protokol";
 import dizi from "../../../content/dizi.json";
+import kisilik from "../../../content/kisilik.json";
+import koro from "../../../content/koro.json";
 import sarkiKelimeleri from "../../../content/sarki-kelimeleri.json";
 import sarkilar from "../../../content/sarkilar.json";
 import emojiler from "../../../content/emojiler.json";
@@ -36,10 +38,12 @@ const YerelSunucu = registerPlugin<YerelSunucuEklentisi>("YerelSunucu");
 
 function icerikOlustur() {
   // Sunucudaki yükleyiciyle aynı birleştirme ve denetim (packages/motor/src/node/yukleyici.ts).
-  const sonuc = icerikDenetle(hamIcerikBirlestir({ dizi, sarkiKelimeleri, sarkilar, emojiler }));
+  const sonuc = icerikDenetle(hamIcerikBirlestir({ dizi, kisilik, koro, sarkiKelimeleri, sarkilar, emojiler }));
   if (!sonuc.icerik) throw new Error(`İçerik geçersiz: ${sonuc.hatalar.slice(0, 3).join("; ")}`);
   return sonuc.icerik;
 }
+
+const DEFTER_ANAHTARI = "yol-defter";
 
 let calisan: Promise<void> | undefined;
 let zamanlayici: ReturnType<typeof setInterval> | undefined;
@@ -50,7 +54,15 @@ async function adresleriYenile() {
 }
 
 async function kur(): Promise<void> {
-  const yonetici = new OdaYoneticisi(icerikOlustur());
+  // Koronun gönderme defteri bu telefonda kalır; her yeni odada, her oyunda aynı defter.
+  const defter = new Defter({
+    oku: () => {
+      const m = localStorage.getItem(DEFTER_ANAHTARI);
+      return m ? (JSON.parse(m) as unknown) : [];
+    },
+    yaz: (kayitlar) => localStorage.setItem(DEFTER_ANAHTARI, JSON.stringify(kayitlar)),
+  });
+  const yonetici = new OdaYoneticisi(icerikOlustur(), {}, defter);
   const kopruler = new Map<string, ReturnType<typeof metinKoprusu>>();
   await YerelSunucu.addListener("baglanti", ({ id }) => {
     kopruler.set(

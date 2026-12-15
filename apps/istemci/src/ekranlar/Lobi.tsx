@@ -7,6 +7,8 @@ import { QrKod } from "../bilesenler/QrKod";
 import { ses } from "../ses";
 import { webAdresi } from "../sunucu-adresi";
 import { useYerelOda } from "../yerel-durum";
+import { Defter } from "./Defter";
+import { cevapliSayisi, Test, testTipim } from "./Test";
 
 const MODLAR: Record<Mod, { ad: string; ozet: string }> = {
   hikaye: {
@@ -33,6 +35,7 @@ function Adim({ ad, deger, az, cok, degistir }: { ad: string; deger: number; az:
 
 export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
   const [mesaj, setMesaj] = useState<string>();
+  const [acik, setAcik] = useState<"test" | "defter">();
   const host = g.ben.host;
   const { mod, grupSayisi, elSayisi } = g.ayarlar;
   const n = g.oyuncular.length;
@@ -60,6 +63,13 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
       setMesaj("Bağlantı kopyalandı");
     }
   };
+
+  if (acik === "test") return <Test kapat={() => setAcik(undefined)} />;
+  if (acik === "defter") return <Defter g={g} kapat={() => setAcik(undefined)} />;
+  const tipim = testTipim();
+  const cevapli = cevapliSayisi();
+  const testliSayisi = g.oyuncular.filter((o) => o.testli).length;
+  const insanSayisi = g.oyuncular.filter((o) => !o.bot).length;
 
   const kisiler = (uyeler: typeof g.oyuncular) => (
     <div className={`lobi-kisiler ${kalabalik ? "sik" : ""}`}>
@@ -110,9 +120,35 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
         )}
       </section>
 
+      {mod === "hikaye" && (
+        <section className="lobi-araclar">
+          <button
+            className="arac"
+            onClick={() => {
+              ses.kart();
+              setAcik("test");
+            }}
+          >
+            <b>Kişilik testi</b>
+            <span>{tipim ? `Tipin: ${tipim.ad}` : cevapli ? `${cevapli} soru cevaplı, devam et` : "18 soru, iki dakika"}</span>
+          </button>
+          <button
+            className="arac"
+            onClick={() => {
+              ses.kart();
+              setAcik("defter");
+            }}
+          >
+            <b>Koro defteri</b>
+            <span>{g.defter?.toplam ? `${g.defter.toplam} kayıt, sen de yaz` : "Söz, huy, anı ekle"}</span>
+          </button>
+        </section>
+      )}
+
       <section className="lobi-oyuncular">
         <p className="etiket">
           {n} kişi
+          {mod === "hikaye" && insanSayisi > 0 && <span className="testli-sayi">{testliSayisi}/{insanSayisi} testi çözdü</span>}
         </p>
         {takimli ? (
           <div className={`takimlar n${grupSayisi}`}>

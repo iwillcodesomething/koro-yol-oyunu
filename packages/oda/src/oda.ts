@@ -4,7 +4,25 @@
  */
 import {
   ADAY_SAYISI,
+  anSec,
   azGecenler,
+  bayrakAcanlari,
+  belirginEksenler,
+  cevapSayisi,
+  DILEK_PUANI,
+  dilekAnahtari,
+  dilekEtkisi,
+  dilekSec,
+  dilekTuttu,
+  eksenHesapla,
+  gondermeSablonu,
+  gozlem,
+  gozlemCumlesi,
+  koroSahnesi,
+  tipBul,
+  type Dilek,
+  type GondermeTuru,
+  type YolTipi,
   bayrakUygula,
   bolumu,
   bosIstatistik,
@@ -45,11 +63,13 @@ import {
   type HakemOyu,
   type HikayeGorunumu,
   type HikayeSayfasi,
+  type KisiselFinal,
   type OdaFazi,
   type OdaGorunumu,
   type SarkiGorunumu,
   type Yanit,
 } from "@yol/protokol";
+import { Defter, DefterHatasi, type DefterKaydi } from "./defter";
 import { rastgeleKimlik } from "./kimlik";
 import { kufurluMu } from "./kufur";
 
@@ -103,6 +123,21 @@ interface HikayeOyunu {
   /** Bir seçeneğin gönderdiği devam sahnesi. */
   sonraki?: string;
   uyeler: Set<string>;
+  /** Oyuncunun yol tipi; test çözülmediyse kurayla. */
+  tipler: Map<string, { tip: YolTipi; kurayla: boolean }>;
+  /** Oyuncunun gizli dileği. */
+  dilekler: Map<string, Dilek>;
+  /** Oyuncuya bu oyunda gösterilmiş "an" satırları. */
+  anlar: Map<string, Set<string>>;
+  /** Bayrağı açan karar: sonra o bayrağa bağlı sahne gelince hatırlatılır. */
+  kararlar: Map<string, { no: number; kim: string; metin?: string }>;
+  /** Bu oyunda işlenen defter kayıtları. */
+  defterKullanilan: Set<string>;
+  koroYapildi: boolean;
+  /** Gelen sahnelerin çizimleri. */
+  resimler: string[];
+  /** Oyuncu → defterdeki lakapları. */
+  lakaplar: Map<string, string[]>;
 }
 
 interface SahneDurumu {
@@ -116,7 +151,19 @@ interface SahneDurumu {
   adaylar?: string[];
   /** Oyuncu → seçenek sırası ya da kişi. */
   secimler: Map<string, string>;
-  sonuc?: KararSonucu & { satir: string };
+  sonuc?: KararSonucu & { satir: string; hatirlanacak: boolean };
+  /** Oyuncu → o sahnede telefonunda gördüğü kendi satırı. */
+  anlar: Map<string, string>;
+  hatirlatma?: string;
+  gonderme?: string;
+  koro?: boolean;
+  /** Karar oyuncunun dileğini değiştirdiyse. */
+  dilekDegisimi: Map<string, "yaklasti" | "uzaklasti">;
+}
+
+interface Profil {
+  cevaplar: Record<string, number>;
+  ayar: Record<string, number>;
 }
 
 interface SarkiEli {
@@ -183,6 +230,9 @@ export class Oda {
   private elPuanlari?: Record<string, number>;
   private final?: FinalGorunumu;
   private readonly istatistik = new Map<string, OyuncuIstatistigi>();
+  private readonly profiller = new Map<string, Profil>();
+  private acanlar?: Map<string, number>;
+  private readonly kisiselFinal = new Map<string, KisiselFinal>();
   private takimPuanlari: number[] = new Array<number>(EN_COK_GRUP).fill(0);
   private readonly kullanilanKelimeler = new Set<string>();
   private readonly kullanilanSahneler = new Set<string>();
@@ -203,6 +253,7 @@ export class Oda {
     private readonly icerik: Icerik,
     private readonly sureler: Sureler,
     private readonly degisti: (oda: Oda) => void,
+    private readonly defter: Defter = new Defter(),
   ) {
     this.hostId = hostId;
     this.oyuncuEkle(hostId, adTemizle(hostAdi), false);
@@ -340,6 +391,79 @@ export class Oda {
     const liste = [...this.oyuncular.values()];
     const sirali = karisik ? Rng.tohumdan(rastgeleKimlik(4)).karistir(liste) : liste.sort((a, b) => a.sira - b.sira);
     sirali.forEach((o, i) => (o.grup = i % this.ayarlar.grupSayisi));
+  }
+
+  // ---------- Kişilik testi ve gönderme defteri ----------
+
+  /** Telefondaki test cevaplarını alır. Oyun sürerken gelirse sonraki oyunda kullanılır. */
+  profil(id: string, ham: unknown): void {
+    if (!this.oyuncular.has(id)) return;
+    const v = (ham ?? {}) as { cevaplar?: unknown; ayar?: unknown };
+    const sayilar = (x: unknown, desen: RegExp, sinir: number) => {
+      const o: Record<string, number> = {};
+      if (x && typeof x === "object") {
+        for (const [k, d] of Object.entries(x as Record<string, unknown>).slice(0, 40)) {
+          if (desen.test(k) && typeof d === "number" && Number.isFinite(d)) o[k] = Math.max(-sinir, Math.min(sinir, d));
+        }
+      }
+      return o;
+    };
+    this.profiller.set(id, { cevaplar: sayilar(v.cevaplar, /^s[0-9]{2}$/, 9), ayar: sayilar(v.ayar, /^[a-z]{3,12}$/, 6) });
+    this.dokun();
+  }
+
+  /** Testi yeterince çözdü mü (soruların en az üçte ikisi). */
+  private testli(id: string): boolean {
+    const p = this.profiller.get(id);
+    const k = this.icerik.kisilik;
+    return !!p && cevapSayisi(k, p.cevaplar) * 3 >= k.sorular.length * 2;
+  }
+
+  /** Testten tip; test yoksa undefined. */
+  private testTipi(id: string): YolTipi | undefined {
+    const p = this.profiller.get(id);
+    if (!p || !this.testli(id)) return undefined;
+    return tipBul(this.icerik.kisilik, eksenHesapla(this.icerik.kisilik, p.cevaplar, p.ayar));
+  }
+
+  private defterIsi<T>(is: () => T): T {
+    try {
+      return is();
+    } catch (e) {
+      if (e instanceof DefterHatasi) throw new OdaHatasi(e.message);
+      throw e;
+    }
+  }
+
+  defterEkle(id: string, veri: { tur?: unknown; metin?: unknown; kisi?: unknown }): void {
+    const o = this.oyuncular.get(id);
+    if (!o || o.bot) throw new OdaHatasi("Bir odada değilsin");
+    this.defterIsi(() => this.defter.ekle(id, o.ad, veri));
+    this.dokun();
+  }
+
+  defterSil(id: string, kayitId: unknown): void {
+    const o = this.oyuncular.get(id);
+    if (!o || typeof kayitId !== "string") throw new OdaHatasi("Bu kayıt artık yok");
+    this.defterIsi(() => this.defter.sil(kayitId, { id, ad: o.ad, host: id === this.hostId }));
+    this.dokun();
+  }
+
+  /** Oda sahibi bütün defteri görür (kaldırmak için). */
+  defterListesi(id: string) {
+    this.hostMu(id);
+    const ben = { id, ad: this.adBul(id) };
+    return [...this.defter.hepsi()].reverse().map((k) => this.defter.oge(k, ben));
+  }
+
+  /** Lobide herkes kendi yazdıklarını ve kendisi hakkında yazılanları görür. */
+  private defterGorunumu(ben: { id: string; ad: string }) {
+    const ogeler = [...this.defter.hepsi()]
+      .reverse()
+      .map((k) => this.defter.oge(k, ben))
+      .filter((o) => o.benim || o.hakkimda)
+      .slice(0, 40);
+    return { toplam: this.defter.sayi, ogeler };
   }
 
   botEkle(id: string): void {
@@ -480,12 +604,43 @@ export class Oda {
       gorunme: new Map(),
       sayfalar: [],
       uyeler,
+      tipler: new Map(),
+      dilekler: new Map(),
+      anlar: new Map(),
+      kararlar: new Map(),
+      defterKullanilan: new Set(),
+      koroYapildi: false,
+      resimler: [],
+      lakaplar: new Map(),
     };
+    for (const id of uyeler) this.kisiyiHikayeyeHazirla(id);
+  }
+
+  /** Oyuncuya yol tipi, gizli dilek ve defterdeki lakaplarını verir. */
+  private kisiyiHikayeyeHazirla(id: string): void {
+    const h = this.hikaye;
+    if (!h || h.tipler.has(id)) return;
+    const rng = Rng.tohumdan(`${this.tohum}/kisi/${id}`);
+    const k = this.icerik.kisilik;
+    const test = this.oyuncular.get(id)?.bot ? undefined : this.testTipi(id);
+    const tip = test ?? rng.catal("tip").sec(k.tipler);
+    h.tipler.set(id, { tip, kurayla: !test });
+    const verilen = new Map<string, number>();
+    for (const d of h.dilekler.values()) verilen.set(dilekAnahtari(d), (verilen.get(dilekAnahtari(d)) ?? 0) + 1);
+    this.acanlar ??= bayrakAcanlari(this.icerik.dizi.sahneler);
+    h.dilekler.set(id, dilekSec(rng.catal("dilek"), tip, verilen, this.acanlar));
+    const ad = this.adBul(id);
+    const lakaplar = this.defter
+      .hepsi()
+      .filter((x) => x.tur === "lakap" && x.kisi && this.defter.hakkinda({ tur: "lakap", metin: "", kisi: x.kisi }, ad))
+      .map((x) => x.metin);
+    if (lakaplar.length) h.lakaplar.set(id, lakaplar);
   }
 
   /** Oyun sürerken gelen de hikâyeye girer; o andaki karara da katılabilir. */
   private gecKalanHikayeye(id: string): void {
     this.hikaye?.uyeler.add(id);
+    this.kisiyiHikayeyeHazirla(id);
   }
 
   /** Hikâyede oynayanlar: bağlı ya da bot. */
@@ -520,7 +675,16 @@ export class Oda {
         return devam;
       }
     }
-    return sahneSec(rng, dizi, { bolum, bayraklar: h.bayraklar, kullanilan: h.kullanilan, eskiler: this.kullanilanSahneler, gecmis: h.gecmis });
+    const dilekBayraklari = new Set([...h.dilekler.values()].map((d) => d.bayrak));
+    return sahneSec(rng, dizi, {
+      bolum,
+      bayraklar: h.bayraklar,
+      kullanilan: h.kullanilan,
+      eskiler: this.kullanilanSahneler,
+      gecmis: h.gecmis,
+      dilekBayraklari,
+      resimler: h.resimler,
+    });
   }
 
   private sahneBaslat(no: number): void {
@@ -529,23 +693,58 @@ export class Oda {
     if (!h) return;
     if (no >= h.toplam) return this.bitir();
     const rng = Rng.tohumdan(`${this.tohum}/sahne${no}`);
-    const sahne = this.sahneBul(rng.catal("sahne"), no);
+    let sahne = this.sahneBul(rng.catal("sahne"), no);
+    // Bölümün ortasında, koronun defterinde söz ya da anı varsa bir kez: herkesin birini seçtiği koro sahnesi.
+    let koro = false;
+    if (!h.koroYapildi && bolumu(no, h.toplam) === "yol" && no >= Math.floor(h.toplam / 2) && !sahne.devam && !sahne.kosul?.var?.length) {
+      const g = this.defterSec(rng.catal("koro"), ["soz", "ani"]);
+      const ks = g && koroSahnesi(rng.catal("koro-sahne"), this.icerik.koro, g, no);
+      if (g && ks) {
+        sahne = ks;
+        koro = true;
+        h.koroYapildi = true;
+        h.defterKullanilan.add(g.id);
+      }
+    }
     h.kullanilan.add(sahne.id);
     this.kullanilanSahneler.add(sahne.id);
+    h.resimler.push(sahne.resim);
     const ids = this.oynayanlar().map((o) => o.id);
     if (!ids.includes(h.kahraman)) h.kahraman = rng.catal("kahraman").sec(ids);
     const [r, s] = azGecenler(rng.catal("figuran"), ids, h.gorunme, 2, [h.kahraman]);
     const sablon = rng.catal("anlatim").sec(sahne.anlatim);
     const adlar = { k: h.kahraman, r, s };
     this.gorundu(sablon, adlar);
+    const anlatimAdlari = this.anlatimAdlari(adlar, rng.catal("lakap"));
+    // Bu sahne önceki bir karar yüzünden geldiyse, o kararı adıyla hatırlat.
+    const kayit = (sahne.kosul?.var ?? []).map((b) => h.kararlar.get(b)).find((x) => !!x);
+    const hatirlatma = kayit && !sahne.devam ? this.hatirlatmaMetni(kayit) : undefined;
+    // Koronun defterinden bir satır: söz, huy ya da anı, adlarla.
+    let gonderme: string | undefined;
+    if (!koro && rng.catal("gonderme-zar").zar(0.45)) {
+      // Koro sahnesi gelene kadar anılar ona saklanır (az anı varsa).
+      const aniSakla = !h.koroYapildi && this.defter.hepsi().filter((x) => x.tur === "ani" && !h.defterKullanilan.has(x.id)).length < 3;
+      const g = this.defterSec(rng.catal("gonderme"), aniSakla ? ["soz", "huy"] : ["soz", "huy", "ani"]);
+      const gs = g && gondermeSablonu(rng.catal("gonderme-sablon"), this.icerik.koro, g);
+      if (g && gs) {
+        h.defterKullanilan.add(g.id);
+        this.gorundu(gs, adlar);
+        gonderme = doldur(gs, anlatimAdlari);
+      }
+    }
     const d: SahneDurumu = {
       no,
       sahne,
-      anlatim: doldur(sablon, this.adlar(adlar)),
+      anlatim: doldur(sablon, anlatimAdlari),
       kahraman: h.kahraman,
       ...(r ? { r } : {}),
       ...(s ? { s } : {}),
       secimler: new Map(),
+      anlar: this.anlariHazirla(rng.catal("an"), sahne.resim, ids),
+      dilekDegisimi: new Map(),
+      ...(hatirlatma ? { hatirlatma } : {}),
+      ...(gonderme ? { gonderme } : {}),
+      ...(koro ? { koro } : {}),
     };
     if (sahne.secim.tur === "kim") {
       d.adaylar = rng.catal("aday").karistir(azGecenler(rng.catal("adaylar"), ids, h.gorunme, Math.min(ADAY_SAYISI, ids.length), [h.kahraman]));
@@ -563,6 +762,53 @@ export class Oda {
     const a: Record<string, string> = {};
     for (const [k, id] of Object.entries(kimlikler)) if (id) a[k] = this.adBul(id);
     return a;
+  }
+
+  /** Anlatımdaki adlar: defterde lakabı olan bazen lakabıyla anılır ("Emoji Bakanı Faruk"). */
+  private anlatimAdlari(kimlikler: Record<string, string | undefined>, rng: Rng): Record<string, string> {
+    const a = this.adlar(kimlikler);
+    const h = this.hikaye;
+    for (const [k, id] of Object.entries(kimlikler)) {
+      const lakaplar = id ? h?.lakaplar.get(id) : undefined;
+      if (lakaplar?.length && rng.catal(k).zar(0.35)) a[k] = `${rng.catal(`${k}-l`).sec(lakaplar)} ${a[k]}`;
+    }
+    return a;
+  }
+
+  private hatirlatmaMetni(k: { no: number; kim: string; metin?: string }): string {
+    return k.metin ? `${k.no}. sahnedeki karar geri döndü: ${k.kim}, "${k.metin}".` : `${k.no}. sahnedeki karar geri döndü: seçilen ${k.kim}.`;
+  }
+
+  /** Defterden bu oyunda işlenmemiş bir kayıt: odadakilerden söz eden ve az kullanılan öne çıkar. */
+  private defterSec(rng: Rng, turler: readonly GondermeTuru[]): DefterKaydi | undefined {
+    const h = this.hikaye;
+    if (!h) return undefined;
+    const adlar = [...h.uyeler].map((id) => this.adBul(id));
+    const adaylar = this.defter.hepsi().filter((k) => turler.includes(k.tur) && !h.defterKullanilan.has(k.id));
+    if (!adaylar.length) return undefined;
+    return rng.agirlikliSec(adaylar, (k) => {
+      const gecen = this.defter.gecenler(k, adlar).length;
+      return (gecen ? 3 : 1) / (1 + k.kullanim);
+    });
+  }
+
+  /** Her insan oyuncuya tipine ve sahnenin ortamına göre kendi satırı; {r} başka bir oyuncu. */
+  private anlariHazirla(rng: Rng, resim: string, ids: readonly string[]): Map<string, string> {
+    const h = this.hikaye!;
+    const m = new Map<string, string>();
+    for (const id of ids) {
+      if (this.oyuncular.get(id)?.bot) continue;
+      const t = h.tipler.get(id);
+      if (!t) continue;
+      let kullanilan = h.anlar.get(id);
+      if (!kullanilan) h.anlar.set(id, (kullanilan = new Set()));
+      const sablon = anSec(rng.catal(`s-${id}`), t.tip, resim, kullanilan);
+      kullanilan.add(sablon);
+      const digerleri = ids.filter((x) => x !== id);
+      const r = digerleri.length ? rng.catal(`r-${id}`).sec(digerleri) : undefined;
+      m.set(id, doldur(sablon, this.adlar({ r })));
+    }
+    return m;
   }
 
   private secenekSayisi(d: SahneDurumu): number {
@@ -597,6 +843,8 @@ export class Oda {
     let sonuc: KararSonucu;
     let sablon: string;
     let karar: string;
+    let kim: string;
+    let metin: string | undefined;
     let ac: readonly string[] | undefined;
     let kapat: readonly string[] | undefined;
     const adlar: Record<string, string | undefined> = { k: d.kahraman, r: d.r, s: d.s };
@@ -608,6 +856,7 @@ export class Oda {
       h.kahraman = sonuc.kisi!;
       this.ista(sonuc.kisi!, (s) => s.kahraman++);
       karar = `Seçilen: ${this.adBul(sonuc.kisi!)}`;
+      kim = this.adBul(sonuc.kisi!);
     } else {
       const n = secim.secenekler.length;
       if (secim.tur === "grup") {
@@ -615,6 +864,8 @@ export class Oda {
         for (const id of sonuc.dogrular) this.ista(id, (s) => s.cogunluk++);
         for (const id of sonuc.yanilanlar) this.ista(id, (s) => s.muhalif++);
         karar = `Otobüs: ${secim.secenekler[sonuc.secilen]!.metin}`;
+        kim = "otobüs";
+        metin = secim.secenekler[sonuc.secilen]!.metin;
       } else {
         const kendi = d.secimler.get(d.kahraman);
         const tahminler = sayisal(new Map([...d.secimler].filter(([id]) => id !== d.kahraman)));
@@ -623,6 +874,8 @@ export class Oda {
         for (const id of sonuc.dogrular) this.ista(id, (s) => s.dogru++);
         this.ista(d.kahraman, (s) => (s.bilinmedi += sonuc.yanilanlar.length));
         karar = `${this.adBul(d.kahraman)}: ${secim.secenekler[sonuc.secilen]!.metin}`;
+        kim = this.adBul(d.kahraman);
+        metin = secim.secenekler[sonuc.secilen]!.metin;
         // Kahramanı bilenlerden adı en az geçen sahneyi devralır: kalabalıkta herkes sırayla öne çıkar.
         const [devralan] = azGecenler(rng.catal("devir"), sonuc.dogrular, h.gorunme, 1, [d.kahraman]);
         if (devralan) {
@@ -639,15 +892,31 @@ export class Oda {
       const yAday = sonuc.yanilanlar.length ? sonuc.yanilanlar : digerleri;
       adlar.y = azGecenler(rng.catal("y"), yAday, h.gorunme, 1, [d.kahraman, d.r ?? "", d.s ?? ""])[0];
     }
+    // Yeni açılan bayraklar ileride bir sahneyi getirirse, bu kararı kimin verdiği hatırlatılır.
+    for (const b of ac ?? []) if (!h.bayraklar.has(b)) h.kararlar.set(b, { no: d.no + 1, kim, ...(metin ? { metin } : {}) });
+    for (const b of kapat ?? []) h.kararlar.delete(b);
+    for (const [id, dilek] of h.dilekler) {
+      const etki = dilekEtkisi(dilek, ac, kapat);
+      if (etki && h.bayraklar.has(dilek.bayrak) !== ((ac ?? []).includes(dilek.bayrak))) {
+        d.dilekDegisimi.set(id, etki === "yarar" ? "yaklasti" : "uzaklasti");
+      }
+    }
     bayrakUygula(h.bayraklar, ac, kapat);
     h.gecmis.push(secim.tur);
     for (const [kim, p] of Object.entries(sonuc.puanlar)) this.puanEkle(kim, p);
     const oy = sonuc.dagilim.find((x) => x.anahtar === (secim.tur === "kim" ? sonuc.kisi : String(sonuc.secilen)))?.sayi ?? 0;
     this.gorundu(sablon, adlar);
     const satir = doldur(sablon, { ...this.adlar(adlar), n: String(oy) });
-    d.sonuc = { ...sonuc, satir };
+    d.sonuc = { ...sonuc, satir, hatirlanacak: !!(ac?.length || kapat?.length) };
     this.elPuanlari = { ...sonuc.puanlar };
-    h.sayfalar.push({ no: d.no + 1, yer: d.sahne.yer, resim: d.sahne.resim, satirlar: [d.anlatim, satir], karar });
+    h.sayfalar.push({
+      no: d.no + 1,
+      yer: d.sahne.yer,
+      resim: d.sahne.resim,
+      satirlar: d.gonderme ? [d.anlatim, d.gonderme, satir] : [d.anlatim, satir],
+      karar,
+      ...(d.hatirlatma ? { hatirlatma: d.hatirlatma } : {}),
+    });
     this.faz = "sonuc";
     this.zamanla(this.sureler.sonucMs, () => this.sahneBaslat(d.no + 1));
     this.dokun();
@@ -859,6 +1128,9 @@ export class Oda {
     this.zamanlayiciTemizle();
     this.botlariDurdur();
     const mod = this.ayarlar.mod;
+    const h = this.hikaye;
+    // Tutan gizli dilek sıralamadan önce puana eklenir.
+    if (mod === "hikaye" && h) for (const [id, d] of h.dilekler) if (dilekTuttu(d, h.bayraklar)) this.puanEkle(id, DILEK_PUANI);
     const ist = [...this.istatistik.values()].filter((s) => this.oyuncular.has(s.id));
     const siralama = [...ist].sort((a, b) => b.puan - a.puan).map((s) => s.id);
     const toplam = this.takimToplamlari();
@@ -867,19 +1139,65 @@ export class Oda {
         ? Array.from({ length: this.ayarlar.grupSayisi }, (_, g) => g).sort((a, b) => (toplam[b] ?? 0) - (toplam[a] ?? 0))
         : [];
     this.final = { mod, siralama, takimSiralama, oduller: odulleriHesapla(mod, ist) };
-    const h = this.hikaye;
     if (mod === "hikaye" && h) {
       const rng = Rng.tohumdan(`${this.tohum}/son`);
       const son = sonSec(rng.catal("son"), this.icerik.dizi, h.bayraklar);
       const ids = [...h.uyeler];
       const [r, s] = azGecenler(rng.catal("figuran"), ids, h.gorunme, 2, [h.kahraman]);
       const adlar = this.adlar({ k: h.kahraman, r, s });
-      this.final.hikaye = { baslik: son.baslik, sayfalar: [...h.sayfalar], son: { baslik: son.baslik, satirlar: son.satirlar.map((m) => doldur(m, adlar)) } };
+      const dilekler = [...h.dilekler]
+        .filter(([id]) => this.oyuncular.has(id))
+        .map(([id, d]) => ({ oyuncuId: id, tip: h.tipler.get(id)?.tip.ad ?? "", metin: this.dilekMetni(d), tuttu: dilekTuttu(d, h.bayraklar) }));
+      this.final.hikaye = {
+        baslik: son.baslik,
+        sayfalar: [...h.sayfalar],
+        son: { baslik: son.baslik, satirlar: son.satirlar.map((m) => doldur(m, adlar)) },
+        dilekler,
+      };
+      this.kisiselFinalleriHazirla(rng.catal("kisisel"));
+      this.defter.kullanildi([...h.defterKullanilan]);
     }
     this.sahneDurumu = undefined;
     this.elPuanlari = undefined;
     this.faz = "final";
     this.dokun();
+  }
+
+  private dilekMetni(d: Dilek): string {
+    return this.icerik.kisilik.dilekler[d.bayrak]?.[d.istek] ?? d.bayrak;
+  }
+
+  /** Her insan oyuncuya kendi kapanışı: tipi, dileği ve oyunda nasıl davrandığı. */
+  private kisiselFinalleriHazirla(rng: Rng): void {
+    const h = this.hikaye;
+    if (!h) return;
+    const k = this.icerik.kisilik;
+    this.kisiselFinal.clear();
+    const ids = [...h.uyeler].filter((id) => this.oyuncular.has(id));
+    for (const id of ids) {
+      if (this.oyuncular.get(id)?.bot) continue;
+      const t = h.tipler.get(id);
+      const ist = this.istatistik.get(id);
+      if (!t || !ist) continue;
+      const r = rng.catal(id);
+      const p = this.profiller.get(id);
+      const puan = p && !t.kurayla ? eksenHesapla(k, p.cevaplar, p.ayar) : t.tip.eksen;
+      const digerleri = ids.filter((x) => x !== id);
+      const diger = digerleri.length ? r.catal("r").sec(digerleri) : undefined;
+      const d = h.dilekler.get(id);
+      const tuttu = d ? dilekTuttu(d, h.bayraklar) : false;
+      const ayar = Object.fromEntries(Object.entries(gozlem(ist)).filter(([, v]) => typeof v === "number" && v !== 0)) as Record<string, number>;
+      this.kisiselFinal.set(id, {
+        tip: { ad: t.tip.ad, ozet: t.tip.ozet },
+        kurayla: t.kurayla,
+        belirgin: belirginEksenler(k, puan),
+        ...(d ? { dilek: { metin: this.dilekMetni(d), tuttu, satir: r.catal("dilek").sec(tuttu ? k.dilekSonu.oldu : k.dilekSonu.olmadi) } } : {}),
+        kapanis: doldur(r.catal("kapanis").sec(t.tip.kapanis), this.adlar({ r: diger })),
+        gozlem: gozlemCumlesi(ist),
+        ayar,
+        oyun: this.tohum,
+      });
+    }
   }
 
   // ---------- Botlar ----------
@@ -1012,8 +1330,15 @@ export class Oda {
         tur: secim.tur,
         soru: secim.tur === "kahraman" ? doldur(secim.soru, this.adlar({ k: d.kahraman })) : secim.soru,
         kahraman: d.kahraman,
+        ...(d.hatirlatma ? { hatirlatma: d.hatirlatma } : {}),
+        ...(d.gonderme ? { gonderme: d.gonderme } : {}),
+        ...(d.koro ? { koro: true } : {}),
       },
     };
+    const an = d.anlar.get(id);
+    if (an) g.an = an;
+    const dilek = h.dilekler.get(id);
+    if (dilek && !this.oyuncular.get(id)?.bot) g.dilek = { metin: this.dilekMetni(dilek), tutuyor: dilekTuttu(dilek, h.bayraklar) };
     const secenekler = secim.tur === "kim" ? undefined : secim.secenekler.map((c) => c.metin);
     const secimim = d.secimler.get(id);
     if (this.faz === "secim") {
@@ -1026,6 +1351,7 @@ export class Oda {
         ...(secenekler ? { secenekler } : {}),
         ...(d.adaylar ? { adaylar: d.adaylar } : {}),
         ...(secimim !== undefined ? { secimim } : {}),
+        ...(dilek && secim.tur !== "kim" ? { isaretler: secim.secenekler.map((c) => dilekEtkisi(dilek, c.bayrak, c.sil) ?? null) } : {}),
       };
     }
     if (this.faz === "sonuc" && d.sonuc) {
@@ -1042,6 +1368,8 @@ export class Oda {
         ...(secenekler ? { secenekler } : {}),
         ...(s.kisi ? { kisi: s.kisi } : {}),
         ...(secimim !== undefined ? { secimim } : {}),
+        ...(s.hatirlanacak ? { hatirlanacak: true } : {}),
+        ...(d.dilekDegisimi.has(id) ? { dilegim: d.dilekDegisimi.get(id)! } : {}),
       };
     }
     return g;
@@ -1107,6 +1435,8 @@ export class Oda {
           emoji: o.emoji,
           grup: o.grup,
           tamam: this.fazdaTamam(o.id),
+          ...(!oyunda && !o.bot && this.testli(o.id) ? { testli: true } : {}),
+          ...(oyunda && this.hikaye?.tipler.get(o.id) ? { tip: this.hikaye.tipler.get(o.id)!.tip.ad } : {}),
         })),
       ben: { id: oyuncuId, ad: ben?.ad ?? "", host: oyuncuId === this.hostId, grup: ben?.grup ?? 0 },
       takimPuanlari: this.takimToplamlari(),
@@ -1129,8 +1459,14 @@ export class Oda {
     const sarki = this.sarkiGorunumu(oyuncuId);
     if (sarki) g.sarki = sarki;
     if ((this.faz === "acilis" || this.faz === "sonuc") && this.elPuanlari) g.elPuanlari = this.elPuanlari;
-    if (this.faz === "final" && this.final) g.final = this.final;
+    const tipim = this.hikaye?.tipler.get(oyuncuId)?.tip ?? (!oyunda ? this.testTipi(oyuncuId) : undefined);
+    if (tipim) g.ben.tip = { ad: tipim.ad, ozet: tipim.ozet };
+    if (this.faz === "final" && this.final) {
+      const benim = this.kisiselFinal.get(oyuncuId);
+      g.final = benim ? { ...this.final, benim } : this.final;
+    }
     if (this.faz === "lobi" && this.ayarlar.mod === "hikaye") g.olasilik = this.olasilik();
+    if (this.faz === "lobi" && ben) g.defter = this.defterGorunumu(ben);
     return g;
   }
 }

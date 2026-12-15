@@ -3,6 +3,8 @@
  *
  * Beklenen yapı:
  *   content/dizi.json               { bayraklar, sahneler, sonlar }  (Yol Hikâyesi, dallanan hikâye)
+ *   content/kisilik.json            { eksenler, sorular, tipler, dilekler, dilekSonu }  (kişilik testi)
+ *   content/koro.json               { soz, sozHerkes, huy, ani, koroSahnesi }  (gönderme defteri şablonları)
  *   content/sarki-kelimeleri.json   string[]                      (Şarkı Savaşı)
  *   content/sarkilar.json           { ad, sanatci }[]             (Mırıldan)
  *   content/emojiler.json           string[]
@@ -25,6 +27,8 @@ function jsonOku(yol: string): unknown {
 export function hamIcerikOku(dizin: string): unknown {
   return hamIcerikBirlestir({
     dizi: jsonOku(join(dizin, "dizi.json")),
+    kisilik: jsonOku(join(dizin, "kisilik.json")),
+    koro: jsonOku(join(dizin, "koro.json")),
     sarkiKelimeleri: jsonOku(join(dizin, "sarki-kelimeleri.json")),
     sarkilar: jsonOku(join(dizin, "sarkilar.json")),
     emojiler: jsonOku(join(dizin, "emojiler.json")),

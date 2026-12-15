@@ -7,8 +7,78 @@ import { EKLER } from "./turkce";
 const kisa = (en: number) => z.string().trim().min(1).max(en);
 
 /** İstemcide çizimi olan sahne resimleri. Yeni bir yer eklemek için önce istemciye çizim eklenir. */
-export const SAHNE_RESIMLERI = ["otobus", "yol", "mola", "benzinlik", "otel", "prova", "sahne", "yemek", "sehir", "doga", "kar", "pazar"] as const;
+export const SAHNE_RESIMLERI = [
+  "otobus",
+  "yol",
+  "mola",
+  "benzinlik",
+  "otel",
+  "prova",
+  "sahne",
+  "yemek",
+  "sehir",
+  "doga",
+  "kar",
+  "pazar",
+  "otogar",
+  "bagaj",
+  "koridor",
+  "arka-sira",
+  "sofor",
+  "priz",
+  "otoyol",
+  "koy-yolu",
+  "tarla",
+  "market",
+  "mutfak",
+  "kafeterya",
+  "otopark",
+  "kulis",
+  "salon",
+  "lobi",
+  "telefon",
+  "canli-yayin",
+  "koro",
+] as const;
 export type SahneResmi = (typeof SAHNE_RESIMLERI)[number];
+
+/**
+ * Her çizimin ortamı: oyuncuya özel "an" satırları buna göre seçilir (kisilik.json, tip.anlar).
+ * otobus: otobüsün içi; disari: yol, mola, doğa, şehir; sahne: prova, kulis, konser, otel.
+ */
+export const SAHNE_ORTAMI: Record<SahneResmi, "otobus" | "disari" | "sahne"> = {
+  otobus: "otobus",
+  yol: "disari",
+  mola: "disari",
+  benzinlik: "disari",
+  otel: "sahne",
+  prova: "sahne",
+  sahne: "sahne",
+  yemek: "disari",
+  sehir: "disari",
+  doga: "disari",
+  kar: "disari",
+  pazar: "disari",
+  otogar: "disari",
+  bagaj: "disari",
+  koridor: "otobus",
+  "arka-sira": "otobus",
+  sofor: "otobus",
+  priz: "otobus",
+  otoyol: "disari",
+  "koy-yolu": "disari",
+  tarla: "disari",
+  market: "disari",
+  mutfak: "disari",
+  kafeterya: "disari",
+  otopark: "disari",
+  kulis: "sahne",
+  salon: "sahne",
+  lobi: "sahne",
+  telefon: "otobus",
+  "canli-yayin": "otobus",
+  koro: "otobus",
+};
 
 /** Hikâyenin bölümleri: açılış ilk sahne, doruk son sahne, yol aradakiler. */
 export const BOLUMLER = ["acilis", "yol", "doruk"] as const;
@@ -81,6 +151,64 @@ export const DiziSemasi = z.object({
   sonlar: z.array(SonSemasi).min(8),
 });
 
+// ---------- Kişilik testi ----------
+
+/** Kişilik eksenleri. Her soru seçeneği bunlardan bir üçüne -2..2 ekler. */
+export const EKSENLER = ["atilgan", "sosyal", "duzenli", "sakaci", "duygusal", "lider"] as const;
+export type Eksen = (typeof EKSENLER)[number];
+
+const eksenDegeri = z.number().int().min(-2).max(2);
+const dilekAdi = z.string().regex(/^!?[a-z][a-z0-9-]*$/);
+
+export const KisilikSemasi = z.object({
+  eksenler: z.object(Object.fromEntries(EKSENLER.map((e) => [e, z.object({ arti: kisa(20), eksi: kisa(20) })])) as Record<Eksen, z.ZodObject<{ arti: z.ZodString; eksi: z.ZodString }>>),
+  sorular: z
+    .array(
+      z.object({
+        id: z.string().regex(/^s[0-9]{2}$/),
+        soru: kisa(90),
+        secenekler: z
+          .array(z.object({ metin: kisa(48), etki: z.partialRecord(z.enum(EKSENLER), eksenDegeri) }))
+          .min(3)
+          .max(4),
+      }),
+    )
+    .min(12),
+  tipler: z
+    .array(
+      z.object({
+        id: z.string().regex(/^[a-z][a-z-]*$/),
+        ad: kisa(22),
+        ozet: kisa(140),
+        eksen: z.record(z.enum(EKSENLER), eksenDegeri),
+        /** Bayrak (olsun) ya da !bayrak (olmasın). */
+        dilekler: z.array(dilekAdi).min(3),
+        /** Oyuncunun telefonunda, sahnenin ortamına göre: o an ne yaptığı. {r} başka bir oyuncu. */
+        anlar: z.object({ otobus: z.array(kisa(140)).min(3), disari: z.array(kisa(140)).min(3), sahne: z.array(kisa(140)).min(3) }),
+        kapanis: z.array(kisa(160)).min(2),
+      }),
+    )
+    .min(6),
+  /** Bayrak başına gizli dilek cümlesi: olsun (var) ya da olmasın (yok). */
+  dilekler: z.record(z.string(), z.object({ var: kisa(90), yok: kisa(90) })),
+  dilekSonu: z.object({ oldu: z.array(kisa(100)).min(2), olmadi: z.array(kisa(100)).min(2) }),
+});
+
+// ---------- Koronun gönderme defteri şablonları ----------
+
+const koroSahnesi = z.object({ tur: z.enum(["soz", "ani"]), anlatim: kisa(260), soru: kisa(90), sonuc: kisa(260) });
+
+export const KoroSemasi = z.object({
+  /** {a} sözün sahibi, {m} söz. */
+  soz: z.array(kisa(220)).min(4),
+  sozHerkes: z.array(kisa(220)).min(4),
+  /** {m} bir huy cümlesi, şablonun sonunda. */
+  huy: z.array(kisa(220)).min(4),
+  /** {m} bir anı cümlesi, şablonun sonunda. */
+  ani: z.array(kisa(220)).min(4),
+  koroSahnesi: z.array(koroSahnesi).min(2),
+});
+
 export const Sarki = z.object({
   ad: kisa(40),
   sanatci: kisa(40),
@@ -88,6 +216,8 @@ export const Sarki = z.object({
 
 export const IcerikSemasi = z.object({
   dizi: DiziSemasi,
+  kisilik: KisilikSemasi,
+  koro: KoroSemasi,
   /** Şarkı Savaşı: içinde geçen bir şarkı dizesi söylenecek kelimeler. */
   sarkiKelimeleri: z.array(kisa(22)).min(60),
   /** Mırıldan: herkesin bildiği şarkılar. */
@@ -97,6 +227,9 @@ export const IcerikSemasi = z.object({
 
 export type Icerik = z.infer<typeof IcerikSemasi>;
 export type Dizi = z.infer<typeof DiziSemasi>;
+export type Kisilik = z.infer<typeof KisilikSemasi>;
+export type YolTipi = Kisilik["tipler"][number];
+export type Koro = z.infer<typeof KoroSemasi>;
 export type Sahne = z.infer<typeof SahneSemasi>;
 export type Secenek = z.infer<typeof SecenekSemasi>;
 export type Son = z.infer<typeof SonSemasi>;
@@ -138,11 +271,12 @@ export function icerikDenetle(ham: unknown): DenetimSonucu {
     for (const y of yerler) {
       if (!izinli.includes(y.ad) || y.ad.length !== 1) hatalar.push(`${alan}: {${y.ad}} burada kullanılamaz "${metin}"`);
       if (y.ek && !(EKLER as readonly string[]).includes(y.ek)) hatalar.push(`${alan}: bilinmeyen ek "${y.ek}"`);
-      if (y.ek && (y.ad === "e" || y.ad === "n")) hatalar.push(`${alan}: {${y.ad}} ek almaz "${metin}"`);
+      if (y.ek && (y.ad === "e" || y.ad === "n" || y.ad === "m" || y.ad === "a")) hatalar.push(`${alan}: {${y.ad}} ek almaz "${metin}"`);
     }
     for (const g of gerekli) if (!yerler.some((y) => y.ad === g)) hatalar.push(`${alan}: {${g}} eksik "${metin}"`);
   };
   diziDenetle(icerik.dizi, sablon, tekrar, hatalar);
+  kisilikDenetle(icerik, sablon, tekrar, hatalar);
   tekrar("sarkiKelimeleri", icerik.sarkiKelimeleri);
   tekrar("sarkilar", icerik.sarkilar.map((s) => `${s.ad} / ${s.sanatci}`));
   if (new Set(icerik.emojiler).size !== icerik.emojiler.length) hatalar.push("tekrar eden emoji var");
@@ -166,6 +300,8 @@ export function icerikSayilari(i: Icerik): Record<string, number> {
 
 export interface HamIcerikDosyalari {
   dizi: unknown;
+  kisilik: unknown;
+  koro: unknown;
   sarkiKelimeleri: unknown;
   sarkilar: unknown;
   emojiler: unknown;
@@ -246,4 +382,45 @@ function diziDenetle(d: Dizi, sablon: SablonDenetle, tekrar: (alan: string, list
   tekrar("anlatımlar", d.sahneler.flatMap((s) => s.anlatim));
   tekrar("sonuç satırları", d.sahneler.flatMap((s) => (s.secim.tur === "kim" ? [s.secim.sonuc] : s.secim.secenekler.map((c) => c.sonuc))));
   tekrar("son satırları", d.sonlar.flatMap((s) => s.satirlar));
+}
+
+/** Kişilik testi ve koro şablonları: tipler ayırt edilebilir mi, her bayrağın dileği var mı, şablonlar doğru mu. */
+function kisilikDenetle(i: Icerik, sablon: SablonDenetle, tekrar: (alan: string, liste: readonly string[]) => void, hatalar: string[]): void {
+  const k = i.kisilik;
+  const bayraklar = new Set(Object.keys(i.dizi.bayraklar));
+  for (const b of bayraklar) if (!k.dilekler[b]) hatalar.push(`kisilik.dilekler: "${b}" bayrağının dileği yok`);
+  for (const b of Object.keys(k.dilekler)) if (!bayraklar.has(b)) hatalar.push(`kisilik.dilekler: "${b}" diye bayrak yok`);
+  const idler = new Set<string>();
+  for (const t of k.tipler) {
+    if (idler.has(t.id)) hatalar.push(`tip ${t.id}: tekrar eden id`);
+    idler.add(t.id);
+    for (const e of EKSENLER) if (t.eksen[e] === undefined) hatalar.push(`tip ${t.id}: "${e}" ekseni eksik`);
+    for (const d of t.dilekler) if (!bayraklar.has(d.replace(/^!/, ""))) hatalar.push(`tip ${t.id}: "${d}" diye bayrak yok`);
+    for (const [ortam, satirlar] of Object.entries(t.anlar)) satirlar.forEach((m, j) => sablon(`tip ${t.id}.anlar.${ortam}.${j}`, m, "r"));
+    t.kapanis.forEach((m, j) => sablon(`tip ${t.id}.kapanis.${j}`, m, "r"));
+  }
+  tekrar("tip adları", k.tipler.map((t) => t.ad));
+  tekrar("an satırları", k.tipler.flatMap((t) => [...t.anlar.otobus, ...t.anlar.disari, ...t.anlar.sahne]));
+  const soruIdleri = new Set<string>();
+  for (const q of k.sorular) {
+    if (soruIdleri.has(q.id)) hatalar.push(`soru ${q.id}: tekrar eden id`);
+    soruIdleri.add(q.id);
+    q.secenekler.forEach((c, j) => {
+      if (!Object.values(c.etki).some((x) => x)) hatalar.push(`soru ${q.id}.${j}: etkisi yok`);
+    });
+  }
+  const ko = i.koro;
+  ko.soz.forEach((m, j) => sablon(`koro.soz.${j}`, m, "amkrs", "am"));
+  ko.sozHerkes.forEach((m, j) => sablon(`koro.sozHerkes.${j}`, m, "mkrs", "m"));
+  for (const tur of ["huy", "ani"] as const) {
+    ko[tur].forEach((m, j) => {
+      sablon(`koro.${tur}.${j}`, m, "mkrs", "m");
+      if (!m.trimEnd().endsWith("{m}")) hatalar.push(`koro.${tur}.${j}: {m} şablonun sonunda olmalı`);
+    });
+  }
+  ko.koroSahnesi.forEach((s, j) => {
+    sablon(`koro.koroSahnesi.${j}.anlatim`, s.anlatim, "mkrs");
+    sablon(`koro.koroSahnesi.${j}.soru`, s.soru, "m");
+    sablon(`koro.koroSahnesi.${j}.sonuc`, s.sonuc, "xmkrs", "x");
+  });
 }

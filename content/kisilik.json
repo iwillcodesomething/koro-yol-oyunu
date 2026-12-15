@@ -1,0 +1,938 @@
+{
+  "eksenler": {
+    "atilgan": { "arti": "Atılgan", "eksi": "Temkinli" },
+    "sosyal": { "arti": "Ortamın ortası", "eksi": "Kendi köşesinde" },
+    "duzenli": { "arti": "Planlı", "eksi": "Akışına" },
+    "sakaci": { "arti": "Şakacı", "eksi": "Ciddi" },
+    "duygusal": { "arti": "Duygusal", "eksi": "Mantıklı" },
+    "lider": { "arti": "Önden giden", "eksi": "Arkadan gelen" }
+  },
+  "sorular": [
+    {
+      "id": "s01",
+      "soru": "Otobüse ilk binen sen olsan nereye oturursun?",
+      "secenekler": [
+        {
+          "metin": "En öne, şoförün çaprazına",
+          "etki": { "lider": 2, "duzenli": 1, "sakaci": -1 }
+        },
+        {
+          "metin": "Tam ortaya, herkesin arasına",
+          "etki": { "sosyal": 2, "duygusal": 1 }
+        },
+        {
+          "metin": "En arka sıraya, beş kişilik koltuğa",
+          "etki": { "sakaci": 1, "atilgan": 1, "duzenli": -1 }
+        },
+        {
+          "metin": "Cam kenarı, yanıma çantamı koyarak",
+          "etki": { "sosyal": -2, "lider": -1, "atilgan": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "soru": "Şef beşinci kez 'Bir daha baştan' dedi. İçinden ne geçiyor?",
+      "secenekler": [
+        {
+          "metin": "Haklı, o geçiş hâlâ oturmadı",
+          "etki": { "duzenli": 2, "sakaci": -1, "duygusal": -1 }
+        },
+        {
+          "metin": "Yanımdakine kaş göz yapıyorum",
+          "etki": { "sakaci": 2, "sosyal": 1, "duzenli": -1 }
+        },
+        {
+          "metin": "Bu sefer başka türlü deneyeceğim",
+          "etki": { "atilgan": 2, "duzenli": -1 }
+        },
+        {
+          "metin": "Sesim yetmeyecek diye içim daralıyor",
+          "etki": { "duygusal": 2, "atilgan": -1, "sakaci": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "soru": "On beş dakikalık mola. İlk ne yaparsın?",
+      "secenekler": [
+        {
+          "metin": "Tuvalet kuyruğuna koşarım",
+          "etki": { "duzenli": 1, "atilgan": 1, "duygusal": -1 }
+        },
+        {
+          "metin": "Herkese çay söylerim",
+          "etki": { "sosyal": 2, "duygusal": 1 }
+        },
+        {
+          "metin": "Otobüsten inmem, gözümü kaparım",
+          "etki": { "sosyal": -1, "atilgan": -2, "lider": -1 }
+        },
+        {
+          "metin": "Arkadaki tepeye çıkar, saati unuturum",
+          "etki": { "atilgan": 2, "duzenli": -2 }
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "soru": "Telefonun yüzde 3'te. Yolun daha dört saati var.",
+      "secenekler": [
+        {
+          "metin": "Dert değil, yedek şarjım çantada",
+          "etki": { "duzenli": 2, "duygusal": -1, "sakaci": -1 }
+        },
+        {
+          "metin": "Birinden şarj dilenirim",
+          "etki": { "sosyal": 1, "duzenli": -1, "duygusal": -1 }
+        },
+        {
+          "metin": "Kapatır, camdan dışarı bakarım",
+          "etki": { "duygusal": 1, "sosyal": -1, "lider": -1 }
+        },
+        {
+          "metin": "Prize bir sıra listesi yaparım",
+          "etki": { "lider": 2, "duzenli": 1, "sakaci": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "soru": "Koronun mesaj grubunda en çok ne yaparsın?",
+      "secenekler": [
+        {
+          "metin": "Okurum, yazmam",
+          "etki": { "sosyal": -2, "lider": -1, "duygusal": -1 }
+        },
+        {
+          "metin": "Her mesaja bir çıkartma atarım",
+          "etki": { "sakaci": 2, "sosyal": 1, "duzenli": -1 }
+        },
+        {
+          "metin": "Saati ve konumu ben atarım",
+          "etki": { "lider": 2, "duzenli": 1, "sakaci": -2 }
+        },
+        {
+          "metin": "Gece yarısı uzun bir mesaj yazarım",
+          "etki": { "duygusal": 2, "duzenli": -1, "lider": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "soru": "Sopranolarla altolar ön koltuk için tartışıyor. Sen?",
+      "secenekler": [
+        {
+          "metin": "Araya girip kura öneririm",
+          "etki": { "lider": 1, "sakaci": -1, "atilgan": -1 }
+        },
+        {
+          "metin": "Çekirdek çıkarıp izlerim",
+          "etki": { "sakaci": 2, "lider": -1, "duygusal": -1 }
+        },
+        {
+          "metin": "Kendi partimi sonuna kadar savunurum",
+          "etki": { "atilgan": 2, "duygusal": 1 }
+        },
+        {
+          "metin": "Arkaya geçerim, ses etmem",
+          "etki": { "lider": -2, "sosyal": -1, "atilgan": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "soru": "Bavulunda kesin ne olur?",
+      "secenekler": [
+        {
+          "metin": "Yara bandı, ıslak mendil, mandal, ip",
+          "etki": { "duzenli": 2, "duygusal": 1, "sosyal": 1 }
+        },
+        {
+          "metin": "Kırk kişiye yetecek atıştırmalık",
+          "etki": { "sosyal": 2, "sakaci": 1, "duzenli": 1 }
+        },
+        {
+          "metin": "Telefon ve kulaklık, o kadar",
+          "etki": { "duzenli": -2, "sosyal": -1, "duygusal": -1 }
+        },
+        {
+          "metin": "Bir defter, içine bir şeyler yazarım",
+          "etki": { "duygusal": 2, "sakaci": -1, "sosyal": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "soru": "Otobüs bir köy yoluna, kestirmeye girmek üzere. Sen?",
+      "secenekler": [
+        {
+          "metin": "Girelim, hikâye olur",
+          "etki": { "atilgan": 2, "sakaci": 1, "duygusal": -1 }
+        },
+        {
+          "metin": "Haritadan hesap yaparım",
+          "etki": { "duzenli": 1, "duygusal": -2, "sakaci": -1 }
+        },
+        {
+          "metin": "Şoför bilir, karışmam",
+          "etki": { "lider": -2, "sosyal": -1 }
+        },
+        {
+          "metin": "Şoförün yanına gidip ikna ederim",
+          "etki": { "lider": 2, "atilgan": 1, "duygusal": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "soru": "Herkes bir lokantayı seçti, sen öbürünü istiyordun.",
+      "secenekler": [
+        {
+          "metin": "Sesimi çıkarmam, çoğunluğa uyarım",
+          "etki": { "lider": -1, "atilgan": -2 }
+        },
+        {
+          "metin": "Bir kez daha ikna etmeyi denerim",
+          "etki": { "lider": 2, "duygusal": 1 }
+        },
+        {
+          "metin": "Ayrılır, kendi seçtiğime giderim",
+          "etki": { "sosyal": -2, "atilgan": 2, "duygusal": -1 }
+        },
+        {
+          "metin": "Seçilen yerin menüsüyle dalga geçerim",
+          "etki": { "sakaci": 2, "duygusal": -1, "duzenli": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "soru": "Bir şeyini kaybettin. Genelde ne olur?",
+      "secenekler": [
+        {
+          "metin": "Kaybetmem, her şeyin yeri belli",
+          "etki": { "duzenli": 2, "sakaci": -2, "atilgan": -1 }
+        },
+        {
+          "metin": "Bütün otobüse duyururum",
+          "etki": { "sosyal": 2, "atilgan": 1, "duzenli": -1 }
+        },
+        {
+          "metin": "Üzülürüm, sonra kendi cebimden çıkar",
+          "etki": { "duygusal": 1, "duzenli": -2, "sakaci": -1 }
+        },
+        {
+          "metin": "Gittiyse gitti, alışırım",
+          "etki": { "duygusal": -2, "lider": -1, "sosyal": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "soru": "Gece yolculuğu, ışıklar söndü. Sen ne yaparsın?",
+      "secenekler": [
+        {
+          "metin": "Uyurum, nerede olsa uyurum",
+          "etki": { "duzenli": -1, "atilgan": -1, "sosyal": -1 }
+        },
+        {
+          "metin": "Uyuyanların fotoğrafını çekerim",
+          "etki": { "sakaci": 2, "atilgan": 1, "duygusal": -1 }
+        },
+        {
+          "metin": "Uyuyamam, bir şey kaçıracağım diye",
+          "etki": { "sosyal": 2, "duygusal": 1, "duzenli": -1 }
+        },
+        {
+          "metin": "Uyumadan önce alarm kurarım",
+          "etki": { "duzenli": 2, "sakaci": -2, "sosyal": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "soru": "Konsere beş dakika. Kuliste neredesin?",
+      "secenekler": [
+        {
+          "metin": "Herkesin papyonunu düzeltiyorum",
+          "etki": { "lider": 1, "duygusal": 1, "duzenli": 1 }
+        },
+        {
+          "metin": "Köşede tek başıma ısınıyorum",
+          "etki": { "sosyal": -2, "sakaci": -1, "atilgan": -1 }
+        },
+        {
+          "metin": "Fıkra anlatıp ortamı gevşetiyorum",
+          "etki": { "sakaci": 2, "sosyal": 1, "duygusal": -1 }
+        },
+        {
+          "metin": "Midem düğüm, su içiyorum",
+          "etki": { "duygusal": 2, "atilgan": -2, "lider": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "soru": "Şef konserdeki solo için gönüllü arıyor.",
+      "secenekler": [
+        {
+          "metin": "Elimi hemen kaldırırım",
+          "etki": { "atilgan": 2, "lider": 1 }
+        },
+        {
+          "metin": "Yanımdakini işaret ederim",
+          "etki": { "sakaci": 1, "lider": -1, "duzenli": -1 }
+        },
+        {
+          "metin": "İsterim ama biri beni önersin",
+          "etki": { "duygusal": 1, "atilgan": -1, "sakaci": -1 }
+        },
+        {
+          "metin": "Camdan dışarı bakmaya başlarım",
+          "etki": { "lider": -2, "sakaci": 1, "atilgan": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "soru": "Yolculukta ilk kime mesaj atarsın?",
+      "secenekler": [
+        {
+          "metin": "Eve: bindik, iyiyiz",
+          "etki": { "duygusal": 1, "duzenli": 1, "atilgan": -1 }
+        },
+        {
+          "metin": "Yanımda oturan arkadaşa",
+          "etki": { "sakaci": 2, "sosyal": 1, "lider": -1 }
+        },
+        {
+          "metin": "Kimseye, telefon cepte kalır",
+          "etki": { "sosyal": -1, "duygusal": -2, "atilgan": -1 }
+        },
+        {
+          "metin": "Koro grubuna, fotoğrafla",
+          "etki": { "sosyal": 2, "lider": 1 }
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "soru": "Hoparlör bir şarkılığına senin. Ne çalarsın?",
+      "secenekler": [
+        {
+          "metin": "Herkesin bildiği bir şarkı",
+          "etki": { "sosyal": 2, "lider": 1 }
+        },
+        {
+          "metin": "Kimsenin bilmediği, çok sevdiğim bir şarkı",
+          "etki": { "duygusal": 2, "atilgan": 1, "duzenli": -1 }
+        },
+        {
+          "metin": "Şefin eski bir ses kaydını",
+          "etki": { "sakaci": 2, "atilgan": 1, "duygusal": -1 }
+        },
+        {
+          "metin": "Hiçbir şey, sessizlik iyi",
+          "etki": { "sosyal": -2, "sakaci": -2, "atilgan": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "soru": "Otel odası kurası: hiç konuşmadığın biriyle kalacaksın.",
+      "secenekler": [
+        {
+          "metin": "Güzel, yeni biri",
+          "etki": { "sosyal": 2, "atilgan": 1, "duzenli": -1 }
+        },
+        {
+          "metin": "Değiştirmenin bir yolu var mı?",
+          "etki": { "atilgan": -2, "duzenli": 1, "sakaci": -1 }
+        },
+        {
+          "metin": "Odaya ilk girip yatağı seçerim",
+          "etki": { "lider": 2, "atilgan": 1, "duygusal": -1 }
+        },
+        {
+          "metin": "Fark etmez, nasılsa uyuyacağım",
+          "etki": { "duygusal": -2, "duzenli": -1, "lider": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "soru": "Konserde biri yanlış girdi ve sen fark ettin.",
+      "secenekler": [
+        {
+          "metin": "Sonra kenara çekip kibarca söylerim",
+          "etki": { "lider": 1, "duygusal": 1, "sakaci": -1 }
+        },
+        {
+          "metin": "Not alırım, provada üstüne gideriz",
+          "etki": { "duzenli": 2, "sakaci": -2, "atilgan": -1 }
+        },
+        {
+          "metin": "Göz göze geliriz, gülmemek zor",
+          "etki": { "sakaci": 2, "duzenli": -1 }
+        },
+        {
+          "metin": "Kimseye söylemem, olur öyle şeyler",
+          "etki": { "lider": -2, "duygusal": 1, "atilgan": -1 }
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "soru": "Gezi bitti, dönüş yolundasın. Hangisi sensin?",
+      "secenekler": [
+        {
+          "metin": "Fotoğrafları gruba ilk ben atarım",
+          "etki": { "sosyal": 1, "lider": 1, "duzenli": 1 }
+        },
+        {
+          "metin": "Cam kenarında düşünürüm",
+          "etki": { "duygusal": 2, "sosyal": -1, "sakaci": -1 }
+        },
+        {
+          "metin": "Gelecek yılın planını yaparım",
+          "etki": { "duzenli": 2, "lider": 1, "duygusal": -1 }
+        },
+        {
+          "metin": "Arka sırada son şarkıyı başlatırım",
+          "etki": { "atilgan": 1, "sakaci": 1, "duzenli": -1 }
+        }
+      ]
+    }
+  ],
+  "tipler": [
+    {
+      "id": "kaptan",
+      "ad": "Kaptan",
+      "ozet": "Otobüsü kimse sana teslim etmedi ama sen çoktan sürüyorsun. Sayım, saat, oda listesi: hepsi sende, sormadan.",
+      "eksen": { "atilgan": 1, "sosyal": 0, "duzenli": 2, "sakaci": -1, "duygusal": -1, "lider": 2 },
+      "dilekler": [
+        "sofor-dost",
+        "!gec-kaldik",
+        "priz-nobeti",
+        "!otel-karisik",
+        "!kiyafet-karisik",
+        "sessiz-kural",
+        "!kabak-yolcu"
+      ],
+      "anlar": {
+        "otobus": [
+          "Sen koridorda kafa sayıyorsun. Şoför de sayıyor. Sayılarınız tutmuyor ve ikiniz de kendinizi haklı buluyorsunuz.",
+          "Sen programı açmış, kalan süreyi {r:e} üçüncü kez söylüyorsun. {r} bir kez bile sormadı.",
+          "Sen ön sırada, şoförün çaprazındasın. Arada bir yola bakıp başını sallıyorsun, sanki yolu sen onaylıyorsun.",
+          "Sen arka sıradan gelen sesleri tek tek ayırıp kimin konuştuğunu aklına yazıyorsun. Bu bilgiyle ne yapacağını henüz bilmiyorsun.",
+          "Sen {r:in} bavulu bagajda mı diye soruyorsun. Kendi bavulunu iki kez kontrol ettin, üçüncüye hazırlanıyorsun."
+        ],
+        "disari": [
+          "Sen kapıda durup 'On beş dakika, on beş' diyorsun. Kırk kişi yanından geçiyor, hiçbiri saatine bakmıyor.",
+          "Sen molada kafeteryada değil, otobüsün yanındasın. Dönmeyen biri olursa ilk sen göreceksin.",
+          "Sen {r:i} kuyruğun en sonunda görüp saatine bakıyorsun. {r} seni görüyor ve kuyruktan çıkmıyor.",
+          "Sen yol kenarında haritayı şoförden önce açtın. Şoför bunu fark ediyor, ikiniz de bir şey demiyorsunuz.",
+          "Sen markette {r:in} suyunu da alıp kasadaki kuyruğu düzene sokuyorsun. Kasiyer bundan memnun değil."
+        ],
+        "sahne": [
+          "Sen kulis kapısında durup herkesin papyonuna tek tek bakıyorsun. Bakış yetiyor, kimse itiraz etmiyor.",
+          "Sen otel lobisinde anahtarları dağıtıyorsun. Resepsiyonist yardım etmeye çalıştı, sonra geri çekildi.",
+          "Sen prova salonunda sandalyeleri partisyonlara göre diziyorsun. Şef giriyor ve hiçbirinin yerini değiştirmiyor.",
+          "Sen sahne arkasında giriş sırasını {r:e} fısıldıyorsun. {r} sırayı biliyor, yine de dinliyor.",
+          "Sen herkesin suyu var mı diye bakıyorsun. Kendi suyun otelde kaldı, bunu kimseye söylemiyorsun."
+        ]
+      },
+      "kapanis": [
+        "Dönüşte herkes uyurken sen son kez kafa saydın. Kırk çıktı. Kimseye söylemedin, sadece içinden 'tamam' dedin.",
+        "Eve vardığında koro grubuna 'Herkes evinde mi?' yazdın. Gece ikide {r} cevap verdi, ondan sonra rahat uyudun.",
+        "Gelecek yılın gezisi için bir dosya açtın. İçinde şimdiden üç sayfa not var, ilk not şoförün adı.",
+        "Şef dönüşte sana 'Sen olmasan' dedi ve cümleyi bitirmedi. Sen de sormadın. Cümle yarım hâliyle daha iyiydi."
+      ]
+    },
+    {
+      "id": "nota-polisi",
+      "ad": "Nota Polisi",
+      "ozet": "Yanlış nota senin için kişisel bir mesele. Otobüste bile parmakla tempo tutuyorsun ve tempon hep doğru.",
+      "eksen": { "atilgan": 0, "sosyal": -2, "duzenli": 2, "sakaci": -2, "duygusal": 0, "lider": 0 },
+      "dilekler": [
+        "!prova-atlandi",
+        "sessiz-kural",
+        "!kagit-papyon",
+        "!canta-kaldi",
+        "!yol-sarkisi",
+        "solo-sozu",
+        "!kestirme"
+      ],
+      "anlar": {
+        "otobus": [
+          "Sen kulaklıkta konserin kaydını dinliyor, ikinci sayfadaki nefes yerine kurşun kalemle işaret koyuyorsun.",
+          "Sen arkadan gelen şarkının yarım ses pes gittiğini duyuyorsun. Yüzün bir şey demiyor, kaşın diyor.",
+          "Sen {r:in} notasına göz ucuyla bakıyorsun. Üçüncü satırdaki işaret yanlış, söylesen mi diye düşünüyorsun.",
+          "Sen motorun sesini Sol diye not ettin. Şoför vites değiştirince notunu düzeltiyorsun.",
+          "Sen nota çantanı dizlerinin üstünde tutuyorsun. Bagaja güvenmiyorsun ve bu konuda haklısın."
+        ],
+        "disari": [
+          "Sen molada bir köşede, en zor dört ölçüyü sessizce dudaklarınla çalışıyorsun. Bir kedi dinliyor.",
+          "Sen benzinlik marketinde çalan şarkının akorlarını kafanda çözüyorsun. Üçüncü akor yanlış basılmış, eminsin.",
+          "Sen {r:le} yan yana yürürken adımlarınızı tempoya uydurdun. {r} fark etmedi ama adımlar uyuyor.",
+          "Sen yol kenarında diyapazonu çıkarıp La'yı kontrol ediyorsun. Hâlâ La. İçin rahatlıyor.",
+          "Sen lokantada {r:in} ıslıkla çaldığı melodiyi düzeltmemek için bütün dikkatini çorbaya veriyorsun."
+        ],
+        "sahne": [
+          "Sen prova salonundaki piyanonun La'sına güvenmiyorsun ve bunu henüz yüksek sesle söylemiyorsun.",
+          "Sen kuliste notanın köşelerini tek tek düzeltiyorsun. Sayfalar zaten düzdü.",
+          "Sen şefin elinden önce nefes alıyorsun. Şef bunu görüyor ve belli belirsiz başını sallıyor.",
+          "Sen otel odasının banyosunda yankı denemesi yapıyorsun. {r} kapının önünde sırasını bekliyor.",
+          "Sen {r:e} girişin dördüncü vuruşta olduğunu üçüncü kez hatırlatıyorsun. {r} artık senin parmağına bakıyor."
+        ]
+      },
+      "kapanis": [
+        "Dönüşte konserin kaydını üç kez dinledin. İkinci parçadaki bir notayı hâlâ affetmedin. Kimse fark etmedi, sen ettin.",
+        "Eve vardığında nota çantanı açıp sayfaları sıraya dizdin. Hepsi oradaydı. Bunu duyacak kimse yoktu, yine de söyledin.",
+        "{r} dönüşte sana konserin nasıl geçtiğini sordu. 'Fena değildi' dedin. Senden çıkabilecek en büyük övgü buydu.",
+        "Gelecek konser için bir prova planı yazıp şefe gönderdin. Şef 'Görüşelim' dedi. Bu iyiye işaret."
+      ]
+    },
+    {
+      "id": "termos-bakani",
+      "ad": "Termos Bakanı",
+      "ozet": "Kırk kişinin çayından, mendilinden ve üşümemesinden sen sorumlusun. Kimse seni seçmedi, sen de istifa etmiyorsun.",
+      "eksen": { "atilgan": -1, "sosyal": 1, "duzenli": 2, "sakaci": 0, "duygusal": 2, "lider": -1 },
+      "dilekler": ["!termos-bitti", "kabak-yolcu", "davetli", "sofor-dost", "!yer-kavgasi"],
+      "anlar": {
+        "otobus": [
+          "Sen termosun kapağını aralayıp sıcaklığını kontrol ediyorsun. Hâlâ sıcak. Kapağı sıkıca kapatıyorsun.",
+          "Sen {r:e} hiç sormadan bir peçete uzatıyorsun. Neden lazım olduğunu {r} beş dakika sonra anlayacak.",
+          "Sen çantandan bir paket bisküvi çıkarıyorsun. Paket koridorda sekiz kişiden geçip sana boş dönüyor.",
+          "Sen {r:in} üşüdüğünü fark edip hırkanı uzatıyorsun. Şimdi biraz sen üşüyorsun.",
+          "Sen plastik bardakları sayıyorsun. Kırk bir tane. Fazlasının kimin için olduğunu biliyorsun: şoför."
+        ],
+        "disari": [
+          "Sen molada kafeteryadan çıkıyorsun, iki elinde dört bardak çay var. Hiçbiri senin değil.",
+          "Sen {r:in} atkısının yere düştüğünü görüp alıyorsun, silkeliyorsun ve sahibinin boynuna sarıyorsun.",
+          "Sen benzinlik marketinde ıslak mendil arıyorsun. Üç paketin var ama hep dördüncüsü lazım oluyor.",
+          "Sen çaycıya termosu doldurtuyorsun. Çaycı bu kadar çayı ne yapacağını soruyor. 'Kırk' diyorsun.",
+          "Sen lokantada {r:in} tabağına bir şey eklemeden duramıyorsun. {r} itiraz etmeyi çoktan bıraktı."
+        ],
+        "sahne": [
+          "Sen kuliste herkese bir yudum ılık su içiriyorsun. Kimin içmediğini aklında tutuyorsun.",
+          "Sen otel odasında kaloriferi açtın. İçeri ilk girenler teşekkür ediyor, sen başka odaya geçiyorsun.",
+          "Sen prova arasında pastil dağıtıyorsun. Şef de bir tane alıyor ve sana bakıp başını sallıyor.",
+          "Sen sahneye çıkmadan {r:in} ceketinin yakasını düzeltiyorsun. {r} aynaya bakmadan teşekkür ediyor.",
+          "Sen konser bitince kulisteki bardakları topluyorsun. Herkes alkışa gitti, sen bardaklara."
+        ]
+      },
+      "kapanis": [
+        "Dönüşte termosun dibinde bir bardaklık çay kalmıştı. Onu şoföre verdin. Şoför bunu yolculuğun en iyi çayı saydı.",
+        "Eve vardığında çantandan üç paket mendil, bir hırka ve kimin olduğunu bilmediğin bir eldiven çıktı. Eldiveni ertesi provaya götürdün.",
+        "Dönüşte koro grubuna ilk mesajı sen attın: 'Herkes bir şey yedi mi?' Kimse cevap vermedi, çünkü herkes yiyordu.",
+        "Şef yemekte sana kısa bir teşekkür etti. Sen o sırada mutfaktan {r} için bir sürahi su getiriyordun, duymadın."
+      ]
+    },
+    {
+      "id": "gece-dj",
+      "ad": "Gece DJ'i",
+      "ozet": "Hoparlör senin. Sessizlik sana doldurulmayı bekleyen bir boşluk gibi geliyor. Otobüs uyusa da çalma listen uyumuyor.",
+      "eksen": { "atilgan": 2, "sosyal": 2, "duzenli": -2, "sakaci": 1, "duygusal": 0, "lider": 1 },
+      "dilekler": ["radyo-bizde", "yol-sarkisi", "!sessiz-kural", "kestirme", "davetli"],
+      "anlar": {
+        "otobus": [
+          "Sen telefonunu hoparlöre bağlamak için şoföre üçüncü kez gülümsüyorsun. Kablo uzun, şoför ikna olmak üzere.",
+          "Sen arka sırada bir şarkı başlatıp ilk dizeyi tek başına söylüyorsun. İkinci dizede yanındakiler geliyor.",
+          "Sen {r:e} kulaklığının bir tekini verdin. Şarkı bitince {r} öbür tekini de istiyor.",
+          "Sen sıradaki şarkıyı seçmek için listede aşağı iniyorsun. Liste dört saatlik, yol üç.",
+          "Sen termos kapağıyla ritim tutuyorsun. Otobüsün sağ tarafı seninle aynı tempoda sallanıyor."
+        ],
+        "disari": [
+          "Sen mola yerinin hoparlöründen çalan şarkıyı ilk notasından tanıyorsun ve otoparkta ufak bir dans ediyorsun.",
+          "Sen benzinlikte camından müzik gelen bir kamyoncuyla şarkı değiş tokuşu yapıyorsun. Seninkini beğendi.",
+          "Sen {r:i} yol kenarında şarkı söylemeye ikna etmeye çalışıyorsun. {r} hayır diyor ama ayağı ritim tutuyor.",
+          "Sen {r:le} birlikte lokantadaki radyonun sesini bir tık açtın. Garson fark etti ve bir tık daha açtı.",
+          "Sen pazarda bir teyzeye en sevdiği şarkıyı soruyorsun. Teyze söylüyor, sen hemen listene ekliyorsun."
+        ],
+        "sahne": [
+          "Sen kuliste ısınma için bir şarkı açtın. Şef kapatmadı, bunu bir zafer sayıyorsun.",
+          "Sen otel odasında telefonu bir bardağın içine koyup hoparlör yaptın. Koridordan iki oda daha geliyor.",
+          "Sen prova arasında piyanoya geçip bildiğin tek parçayı çalıyorsun. {r} hemen üstüne söz uyduruyor.",
+          "Sen sahne arkasında ayağınla tempo tutuyorsun. Tahta tıkırdıyor, {r} ayağını tutuyor.",
+          "Sen konserden sonra lobide herkesi bir şarkı daha söylemeye çağırıyorsun. Resepsiyonist de dinlemek için kalmış."
+        ]
+      },
+      "kapanis": [
+        "Dönüşte herkes uyurken sen yolun şarkılarını sırayla dinledin. Listeye bir ad verdin, adı otobüsün plakası oldu.",
+        "{r} eve varınca sana tek bir mesaj attı: 'O şarkının adı neydi?' Yarım saat boyunca hangi şarkı olduğunu çözmeye çalıştınız.",
+        "Gece yarısı koro grubuna yolun çalma listesini attın. Sabaha kadar on iki kişi dinledi, biri de şefti.",
+        "Gelecek gezi için şoförün hoparlörüne uyan bir kablo aldın. Kutusu hâlâ açılmadı, bekliyor."
+      ]
+    },
+    {
+      "id": "kaos-ustasi",
+      "ad": "Kaos Ustası",
+      "ozet": "Plan senin için sadece bir öneri. Kestirme görünce gözün parlıyor, şefin düdüğünü görünce elin cebine gidiyor.",
+      "eksen": { "atilgan": 2, "sosyal": 0, "duzenli": -2, "sakaci": 2, "duygusal": -2, "lider": -1 },
+      "dilekler": [
+        "kestirme",
+        "sofor-kizgin",
+        "duduk-bizde",
+        "kardan-sef",
+        "!sessiz-kural",
+        "kiyafet-karisik",
+        "termos-bitti"
+      ],
+      "anlar": {
+        "otobus": [
+          "Sen uyuyan {r:in} ayakkabı bağcıklarını birbirine bağlamayı düşünüyorsun, sonra vazgeçiyorsun. Şimdilik.",
+          "Sen şoföre 'Burada bir köy yolu var' diyorsun. Yolu bilmiyorsun ama haritada iyi görünüyor.",
+          "Sen {r:in} telefonunun dilini değiştirdin. {r} henüz fark etmedi, sen fark edeceği anı bekliyorsun.",
+          "Sen otobüsün mikrofonunu buldun ve açık mı diye hafifçe üflüyorsun. Açıkmış.",
+          "Sen koridorda yürürken her koltuğa bir şaka bırakıyorsun. Bir kısmı sana geri dönüyor."
+        ],
+        "disari": [
+          "Sen molada şoförle otobüsü biraz da senin sürmen için pazarlık ediyorsun. Şoför gülüyor ama anahtarı vermiyor.",
+          "Sen benzinlik görevlisine 'Kırk kişiyiz, bize bir sürpriz yapın' diyorsun. Görevli bunu ciddiye alıyor.",
+          "Sen {r:i} yolun karşısındaki tepeye çıkmaya ikna ettin. Mola on beş dakika, tepe yirmi.",
+          "Sen herkesi bir tabelanın önünde poz vermeye çağırıyorsun. Tabelada 'Dikkat, heyelan bölgesi' yazıyor.",
+          "Sen pazarda en tuhaf sebzeyi arıyorsun. Bulunca otobüse götüreceksin, nedenini sonra düşünürsün."
+        ],
+        "sahne": [
+          "Sen kuliste şefin düdüğünü bir an eline alıp geri bırakıyorsun. Kimse görmedi, ama sen biliyorsun.",
+          "Sen otel koridorunda kapılara yanlış isim kartları yapıştırıyorsun. {r} seni gördü ve bir kart da o istiyor.",
+          "Sen prova salonunda piyano taburesinin ayarıyla oynuyorsun. Şef oturunca anlayacak.",
+          "Sen {r:e} bisin ne olacağını yanlış söyledin. Şimdi doğrusunu söylüyorsun ama artık inanmıyor.",
+          "Sen konserden sonra sahne ışıklarının düğmesini arıyorsun. Bulursan ne yapacağını bilmiyorsun, ama bulmak istiyorsun."
+        ]
+      },
+      "kapanis": [
+        "Dönüşte herkes uyurken bir kestirme daha önerdin. Şoför bu kez cevap bile vermedi. Bu da bir başarı sayılır.",
+        "Eve vardığında cebinden bir mola yerinin anahtarlığı, iki şeker ve kâğıttan bir papyon çıktı. Papyonu {r:e} geri verdin.",
+        "Yolculuğun hikâyesi anlatılırken her bölümde adın geçti. Sen hiçbirini doğrulamadın, hiçbirini de yalanlamadın.",
+        "Şef dönüşte sana 'Gelecek yıl yanıma oturacaksın' dedi. Bu bir ödül değildi, ama sen öyle aldın."
+      ]
+    },
+    {
+      "id": "sessiz-gozlemci",
+      "ad": "Sessiz Gözlemci",
+      "ozet": "Az konuşuyorsun ama otobüste olan her şeyi biliyorsun. Kimin kime küs olduğunu senden önce kimse fark etmedi.",
+      "eksen": { "atilgan": -2, "sosyal": -2, "duzenli": 0, "sakaci": 1, "duygusal": -1, "lider": -1 },
+      "dilekler": ["sessiz-kural", "yer-kavgasi", "!radyo-bizde", "otel-karisik", "!davetli"],
+      "anlar": {
+        "otobus": [
+          "Sen cam kenarından ön sıradaki iki kişinin aynı anda aynı şeye güldüğünü izliyorsun. Aklına yazdın.",
+          "Sen {r:in} aynı soruyu üçüncü kez sorduğunu sayıyorsun. Cevabı biliyorsun, söylemiyorsun.",
+          "Sen kulaklık takıyorsun ama müzik açık değil. Bunu otobüste bilen tek kişi sensin.",
+          "Sen otobüsün en sessiz köşesindesin. En çok şeyin duyulduğu koltuk da orası.",
+          "Sen {r:in} termostan iki kez çay aldığını gördün. Kimse sormadı, sen de anlatmayacaksın."
+        ],
+        "disari": [
+          "Sen molada kalabalıktan on adım uzakta, bir duvarın dibinde çay içiyorsun. Herkesi görüyorsun, kimse seni görmüyor.",
+          "Sen benzinlikte {r:in} aynı çikolatayı dört kez alıp bıraktığını izliyorsun. Beşincide alıyor.",
+          "Sen yol kenarında bir köpekle uzun uzun bakışıyorsun. Konuşmadan anlaştınız.",
+          "Sen lokantada masanın ucundasın. Öbür uçta başlayan tartışmayı baştan sona izliyorsun.",
+          "Sen pazarda teyzenin domatesleri nasıl dizdiğini izliyorsun. Bir sistemi var, çözmek üzeresin."
+        ],
+        "sahne": [
+          "Sen kuliste aynanın köşesinden herkesin ne kadar gergin olduğunu ölçüyorsun. En gergin olan, en çok şaka yapan.",
+          "Sen otel lobisinde koltuğa gömülmüşsün. Oda karmaşasının nasıl çözüleceğini biliyorsun, sorulmayı bekliyorsun.",
+          "Sen prova salonunda {r:in} girişi kaçırmak üzere olduğunu fark edip dirseğinle hafifçe dürtüyorsun.",
+          "Sen sahnenin kenarındasın. Ön sıradaki bir teyzenin sözlere dudaklarıyla eşlik ettiğini görüyorsun.",
+          "Sen konserden sonra salonun boşalmasını izliyorsun. En son çıkan sensin, {r} kapıda bekliyor."
+        ]
+      },
+      "kapanis": [
+        "Dönüşte herkes uyurken yolculuğun bütün hikâyesini kafanda baştan bir kez daha izledin. Bir iki yerini düzelttin.",
+        "Koro grubunda biri 'O an kim neredeydi?' diye sordu. Cevabı biliyordun. Bir saat sonra tek kelimeyle yazdın.",
+        "{r} dönüşte sana 'Sen hiç konuşmadın' dedi. Sen 'Konuştum' dedin. Bu yolculuktaki en uzun cümlen buydu.",
+        "Eve vardığında defterine üç satır yazdın. Yolculuğun en doğru özeti o üç satırdı ve kimse okumayacak."
+      ]
+    },
+    {
+      "id": "uykucu",
+      "ad": "Uykucu",
+      "ozet": "Otobüs kalktığı an gözlerin kapanıyor. Yolun yarısını kaçırıyorsun, öbür yarısını kaçırdığını sonradan duyuyorsun.",
+      "eksen": { "atilgan": -1, "sosyal": 1, "duzenli": -2, "sakaci": 0, "duygusal": -1, "lider": -2 },
+      "dilekler": ["sessiz-kural", "!radyo-bizde", "prova-atlandi", "!yol-sarkisi", "kabak-yolcu", "gec-kaldik"],
+      "anlar": {
+        "otobus": [
+          "Sen kalkıştan dört dakika sonra uyuyorsun. Başın {r:in} omzunda, {r} kıpırdamamaya çalışıyor.",
+          "Sen uykunda bir şey kaçırdığını hissediyorsun. Gözünü açıyorsun, herkes sana bakıyor, gözünü kapatıyorsun.",
+          "Sen boyun yastığını şişiriyorsun. Bu otobüste en hazırlıklı olduğun konu bu.",
+          "Sen yarı uykuda bir oylamaya katıldın. Neye oy verdiğini bilmiyorsun ama senin seçeneğin kazandı.",
+          "Sen camla koltuk arasında kusursuz açıyı buldun. Bulman yirmi dakika sürdü, bozmayacaksın."
+        ],
+        "disari": [
+          "Sen molada otobüsten inmiyorsun. Kafeteryadan gelen sesleri rüyana dahil ediyorsun.",
+          "Sen benzinlik marketinde bir rafa yaslanıp gözlerini kapıyorsun. {r} seni bir dakika sonra buluyor.",
+          "Sen yol kenarındaki bankta yüzünü güneşe dönüyorsun. Mola on beş dakika, sen yirmi dakikalık bir uykuya niyetlisin.",
+          "Sen lokantada çorbanı içerken esniyorsun ve masanın tamamı ardından esniyor. Bunu sana kimse affetmiyor.",
+          "Sen {r:le} otobüse yürürken yarı uykudasın. {r} kolundan tutuyor, yönü o veriyor."
+        ],
+        "sahne": [
+          "Sen otel odasına girer girmez yatağı test ediyorsun. Test on dakika sürüyor, bavulları {r} taşıyor.",
+          "Sen kuliste sandalyede gözlerini dinlendiriyorsun. Seni sahne anonsunda {r} uyandıracak.",
+          "Sen prova salonunda piyanonun arkasındaki köşeye yerleştin. Şef seni görmedi ama esnediğini duydu.",
+          "Sen sahnede tamamen uyanıksın. Bu yolculukta ilk kez. Herkes buna şaşırıyor, sen de.",
+          "Sen konserden sonra lobide oturduğun koltukta uyukluyorsun. Çevrende kırk kişi akşam yemeğini tartışıyor."
+        ]
+      },
+      "kapanis": [
+        "Dönüş yolunu baştan sona uyudun. Uyandığında evin önündeydin. {r} yolda olanları anlattı, hiçbirine inanmadın.",
+        "Yolculuğun fotoğraflarının yarısında uyuyorsun. Koro grubunda bunlardan bir albüm yapıldı, adı da senin adın.",
+        "Eve varınca yatağa uzandın ve uyuyamadın. Otobüsün sallantısı yoktu. Bir süre tavana baktın.",
+        "Şef dönüşte 'Konserde çok dinçtin' dedi. Haklıydı. Yolculuğun bütün enerjisini oraya saklamıştın."
+      ]
+    },
+    {
+      "id": "diplomat",
+      "ad": "Diplomat",
+      "ozet": "İki taraf kavga ederken sen ikisine de hak veriyorsun. Bu kimseyi sakinleştirmiyor ama herkes seni seviyor.",
+      "eksen": { "atilgan": -1, "sosyal": 2, "duzenli": 0, "sakaci": -1, "duygusal": 1, "lider": 1 },
+      "dilekler": ["!yer-kavgasi", "sofor-dost", "!sofor-kizgin", "davetli", "!otel-karisik"],
+      "anlar": {
+        "otobus": [
+          "Sen sopranolarla altoların tam ortasındasın. İki taraf da sana dönüp konuşuyor, sen ikisine de başını sallıyorsun.",
+          "Sen cam tartışmasına üçüncü bir seçenek buldun: yarım açık. Kimse sevmedi ama herkes kabul etti.",
+          "Sen {r:e} küs olduğu kişinin aslında ne demek istediğini anlatıyorsun. {r} dinliyor, ikna olmuyor.",
+          "Sen şoförle arka sıra arasında haber taşıyorsun. Ses biraz kısılsın, mola biraz uzasın.",
+          "Sen {r:le} arasında paylaşılamayan son simidi ikiye bölüyorsun. İki yarım da senden memnun, sen simitsiz kalıyorsun."
+        ],
+        "disari": [
+          "Sen molada şoförün yanına oturmuş çay içiyorsun. Gerekirse koro adına özür dilemeye hazırsın.",
+          "Sen benzinlik görevlisiyle kırk kişilik tuvalet sırasını konuşuyorsun. Görevli anahtarı sana veriyor.",
+          "Sen lokantada mantı ile gözleme oylamasında çekimser kaldın. {r} sana iki tabak birden getiriyor.",
+          "Sen {r:le} yol kenarında yürüyor, şefin aslında kızgın olmadığını anlatıyorsun. Pek emin değilsin.",
+          "Sen pazarda bir teyzeyle konser saatini konuşuyorsun. Teyze gelecek, sen de bundan emin değilsin."
+        ],
+        "sahne": [
+          "Sen resepsiyonda oda karmaşasını tatlı dille çözmeye çalışıyorsun. Resepsiyonist de sana dertlerini anlatıyor.",
+          "Sen kuliste aynanın sırasını yönetiyorsun. Herkese otuz saniye. Kendi sıranı {r:e} verdin.",
+          "Sen prova salonunu öbür grubun şefiyle paylaştırdın. İki şef de kendi kazandığını düşünüyor.",
+          "Sen sahneye çıkmadan iki küs altonun arasına geçip ikisinin de elini tutuyorsun. Kimse bırakmıyor.",
+          "Sen konser sonrası yemekte masanın iki ucunu tek bir sohbette birleştirmeye çalışıyorsun. Garson araya giriyor."
+        ]
+      },
+      "kapanis": [
+        "Dönüşte iki küs kişiyi yan yana oturttun. Yolun sonunda ikisi de uyuyordu, aynı yöne eğilmiş.",
+        "Koro grubunda bir tartışma başladı ve sen bitirdin. Kimse nasıl bittiğini anlamadı, sen de tam anlatamazsın.",
+        "Şoför inerken herkesle değil, yalnızca seninle tokalaştı. {r} bunu gördü ve bir şey sormadı.",
+        "Eve vardığında yolculuğu anlattın: herkes iyi insandı, herkes biraz haklıydı. Evdekiler 'Yine mi' dedi."
+      ]
+    },
+    {
+      "id": "sahne-isigi",
+      "ad": "Sahne Işığı",
+      "ozet": "Işık nereye düşüyorsa oraya bir adım yaklaşıyorsun. Bir solo boşta kalırsa elin herkesinkinden önce kalkıyor.",
+      "eksen": { "atilgan": 2, "sosyal": 0, "duzenli": 0, "sakaci": 0, "duygusal": 2, "lider": 2 },
+      "dilekler": ["solo-sozu", "davetli", "kagit-papyon", "!prova-atlandi", "!kiyafet-karisik", "yol-sarkisi"],
+      "anlar": {
+        "otobus": [
+          "Sen mikrofonu görünce anons yapmak için bir bahane arıyorsun. Sağda bir inek var. Bahane bulundu.",
+          "Sen camdaki yansımana bakarak nakaratın son notasını sessizce çalışıyorsun.",
+          "Sen {r:e} solo kısmını bir kez daha dinletiyorsun. {r} dördüncü kez dinliyor ve yüzünü hâlâ koruyor.",
+          "Sen otobüsün ortasında ayağa kalkıp bir fıkra anlatıyorsun. Gülen az, alkışlayan çok. Sen alkışı alıyorsun.",
+          "Sen konser kıyafetini torbasından çıkarıp bir kez daha bakıyorsun. Ütüsü yerinde."
+        ],
+        "disari": [
+          "Sen kafeteryanın ortasında bir şarkıya başlıyorsun. İkinci dizede {r} sessizce masadan kalkıyor.",
+          "Sen manzara noktasındaki fotoğrafta öne geçtin. Kadrajda vadi var, koro var, en önde sen.",
+          "Sen benzinlik görevlisine koronun adını, konserin yerini ve kendi partini söylüyorsun. Görevli yalnızca kaç kişi olduğunuzu sormuştu.",
+          "Sen pazarda bir teyzeye tek başına şarkı söylüyorsun. Teyze bir domates uzatıyor, sen eğilip selam veriyorsun.",
+          "Sen {r:i} yol kenarında video çekmeye ikna ettin. Arkadan bir traktör geçti, çekim baştan."
+        ],
+        "sahne": [
+          "Sen kuliste aynanın önünde en uzun kalan kişisin. Arkanda kuyruk var, sen papyonunun açısına bakıyorsun.",
+          "Sen sahneye ilk çıkacakların arasındasın. Kimse seni seçmedi, sadece {r:le} kapının önünde duruyordunuz.",
+          "Sen otel lobisindeki misafirlere bir şarkı daha teklif ediyorsun. Şef 'Bir tane' dedi. Sen ikinciyi düşünüyorsun.",
+          "Sen prova salonunda sesini en arka köşeye kadar gönderiyorsun. {r} orada durup el işaretiyle onaylıyor.",
+          "Sen konserin sonunda bir adım fazla öne çıkıp eğiliyorsun. Işık tam üstünde, bunu biliyorsun."
+        ]
+      },
+      "kapanis": [
+        "Dönüşte konserin bir videosunu buldun. Yüz on ikinci saniyede kadrajda tek başınaydın. O saniyeyi otuz kez izledin.",
+        "Şef gelecek konser için yeni bir solo açacağını söyledi. Cümlesini bitirmeden elini kaldırdın.",
+        "{r} dönüşte sana 'Sahnede bir başkaydın' dedi. Bunu otobüste iki kez daha söyletmeyi başardın.",
+        "Eve vardığında aynanın karşısında selam verişini bir kez daha denedin. Bu sefer bir adım geride durdun. Daha iyi oldu."
+      ]
+    },
+    {
+      "id": "kayip-esya",
+      "ad": "Kayıp Eşya Bürosu",
+      "ozet": "Bir şeyin hep bir yerde kalıyor ve herkes onu senin için arıyor. Karşılığında sen de herkesin kayıplarını buluyorsun.",
+      "eksen": { "atilgan": 1, "sosyal": 2, "duzenli": -2, "sakaci": 0, "duygusal": 2, "lider": -1 },
+      "dilekler": ["canta-kaldi", "kiyafet-karisik", "kagit-papyon", "duduk-bizde", "!gec-kaldik"],
+      "anlar": {
+        "otobus": [
+          "Sen koltuğun altında kulaklığını arıyorsun. Başka birinin eldivenini, bir simidi ve bir kalem buldun.",
+          "Sen {r:e} telefonunu arattırıyorsun. Telefon çalıyor, ses senin cebinden geliyor.",
+          "Sen nota çantanı açıyorsun. Notalar orada, kalemin yok. Kalem {r:de}.",
+          "Sen bavulunu bagajda unuttuğunu düşünüp telaşlanıyorsun. Sonra fark ediyorsun: üstünde oturuyorsun.",
+          "Sen otobüste bulduğun sahipsiz eşyaları bir poşette topluyorsun. Poşet büyüyor, sahipleri çıkmıyor."
+        ],
+        "disari": [
+          "Sen molada şapkanı kafeteryada bıraktın. Kafeteryadaki çocuk şapkanı takmış, sana el sallıyor.",
+          "Sen benzinlikte biletini arıyorsun. Bilet cebinde. Dört cebin var ve hep en son baktığın cepte.",
+          "Sen yol kenarında {r:in} düşürdüğü atkıyı buldun. Atkı senin değil ama sende daha iyi duruyor.",
+          "Sen lokantadan çıkarken montunu sandalyede unuttun. {r} arkandan koşuyor, sen otobüse koşuyorsun.",
+          "Sen pazarda poşetini bir tezgâhta bırakmak üzeresin. Teyze poşeti kaldırmış, alışkın gibi seni bekliyor."
+        ],
+        "sahne": [
+          "Sen kuliste papyonunu arıyorsun. Papyon boynunda, ters. {r} söylemek için doğru anı bekliyor.",
+          "Sen lobide oda anahtarını arıyorsun. Anahtar odanın kapısında, kilidin üstünde asılı duruyor.",
+          "Sen prova salonunda notanın ikinci sayfasını arıyorsun. Sayfa piyanonun üstünde, şefin notalarına karışmış.",
+          "Sen sahneye çıkmadan ceplerini son kez yokluyorsun. Hepsi dolu ve hiçbirindeki şey senin değil.",
+          "Sen konserden sonra kulisteki unutulmuş eşyaları topluyorsun. Kendi su şişeni de orada buldun, dünkü."
+        ]
+      },
+      "kapanis": [
+        "Dönüşte yolculuk boyunca kaybettiğin her şey bir poşette sana geri verildi. Poşeti {r} hazırlamıştı.",
+        "Eve vardığında anahtarını aradın ve kapıda kaldın. Sonra anahtarı ceketinin astarında buldun. İlk günden beri oradaymış.",
+        "Dönüşte koro grubunda bir kayıp eşya listesi açıldı. Listenin yarısı senindi, öbür yarısını sen bulmuştun.",
+        "Bavulunu açınca içinden başka birinin gömleği çıktı. Ertesi gün sahibine verdin. Kendi gömleğin onda da değildi."
+      ]
+    },
+    {
+      "id": "atistirmalik",
+      "ad": "Atıştırmalık Bakanı",
+      "ozet": "Çantandan çıkanlarla bir mola yeri açılır. Şakaların da atıştırmalıkların gibi: herkese yetiyor, bazen bayat.",
+      "eksen": { "atilgan": 0, "sosyal": 2, "duzenli": 1, "sakaci": 2, "duygusal": 0, "lider": -1 },
+      "dilekler": ["!termos-bitti", "kabak-yolcu", "kardan-sef", "davetli", "prova-atlandi", "!sessiz-kural"],
+      "anlar": {
+        "otobus": [
+          "Sen çantandan bir paket leblebi çıkarıyorsun. Hışırtı duyuluyor, yedi kafa aynı anda sana dönüyor.",
+          "Sen kraker paketini koridorda gezdiriyorsun, her koltuğa bir de espri bırakıyorsun. Kraker bitiyor, espriler bitmiyor.",
+          "Sen {r:e} son kurabiyeyi verdin, karşılığında ne olduğunu bilmediğin bir şeker aldın. Takas sayılır.",
+          "Sen arka sırada atıştırmalıkları türlerine göre diziyorsun: tuzlular, tatlılar ve kimin getirdiği belli olmayanlar.",
+          "Sen otobüsün ortasında bir bilgi yarışması başlattın. {r} önde gidiyor, ödül sende: yarım paket bisküvi."
+        ],
+        "disari": [
+          "Sen kafeteryanın tezgâhındaki her şeyden birer tane tadıyorsun. Bilimsel bir çalışma bu.",
+          "Sen benzinlik marketinden otobüse kırk kişilik çekirdek taşıyorsun. Şoför kabukları düşünüp iç çekiyor.",
+          "Sen pazarda bir teyzeden kuru incir aldın ve otobüse kadar yarısını dağıttın. Teyzeye de bir espri bıraktın, güldü.",
+          "Sen lokantada menüyü herkesten önce ezberledin. {r} ne yiyeceğini sana soruyor.",
+          "Sen yol kenarında {r:le} son simidin yarısı için pazarlık ediyorsun. Pazarlık bir şarkıyla bitecek gibi."
+        ],
+        "sahne": [
+          "Sen kuliste ses için bal ve limon getirdin. Kavanozun başında küçük bir kuyruk var, şef de orada.",
+          "Sen otel odasında atıştırmalıkları yatağın üstüne serdin. Oda kısa sürede koridorun yarısını ağırlıyor.",
+          "Sen prova arasında piyanonun üstüne bir paket kuru kayısı bıraktın. Şef bir tane aldı, bir şey demedi.",
+          "Sen sahneye çıkmadan {r:e} bir şeker uzatıyorsun. {r} sahnede şeker çiğnenmeyeceğini senden önce hatırlıyor.",
+          "Sen konser sonrası yemeğe herkesten önce oturup ekmek sepetini kontrol altına alıyorsun."
+        ]
+      },
+      "kapanis": [
+        "Dönüşte çantanda tek bir şey kalmıştı: bir paket kraker. Onu şoförle paylaştın. Şoför ilk kez güldü.",
+        "Dönüşte koro grubunda 'Leblebi kimdeydi?' diye soruldu. Herkes biliyordu ama yine de seni etiketlediler.",
+        "Eve vardığında boş paketleri saydın: on dört. {r} 'Yarısını ben yedim' diye mesaj attı. Haklıydı.",
+        "Gelecek gezi için şimdiden bir liste yaptın. İki sütun var: atıştırmalıklar ve otobüste anlatılacaklar. İkisi de uzun."
+      ]
+    },
+    {
+      "id": "cam-kenari-sairi",
+      "ad": "Cam Kenarı Şairi",
+      "ozet": "Camdan geçen her köy sana bir şey hatırlatıyor. Yolun en güzel cümlelerini sen kuruyorsun, kafanın içinde.",
+      "eksen": { "atilgan": -2, "sosyal": -1, "duzenli": 0, "sakaci": -1, "duygusal": 2, "lider": -2 },
+      "dilekler": ["yol-sarkisi", "kestirme", "!radyo-bizde", "solo-sozu", "kardan-sef"],
+      "anlar": {
+        "otobus": [
+          "Sen alnını cama dayamış, yağmur damlalarının yarışını izliyorsun. Soldaki kazanacak gibi.",
+          "Sen telefonuna bir dize yazdın, sildin, yeniden yazdın. Dize şimdi daha kısa ve daha doğru.",
+          "Sen {r:in} söylediği bir lafı defterine not ediyorsun. {r} bunun bir gün bir şarkıya gireceğini bilmiyor.",
+          "Sen kulaklıkta yağmurlu bir şarkı dinliyorsun. Dışarıda güneş var, bunu umursamıyorsun.",
+          "Sen az önce geçtiğiniz köyün adını içinden tekrarlıyorsun. Kulağa bir nakarat gibi geliyor."
+        ],
+        "disari": [
+          "Sen molada herkesten uzakta, bir tarlanın kenarındasın. Rüzgâr ekinleri bir yöne yatırıyor, sen izliyorsun.",
+          "Sen benzinliğin arkasındaki eski bir tabelanın fotoğrafını çekiyorsun. Kimse nedenini sormuyor, iyi ki.",
+          "Sen yol kenarından bir taş alıp cebine koyuyorsun. Bu yolculuktan aldığın tek hatıra olacak, belki.",
+          "Sen lokantanın camından dağlara bakarken çorban soğudu. {r} garsondan ısıtmasını rica ediyor.",
+          "Sen pazarda bir teyzenin mırıldandığı türküyü dinlerken gözlerin doluyor. {r} görüyor ve mendil uzatıyor."
+        ],
+        "sahne": [
+          "Sen otel odasının penceresinden şehrin ışıklarına bakıyorsun. {r} televizyona bakıyor, arada da sana.",
+          "Sen kuliste notanın kenarına, en sevdiğin ölçünün yanına küçük bir yıldız çiziyorsun.",
+          "Sen prova salonunda boş sandalyelere bakıp akşam onlara kimlerin oturacağını düşünüyorsun.",
+          "Sen son parçanın son akorunda gözlerini kapıyorsun. Açtığında salon alkışlıyor.",
+          "Sen konserden sonra boş sahneye bir kez daha bakıyorsun. {r} kapıda bekliyor, acele ettirmiyor."
+        ]
+      },
+      "kapanis": [
+        "Dönüşte camdan ay görünüyordu. Bütün yol ona baktın. Eve vardığında defterinde yarım bir şiir vardı.",
+        "Yolculuğun en güzel anını kimseye anlatmadın. Bir mola yerinde, otobüsün gölgesinde, bir dakika. O sende kaldı.",
+        "{r} dönüşte yolculuğu tek cümleyle özetlemeni istedi. Bir cümle kurdun. {r} onu koro grubuna yazdı.",
+        "Eve vardığında cebindeki taşı masana koydun. Ne zaman baksan aklına otobüsün sesi geliyor."
+      ]
+    }
+  ],
+  "dilekler": {
+    "canta-kaldi": {
+      "var": "Bir nota çantası otogarda unutulsun, konsere notasız çıkılsın.",
+      "yok": "Kimsenin nota çantası bir bankta kalmasın."
+    },
+    "sofor-kizgin": {
+      "var": "Şoför en az bir kez koroya gerçekten kırılsın.",
+      "yok": "Şoför yol boyunca koroya bir kez bile kırılmasın."
+    },
+    "sofor-dost": { "var": "Şoför koroya 'biz' demeye başlasın.", "yok": "Şoför şoför kalsın, koroyla arkadaş olmasın." },
+    "solo-sozu": {
+      "var": "Biri şefe konserdeki dört ölçülük soloyu söyleyeceğine söz versin.",
+      "yok": "Dört ölçülük soloyu kimse üstlenmesin."
+    },
+    "kestirme": {
+      "var": "Otobüs en az bir kez otoyoldan çıkıp kestirmeye girsin.",
+      "yok": "Otobüs otoyoldan hiç ayrılmasın."
+    },
+    "kagit-papyon": {
+      "var": "Biri nota kâğıdından papyon katlayıp takmak zorunda kalsın.",
+      "yok": "Herkesin papyonu kumaştan olsun, kâğıt papyon görülmesin."
+    },
+    "radyo-bizde": { "var": "Otobüsün hoparlörü koroya geçsin.", "yok": "Hoparlör şoförde kalsın, radyosu susmasın." },
+    "sessiz-kural": { "var": "Şefin sessizlik kuralı yürürlüğe girsin.", "yok": "Otobüste kimseye susması söylenmesin." },
+    "kabak-yolcu": {
+      "var": "Otobüse bir kabak binsin ve kendi koltuğunda gitsin.",
+      "yok": "Otobüse kabak falan girmesin."
+    },
+    "kiyafet-karisik": { "var": "Konser kıyafetleri birbirine karışsın.", "yok": "Herkes sahneye kendi kıyafetiyle çıksın." },
+    "priz-nobeti": {
+      "var": "Otobüsün prizine bir nöbetçi ve bir sıra listesi konsun.",
+      "yok": "Prizin bekçisi olmasın, sıra listesi yapılmasın."
+    },
+    "gec-kaldik": {
+      "var": "Koro programın gerisinde kalsın, konsere son dakikada yetişilsin.",
+      "yok": "Otobüs programa dakikası dakikasına uysun."
+    },
+    "duduk-bizde": { "var": "Şefin düdüğü bir koristin cebine girsin.", "yok": "Şefin düdüğü yolculuk boyunca şefte kalsın." },
+    "yol-sarkisi": {
+      "var": "Otobüste bir şarkı uydurulsun ve sözleri yazılsın.",
+      "yok": "Yolda kimse şarkı uydurmasın, repertuvar yeter."
+    },
+    "yer-kavgasi": {
+      "var": "Sopranolarla altolar arasında bir koltuk kavgası çıksın.",
+      "yok": "Kimse kimseye koltuk yüzünden küsmesin."
+    },
+    "davetli": { "var": "Yolda tanışılan biri konsere davet edilsin.", "yok": "Konsere yoldan kimse davet edilmesin." },
+    "kardan-sef": {
+      "var": "Şefe benzeyen bir kardan adam yapılsın ve fotoğrafı çekilsin.",
+      "yok": "Şefin kardan heykeli yapılmasın."
+    },
+    "termos-bitti": { "var": "Büyük çay termosu yolun başında bitsin.", "yok": "Çay termosu yol boyunca bitmesin." },
+    "prova-atlandi": { "var": "Yoldaki prova atlansın ya da kısalsın.", "yok": "Yoldaki prova tam ve eksiksiz yapılsın." },
+    "otel-karisik": {
+      "var": "Otel rezervasyonu karışsın, birileri odasız kalsın.",
+      "yok": "Otelde herkesin bir yatağı olsun."
+    }
+  },
+  "dilekSonu": {
+    "oldu": [
+      "Gizli dileğin gerçek oldu. Kimse senin parmağın olduğunu bilmiyor, böyle kalsın.",
+      "Dileğin tuttu. Yolculuk tam istediğin yere saptı, sen de hiçbir şey olmamış gibi baktın.",
+      "İstediğin oldu. Bunu otobüste kimseye söyleme, hepsi kendi fikirleri sanıyor.",
+      "Dileğin gerçekleşti. Gelecek yıl aynısını isteyebilirsin, ama bu kadar kolay olmayacak."
+    ],
+    "olmadi": [
+      "Gizli dileğin olmadı. Yol başka yöne gitti, sen de onunla gitmek zorundaydın.",
+      "Dileğin tutmadı. Otobüs seni dinlemedi, ama şoför de kimseyi dinlemedi.",
+      "İstediğin olmadı. Gelecek yıl daha erken davranırsın, belki biraz daha öne oturursun.",
+      "Dileğin gerçekleşmedi. Olsun, kırk kişinin yolculuğunda bir kişinin dileği az şey değil."
+    ]
+  }
+}

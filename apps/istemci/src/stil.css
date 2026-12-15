@@ -1417,3 +1417,446 @@ input:focus {
     transition: none !important;
   }
 }
+
+/* ---------- Sahne çizimlerinde küçük hareketler ---------- */
+
+.sahne-resmi .nota-ucan,
+.sahne-resmi .buhar,
+.sahne-resmi .zzz {
+  animation: sahne-suzul 3.2s ease-in-out infinite;
+}
+
+.sahne-resmi .ampul,
+.sahne-resmi .canli-nokta,
+.sahne-resmi .titrek {
+  animation: sahne-yanson 1.6s ease-in-out infinite;
+}
+
+.sahne-resmi .ses-cubuk {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: sahne-cubuk 0.8s ease-in-out infinite alternate;
+}
+
+.sahne-resmi .n2,
+.sahne-resmi .a1,
+.sahne-resmi .c1 {
+  animation-delay: -0.6s;
+}
+
+.sahne-resmi .n3,
+.sahne-resmi .a2,
+.sahne-resmi .c2 {
+  animation-delay: -1.2s;
+}
+
+@keyframes sahne-suzul {
+  50% {
+    transform: translateY(-4px);
+    opacity: 0.6;
+  }
+}
+
+@keyframes sahne-yanson {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes sahne-cubuk {
+  from {
+    transform: scaleY(0.4);
+  }
+}
+
+/* ---------- Kişilik testi, koro defteri, gizli dilek ---------- */
+
+.lobi-araclar {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.arac {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--cizgi);
+  background: var(--yuzey);
+  text-align: left;
+  min-width: 0;
+}
+
+.arac b {
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.arac span {
+  color: var(--soluk);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.testli-sayi {
+  margin-left: 10px;
+  color: var(--vurgu);
+}
+
+.test-basi {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8dvh;
+}
+
+.test-no {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.test-cizgi {
+  height: 3px;
+  background: var(--cizgi);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.test-cizgi > div {
+  height: 100%;
+  background: var(--vurgu);
+  transition: width 0.2s;
+}
+
+.test-ekrani .soru-metni {
+  flex: none;
+  animation: belir 0.2s ease-out;
+}
+
+.tip-karti {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.6dvh;
+  overflow: hidden;
+}
+
+.tip-ad {
+  font-family: var(--serif);
+  font-size: clamp(30px, 6dvh, 44px);
+  font-weight: 500;
+  color: var(--vurgu);
+  animation: cik 0.35s ease-out;
+}
+
+.tip-izler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tip-izler span {
+  padding: 3px 10px;
+  border: 1px solid var(--cizgi);
+  border-radius: 999px;
+  color: var(--soluk);
+  font-size: 13px;
+}
+
+.defter-form {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1dvh;
+}
+
+.defter-form .sekmeler {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.defter-girdi {
+  height: clamp(42px, 6.4dvh, 50px);
+  font-size: 16px;
+}
+
+.defter-liste {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8dvh;
+  overflow: hidden;
+}
+
+.defter-liste .etiket {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.defter-liste ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.defter-oge {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.defter-tur {
+  color: var(--vurgu);
+  font-size: 12px;
+  width: 38px;
+}
+
+.defter-metin {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.defter-metin em {
+  color: var(--soluk);
+  font-style: normal;
+}
+
+.defter-metin small {
+  display: block;
+  color: var(--soluk);
+  font-size: 12px;
+}
+
+.defter-sayfa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--soluk);
+  font-size: 13px;
+}
+
+/* Sahne: önceki kararın dönüşü, koronun defteri, yalnız bana gelen satır */
+.durak-basi.dolu .sahne-resmi {
+  height: clamp(56px, 11dvh, 120px);
+}
+
+.hatirlatma {
+  color: var(--vurgu);
+  font-size: clamp(12px, 1.9dvh, 14px);
+  line-height: 1.3;
+}
+
+.gonderme {
+  font-family: var(--serif);
+  font-style: italic;
+  color: #d8d2bf;
+  font-size: clamp(13px, 2dvh, 16px);
+  line-height: 1.35;
+  padding-left: 10px;
+  border-left: 2px solid var(--vurgu);
+}
+
+.an-satiri {
+  color: var(--soluk);
+  font-size: clamp(12px, 1.9dvh, 14px);
+  line-height: 1.3;
+}
+
+.an-satiri::before {
+  content: "Sen: ";
+  color: var(--yazi);
+}
+
+.koro-sahnesi .sahne-resmi {
+  outline: 1px solid var(--vurgu);
+}
+
+.kisi-ad .kisi-tip {
+  display: block;
+  color: var(--soluk);
+  font-size: 11px;
+}
+
+.secenek .isaret {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+.isaret.yarar {
+  color: var(--iyi);
+}
+
+.isaret.ters {
+  color: var(--kotu);
+}
+
+.secen-sayi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.dilek-serit {
+  padding: 2px 0;
+  border: none;
+  background: none;
+  color: var(--soluk);
+  font-size: 13px;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.dilek-serit.tutuyor {
+  color: var(--iyi);
+}
+
+.dilek-acik {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--vurgu-zemin);
+  font-size: 13px;
+  line-height: 1.35;
+  animation: belir 0.2s ease-out;
+}
+
+.dilek-acik b {
+  font-weight: 500;
+}
+
+.sayiliyor {
+  color: var(--soluk);
+  font-size: 15px;
+}
+
+.noktalar i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 4px;
+  border-radius: 50%;
+  background: var(--vurgu);
+  animation: nabiz 0.9s infinite ease-in-out;
+}
+
+.noktalar i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.noktalar i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes nabiz {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.iz-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--vurgu);
+  font-size: 13px;
+}
+
+.dilek-flas {
+  animation: cik 0.4s ease-out;
+}
+
+.dilek-flas.yaklasti {
+  color: var(--iyi);
+}
+
+.dilek-flas.uzaklasti {
+  color: var(--kotu);
+}
+
+/* Final: dilekler ve kişisel sayfa */
+.dilekler {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.dilekler li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 2px 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--cizgi);
+}
+
+.dilek-isaret {
+  grid-row: span 2;
+  color: var(--soluk);
+  font-size: 12px;
+}
+
+.dilekler li.tuttu .dilek-isaret {
+  color: var(--iyi);
+}
+
+.dilek-kim small {
+  margin-left: 6px;
+  color: var(--soluk);
+  font-size: 12px;
+}
+
+.dilek-kim b {
+  font-weight: 500;
+}
+
+.dilekler li.ben .dilek-kim b {
+  color: var(--vurgu);
+}
+
+.dilek-metni {
+  font-size: 13px;
+  color: #cfcdc6;
+  line-height: 1.3;
+}
+
+.dilek-sonu {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--soluk);
+}
+
+.dilek-sonu b {
+  display: block;
+  color: var(--yazi);
+  font-weight: 500;
+}
+
+.dilek-sonu.tuttu b {
+  color: var(--iyi);
+}
