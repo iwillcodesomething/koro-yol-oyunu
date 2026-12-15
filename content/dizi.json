@@ -1,0 +1,3219 @@
+{
+  "bayraklar": {
+    "canta-kaldi": "Bir nota çantası otogardaki bankta kaldı, içinde konserin notaları var.",
+    "sofor-kizgin": "Şoför koroya kırgın: korna, çıkmaz yol ya da traktör yüzünden.",
+    "sofor-dost": "Şoför koroyla arkadaş oldu, artık 'biz' diyor.",
+    "solo-sozu": "Kahraman, şefe konserdeki dört ölçülük soloyu söyleyeceğine söz verdi.",
+    "kestirme": "Otobüs otoyoldan çıkıp köy yolundan kestirmeye girdi.",
+    "kagit-papyon": "Biri papyonunu unuttu, nota kâğıdından papyon katladı.",
+    "radyo-bizde": "Otobüsün hoparlörü korodan yana, şoförün radyosu kapalı.",
+    "sessiz-kural": "Şefin sessizlik kuralı yürürlükte: sesler konsere kadar dinlenecek.",
+    "kabak-yolcu": "Bir çiftçinin hediye ettiği dev kabak otobüste kendi koltuğunda yolculuk ediyor.",
+    "kiyafet-karisik": "Kırk aynı siyah kıyafet torbası birbirine karıştı.",
+    "priz-nobeti": "Otobüsteki tek prizin bir nöbetçisi ve bir sıra listesi var.",
+    "gec-kaldik": "Program gerisinde kalındı, konsere yetişmek zorlaştı.",
+    "duduk-bizde": "Şef uyurken düdüğü koristlerden birinin cebine girdi.",
+    "yol-sarkisi": "Otobüste motor sesinden bir şarkı uyduruldu, sözleri de yazıldı.",
+    "yer-kavgasi": "Sopranolar ön koltukları aldı, altolar arka sırada küs.",
+    "davetli": "Yolda tanışılan biri ya da bir grup konsere davet edildi.",
+    "kardan-sef": "Karda şefe benzeyen bir kardan adam yapıldı ve fotoğrafı çekildi.",
+    "termos-bitti": "Büyük çay termosu yolun başında bitti.",
+    "prova-atlandi": "Yoldaki prova atlandı ya da kısaltıldı.",
+    "otel-karisik": "Otel rezervasyonu 36 kişilik görünüyor, koro 40 kişi."
+  },
+  "sahneler": [
+    {
+      "id": "otogar-sayim",
+      "bolum": "acilis",
+      "yer": "Otogar, peron 14",
+      "resim": "otogar",
+      "anlatim": [
+        "Şoför koridorda yürüyüp parmağıyla sayıyor. 38. Listede 39 kişi var. {r} kendini iki kez saydırmak için yer değiştiriyor ama şoför fark ediyor.",
+        "Kalkışa iki dakika var. Şoför sayımı üçüncü kez yaptı, yine biri eksik. {s} kimse sormadan 'Ben buradayım' dedi.",
+        "Otobüs çalıştı, kapı hâlâ açık. Biri eksik. {k} camdan otogar tuvaletinin kuyruğuna bakıyor. Kuyruk kıpırdamıyor."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Eksik kişiyi bekleyelim mi?",
+        "secenekler": [
+          {
+            "metin": "Bekleyelim",
+            "sonuc": "On iki dakika beklendi. Eksik kişi elinde iki poşet simitle geldi. Poşetler {s:e} bile uzatılmadı.",
+            "bayrak": [
+              "gec-kaldik"
+            ]
+          },
+          {
+            "metin": "Kalkalım, yetişir",
+            "sonuc": "Otobüs kalktı. Eksik kişi otogarın çıkışında el sallıyordu, şoför durdu. {y} 'Ben demiştim' dedi, ama ne dediğini kimse hatırlamıyor."
+          },
+          {
+            "metin": "Bir daha sayalım",
+            "sonuc": "{r} baştan saydı, 40 çıktı. Fazla olan kişinin kim olduğu sorulmadı, otobüs kalktı. Banktaki nota çantasını kimse saymamıştı.",
+            "bayrak": [
+              "canta-kaldi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "otogar-bagaj",
+      "bolum": "acilis",
+      "yer": "Bagaj kapağı",
+      "resim": "bagaj",
+      "anlatim": [
+        "Bagaj tıka basa dolu. {k:in} elinde iki şey kaldı: nota çantası ve konser kıyafeti torbası. Bagaja sadece biri sığıyor.",
+        "Şoför bagaj kapağını kapatmaya çalışıyor, kapak kapanmıyor. {k} elinde bir nota çantası ve bir kıyafet torbasıyla bekliyor.",
+        "{r} bagaja bir koli su yerleştirdi, son boşluk da gitti. {k} iki torbayla dışarıda kaldı, şoför kornaya bastı."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} bagaja hangisini koyar?",
+        "secenekler": [
+          {
+            "metin": "Nota çantasını",
+            "sonuc": "Nota çantası bagaja girdi. Kıyafet torbası yol boyunca {k:in} kucağında durdu ve iki kez yemek tepsisi oldu."
+          },
+          {
+            "metin": "Kıyafet torbasını",
+            "sonuc": "{k} nota çantasını 'Bir saniye' diyerek banka koydu. Otobüs o saniyeyi beklemedi.",
+            "bayrak": [
+              "canta-kaldi"
+            ]
+          },
+          {
+            "metin": "İkisini de kucağına",
+            "sonuc": "{k} yolun ilk saatini iki torbanın arkasında geçirdi. {r} ona simit uzattı ama hangi torbanın arkasında olduğunu bulamadı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "otogar-koltuk",
+      "bolum": "acilis",
+      "yer": "Otobüs koridoru",
+      "resim": "koridor",
+      "anlatim": [
+        "Sopranolar ilk dört sırayı kaplamış. {r} 'Önde ses daha iyi taşınıyor' diyor. Altolar koridorda poşetleriyle bekliyor.",
+        "Ön koltuklara ceketler serilmiş, sahipleri ortada yok. {s} bir ceketi kaldırınca altından bir soprano çıktı.",
+        "Koltuk kavgası başladı. {k} iki tarafın arasında kaldı, elinde 41 numaralı bilet var. Otobüs 40 kişilik."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Ön koltuklar kimin olsun?",
+        "secenekler": [
+          {
+            "metin": "Sopranoların",
+            "sonuc": "Sopranolar öne kuruldu. Arka sırada {y} sessizce bir şey planlamaya başladı.",
+            "bayrak": [
+              "yer-kavgasi"
+            ]
+          },
+          {
+            "metin": "Kura çekelim",
+            "sonuc": "{r} kâğıtlara numara yazdı. Kurada ön koltuklar iki basa çıktı. İkisi de kalkıştan önce uyudu."
+          },
+          {
+            "metin": "Kapan oturur",
+            "sonuc": "Koridorda kısa bir koşu oldu. Kazanan {s} oldu, çünkü zaten oturuyordu. Koşanlardan birinin nota çantası otogarın bankında kaldı.",
+            "bayrak": [
+              "canta-kaldi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "radyo",
+      "bolum": "acilis",
+      "yer": "Şoför koltuğu",
+      "resim": "sofor",
+      "anlatim": [
+        "Şoför radyoyu açtı. Kırk dakikalık bir türkü başladı. {r} şefe bakıyor, şef camdan dışarı bakıyor.",
+        "Hoparlörden şoförün sevdiği istasyon çalıyor, ses sonuna kadar açık. {s} kulaklığını taktı, sonra üstüne beresini de geçirdi.",
+        "Şoför radyonun düğmesini çevirdi, cızırtıdan bir türkü çıktı. {k} 'Biz de söyleyebiliriz' dedi, biraz fazla yüksek sesle."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Hoparlör kimde kalsın?",
+        "secenekler": [
+          {
+            "metin": "Şoförde kalsın",
+            "sonuc": "Şoför sesi bir tık daha açtı ve aynadan teşekkür eder gibi baktı. {r} üçüncü türküde uyudu."
+          },
+          {
+            "metin": "Koro söylesin",
+            "sonuc": "Radyo kapandı, {s} ilk notayı verdi. Şoför şarkı boyunca aynadan hiç bakmadı. Bu, bakmasından daha kötüydü.",
+            "bayrak": [
+              "radyo-bizde"
+            ]
+          },
+          {
+            "metin": "Sırayla olsun",
+            "sonuc": "Anlaşma yapıldı: bir şarkı radyodan, bir şarkı korodan. Radyonun ilk şarkısı yirmi iki dakika sürdü, {y} süreyi tuttu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sefin-kurali",
+      "bolum": "acilis",
+      "yer": "Otobüsün ön kapısı",
+      "resim": "koridor",
+      "anlatim": [
+        "Şef ayağa kalktı, düdüğü bir kez öttürdü. 'Konsere kadar sesler dinlenecek. Gereksiz konuşma yok.' {r} hemen gereksiz bir şey sordu.",
+        "Şefin düdüğü otobüsü susturdu. Yeni kural: yol boyunca sesler korunacak. {s} bunu duyunca elindeki gazozu yavaşça yere koydu.",
+        "{k} tam bir fıkraya başlamıştı ki şef düdüğü öttürdü: 'Ses dinlendirme başlıyor.' Fıkranın sonu otobüste asılı kaldı."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Şefin kuralına ne diyoruz?",
+        "secenekler": [
+          {
+            "metin": "Tam sessizlik",
+            "sonuc": "Otobüs sustu. Herkes el işaretiyle anlaşmaya başladı. Su isteyen {r:e} iki kez sandviç verildi.",
+            "bayrak": [
+              "sessiz-kural"
+            ]
+          },
+          {
+            "metin": "Fısıldamak serbest",
+            "sonuc": "Kural yumuşatıldı. Kırk kişi aynı anda fısıldayınca otobüs bir arı kovanına döndü. Şef {y:e} bakıp kuralı geri almayı düşündü."
+          },
+          {
+            "metin": "Şefle pazarlık",
+            "sonuc": "{s} şefle pazarlığa oturdu. Sonuç: konuşmak serbest, şarkı söylemek yasak. Rehin olarak şefin düdüğü {s:de} kaldı.",
+            "bayrak": [
+              "duduk-bizde"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tek-priz",
+      "bolum": "acilis",
+      "yer": "Orta sıra, 17 numara",
+      "resim": "priz",
+      "anlatim": [
+        "Otobüste tek priz var, 17 numaralı koltuğun altında. {r} oraya oturmak için biletini değiştirmeye çalışıyor.",
+        "Telefonların yarısı yüzde on beşte. Priz tek. {s} çoklu priz getirmiş, ama fişi bu prize uymuyor.",
+        "{k} prize şarj aletini taktı. Üç saniye sonra arkadan beş kişi aynı prizi işaret ediyordu."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Prizin bekçisi kim olsun?",
+        "sonuc": "{x} prizin başına oturdu ve bir sıra listesi yaptı. Listenin ilk satırında kendi adı vardı.",
+        "bayrak": [
+          "priz-nobeti"
+        ]
+      }
+    },
+    {
+      "id": "termos",
+      "bolum": "acilis",
+      "yer": "Arka sıra",
+      "resim": "arka-sira",
+      "anlatim": [
+        "{k:in} koltuğunun dibinde beş litrelik çay termosu duruyor. Kırk bardak, bir termos. Arkadan ilk 'Çay var mı?' sesi geldi.",
+        "Termos {k:de}. Herkes bunu biliyor. {r} otogardan çıkmadan plastik bardağını uzattı bile.",
+        "{s} termosun kapağını araladı, kokusu otobüse yayıldı. Termosun sorumlusu {k} kapağı hemen kapattı ama iş işten geçti."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} çayı ne zaman dağıtır?",
+        "secenekler": [
+          {
+            "metin": "Hemen, herkese",
+            "sonuc": "Çay dağıtıldı. Termos, otobüs daha otogarın çıkışındaki ışıkta beklerken bitti. Son bardak {y:e} kaldı, yarım.",
+            "bayrak": [
+              "termos-bitti"
+            ]
+          },
+          {
+            "metin": "Molaya saklar",
+            "sonuc": "{k} termosu dizlerinin arasına aldı. İki saat boyunca bırakmadı, kimse de sormaktan vazgeçmedi."
+          },
+          {
+            "metin": "Sadece basslara",
+            "sonuc": "Basslar çaylarını aldı ve hemen uyudu. Çaylar soğudu. {y} hepsini topladı ve tek tek içti."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kiyafet-torbalari",
+      "bolum": "acilis",
+      "yer": "Bagaj bölmesi",
+      "resim": "bagaj",
+      "anlatim": [
+        "Bagajda kırk tane aynı siyah kıyafet torbası var. Üstlerinde isim yok. {r} 'Ben benimkini fermuarından tanırım' diyor.",
+        "{s} torbaları bagaja dizerken durdu. Hepsi aynı. Aynı marka, aynı fermuar, aynı askı.",
+        "Kıyafet torbaları bagaja üst üste atıldı. {k} kendi torbasına bir kurdele bağlamıştı. Kurdele şimdi başka bir torbada."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Torbaları ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "İsim yazalım",
+            "sonuc": "{r} her torbaya tek tek isim yazdı. Sonra fark etti: kendi torbasına yazmayı unutmuş."
+          },
+          {
+            "metin": "Gerek yok, tanırız",
+            "sonuc": "Torbalar olduğu gibi kaldı. {s} 'Herkes kendininkini bilir' dedi ve yanlış torbayı kucağına aldı.",
+            "bayrak": [
+              "kiyafet-karisik"
+            ]
+          },
+          {
+            "metin": "Renkli bant çekelim",
+            "sonuc": "Her torbaya renkli bant yapıştırıldı. Renk sayısı altıydı, torba sayısı kırk. Bunu ilk {y} fark etti."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mola-kuyruk",
+      "bolum": "yol",
+      "yer": "Mola yeri",
+      "resim": "mola",
+      "anlatim": [
+        "On beş dakikalık mola. Tuvalet kuyruğu kafeteryanın kapısına kadar uzamış. {r} saatine bakıp hesap yapıyor, hesap tutmuyor.",
+        "Otobüs mola yerine girdi. Kırk kişi aynı anda indi, aynı kuyruğa girdi. {s} kuyruğun başına baktı: orada başka bir otobüsün korosu var.",
+        "{k} kuyruğa ilk giren oldu, sonra fark etti ki bu simit kuyruğu. Asıl kuyruk binanın öbür ucunda."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Kuyruk kırk kişi. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Sırayı bekleyelim",
+            "sonuc": "Kuyruk beklendi. Mola on beş dakikadan kırk dakikaya çıktı. {r} şefin saatine kaç kez baktığını saydı: dokuz.",
+            "bayrak": [
+              "gec-kaldik"
+            ]
+          },
+          {
+            "metin": "Benzinliğe yürüyelim",
+            "sonuc": "Grup yolun karşısındaki benzinliğe yürümeye karar verdi. {y} 'O kadar yakın değil' dedi. Haklıydı.",
+            "sonraki": "benzinlik-yuruyus"
+          },
+          {
+            "metin": "Sonraki molayı bekleyelim",
+            "sonuc": "Herkes otobüse geri bindi. Sonraki mola iki saat sonraydı. Termos o iki saatte bitti, en son damlayı {s} içti.",
+            "bayrak": [
+              "termos-bitti"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "benzinlik-yuruyus",
+      "bolum": "yol",
+      "devam": true,
+      "yer": "Yol kenarı",
+      "resim": "benzinlik",
+      "anlatim": [
+        "Benzinlik uzaktan yakın görünüyordu. On dakikadır yürünüyor, hâlâ uzak. {r} bir marş başlattı, adımlar marşa uydu.",
+        "Kırk kişi yol kenarında tek sıra yürüyor. Geçen bir kamyon korna çaldı, {s} el salladı, kamyoncu da.",
+        "{k} en önde, arkada otuz dokuz kişi. Benzinliğin tabelası göründü, altında küçük bir kâğıt: 'Tuvalet arızalı.'"
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Benzinlik görevlisiyle kim konuşsun?",
+        "sonuc": "{x} görevliyle konuştu. Beş dakika sonra personel tuvaletinin anahtarı {x:in} cebindeydi ve önünde kırk kişilik bir kuyruk vardı."
+      }
+    },
+    {
+      "id": "bas-uykusu",
+      "bolum": "yol",
+      "yer": "Arka koltuklar",
+      "resim": "arka-sira",
+      "anlatim": [
+        "Bas partisinin dördü de uyuyor, dördü de aynı yöne eğilmiş. {k} şefin 'Basları uyandırın, ısınma var' mesajını okudu.",
+        "Arka sıradan düzenli bir uğultu geliyor. Basslar uyurken bile aynı perdeden. {k} onları uyandırmakla görevlendirildi.",
+        "{r} 'Basları kim uyandıracak?' diye sordu ve herkes {k:e} baktı. {k} bu bakışı tanıyor."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} basları nasıl uyandırır?",
+        "secenekler": [
+          {
+            "metin": "Ses ısınmasıyla",
+            "sonuc": "{k} kulaklarının dibinde bir gam yaptı. Basslar uyandı, gamı bir oktav aşağıdan tamamladı ve geri uyudu."
+          },
+          {
+            "metin": "Simit kokusuyla",
+            "sonuc": "{k} poşetten bir simit çıkardı. Dört bas aynı anda uyandı. Simit tekti."
+          },
+          {
+            "metin": "Uyusunlar",
+            "sonuc": "{k} onları bıraktı. Isınma da prova da yapılmadı, çünkü şef de uyuyordu. Uyanınca saate baktı ve provayı sessizce sildi.",
+            "bayrak": [
+              "prova-atlandi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "solo-teklifi",
+      "bolum": "yol",
+      "yer": "Otobüsün ön sırası",
+      "resim": "koridor",
+      "anlatim": [
+        "Şef arkasını döndü: 'Konserde dört ölçülük bir solo boşta. Gönüllü?' {k} tam o anda çantasından bir şey almak için ayağa kalkmıştı.",
+        "Şef solo için gönüllü arıyor. Otobüsteki herkes birden camdan dışarı bakmaya başladı. {k} hariç, o geç kaldı.",
+        "{r} şefe '{k} geçen provada bu kısmı mırıldanıyordu' dedi. Şef dönüp {k:e} baktı."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} soloya ne der?",
+        "secenekler": [
+          {
+            "metin": "Ben söylerim",
+            "sonuc": "{k} soloyu aldı. Şef memnun, {k} değil. Dört ölçünün sözlerini kimse bilmiyor.",
+            "bayrak": [
+              "solo-sozu"
+            ]
+          },
+          {
+            "metin": "Başkasını önerir",
+            "sonuc": "{k} parmağıyla {r:i} gösterdi. {r} o sırada uyuyormuş gibi yapıyordu, yakalandı."
+          },
+          {
+            "metin": "Duymamış gibi yapar",
+            "sonuc": "{k} kulaklığını taktı. Kulaklık telefona bağlı değildi, kablosu cebinden sallanıyordu. Şef gördü."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kestirme-teklifi",
+      "bolum": "yol",
+      "yer": "Otoyol ayrımı",
+      "resim": "yol",
+      "anlatim": [
+        "Şoförün telefonu bir kestirme öneriyor: köy yolundan yirmi dakika kısa. Şoför 'Bilmiyorum' diyor. {r} 'Ben biliyorum' diyor, bilmiyor.",
+        "Otoyolda trafik durdu. Sağda bir köy yolu, üstünde soluk bir tabela. {s} haritayı büyüttü: yol bir yere çıkıyor gibi.",
+        "{k} şoförün yanına gidip telefonu gösterdi: 'Buradan dönersek yirmi dakika kazanırız.' Şoför yola, telefona, sonra {k:e} baktı."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Kestirmeden mi gidelim?",
+        "secenekler": [
+          {
+            "metin": "Kestirmeden",
+            "sonuc": "Otobüs köy yoluna döndü. İlk dönemeçte telefonun sinyali bitti. Yirmi dakikalık kazancı artık sadece {r} savunuyor.",
+            "bayrak": [
+              "kestirme"
+            ]
+          },
+          {
+            "metin": "Otoyoldan devam",
+            "sonuc": "Otoyolda kalındı. On dakika sonra trafik açıldı. {y} kestirmenin daha iyi olacağını yol boyunca üç kez söyledi."
+          },
+          {
+            "metin": "Şoför karar versin",
+            "sonuc": "Şoför kararın kendisine bırakılmasından çok memnun oldu. Otoyolda kaldı ve bir saat ıslık çaldı. {s} melodiyi tanıdı, söylemedi.",
+            "bayrak": [
+              "sofor-dost"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kraker-paylasimi",
+      "bolum": "yol",
+      "yer": "Benzinlik marketi",
+      "resim": "market",
+      "anlatim": [
+        "Benzinlik marketinin rafında son üç paket kraker kaldı. Otobüste kırk kişi var. {r} paketleri koltuğunun altına sakladı bile.",
+        "{s} marketten üç paket krakerle çıktı. Otobüse adımını attığı anda otuz dokuz kişi ona döndü.",
+        "{k:in} elinde üç kraker paketi var. Kırk kişiye nasıl bölüneceğine kimse karar veremiyor. Paketler hışırdadıkça otobüs susuyor."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Krakerleri kim paylaştırsın?",
+        "sonuc": "{x} {n} oyla seçildi ve krakerleri dağıttı. Herkese bir buçuk kraker düştü. Yarımların kime gittiği hâlâ tartışılıyor."
+      }
+    },
+    {
+      "id": "sef-uykusu",
+      "bolum": "yol",
+      "yer": "Ön koltuk",
+      "resim": "koridor",
+      "anlatim": [
+        "Şef uyudu. Düdüğü kucağından kaydı, koridora düştü ve arka sıraya kadar yuvarlandı. {r} ayağıyla durdurdu.",
+        "Şef cama yaslanmış uyuyor. Düdüğü yanındaki koltukta duruyor. {s} düdüğe bakıyor, düdük de sanki {s:e} bakıyor.",
+        "{k} şefin uyuduğunu ilk fark eden oldu. Düdük açıkta. Koridorda iki kişi ona doğru yavaşça ilerliyor."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Şef uyurken düdüğü kim saklasın?",
+        "sonuc": "Düdük {x:e} geçti. {x} onu cebine koydu ve yol boyunca her çukurda cebinden ufak bir ses geldi.",
+        "bayrak": [
+          "duduk-bizde"
+        ]
+      }
+    },
+    {
+      "id": "yol-sarkisi",
+      "bolum": "yol",
+      "yer": "Otoyol, 120. kilometre",
+      "resim": "otoyol",
+      "anlatim": [
+        "Motorun sesi sabit bir La veriyor. {r} bunun üstüne bir melodi mırıldanmaya başladı. Yanındakiler de katıldı. Söz yok, melodi var.",
+        "{s} tabeladaki köy adını yüksek sesle okudu. Ad bir nakarat gibi çıktı. Üç kişi tekrarladı, sonra on kişi.",
+        "{k} arka sırada termosun kapağına kaşıkla ritim tutuyor. Ön sıradan biri ritmin üstüne bir melodi ekledi."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Bu melodiyi ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Söz yazalım",
+            "sonuc": "{s} söz yazdı. İlk dize bir köy adı, ikinci dize bir sandviç hakkında. Şef dinledi ve 'Fena değil' dedi.",
+            "bayrak": [
+              "yol-sarkisi"
+            ]
+          },
+          {
+            "metin": "Unutalım",
+            "sonuc": "Melodi unutuldu. Sadece {y} unutamadı ve iki saat boyunca mırıldandı."
+          },
+          {
+            "metin": "Şefe dinletelim",
+            "sonuc": "Şef melodiyi dinledi, bir akor ekledi ve 'Bunu bir yerden biliyorum' dedi. Bilmiyordu. {r} itiraz edecekti, vazgeçti."
+          }
+        ]
+      }
+    },
+    {
+      "id": "trafik-komsu",
+      "bolum": "yol",
+      "yer": "Şehir trafiği",
+      "resim": "sehir",
+      "anlatim": [
+        "Şehir girişinde trafik kilit. Yan şeritteki arabada bir aile otobüsü izliyor. {r} el salladı, aile el salladı, trafik kıpırdamadı.",
+        "Kırmızı ışık üç kez yandı, otobüs yerinden oynamadı. Yandaki minibüsün yolcuları {s:i} işaret ediyor, {s} nedenini anlamıyor.",
+        "{k} camdan baktı: yan arabadaki çocuk elinde bir karton tutuyor. Kartonda 'Siz kimsiniz?' yazıyor."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Yan arabaya ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Bir şarkı söyleyelim",
+            "sonuc": "{s} camı açtı, koro söyledi. Yan arabanın şoförü kornayla ritim tuttu. Arkadan başka kornalar katıldı, ritim bozuldu."
+          },
+          {
+            "metin": "Kartona cevap yazalım",
+            "sonuc": "{r} nota kâğıdının arkasına 'Koroyuz' yazdı. Çocuk hemen yeni bir karton kaldırdı.",
+            "sonraki": "karton-sohbet"
+          },
+          {
+            "metin": "Perdeyi çekelim",
+            "sonuc": "Perde çekildi. Otobüs loş kaldı ve {y} bunu uyumak için bir işaret saydı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "karton-sohbet",
+      "bolum": "yol",
+      "devam": true,
+      "yer": "Şehir trafiği",
+      "resim": "sehir",
+      "anlatim": [
+        "Yan arabadaki çocuğun yeni kartonu: 'Bir şarkı söyler misiniz?' Trafik hâlâ kilit. {k} kalemi elinde tutuyor.",
+        "Karton sohbeti üçüncü tura geldi. Çocuğun son kartonu: 'En sevdiğiniz şarkı ne?' Cevabı {k} yazacak.",
+        "{k} nota kâğıdının arkasına yazıyor, {r} kâğıdı cama dayıyor. Yan arabada çocuğun annesi de artık kartonları okuyor."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} kartona ne yazar?",
+        "secenekler": [
+          {
+            "metin": "Şarkı söyleriz",
+            "sonuc": "{k} 'Tamam' yazdı. Koro camları açıp söyledi. Çocuk dinledi, sonra yeni bir karton kaldırdı: 'Bir daha.'"
+          },
+          {
+            "metin": "Konserin saatini",
+            "sonuc": "{k} konserin saatini yazdı. Çocuk kartonu annesine gösterdi, anne başını salladı. Bunun bir söz olup olmadığı belli değil."
+          },
+          {
+            "metin": "Önce siz söyleyin",
+            "sonuc": "{k} 'Önce siz' yazdı. Yan arabadaki aile camı açtı ve bir şarkı söyledi. Koro alkışladı, trafik tam o anda açıldı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pazar-teyze",
+      "bolum": "yol",
+      "yer": "Köy pazarı",
+      "resim": "pazar",
+      "anlatim": [
+        "Otobüs bir köy pazarının yanında durdu. Domatesçi teyze yazıyı okudu ve camdan {s:e} seslendi: 'Koro? Bana bir tane söyleyin.'",
+        "Pazarda bir teyze elindeki maydanoz demetini sallıyor: 'Konsere gidiyorsanız önce burada söyleyin.' {r} şefe bakıyor.",
+        "{k} pazara bakmak için indi, üç dakika sonra yanında bir teyzeyle döndü. Teyze 'Bir şarkı' diyor, başka bir şey demiyor."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Teyze şarkı istiyor. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Söyleyip davet edelim",
+            "sonuc": "Koro tezgâhın önünde söyledi. Teyze konser saatini {r:e} sordu, defterine yazdı ve 'Geliyorum' dedi. Ciddiydi.",
+            "bayrak": [
+              "davetli"
+            ]
+          },
+          {
+            "metin": "Sadece altolar",
+            "sonuc": "Altolar indi ve söyledi. Teyze karşılığında tezgâhın en büyük kabağını verdi. Kabak otobüste {y:in} yanına oturtuldu, kemeri de takıldı.",
+            "bayrak": [
+              "kabak-yolcu"
+            ]
+          },
+          {
+            "metin": "Kibarca geçelim",
+            "sonuc": "{s} koro adına özür diledi, otobüse binildi. Teyze arkamızdan kendi şarkısını söyledi. Daha iyiydi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kabak-hediye",
+      "bolum": "yol",
+      "yer": "Tarla kenarı",
+      "resim": "tarla",
+      "anlatim": [
+        "Yol kenarında bir çiftçi otobüse el etti. Elinde kocaman bir kabak var. 'Koroya hediye' diyor ve kabağı {k:e} uzatıyor.",
+        "Bir tarlanın kenarında mola verildi. Tarlanın sahibi amca {k:i} yanına çağırdı ve bir kabak gösterdi. Kabak bir valiz büyüklüğünde.",
+        "{r} yol kenarında bir kabak yığını gördü. Yığının sahibi en büyüğünü seçip {k:e} verdi: 'Konserde bizi anın.'"
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} kabağı ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Otobüse alır",
+            "sonuc": "{k} kabağı otobüse taşıdı. Kabak kendi koltuğuna oturtuldu, kemeri bile takıldı.",
+            "bayrak": [
+              "kabak-yolcu"
+            ]
+          },
+          {
+            "metin": "Teşekkür edip bırakır",
+            "sonuc": "{k} kibarca teşekkür etti ve kabağı geri verdi. Amca bir kabak daha getirdi, daha büyüğünü."
+          },
+          {
+            "metin": "Amcaya şarkı söyler",
+            "sonuc": "{k} kabağa karşılık bir şarkı söyledi. Amca dinledi, kabağı traktörüne geri koydu ve 'Şarkı yeter' dedi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kar-gecidi",
+      "bolum": "yol",
+      "yer": "Karlı geçit",
+      "resim": "kar",
+      "anlatim": [
+        "Geçitte kar başladı. Şoför zincir takmak için durdu: 'Yarım saat.' Dışarıda her şey beyaz. {r} çoktan kar topu yapıyor.",
+        "Otobüs geçidin tepesinde durdu. Camlar buğulandı, {s} buğuya bir sol anahtarı çizdi. Şoför dışarıda zincirle uğraşıyor.",
+        "Kar diz boyu. Zincir takılırken inmek serbest. {k} indi, bir adım attı, bir adım geri bindi."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Yarım saat var. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Kardan adam yapalım",
+            "sonuc": "Herkes indi ve bir kardan adamda anlaştı. Kime benzeyeceğini {y} sordu, anlaşma orada bitti.",
+            "sonraki": "kardan-adam"
+          },
+          {
+            "metin": "Şoföre yardım edelim",
+            "sonuc": "{r} ve {s} zinciri tuttu, şoför taktı. İş on dakikada bitti. Şoför ilk kez gülümsedi, sonra hemen ciddileşti.",
+            "bayrak": [
+              "sofor-dost"
+            ]
+          },
+          {
+            "metin": "Otobüste prova",
+            "sonuc": "Otobüste prova yapıldı. Camlar o kadar buğulandı ki şoför kapıyı ancak {s} içeriden vurunca buldu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kardan-adam",
+      "bolum": "yol",
+      "devam": true,
+      "yer": "Geçidin düzlüğü",
+      "resim": "kar",
+      "anlatim": [
+        "Kardan adamın gövdesi hazır. {r} başını yuvarladı, {s} iki taş buldu. Şimdi kime benzeyeceğine karar verilecek.",
+        "Kardan adam yarım. {k:in} elinde bir atkı, {r:in} elinde bir havuç. Herkes bir şey söylüyor, kimse dinlemiyor.",
+        "Kar topları üst üste kondu. {s} 'Buna bir papyon lazım' dedi ve bakışlar bagajdaki kıyafet torbalarına döndü."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Kardan adam kime benzesin?",
+        "secenekler": [
+          {
+            "metin": "Şefe",
+            "sonuc": "{r} kardan adama bir düdük astı ve kollarını havaya kaldırdı. Şef otobüsten baktı. Kimse ona bakmadı.",
+            "bayrak": [
+              "kardan-sef"
+            ]
+          },
+          {
+            "metin": "Şoföre",
+            "sonuc": "{s} kardan adamın eline bir direksiyon kılıfı verdi. Şoför fotoğrafını çekti ve yol boyunca iki kez telefonuna baktı."
+          },
+          {
+            "metin": "Kimseye",
+            "sonuc": "Kardan adam kimseye benzemedi. {y} yine de ona kendi papyonunu taktı ve kendine nota kâğıdından yenisini katladı.",
+            "bayrak": [
+              "kagit-papyon"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gps-dili",
+      "bolum": "yol",
+      "yer": "Otoyol",
+      "resim": "sofor",
+      "anlatim": [
+        "Şoförün navigasyonu bir anda Portekizce konuşmaya başladı. Şoför 'Ne diyor?' diye arkaya sesleniyor. {r} 'Sola' diyor, emin değil.",
+        "Navigasyon dil ayarını kendi kendine değiştirdi. Şimdi her dönemeçte uzun bir yabancı cümle kuruyor. {s} sözlük uygulamasını açtı.",
+        "{k} navigasyonun ayarlarına girmeye çalıştı. Menü de Portekizce. Otobüs bir yol ayrımına yaklaşıyor."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Navigasyonu kim tercüme etsin?",
+        "sonuc": "{x} navigasyonu tercüme etti. Üçüncü yanlış dönüşte otobüs bir köy yoluna girdi ve navigasyon Türkçeye döndü. {x} ikisini de kendi başarısı sayıyor.",
+        "bayrak": [
+          "kestirme"
+        ]
+      }
+    },
+    {
+      "id": "kapali-kapi",
+      "bolum": "yol",
+      "yer": "Mola yeri otoparkı",
+      "resim": "otopark",
+      "anlatim": [
+        "Şoför çay içmeye indi, kapı arkasından kendi kendine kilitlendi. Kırk kişi içeride. {k} kapıya en yakın oturan kişi.",
+        "Otobüsün kapısı açılmıyor. Şoför kafeteryada, sırtı otobüse dönük. {r} kapıyı itti, {s} çekti. Kapı yerinden oynamadı.",
+        "{k} kapı düğmesine bastı, bir şey olmadı. Dışarıda şoför ikinci çayını istiyor. İçeride sabır azalıyor."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} şoförü nasıl çağırır?",
+        "secenekler": [
+          {
+            "metin": "Kornaya basar",
+            "sonuc": "{k} kornaya bastı. Şoför çayını döktü, kafeteryadaki herkes dışarı baktı. Şoför otobüse yürürken hiç acele etmedi.",
+            "bayrak": [
+              "sofor-kizgin"
+            ],
+            "sil": [
+              "sofor-dost"
+            ]
+          },
+          {
+            "metin": "Camdan şarkıyla",
+            "sonuc": "{s:in} fikriyle koro camdan şoförün adının geçtiği bir şarkı uydurdu. Şoför duymadı, kafeteryadaki herkes duydu ve alkışladı."
+          },
+          {
+            "metin": "Sabırla bekler",
+            "sonuc": "{k} bekledi. Şoför yirmi dakika sonra geldi, kapıyı dışarıdan açtı ve 'Niye inmediniz?' diye sordu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "papyon-yok",
+      "bolum": "yol",
+      "yer": "Orta koridor",
+      "resim": "koridor",
+      "anlatim": [
+        "{k} kıyafet torbasını açtı: gömlek var, pantolon var, papyon yok. Torbanın dibinde sadece bir mandal var.",
+        "{k} papyonunu üç kez aradı. {r} yardım etti, {s} de. Bulunan tek şey geçen yılın konser programı.",
+        "Papyon yok. {k} onu son gördüğü yeri hatırlamaya çalışıyor. Büyük ihtimalle evdeki ütü masası."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} papyon için ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Kâğıttan katlar",
+            "sonuc": "{k} bir nota kâğıdından papyon katladı. Önden bakınca papyon, yandan bakınca bir tekrar işareti.",
+            "bayrak": [
+              "kagit-papyon"
+            ]
+          },
+          {
+            "metin": "Yedek ister",
+            "sonuc": "{r} yedek papyonunu verdi. Yedek papyon parlak turuncu çıktı. {r} onu yıllardır bu an için taşıyormuş.",
+            "sil": [
+              "kagit-papyon"
+            ]
+          },
+          {
+            "metin": "Papyonsuz çıkar",
+            "sonuc": "{k} papyonsuz çıkmaya karar verdi. Şef duydu ve kendi papyonunu ikiye bölmeyi teklif etti. Ciddiydi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cam-kavgasi",
+      "bolum": "yol",
+      "yer": "Otobüs içi",
+      "resim": "otobus",
+      "anlatim": [
+        "Otobüs ısındı. Arka sıra camı açtı, ön sıra kapattı. {r} tam ortada oturuyor ve iki taraftan da talimat alıyor.",
+        "Cam açık olunca sopranolar 'Sesimiz' diyor. Cam kapalı olunca basslar 'Havamız' diyor. {s} camın kolunu tutuyor, bırakmıyor.",
+        "{k} camı bir parmak araladı. Dört saniye sonra ön sıradan biri gelip kapattı. Sonra arka sıradan biri gelip açtı."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Cam ne olsun?",
+        "secenekler": [
+          {
+            "metin": "Açık kalsın",
+            "sonuc": "Cam açıldı. İçeri serin hava ve bir arı girdi. Arı {s:i} tercih etti."
+          },
+          {
+            "metin": "Kapalı kalsın",
+            "sonuc": "Cam kapandı. Arka sıra bunu ön sıranın zaferi saydı ve küstü. Yirmi dakika sonra camlar buğulandı, {y} buğuya nota yazmaya başladı.",
+            "bayrak": [
+              "yer-kavgasi"
+            ]
+          },
+          {
+            "metin": "Yarım saatte bir",
+            "sonuc": "Nöbet kuruldu. {r} alarm kurdu. Alarm sesi şefin düdüğüyle aynı olduğu için koro her yarım saatte bir ayağa kalktı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lokanta-menu",
+      "bolum": "yol",
+      "yer": "Yol üstü lokanta",
+      "resim": "yemek",
+      "anlatim": [
+        "Lokantada tek ocak, iki seçenek: mantı hazır, gözleme on beş dakika. Menü bir kâğıt parçası ve şu an {s:in} elinde.",
+        "Garson defterini açtı: 'Mantı mı, gözleme mi?' {r} ikisini de söyledi. Garson defteri kapattı.",
+        "{k} lokantanın camından içeri baktı: bir teyze gözleme açıyor, mantı tenceresi ocakta. {s} çoktan masaya oturmuş."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Kırk kişi ne yesin?",
+        "secenekler": [
+          {
+            "metin": "Hepsi mantı",
+            "sonuc": "Kırk tabak mantı yedi dakikada geldi, yedi dakikada bitti. Teyze {s:e} bakıp 'Bu kadar hızlı yiyen koro görmedim' dedi."
+          },
+          {
+            "metin": "Hepsi gözleme",
+            "sonuc": "Gözleme siparişi verildi. Mutfakta tek bir teyze var. Kırkıncı gözleme {y:in} ve tahmini süre bir saat.",
+            "bayrak": [
+              "gec-kaldik"
+            ],
+            "sonraki": "gozleme-mutfak"
+          },
+          {
+            "metin": "Herkes ne isterse",
+            "sonuc": "Siparişler karıştı. {y} mantı istedi, gözleme geldi. {r} gözleme istedi, iki tabak mantı geldi. Kimse şikâyet etmedi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gozleme-mutfak",
+      "bolum": "yol",
+      "devam": true,
+      "yer": "Lokanta mutfağı",
+      "resim": "mutfak",
+      "anlatim": [
+        "Gözleme teyzesi tek başına kırk gözleme açıyor. {s} kapıdan bakınca oklavayı kaldırdı: 'Bir yardımcı lazım, eli hamura yatkın olan.'",
+        "Mutfaktan un bulutu çıkıyor. Teyze oklavayı sallayıp 'Biri gelsin' diyor. {r} oklavaya bakıp mutfaktan uzaklaştı.",
+        "{k} mutfağa bir bardak su istemeye girdi. Elinde oklavayla çıkması an meselesi. Teyze ona bakıyor."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Gözleme teyzesine kim yardım etsin?",
+        "sonuc": "{x} mutfağa girdi ve yirmi gözleme açtı. Hiçbiri yuvarlak değildi. Teyze en köşelisini {x:e} ayırdı: 'Bu senin.'"
+      }
+    },
+    {
+      "id": "manzara-foto",
+      "bolum": "yol",
+      "yer": "Manzara tepesi",
+      "resim": "doga",
+      "anlatim": [
+        "Şef otobüsü bir manzara noktasında durdurdu: 'Toplu fotoğraf.' Herkes korkuluğun önüne dizildi, {s} bile. Fotoğrafı çekecek kimse kalmadı.",
+        "Arkada vadi, önde koro. {r} telefonu bir taşa dayamayı denedi. Telefon üç kez devrildi.",
+        "{k} kadrajı ayarlıyor. Sopranolar öne, basslar arkaya. {s} her seferinde kadrajın dışına kayıyor."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Toplu fotoğrafı kim çeksin?",
+        "sonuc": "{x} fotoğrafı çekti. Kırk kişi var, vadi var, {x} yok. Fotoğrafın adı 'Biri Eksik' oldu."
+      }
+    },
+    {
+      "id": "ezber-sinavi",
+      "bolum": "yol",
+      "yer": "Otobüs içi",
+      "resim": "koridor",
+      "anlatim": [
+        "Şef aniden ayağa kalktı: 'Üçüncü parçanın ikinci kıtası nasıl başlıyor?' Kimse kıpırdamadı. {r} notalarına uzanmak üzere.",
+        "Şefin sürpriz sınavı: notaya bakmadan bir kıta. {s} hemen gözlerini kapadı. Düşünüyor mu, uyuyor mu, belli değil.",
+        "{k} notaya bakmak için çantasını açtı. Şef görüp 'Notasız' dedi. Çanta yavaşça kapandı."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Şefin sorusunu kim cevaplasın?",
+        "sonuc": "{x} ayağa kalktı ve kıtayı söyledi. Kelimeler doğruydu, melodi başka bir şarkının. Şef iki saniye düşündü, geçer not verdi ve dört ölçülük soloyu {x:e} yazdı.",
+        "bayrak": [
+          "solo-sozu"
+        ]
+      }
+    },
+    {
+      "id": "basamakta-kedi",
+      "bolum": "yol",
+      "yer": "Benzinlik",
+      "resim": "benzinlik",
+      "anlatim": [
+        "Otobüs kalkacak ama ön basamakta bir kedi uyuyor. Şoför kibarca 'Hadi' dedi, {s} ıslık çaldı. Kedi ikisini de duymazdan geldi.",
+        "Benzinliğin sarı kedisi otobüsün basamağını beğendi. {r} ona kraker uzattı. Kedi krakeri aldı ve yerinden kalkmadı.",
+        "{k} otobüse binmeye çalıştı, basamakta bir kedi var. {k} kediden özür diledi. Kedi kabul etmedi."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Kediyi basamaktan kim ikna etsin?",
+        "sonuc": "{x} kedinin yanına oturdu ve kısık sesle bir ninni söyledi. Kedi kalkıp gitti. {x} ise orada uyumak üzereydi."
+      }
+    },
+    {
+      "id": "yanlis-otobus",
+      "bolum": "yol",
+      "yer": "Mola yeri otoparkı",
+      "resim": "otopark",
+      "anlatim": [
+        "Mola yerinde iki aynı beyaz otobüs yan yana. {k} birine bindi, oturdu, sonra fark etti: yanındaki herkes örgü örüyor.",
+        "{k} otobüse binip her zamanki koltuğuna oturdu. Koltukta başka bir yastık var. Arkada bir emekli grubu termostan çay dağıtıyor.",
+        "{k} yanlış otobüse bindi. Bunu şoför başka biri olunca anladı. Bu otobüsün yolcuları da bir konsere gidiyor, dinleyici olarak."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Sessizce iner",
+            "sonuc": "{k} özür dileyip indi. Kendi otobüsüne bindiğinde elinde bir avuç leblebi vardı. Emekliler çok cömertti."
+          },
+          {
+            "metin": "Onlarla kalır",
+            "sonuc": "{k} oturdu. Emekliler ona yer açtı, eline bir bardak çay verildi. {r} öbür otobüsün camından el sallıyor.",
+            "sonraki": "emekli-otobusu"
+          },
+          {
+            "metin": "Herkesi çağırır",
+            "sonuc": "{k} kendi korosunu çağırdı. İki otobüs yan yana birer şarkı söyledi. Mola yarım saat uzadı, iki şoför de şikâyet etmedi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "emekli-otobusu",
+      "bolum": "yol",
+      "devam": true,
+      "yer": "Başka bir otobüs",
+      "resim": "otobus",
+      "anlatim": [
+        "{k} emeklilerin otobüsünde. Ön sıradaki teyze nota kâğıtlarını gördü: 'Koro musunuz? Bize de söyleyin.' Koro öbür otobüsten izliyor.",
+        "Emekli otobüsünün radyosu bizimkinden iyi çalışıyor. {k} bunu fark etti. Camdan {r} işaret ediyor: 'Gel.'",
+        "Emekliler {k:e} yer açtı ve konserin hangi salonda olduğunu sordu. Aynı salon. Aynı saat."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Emeklilere ne diyelim?",
+        "secenekler": [
+          {
+            "metin": "Konserde görüşürüz",
+            "sonuc": "Emekli grubu konsere gelmeye söz verdi. {k} inerken eline bir paket bisküvi tutuşturuldu. Paket açılmıştı.",
+            "bayrak": [
+              "davetli"
+            ]
+          },
+          {
+            "metin": "Burada söyleyelim",
+            "sonuc": "Koro iki otobüsün arasına dizilip bir şarkı söyledi. Emekliler alkışladı, sonra kendi şarkılarını söyledi. {r} saydı: onlarınki dokuz kıta."
+          },
+          {
+            "metin": "Teşekkür edip dönelim",
+            "sonuc": "{k} kendi otobüsüne döndü. Koltuğunda {s} oturuyordu ve kalkmaya hiç niyeti yoktu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "radyo-istek",
+      "bolum": "yol",
+      "yer": "Otoyol",
+      "resim": "canli-yayin",
+      "kosul": {
+        "yok": [
+          "radyo-bizde"
+        ]
+      },
+      "anlatim": [
+        "Radyoda bir istek programı. Spiker 'Yoldaysanız arayın' diyor. {r} numarayı çoktan tuşladı, sadece aramaya basmadı.",
+        "Radyo sunucusu dinleyicileri telefona çağırıyor. {s} 'Bizim kırk kişilik bir koromuz var' dedi, telefona değil otobüse.",
+        "{k} radyodaki numarayı not etti. Şef 'Hayır' dedi. Sonra 'Belki' dedi. Sonra uyudu."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Radyoyu arayalım mı?",
+        "secenekler": [
+          {
+            "metin": "Arayalım",
+            "sonuc": "Telefon açıldı. Spiker 'Canlı yayındasınız' dedi. Kırk kişi aynı anda nefes aldı, {r} telefonu elinden düşürdü.",
+            "sonraki": "radyo-canli"
+          },
+          {
+            "metin": "Dinlemek yeter",
+            "sonuc": "Radyo dinlendi. Arayan bir dinleyici 'Otoyolda şarkı söyleyen bir otobüs gördüm' dedi. Camdan ilk {y} baktı."
+          },
+          {
+            "metin": "Şoföre soralım",
+            "sonuc": "Şoför fikri çok beğendi, sonra kendisi aradı ve bir türkü istedi. Türkü çaldı, şoför eşlik etti. Koro sustu, {s} hariç."
+          }
+        ]
+      }
+    },
+    {
+      "id": "radyo-canli",
+      "bolum": "yol",
+      "devam": true,
+      "yer": "Canlı yayın",
+      "resim": "canli-yayin",
+      "anlatim": [
+        "Hat açık. Spiker 'Kim söyleyecek?' diye soruyor. Kırk kişi telefona doğru eğildi. Telefonu {r} tutuyor.",
+        "Spiker bekliyor. {s} hoparlörü açtı, otobüs canlı yayında. Arkadan biri 'Selam anneciğim' dedi.",
+        "{k} telefonu ortaya tuttu. Spiker 'Bir şarkı, otuz saniye' dedi. Şef uyanmış ama ne olduğunu anlamamış."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Canlı yayında şarkıyı kim başlatsın?",
+        "sonuc": "{x} ilk notayı verdi, otuz dokuz kişi girdi. Otuz saniye bitince spiker 'Sesiniz bir garip' dedi. Telefon {x:in} elinde ters duruyordu."
+      }
+    },
+    {
+      "id": "ses-isinmasi",
+      "bolum": "yol",
+      "yer": "Otoyol",
+      "resim": "otoyol",
+      "anlatim": [
+        "Şef ısınma başlattı. Kırk kişi aynı anda 'mi-mi-mi' dedi, {r} biraz geç. Yandaki kamyonun şoförü camını kapattı.",
+        "Isınma vakti. {r} dudaklarıyla motor sesi çıkarmaya başladı. Yanındaki {s} bunu kendine yapılmış bir şaka sandı.",
+        "{k} ısınma kâğıdını dağıttı. Kâğıtta üç seçenek var. Şef 'Siz seçin' dedi ve gözlerini kapattı."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Hangi ısınmayı yapalım?",
+        "secenekler": [
+          {
+            "metin": "Sirenleme",
+            "sonuc": "Koro aşağıdan yukarı siren sesi yaptı, en uzun {s} çekti. Önde giden araba kenara çekti, şoförü etrafa baktı, bir şey bulamadı."
+          },
+          {
+            "metin": "Gam merdiveni",
+            "sonuc": "Gam yukarı çıktı, çıktı. En tepedeki notaya sadece {k} ulaştı. Şef dönüp parmağıyla {k:i} gösterdi: konserdeki dört ölçülük solo artık onun.",
+            "bayrak": [
+              "solo-sozu"
+            ]
+          },
+          {
+            "metin": "Tekerleme",
+            "sonuc": "Koro bir tekerlemeyi hızlanarak söyledi. Üçüncü turda {y} dahil herkes takıldı. Takılınan yer nakarat oldu, sözlerini {r} peçeteye yazdı.",
+            "bayrak": [
+              "yol-sarkisi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kagit-harita",
+      "bolum": "yol",
+      "yer": "Köy yolu ayrımı",
+      "resim": "tarla",
+      "anlatim": [
+        "Telefonlar çekmiyor. Şoför torpidodan katlanmış bir kâğıt harita çıkardı. Harita 1998 baskı. {r} haritayı açmaya çalışıyor, harita kapanmaya.",
+        "İnternet yok, harita var. Harita çarşaf kadar büyük. Bir ucundan {s}, öbür ucundan {k} tutuyor, ortası şoförün önünde.",
+        "{k} kâğıt haritada otobüsün yerini bulmaya çalışıyor. Parmağı denizin ortasında duruyor."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Haritayı kim okusun?",
+        "sonuc": "{x} haritayı okudu ve 'Buradan sağa, kestirme' dedi. Şoför döndü. Yol daraldı, sonra daha da daraldı.",
+        "bayrak": [
+          "kestirme"
+        ]
+      }
+    },
+    {
+      "id": "kumanya",
+      "bolum": "yol",
+      "yer": "Otobüs içi",
+      "resim": "arka-sira",
+      "anlatim": [
+        "Kumanya dağıtılıyor. Kırk sandviç var, otuz dokuzu peynirli, biri köfteli. Etiketi {r} okudu ve sesini çıkarmadı.",
+        "{s} kumanya kutusunu açtı. Bir sandviçin üstünde yıldız var. Yıldızlının köfteli olduğu otobüse iki saniyede yayıldı.",
+        "{k} sandviçleri sayıyor. Biri farklı. Herkes o farkın kendisine çıkmasını istiyor."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Köfteli sandviç kimin olsun?",
+        "sonuc": "Köfteli {x:e} verildi. {x} ilk ısırığı aldı ve durdu. Peynirliydi. Etiketler karışmış, köftelinin kimde olduğu bilinmiyor."
+      }
+    },
+    {
+      "id": "mikrofon",
+      "bolum": "yol",
+      "yer": "Şoförün yanı",
+      "resim": "sofor",
+      "anlatim": [
+        "Şoför koltuğunun yanında bir mikrofon asılı. {k} ona istemeden dokundu ve hoparlörden bir 'tık' sesi geldi. Mikrofon açık.",
+        "Rehber mikrofonu sahipsiz duruyor. {k} onu eline aldı. Şoför bir şey demedi ama gözü aynada.",
+        "{r} mikrofonu {k:e} uzattı: 'Bir şey söyle.' Hoparlör cızırdıyor, otobüs bekliyor."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} mikrofonu ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Anons yapar",
+            "sonuc": "{k} anons yaptı: 'Sayın yolcularımız, sağda bir inek göreceksiniz.' Herkes sağa baktı. İnek gerçekten vardı.",
+            "sonraki": "rehber-anons"
+          },
+          {
+            "metin": "Bir şarkı söyler",
+            "sonuc": "{k} mikrofonla bir şarkı başlattı. Hoparlör o kadar iyi çıktı ki koro onu bir daha bırakmadı.",
+            "bayrak": [
+              "radyo-bizde"
+            ]
+          },
+          {
+            "metin": "Yerine koyar",
+            "sonuc": "{k} mikrofonu yerine astı. Mikrofon açık kaldı. Yirmi dakika sonra {r:in} fısıltısı bütün otobüste duyuldu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rehber-anons",
+      "bolum": "yol",
+      "devam": true,
+      "yer": "Otobüs mikrofonu",
+      "resim": "sofor",
+      "anlatim": [
+        "İnekli anons tuttu. Şimdi herkes mikrofonu istiyor. {r} sırada, elinde sağdaki bir silonun hikâyesi var.",
+        "Otobüs bir tur otobüsüne döndü. Her anonsta herkes bir yöne bakıyor. {s} solda 'tarihi bir benzinlik' gösterdi.",
+        "{k} mikrofonu bıraktı ama anonslar bitmedi. Sıradaki rehberlik için arka sıradan üç el kalktı."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Sıradaki anonsu kim yapsın?",
+        "sonuc": "{x} mikrofonu aldı: 'Solumuzda bir ağaç. Sağımızda da bir ağaç.' Otobüs iki tarafa da baktı. Mikrofon ondan sonra şoföre hiç dönmedi.",
+        "bayrak": [
+          "radyo-bizde"
+        ]
+      }
+    },
+    {
+      "id": "kac-saat",
+      "bolum": "yol",
+      "yer": "Otobüs içi",
+      "resim": "sofor",
+      "anlatim": [
+        "{r} şoföre 'Daha ne kadar var?' diye sordu. Bu on dördüncü soru. Şoför cevap vermek yerine radyonun sesini açtı.",
+        "Herkes aynı soruyu soruyor: 'Kaç saat kaldı?' {s} bir tahmin oyunu kurdu. Kazanan cam kenarını alacak.",
+        "{k} 'Ne kadar kaldı?' diye soranları saydı. Hep aynı kişi, hep aynı ses tonu."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Kalan süreyi kim takip etsin?",
+        "sonuc": "{x} kalan süre görevine atandı ve her on dakikada bir duyuru yaptı. Bir saat sonra şef bıktı ve konsere kadar sessizlik ilan etti, {x:in} duyuruları dahil.",
+        "bayrak": [
+          "sessiz-kural"
+        ]
+      }
+    },
+    {
+      "id": "otel-telefonu",
+      "bolum": "yol",
+      "yer": "Otoyol",
+      "resim": "otel",
+      "anlatim": [
+        "Şefin telefonu çaldı, şef uyuyor. Telefon {k:de}. Ekranda otelin adı yazıyor.",
+        "Otel arıyor. {k} telefonu açtı: 'Rezervasyonunuz 36 kişilik görünüyor.' Otobüste 40 kişi var.",
+        "{k} şefin telefonunu kendi cebinde buldu, oraya nasıl girdiğini bilmiyor. Telefon çalıyor. Arayan otel."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "Otel 36 kişi diyor. {k} ne der?",
+        "secenekler": [
+          {
+            "metin": "Kırk kişiyiz der",
+            "sonuc": "{k} durumu anlattı. Otel 'Bir şey ayarlarız' dedi. Ses tonundan neyin ayarlanacağı anlaşılmadı.",
+            "bayrak": [
+              "otel-karisik"
+            ]
+          },
+          {
+            "metin": "Şefi uyandırır",
+            "sonuc": "{k} şefi uyandırdı. Şef telefonu aldı, iki dakika konuştu ve 'Hallettim' dedi. Gülümsemiyordu."
+          },
+          {
+            "metin": "Sonra arar",
+            "sonuc": "{k} telefonu sessize aldı. Otel dört kez daha aradı. Beşincide {r} açtı, sadece 'Kırk' dedi ve kapattı.",
+            "bayrak": [
+              "otel-karisik"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "prova-vakti",
+      "bolum": "yol",
+      "yer": "Göl kenarındaki mola",
+      "resim": "doga",
+      "anlatim": [
+        "Programa göre bu molada yarım saatlik prova var. Ama mola yerinin arkasında bir göl var ve göl çok güzel. {r} çoktan gölün yolunda.",
+        "Şef prova için kafeteryanın bir köşesini ayarladı. Garson tam o sırada müziği açtı. {s} bunu bir işaret saydı.",
+        "{k} prova notalarını dağıtırken baktı: koronun yarısı göle, öbür yarısı simitçiye bakıyor."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Molada prova mı, gezinti mi?",
+        "secenekler": [
+          {
+            "metin": "Prova yapalım",
+            "sonuc": "Kafeteryada prova yapıldı. Yan masadaki aile sonunda alkışladı ve {s:den} bir şarkı istedi. Az önce söylenen şarkıyı."
+          },
+          {
+            "metin": "Göle gidelim",
+            "sonuc": "Prova atlandı, göle gidildi. Gölde ördekler vardı ve {r:e} göre onlar da bir şey prova ediyordu.",
+            "bayrak": [
+              "prova-atlandi"
+            ],
+            "sonraki": "gol-kiyisi"
+          },
+          {
+            "metin": "Gölde prova",
+            "sonuc": "Prova göl kenarında yapıldı. Ses suyun üstünden karşı kıyıya gitti. Oradan bir balıkçı alkışladı, {y} eğilip selam verdi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gol-kiyisi",
+      "bolum": "yol",
+      "devam": true,
+      "yer": "Göl kıyısı",
+      "resim": "doga",
+      "anlatim": [
+        "Göl sakin. {k} kıyıda yassı bir taş buldu. {r} 'Beş kere sektiremezsin' dedi. Etrafa küçük bir kalabalık toplandı.",
+        "Koro göl kenarına yayıldı. Ördekler yaklaşıyor. {s} poşetteki son simidi çıkardı. {k} ördeklere bakıyor.",
+        "{k} gölün kenarında. Arkasında otobüs, önünde göl, elinde bir taş. Uzaktan bir düdük sesi geldi."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} gölde ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Taş sektirir",
+            "sonuc": "{k} taşı attı. Taş bir kez sekti ve bir ördeğin yanına düştü. Ördek taşa baktı, sonra {k:e}."
+          },
+          {
+            "metin": "Ördeklere simit",
+            "sonuc": "{k} ördeklere simit attı. On iki ördek geldi, sonra bir kaz. Kaz otobüse kadar eşlik etti."
+          },
+          {
+            "metin": "Düdüğe koşar",
+            "sonuc": "{k} otobüse koştu. Düdük şefin değil, parkın bekçisinindi. Otobüs bomboştu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bis-secimi",
+      "bolum": "yol",
+      "yer": "Otoyol",
+      "resim": "otoyol",
+      "anlatim": [
+        "Şef bis için iki parça arasında kararsız ve oylamaya sundu. {r} oy pusulası olarak peçete dağıttı.",
+        "Konserde bis olursa ne söylenecek? {s} 'Bis olmazsa?' diye sordu. Kimse cevap vermedi.",
+        "{k} şefin bis listesini gördü. İki parça var ve ikisinin de yanında soru işareti var."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Bis için hangi parça?",
+        "secenekler": [
+          {
+            "metin": "Hızlı olan",
+            "sonuc": "Hızlı parça {n} oyla seçildi ve otobüste denendi. İkinci dizede herkes başka yerdeydi, {r} üçüncüde. Ama hep beraber bitti."
+          },
+          {
+            "metin": "Yavaş olan",
+            "sonuc": "Yavaş parça seçildi ve otobüste denendi. Bas partisinin yarısı ikinci kıtada uyudu, {r} birincide. Bu iyiye işaret sayıldı."
+          },
+          {
+            "metin": "Şef seçsin",
+            "sonuc": "Şef seçmedi. {y} itiraz edince şef seçimi ona bıraktı. {y} listede olmayan üçüncü bir parça seçti."
+          }
+        ]
+      }
+    },
+    {
+      "id": "canta-otogarda",
+      "bolum": "yol",
+      "yer": "Otoyol",
+      "resim": "otogar",
+      "kosul": {
+        "var": [
+          "canta-kaldi"
+        ]
+      },
+      "anlatim": [
+        "{r:in} telefonu çaldı. Otogardaki çaycı: 'Burada bir nota çantası var, sizin mi?' Çantanın içinde konserin bütün notaları var.",
+        "Nota çantası otogarda kaldı. {s} bunu az önce fark etti, çünkü notaya bakmak istedi ve nota yoktu.",
+        "{k} notalarına bakmak için çantasını aradı. Çanta otobüste değil. Son görüldüğü yer otogarın bankı."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Nota çantası otogarda. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Geri dönelim",
+            "sonuc": "Otobüs döndü. Çanta çaycının yanındaydı, üstünde bir bardak çay. Çayı {s} içti.",
+            "bayrak": [
+              "gec-kaldik"
+            ],
+            "sil": [
+              "canta-kaldi"
+            ]
+          },
+          {
+            "metin": "Fotoğrafını yollasınlar",
+            "sonuc": "Çaycı sayfaları tek tek çekip {y:e} yolladı. Hepsinde çaycının başparmağı var, notaların yarısı yok."
+          },
+          {
+            "metin": "Ezberden söyleriz",
+            "sonuc": "{r} 'Ezberden söyleriz' dedi. Hemen bir deneme yapıldı. İkinci dizede herkes aynı anda {r:e} baktı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kestirme-traktor",
+      "bolum": "yol",
+      "yer": "Köy yolu",
+      "resim": "koy-yolu",
+      "kosul": {
+        "var": [
+          "kestirme"
+        ]
+      },
+      "anlatim": [
+        "Köy yolunda önümüzde bir traktör var. Saatte on beş kilometre. Römorkta saman ve bir köpek. Köpek {s:e} bakıyor.",
+        "Kestirme şimdilik bir traktörün arkası. {r} hesap yaptı: bu hızla konsere ertesi gün varılıyor.",
+        "{k} öne gidip traktörü izliyor. Traktörün radyosu bizimkinden daha yüksek."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Traktörün arkasındayız. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Sabırla takip edelim",
+            "sonuc": "Traktör dokuz kilometre boyunca önümüzde gitti. Sonra bir tarlaya döndü. Köpek arkamızdan uzun uzun baktı, {r} el salladı.",
+            "bayrak": [
+              "gec-kaldik"
+            ]
+          },
+          {
+            "metin": "Traktörcüye şarkı",
+            "sonuc": "Koro camdan bir şarkı söyledi. Traktörcü dinledi, kenara çekti ve şapkasını çıkardı. Sonra {y:e} el etti.",
+            "sonraki": "traktor-rehber"
+          },
+          {
+            "metin": "Korna çalınsın",
+            "sonuc": "Şoför korna çalmak istemedi. Israr edildi. Çaldı. Traktörcü kenara çekip şoföre uzun uzun baktı. Şoför de {s:e}.",
+            "bayrak": [
+              "sofor-kizgin"
+            ],
+            "sil": [
+              "sofor-dost"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "traktor-rehber",
+      "bolum": "yol",
+      "devam": true,
+      "yer": "Tarla yolu",
+      "resim": "koy-yolu",
+      "anlatim": [
+        "Traktörcü camdan {s:e} seslendi: 'Nereye gidiyorsunuz? Bu yol çıkmaz. Ben size yol göstereyim.' Köpek onaylar gibi havladı.",
+        "Traktörcü şapkasını salladı: 'Peşimden gelin.' {r} şoföre baktı, şoför traktöre baktı. Traktör çoktan dönmüştü.",
+        "{k} camdan traktörcüye teşekkür etti. Traktörcü 'Teşekküre gerek yok, takip edin' dedi ve sağdaki tarla yoluna saptı."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Traktörü takip edelim mi?",
+        "secenekler": [
+          {
+            "metin": "Takip edelim",
+            "sonuc": "Otobüs traktörü takip etti. Yol bir köy kahvesinin önünde bitti. Traktörcü 'Burası benim köyüm' dedi. {r} ikinci çayı da kabul etti.",
+            "bayrak": [
+              "gec-kaldik"
+            ]
+          },
+          {
+            "metin": "Kibarca reddedelim",
+            "sonuc": "Teşekkür edildi ve kendi yolumuza gidildi. Beş dakika sonra yol gerçekten çıkmaz çıktı. Otobüs geri dönüp otoyola çıktı, traktörcü {s:e} el salladı.",
+            "sil": [
+              "kestirme"
+            ]
+          },
+          {
+            "metin": "Konsere çağıralım",
+            "sonuc": "Traktörcü konsere gelmeyi kabul etti. {y} traktörle mi geleceğini sordu. 'Başka nasıl gelirim?' dedi.",
+            "bayrak": [
+              "davetli"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kestirme-kazlar",
+      "bolum": "yol",
+      "yer": "Köy meydanı",
+      "resim": "koy-yolu",
+      "kosul": {
+        "var": [
+          "kestirme"
+        ]
+      },
+      "anlatim": [
+        "Kestirme bir köyün ortasından geçiyor. Yolu otuz kaz kapatmış. {s} camdan 'Pist pist' dedi. Kazlar acele etmiyor.",
+        "Otobüs bir kaz sürüsünün önünde durdu. {r} kornaya uzandı, şoför durdurdu: 'Kaz kornadan anlamaz.'",
+        "{k} camdan kazları sayıyor. Otuz bir. Biri ötekilerden büyük ve otobüse doğru yürüyor."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Kazları yoldan kim çeksin?",
+        "sonuc": "{x} indi ve kazlara doğru yürüdü. Kazlar çekildi. {x} otobüse dönerken arkasında üç kaz vardı."
+      }
+    },
+    {
+      "id": "kestirme-ayrim",
+      "bolum": "yol",
+      "yer": "Toprak yol ayrımı",
+      "resim": "tarla",
+      "kosul": {
+        "var": [
+          "kestirme"
+        ]
+      },
+      "anlatim": [
+        "Yol ikiye ayrıldı. Tabela yok, sinyal yok. Şoför arkaya döndü: 'Hangisi?' Herkes {k:e} baktı, çünkü en önde o oturuyor.",
+        "{k} şoförün yanında, iki toprak yolun önünde. Solda bir pazar kalabalığı, sağda düz ve bomboş bir yol.",
+        "Ayrım. Sağdaki yol asfalt gibi görünüyor, soldakinden pazar sesi geliyor. Kararı {k} verecek."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} hangi yolu seçer?",
+        "secenekler": [
+          {
+            "metin": "Sağdaki düz yol",
+            "sonuc": "Sağa dönüldü. Yol düzdü, sonra bitti. Bir tarlanın ortasında geri manevra yapıldı. Şoför hiç konuşmadı, {k:e} hiç bakmadı.",
+            "bayrak": [
+              "sofor-kizgin"
+            ],
+            "sil": [
+              "sofor-dost"
+            ]
+          },
+          {
+            "metin": "Soldaki pazar",
+            "sonuc": "Sola dönüldü. Yol bir köy pazarının tam ortasından geçiyordu ve pazar daha kuruluydu. {r} camdan bir tezgâha selam verdi.",
+            "sonraki": "koy-pazari"
+          },
+          {
+            "metin": "Şoför seçsin",
+            "sonuc": "{k} kararı şoföre bıraktı. Şoför ikisinin ortasından gitti. Ortada yol yoktu, ama bir şekilde oldu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "koy-pazari",
+      "bolum": "yol",
+      "devam": true,
+      "yer": "Pazarın ortası",
+      "resim": "pazar",
+      "anlatim": [
+        "Otobüs pazarın içinde, tezgâhların arasında yürüyüş hızında ilerliyor. Bir teyze camdan {r:e} bir domates uzattı.",
+        "Pazarcılar otobüsü görünce tezgâhları birer adım çekti. {s} camdan teşekkür ediyor, her tezgâha ayrı ayrı.",
+        "{k} camı açtı. İçeri kekik kokusu ve bir pazarcının sesi doldu: 'Koro mu bu? Söyleyin de geçin.'"
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Pazar geçiş için şarkı istiyor. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Söyleyelim",
+            "sonuc": "Koro söyledi, pazar sustu. Bir teyze konserin yerini sordu, {r} adresi bir kese kâğıdına yazdı. Teyze yanındakine 'Gidiyoruz' dedi.",
+            "bayrak": [
+              "davetli"
+            ]
+          },
+          {
+            "metin": "Teşekkür edip geçelim",
+            "sonuc": "Otobüs pazarın içinden sessizce geçti. Çıkışta koridorda bir kabak duruyordu, kimin koyduğu belli değil. {y} ona bir koltuk açtı.",
+            "bayrak": [
+              "kabak-yolcu"
+            ]
+          },
+          {
+            "metin": "Şoför söylesin",
+            "sonuc": "Şoför camı açtı ve bir türkü söyledi. Pazar alkışladı, {s} ıslık çaldı. Şoför o günden sonra koroya 'biz' demeye başladı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sofor-kuskun",
+      "bolum": "yol",
+      "yer": "Mola yeri",
+      "resim": "kafeterya",
+      "kosul": {
+        "var": [
+          "sofor-kizgin"
+        ]
+      },
+      "anlatim": [
+        "Şoför molada tek başına bir masada çay içiyor. Sırtı bize dönük. {r} 'Gidip konuşalım mı?' diyor, kimse kalkmıyor.",
+        "Şoför bir saattir tek kelime etmedi. Radyosunu da açmıyor. {s} bunun kötüye işaret olduğunu söylüyor, çünkü radyosunu çok sever.",
+        "{k} şoförün masasına oturmayı denedi. Şoför başka bir masaya geçti, elinde çayı ve tek simidiyle."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Şoförün gönlünü nasıl alalım?",
+        "secenekler": [
+          {
+            "metin": "Simit götürelim",
+            "sonuc": "{r} şoföre susamlı bir simit götürdü. Şoför simide baktı, sonra {r:e}. 'Bir de çay' dedi. Barışıldı.",
+            "bayrak": [
+              "sofor-dost"
+            ],
+            "sil": [
+              "sofor-kizgin"
+            ]
+          },
+          {
+            "metin": "Türküsünü söyleyelim",
+            "sonuc": "Koro şoförün en sevdiği türküyü söyledi, sözleri {s} biliyordu. Şoför ikinci kıtada katıldı ve hoparlörü geri aldı.",
+            "sil": [
+              "sofor-kizgin",
+              "radyo-bizde"
+            ]
+          },
+          {
+            "metin": "Kendi hâline bırakalım",
+            "sonuc": "Şoför kendi hâline bırakıldı. Molanın sonunda otobüse en son o bindi ve kapıyı biraz sert kapattı. {y} irkildi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sofor-yaninda",
+      "bolum": "yol",
+      "yer": "Muavin koltuğu",
+      "resim": "sofor",
+      "kosul": {
+        "var": [
+          "sofor-dost"
+        ]
+      },
+      "anlatim": [
+        "Şoför artık bizden biri. Arkaya seslendi: 'Biri gelsin yanıma, yol uzun.' {r} ve {s} aynı anda ayağa kalktı.",
+        "Şoför muavin koltuğunu gösterdi: 'Buraya kim oturursa radyoyu o seçer.' Otobüs kıpırdandı. {r} kemerini çoktan çözmüş.",
+        "Şoför {k:e} el etti, sonra vazgeçti, sonra yine etti. Ön koltuk boş ve sıcak, çünkü kalorifer tam altında."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Şoförün yanına kim otursun?",
+        "sonuc": "{x} ön koltuğa oturdu. Şoför ona yol boyunca otuz yıllık mola yeri hikâyelerini anlattı. {x} hepsini dinledi, ikisini iki kez."
+      }
+    },
+    {
+      "id": "sessiz-benzinlik",
+      "bolum": "yol",
+      "yer": "Benzinlik",
+      "resim": "market",
+      "kosul": {
+        "var": [
+          "sessiz-kural"
+        ]
+      },
+      "anlatim": [
+        "Sessizlik kuralı sürüyor. Benzinlik görevlisi soruyor: 'Kaç kişisiniz? Çay koyayım mı?' Herkes {k:e} bakıyor.",
+        "Görevli otobüse girip bir şey sordu. Kırk kişi aynı anda el hareketi yaptı. {k} en anlaşılır hareketi yapmaya çalışıyor.",
+        "{k} benzinlikte, sessizlik kuralının ortasında. Görevli ona tuvaletin yerini sordu. {k} bilmiyor, bilse de söyleyemez."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} görevliye nasıl cevap verir?",
+        "secenekler": [
+          {
+            "metin": "Kuralı bozar",
+            "sonuc": "{k} 'Kırk kişiyiz, çay lütfen' dedi. Otobüsten otuz dokuz kişi ona baktı. Sonra herkes konuşmaya başladı.",
+            "sil": [
+              "sessiz-kural"
+            ]
+          },
+          {
+            "metin": "El işaretiyle",
+            "sonuc": "{k} kırk sayısını parmaklarıyla göstermeye çalıştı. Görevli dört çay getirdi. Sıfırı anlamamıştı."
+          },
+          {
+            "metin": "Kâğıda yazar",
+            "sonuc": "{k} nota kâğıdının arkasına '40 çay' yazdı. Görevli kâğıdı aldı, çevirdi ve notaları mırıldanmaya başladı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sessiz-sef",
+      "bolum": "yol",
+      "yer": "Otobüs içi",
+      "resim": "otobus",
+      "kosul": {
+        "var": [
+          "sessiz-kural"
+        ]
+      },
+      "anlatim": [
+        "Sessizliğin üçüncü saati. Şef telefonla konuşurken birden yüksek sesle güldü. Otobüs ona döndü. {r} parmağını kaldırdı.",
+        "Şef kendi koyduğu kuralı bozdu: şoföre yol tarif etti, hem de uzun uzun. {s} bir not yazıp şefe uzattı: 'Kural?'",
+        "{k} şefin konuştuğunu duydu ve elindeki kâğıda bir çentik attı. Kâğıtta şimdiden dört çentik var, hepsi şefin."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Şef kuralı bozdu. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Kural kalksın",
+            "sonuc": "Kural kalktı. {n} kişi aynı anda konuşmaya başladı ve ilk beş dakika kimse kimseyi duymadı. {r} bu sürede iki fıkra anlattı.",
+            "sil": [
+              "sessiz-kural"
+            ]
+          },
+          {
+            "metin": "Şefe ceza",
+            "sonuc": "{r} şefe ceza kesti: otobüse tek başına bir şarkı. Şef söyledi. Alkış serbest bırakıldı, konuşma değil."
+          },
+          {
+            "metin": "Görmezden gelelim",
+            "sonuc": "Görmezden gelindi. Şef bunu fark etti ve o da hiçbir şey olmamış gibi yaptı. Kural iki kişilik bir oyuna döndü: şef ve {s}."
+          }
+        ]
+      }
+    },
+    {
+      "id": "priz-krizi",
+      "bolum": "yol",
+      "yer": "Orta sıra, 17 numara",
+      "resim": "priz",
+      "kosul": {
+        "var": [
+          "priz-nobeti"
+        ]
+      },
+      "anlatim": [
+        "Priz nöbetçisinin listesinde on iki isim var. Üç telefon yüzde ikide. {r:in} telefonu kapanmak üzere ve sırası dokuzuncu.",
+        "Şefin telefonu da bitmek üzere. Priz listesinde şefin adı yok. {s} listeyi yukarıdan aşağı tekrar okuyor.",
+        "{k} prize bakıyor. Takılı telefon yüzde yüzde, ama sahibi uyuyor. Listede sıradaki kişi bekliyor."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Priz sırası nasıl işlesin?",
+        "secenekler": [
+          {
+            "metin": "Listeye uyalım",
+            "sonuc": "Listeye uyuldu. {r} sırası gelince prize koştu, kablosunun evde kaldığını o zaman fark etti."
+          },
+          {
+            "metin": "Önce şef",
+            "sonuc": "Şefin telefonu öne alındı. Şef onu şarja taktı ve sadece saate bakmak için kullandı. {s} bunu listeye not etti."
+          },
+          {
+            "metin": "Önce en düşük şarj",
+            "sonuc": "Şarjı en düşük olan öne geçecekti. Birden herkesin telefonu yüzde birdeydi. {y} kendi telefonunu kapatıp açtı ve liste o anda geçersiz sayıldı.",
+            "sil": [
+              "priz-nobeti"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "priz-nobetci-uyudu",
+      "bolum": "yol",
+      "yer": "Orta sıra",
+      "resim": "priz",
+      "kosul": {
+        "var": [
+          "priz-nobeti"
+        ]
+      },
+      "anlatim": [
+        "Priz nöbetçisi uyudu. Listeyi de cebine koyarak. {k:in} telefonu yüzde birde ve listede adı var mı bilmiyor.",
+        "Nöbetçi derin uykuda, priz boş. {k} prize uzanırken arkadan {r} 'Sıra bende' diye fısıldadı.",
+        "{k} uyuyan nöbetçinin cebinden sarkan listeye bakıyor. Listenin son satırında kendi adı var, üstü çizilmiş."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} prizi ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Sessizce takar",
+            "sonuc": "{k} telefonunu taktı. Nöbetçi gözlerini açmadan 'Liste' dedi. {k} telefonu geri çekti."
+          },
+          {
+            "metin": "Nöbetçiyi uyandırır",
+            "sonuc": "{k} nöbetçiyi uyandırdı. Nöbetçi listeye baktı ve {k:i} on üçüncü sıraya yazdı. Listede on iki kişi vardı."
+          },
+          {
+            "metin": "Listeyi alır",
+            "sonuc": "{k} listeyi alıp kendini en üste yazdı. El yazısı farklıydı. Herkes anladı, kimse bir şey demedi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kabak-koltuk",
+      "bolum": "yol",
+      "yer": "Otobüs içi",
+      "resim": "otobus",
+      "kosul": {
+        "var": [
+          "kabak-yolcu"
+        ]
+      },
+      "anlatim": [
+        "Kabak hâlâ kendi koltuğunda, kemeri takılı. Ama bir kişi ayakta kaldı. {r} kabağa bakıyor, kabak cama bakıyor.",
+        "Viraj geldi, kabak koridora yuvarlandı. {s} onu son anda yakaladı. Kabağın birinin yanında, sıkıştırılarak oturması lazım.",
+        "Kabak yolculuğun en sakin yolcusu. {k} ona bir isim önerdi. Otobüs üç isim arasında kaldı."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Kabakla yan yana kim otursun?",
+        "sonuc": "Kabak {x:in} yanına oturtuldu. {x} yol boyunca kabağa yaslandı ve bir saat sonra ikisinin de uyuduğu söylendi."
+      }
+    },
+    {
+      "id": "kabak-mola",
+      "bolum": "yol",
+      "yer": "Mola yeri",
+      "resim": "mutfak",
+      "kosul": {
+        "var": [
+          "kabak-yolcu"
+        ]
+      },
+      "anlatim": [
+        "Kafeteryanın aşçısı kabağı gördü: 'Bu kabak sizin mi? Çorbası çok güzel olur.' {r} kabağı arkasına sakladı.",
+        "Kabakla birlikte inildi, kabağı {s} taşıdı. Kafeterya kabağın içeri girmesine itiraz etmedi ama tuhaf baktı.",
+        "{k} kabağı otobüste yalnız bırakmak istemedi. Kabak bir sandalyenin üstünde, cam kenarında, mola yerini izliyor."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Kabağı ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Çorba olsun",
+            "sonuc": "Kabak aşçıya verildi. Kırk kase çorba çıktı. {y} kendi kasesine dokunmadı, saygıdan.",
+            "sil": [
+              "kabak-yolcu"
+            ]
+          },
+          {
+            "metin": "Konsere götürelim",
+            "sonuc": "Kabak otobüse geri bindi. {r} ona bir isim verdi. İsim oy birliğiyle reddedildi, kabak yine de kaldı."
+          },
+          {
+            "metin": "Mola yerine hediye",
+            "sonuc": "{s} kabağı kafeteryanın kapısının yanına koydu. Aşçı üstüne bir kâğıt yapıştırdı: 'Korodan.'",
+            "sil": [
+              "kabak-yolcu"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kardan-sef-foto",
+      "bolum": "yol",
+      "yer": "Otobüs içi",
+      "resim": "telefon",
+      "kosul": {
+        "var": [
+          "kardan-sef"
+        ]
+      },
+      "anlatim": [
+        "Kardan adamın fotoğrafı koronun mesaj grubuna düştü. Şef de o grupta. Fotoğrafı {k} gönderdi ve mesajın yanında 'görüldü' yazıyor.",
+        "{k} kardan adamın fotoğrafını şefe göstermeyi düşünüyor. {r} 'Yapma' diyor. {s} 'Yap' diyor.",
+        "Şef telefonuna baktı. Ekranda kardan adam var: düdüklü, kolları havada. {k} arka sıralara doğru kaymaya başladı."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} şefe ne der?",
+        "secenekler": [
+          {
+            "metin": "Bu bir saygı der",
+            "sonuc": "{k} kardan adamın bir saygı ifadesi olduğunu söyledi. Şef fotoğrafı profil resmi yaptı."
+          },
+          {
+            "metin": "Ben yapmadım der",
+            "sonuc": "{k} yapmadığını söyledi. Şef ikinci fotoğrafı açtı: {k} kardan adama düdüğü takıyor."
+          },
+          {
+            "metin": "Şarkıyla özür diler",
+            "sonuc": "{k} bir özür şarkısı uydurdu. Şef dinledi ve şarkıda bir nota düzeltti. Özür kabul edildi, nota da."
+          }
+        ]
+      }
+    },
+    {
+      "id": "duduk-araniyor",
+      "bolum": "yol",
+      "yer": "Otobüs içi",
+      "resim": "otobus",
+      "kosul": {
+        "var": [
+          "duduk-bizde"
+        ]
+      },
+      "anlatim": [
+        "Şef uyandı ve düdüğünü aramaya başladı. Koltuğun altına, cebine, yanındakinin cebine baktı. {k} cebinde düdükle oturuyor.",
+        "Şef 'Düdüğüm nerede?' diye sordu. Herkes {k:e} bakmamaya çalıştı. Bu yüzden herkes {k:e} baktı.",
+        "{k:in} cebinden kısa bir düdük sesi geldi. Otobüs bir çukura girmişti. Şef sesin geldiği yöne döndü."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "Şef düdüğünü arıyor. {k} ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Geri verir",
+            "sonuc": "{k} düdüğü geri verdi. Şef teşekkür etti ve hemen öttürdü. Kimse nedenini anlamadı, şef de.",
+            "sil": [
+              "duduk-bizde"
+            ]
+          },
+          {
+            "metin": "Bilmiyorum der",
+            "sonuc": "{k} omuz silkti. Şef yeni bir yöntem buldu: el çırpmak. El çırpmanın düdükten çok daha yorucu olduğu anlaşıldı."
+          },
+          {
+            "metin": "Bir kez öttürür",
+            "sonuc": "{k} düdüğü bir kez öttürdü. Koro alışkanlıkla ayağa kalktı. Şef ne olduğunu anlamadan 'Oturun' dedi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "arka-sira-kulubu",
+      "bolum": "yol",
+      "yer": "Arka sıra",
+      "resim": "arka-sira",
+      "kosul": {
+        "var": [
+          "yer-kavgasi"
+        ]
+      },
+      "anlatim": [
+        "Altolar arka sırada bir kulüp kurdu. Tabela yok ama kural var: soprano giremez. Şifreyi {r} biliyor.",
+        "Arka sıra bir saattir kendi şarkılarını söylüyor ve gülüyor. Ön sıradaki sopranolar dönüp bakıyor. {s} perdeyi çekti.",
+        "{k} ön sıradan arkaya bir simit gönderdi. Simit elden ele gitti ve geri gelmedi."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Ön sıra ile arka sıra ne yapsın?",
+        "secenekler": [
+          {
+            "metin": "Yer değiştirelim",
+            "sonuc": "Yarı yolda yer değiştirildi. Sopranolar arkaya geçti ve on dakika sonra kendi kulüplerini kurdular. {s} iki kulübe de üye oldu.",
+            "sil": [
+              "yer-kavgasi"
+            ]
+          },
+          {
+            "metin": "Ortada buluşalım",
+            "sonuc": "Orta sıralarda ortak bir şarkı söylendi. Altolar ikinci sesi, sopranolar birinciyi aldı. Barış imzasız yapıldı, {r} yine de peçeteye yazdı.",
+            "sil": [
+              "yer-kavgasi"
+            ]
+          },
+          {
+            "metin": "Böyle kalsın",
+            "sonuc": "Kimse yerinden kalkmadı. Arka sıranın şarkısı ön sıraya kadar ulaştı. İstemeden ilk katılan {y} oldu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cay-tasima",
+      "bolum": "yol",
+      "yer": "Mola yeri",
+      "resim": "kafeterya",
+      "kosul": {
+        "var": [
+          "termos-bitti"
+        ]
+      },
+      "anlatim": [
+        "Termos boş. Kafeteryada kırk çay demlendi. Tepsiler hazır ama taşıyacak kimse yok. {r} tepsiye bakıp bir adım geri attı.",
+        "Çaycı 'Kendiniz alın' dedi. Kırk ince belli bardak, üç tepsi. {s} saydı: bir bardak eksik.",
+        "{k} termosu ters çevirdi, bir damla bile kalmamış. Kafeteryada kırk çay bekliyor."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Kırk çayı otobüse kim taşısın?",
+        "sonuc": "{x} tepsiyi alıp otobüse kadar tek damla dökmeden taşıdı. Kapıda şoför ilk bardağı aldı. Teşekkür etmedi ama gülümsedi."
+      }
+    },
+    {
+      "id": "gecikme-mola",
+      "bolum": "yol",
+      "yer": "Otoyol",
+      "resim": "yol",
+      "kosul": {
+        "var": [
+          "gec-kaldik"
+        ]
+      },
+      "anlatim": [
+        "Şef saate baktı: kırk dakika gerideyiz. Bir sonraki mola iptal edilmek üzere. {r} 'Mola programın bir parçası' diyor.",
+        "Gecikme büyüdü. Şoför 'Bu molayı atlarsak yetişiriz' dedi. Arka sıradan bir uğultu yükseldi. En yüksek sesi {s} çıkardı.",
+        "{k} programı açtı: prova saat beşte. Saat zaten dördü on geçiyor ve hâlâ yoldayız."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Gecikiyoruz. Molayı atlayalım mı?",
+        "secenekler": [
+          {
+            "metin": "Atlayalım",
+            "sonuc": "Mola atlandı. Kimse şikâyet etmedi ama otobüste sessiz bir sabır yarışı başladı. {r} ikinci oldu, kazanan şoför.",
+            "sil": [
+              "gec-kaldik"
+            ]
+          },
+          {
+            "metin": "Beş dakika",
+            "sonuc": "Beş dakikalık mola verildi. Kırk kişi beş dakikada inip bindi, {s} hariç. O da yetişti, elinde iki simitle."
+          },
+          {
+            "metin": "Provayı kısaltalım",
+            "sonuc": "Mola uzun tutuldu, prova kısalacak. Şef bunu not etti. Kalın harflerle. {y} omzunun üstünden okudu.",
+            "bayrak": [
+              "prova-atlandi"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "solo-calisma",
+      "bolum": "yol",
+      "yer": "Mola yeri",
+      "resim": "mola",
+      "kosul": {
+        "var": [
+          "solo-sozu"
+        ]
+      },
+      "anlatim": [
+        "{k} solo için çalışacak bir yer arıyor. Otobüs dolu, kafeterya dolu. Tek boş yer mola yerinin fayanslı koridoru.",
+        "Solonun dört ölçüsü {k:in} kafasında dönüp duruyor. {r} 'Biraz çalış' dedi, {s} 'Bize de dinlet' dedi.",
+        "{k} kulaklığını taktı ve soloyu sessizce çalışmaya başladı. Sessizce değilmiş. Bütün otobüs dinliyor."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} soloyu nerede çalışır?",
+        "secenekler": [
+          {
+            "metin": "Fayanslı koridorda",
+            "sonuc": "{k} koridorda söyledi. Yankı o kadar iyiydi ki kafeteryadan biri gelip 'Bir daha' dedi."
+          },
+          {
+            "metin": "Otobüste, herkese",
+            "sonuc": "{k} otobüste söyledi ve koro alkışladı. {y} ikinci ölçüde duygulandığını söyledi. Aslında esniyordu."
+          },
+          {
+            "metin": "Hiç çalışmaz",
+            "sonuc": "{k} çalışmadı: 'Sahnede gelir.' Şef bunu duydu, soloyu sessizce geri aldı ve yedek solist aramaya başladı.",
+            "sil": [
+              "solo-sozu"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sofor-turkusu",
+      "bolum": "yol",
+      "yer": "Otoyol",
+      "resim": "yol",
+      "kosul": {
+        "var": [
+          "radyo-bizde"
+        ]
+      },
+      "anlatim": [
+        "Hoparlör bir saattir korodan çalıyor. Şoför sonunda konuştu: 'Bir türkü bilen var mı?' {r} bildiğini sanıyor.",
+        "Şoför radyosunu özlemiş. Aynadan bakıp bir türkünün adını söyledi. Koro birbirine baktı, {s} sözleri telefonda aramaya başladı.",
+        "{k} şoförün direksiyona parmaklarıyla ritim tuttuğunu gördü. Ritim, koronun söylediği şarkının ritmi değil."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Şoförün istediği türküyü kim söylesin?",
+        "sonuc": "{x} türküyü söyledi, sözlerin yarısını uydurarak. Şoför uydurulan yerleri düzeltti, sonra kendisi söyledi. Hoparlör yine onun."
+      }
+    },
+    {
+      "id": "yol-sarkisi-kita",
+      "bolum": "yol",
+      "yer": "Otobüs içi",
+      "resim": "arka-sira",
+      "kosul": {
+        "var": [
+          "yol-sarkisi"
+        ]
+      },
+      "anlatim": [
+        "Yol şarkısının nakaratı hazır, ikinci kıtası yok. {r} 'Ben yazarım' dedi ve yarım saattir kalemin ucunu ısırıyor.",
+        "Otobüs yol şarkısını on beşinci kez söyledi. Hep aynı yerde duruyor, çünkü sonrası yazılmadı. {s} bir peçete çıkardı.",
+        "{k} yol şarkısının sözlerini telefonuna yazdı. Kafiye bulamadı. Termos ile ne kafiyelenir?"
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Yol şarkısının ikinci kıtasını kim yazsın?",
+        "sonuc": "{x} ikinci kıtayı yazdı. Kıtada bir kabak, bir şoför ve bir mola var. Şef 'Konserde bunu söylemeyiz' dedi. Sonra bir daha düşündü."
+      }
+    },
+    {
+      "id": "davetli-telefon",
+      "bolum": "yol",
+      "yer": "Otoyol",
+      "resim": "telefon",
+      "kosul": {
+        "var": [
+          "davetli"
+        ]
+      },
+      "anlatim": [
+        "{r:in} telefonu çaldı. Yolda davet ettiğimiz kişi arıyor: 'Komşuları da getiriyorum. Ön sıra bizim, değil mi?'",
+        "Davet ettiğimiz kişiler kendi konser grubunu kurmuş. Mesaj geldi: 'On iki kişiyiz.' {s} sayıyı iki kez okudu.",
+        "{k} konser salonunu arayıp yer sorması gerektiğini fark etti. Bizi dinlemeye gelenler bizden önce varmak üzere."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Davetliler çoğaldı. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Ön sıra onların",
+            "sonuc": "{r} salonu aradı, ön sıra ayrıldı. Görevli 'Akrabalarınız mı?' diye sordu. 'Artık evet' dendi."
+          },
+          {
+            "metin": "Gelen otursun",
+            "sonuc": "Yer ayrılmadı. Bir saat sonra {s:e} mesaj geldi: 'Biz geldik, kapı kapalı.' Konsere daha üç saat vardı."
+          },
+          {
+            "metin": "Provayı izlesinler",
+            "sonuc": "Davetliler provaya çağrıldı. Prova iki kez alkışla, bir kez de börekle kesildi. İlk böreği {y} aldı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kar-molasi",
+      "bolum": "yol",
+      "yer": "Geçit molası",
+      "resim": "kar",
+      "anlatim": [
+        "Mola yerine kar yağmış, otopark bembeyaz. {r} otobüsten inmeden ilk kar topunu yaptı ve kime atacağını düşünüyor.",
+        "Kafeteryanın önü diz boyu kar. {s} kapıdan çıktı, üç adım attı ve şefin ayak izlerine basarak geri döndü.",
+        "{k} kafeteryadan çayla çıktı. Dışarıda koronun yarısı kar topluyor, öbür yarısı camdan izliyor."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Molada kar var. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Kardan şef yapalım",
+            "sonuc": "{r} kardan bir şef yaptı, kollarını havaya kaldırdı, ağzına bir kalem taktı. Şef fotoğrafını çekti ve hiçbir şey demedi.",
+            "bayrak": [
+              "kardan-sef"
+            ]
+          },
+          {
+            "metin": "Kar topu savaşı",
+            "sonuc": "Sopranolar bir siper kurdu, altolar karşısına. {y} ortada kaldı ve iki taraftan da vuruldu. Otobüse binilince kimse kimseyle oturmadı.",
+            "bayrak": [
+              "yer-kavgasi"
+            ]
+          },
+          {
+            "metin": "Termosun başına",
+            "sonuc": "Kırk kişi termosun başına toplandı. Termos ilk turda bitti. {s} kapağını ters çevirip son damlayı bekledi, damla gelmedi.",
+            "bayrak": [
+              "termos-bitti"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kar-yuzu",
+      "bolum": "yol",
+      "yer": "Karlı yol kenarı",
+      "resim": "kar",
+      "anlatim": [
+        "Şoför zincir için durdu. Koro indi ve on dakikada bir kardan adam dikti. Yüzü yok. {r} elinde iki zeytinle bekliyor.",
+        "Kardan adamın gövdesi bitti, kafası kondu. {s} 'Yüzü kim yapacak?' diye sordu ve geri çekildi.",
+        "{k} kardan adamın önünde duruyor. Elinde bir havuç, cebinde bir kalem. Herkes ona bakıyor."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Kardan adamın yüzünü kim yapsın?",
+        "sonuc": "{x} kardan adamın yüzünü yaptı. Kaşlar biraz çatık, ağız biraz açık çıktı. {r} 'Bu şef' dedi. Fotoğraf iki saniyede gruba düştü.",
+        "bayrak": [
+          "kardan-sef"
+        ]
+      }
+    },
+    {
+      "id": "oda-listesi",
+      "bolum": "yol",
+      "yer": "Orta sıralar",
+      "resim": "telefon",
+      "anlatim": [
+        "Otelden şefe mesaj geldi: 'Oda listesini gönderir misiniz?' Şef listeyi {r:e} verdi. Liste bir peçete.",
+        "{s} otelin sitesine baktı. Fotoğraflarda havuz var, rezervasyonda kişi sayısı yok.",
+        "{k} oda listesini yazıyor. Otobüsün yarısı aynı odaya yazılmak istiyor, öbür yarısı o odanın yanına."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Oda listesini nasıl yapalım?",
+        "secenekler": [
+          {
+            "metin": "Herkes kendi yazsın",
+            "sonuc": "Liste elden ele dolaştı. Geri geldiğinde 36 satır vardı ve dört kişi aynı yatağa yazılmıştı. {y} listeyi olduğu gibi otele yolladı.",
+            "bayrak": [
+              "otel-karisik"
+            ]
+          },
+          {
+            "metin": "Kurayla",
+            "sonuc": "{r} kura çekti. İki bas aynı odaya düştü ve ikisi de horlamadığını söyledi. {s} ikisine birer kulak tıkacı ayırdı, kendine de bir tane."
+          },
+          {
+            "metin": "Şef halletsin",
+            "sonuc": "Şef listeyi otele sesli mesajla okudu. Mesaj yarıda kesildi. {s} son dört ismin otele hiç ulaşmadığını sonra fark etti.",
+            "bayrak": [
+              "otel-karisik"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bagaj-acildi",
+      "bolum": "yol",
+      "yer": "Mola yeri otoparkı",
+      "resim": "bagaj",
+      "anlatim": [
+        "Molada {r} bagajdan bir şey almak istedi. Şoför bagajı açtı, kırk kıyafet torbası asfalta kaydı.",
+        "Bagaj kapağı molada kendiliğinden açıldı. Kıyafet torbaları yerde. {s} birini tutuyor, rüzgâr öbürlerini.",
+        "{k} bagajdaki kraker kolisine ulaşmak için torbaları tek tek indirdi. Koliye ulaştı. Torbalar hâlâ yerde."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Torbalar yerde. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Hızlıca geri dolduralım",
+            "sonuc": "Torbalar bagaja on saniyede geri atıldı. Hangisinin kimin olduğu artık sadece {y:in} umurunda.",
+            "bayrak": [
+              "kiyafet-karisik"
+            ]
+          },
+          {
+            "metin": "Herkes kendininkini",
+            "sonuc": "Kırk kişi bagajın önüne dizildi. {r} her torbanın fermuarını açıp içine baktı. Mola yirmi dakika uzadı, ama herkes kendi torbasını buldu.",
+            "bayrak": [
+              "gec-kaldik"
+            ],
+            "sil": [
+              "kiyafet-karisik"
+            ]
+          },
+          {
+            "metin": "Torbalar içeri",
+            "sonuc": "Torbalar otobüsün içine, askılara asıldı. Otobüs bir gardıroba döndü, {s} iki ceketin arasında kayboldu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sefin-ceketi",
+      "bolum": "yol",
+      "yer": "Ön sıralar",
+      "resim": "koridor",
+      "anlatim": [
+        "Şef ceketini çıkarıp arkaya uzattı: 'Biri tutsun, ısındım.' Ceketin cebinden düdüğün ipi sarkıyor. {r} ipe bakıyor.",
+        "Otobüs ısındı, şef ceketini çıkardı. Ceketi asacak yer yok. {s} elini kaldırdı, sonra cebin dolu olduğunu görünce indirdi.",
+        "{k} şefin ceketini gördü. Sağ cepte bir şey var, şekli tanıdık. Şef çoktan gözlerini kapamış."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Şefin ceketini kim tutsun?",
+        "sonuc": "{x} ceketi tuttu. Şef ceketi geri istediğinde cepte düdük yoktu. {x} çok şaşırmış gibi yaptı ve bunu çok iyi yaptı.",
+        "bayrak": [
+          "duduk-bizde"
+        ]
+      }
+    },
+    {
+      "id": "sarj-bitiyor",
+      "bolum": "yol",
+      "yer": "Arka sıralar",
+      "resim": "priz",
+      "anlatim": [
+        "Otobüsün yarısının telefonu yüzde beşin altında. {r} prize en yakın koltuğu gözüne kestirdi bile.",
+        "{s:in} telefonu yüzde üçte. Bunu otobüse duyurdu, sonra yüzde ikiye düştüğünü de duyurdu.",
+        "{k} şarj aletini çıkardı. Çevresindeki altı kişi aynı anda ona döndü."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Şarjlar bitiyor. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Sıra listesi",
+            "sonuc": "{r} bir sıra listesi yaptı ve prizin başına oturdu. Listede on dört kişi var, prizde bir yer.",
+            "bayrak": [
+              "priz-nobeti"
+            ]
+          },
+          {
+            "metin": "Telefonlar kapansın",
+            "sonuc": "Kırk telefon kapatıldı. Şef bunu fırsat bildi ve sesleri de kapattı: konsere kadar konuşma yok. {y} itiraz etmek için ağzını açtı ve kapattı.",
+            "bayrak": [
+              "sessiz-kural"
+            ]
+          },
+          {
+            "metin": "Şarjı olan paylaşsın",
+            "sonuc": "{s} taşınabilir şarjını ortaya koydu. Şarj üç telefonu doldurdu ve kendisi bitti. {s:in} telefonu da."
+          }
+        ]
+      }
+    },
+    {
+      "id": "uzatma-kablosu",
+      "bolum": "yol",
+      "yer": "Koridor",
+      "resim": "priz",
+      "anlatim": [
+        "Şoför torpidodan bir uzatma kablosu çıkardı: 'Prizi biri yönetsin, ben karışmam.' {r} kabloya uzandı.",
+        "Prizin başında kalabalık var. {s} 'Bir sorumlu lazım' dedi ve kendini aday göstermedi.",
+        "{k} prizin üstüne bir kâğıt yapıştırdı: 'Sıra.' Ama kâğıda kimin yazacağını kimse bilmiyor."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Prizden kim sorumlu olsun?",
+        "sonuc": "{x} kabloyu aldı, prizin başına kuruldu ve bir liste açtı. {n} kişi listeye yazıldı. Listenin ilk satırına {x} kendini yazdı.",
+        "bayrak": [
+          "priz-nobeti"
+        ]
+      }
+    },
+    {
+      "id": "fazla-nota",
+      "bolum": "yol",
+      "yer": "Otobüsün ortası",
+      "resim": "otobus",
+      "anlatim": [
+        "Şef yeni bir parçanın notalarını dağıttı. Kırk kişiye elli kopya. {r} fazla on kopyayı dizlerinin üstünde tutuyor.",
+        "Fotokopiler sıcak geldi, fazlası da var. {s} kenarlarını katlamaya çoktan başladı.",
+        "{k:in} elinde on fazla nota kopyası var. Şef 'Bunlar çöp olmasın' dedi ve uyudu."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "On fazla nota kopyası. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Papyon katlayalım",
+            "sonuc": "{r} bir kopyayı katlayıp boynuna taktı: kâğıt papyon. Papyonun önünde nakarat, arkasında bas partisi var.",
+            "bayrak": [
+              "kagit-papyon"
+            ]
+          },
+          {
+            "metin": "Arkasına söz yazalım",
+            "sonuc": "{s} kopyaların arkasına otobüs hakkında bir şarkı yazdı. Motor sesine uyduruldu, ikinci dizede şoför de katıldı.",
+            "bayrak": [
+              "yol-sarkisi"
+            ]
+          },
+          {
+            "metin": "Saklayalım",
+            "sonuc": "Kopyalar {y:in} çantasına girdi. Konserde iki kişi notasını unutunca çanta açıldı. {y} bunu baştan biliyormuş gibi davrandı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ceket-lazim",
+      "bolum": "yol",
+      "yer": "Rüzgârlı mola yeri",
+      "resim": "bagaj",
+      "anlatim": [
+        "Mola yeri buz gibi. {k} montunu otobüste unuttu ve açık bagaja bakıyor. Bagajda kırk aynı kıyafet torbası var.",
+        "{k} titriyor. {r} bagajı gösterdi: 'Konser ceketini giy, kimse bilmez.' Torbaların hepsi aynı.",
+        "Rüzgâr çıktı. {k} kollarını ovuşturuyor, gözü açık bagajda. {s} kafeteryanın kapısından el ediyor."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} üşüyor. Ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Torbadan ceket alır",
+            "sonuc": "{k} rastgele bir torbadan bir ceket aldı, sonra geri koydu, ama başka bir torbaya. {r} bunu gördü ve kimseye söylemedi.",
+            "bayrak": [
+              "kiyafet-karisik"
+            ]
+          },
+          {
+            "metin": "Çaya koşar",
+            "sonuc": "{k} kafeteryaya koştu. Çaycı otobüsün termosunu doldurmayı teklif etti. Termos otobüse dolu döndü, {k} da ısınmış.",
+            "sil": [
+              "termos-bitti"
+            ]
+          },
+          {
+            "metin": "Otobüste bekler",
+            "sonuc": "{k} otobüse döndü. Şoför ona kaloriferin en sıcak yerini gösterdi. Mola bitince ikisi de orada uyuyordu.",
+            "bayrak": [
+              "sofor-dost"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "provasiz-otobus",
+      "bolum": "yol",
+      "yer": "Otobüsün ortası",
+      "resim": "otobus",
+      "kosul": {
+        "var": [
+          "prova-atlandi"
+        ]
+      },
+      "anlatim": [
+        "Prova atlandı ve şef bunu unutmadı. Otobüsün ortasında ayağa kalktı: 'Şimdi, burada.' {r} koltuğunda küçüldü.",
+        "Şef çalışılmayan yerleri tek tek sayıyor. Liste uzun. {s} her maddede biraz daha aşağı kaydı.",
+        "{k} notasını açtı. Çalışılmayan sayfaların köşesi hâlâ kıvrılmamış, yepyeni duruyor."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Prova atlandı. Şimdi ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Otobüste telafi",
+            "sonuc": "Koro oturduğu yerden prova yaptı. Her virajda bir partisyon kaydı. Sonunda {r} 'Oldu' dedi. Şef 'Oldu' demedi ama sustu.",
+            "sil": [
+              "prova-atlandi"
+            ]
+          },
+          {
+            "metin": "Sadece zor yerler",
+            "sonuc": "Sadece zor yerler çalışıldı. Zor yerlerin kolay yerlerden daha iyi bilindiği ortaya çıktı. {s} kolay yerlerin listesini çıkardı."
+          },
+          {
+            "metin": "Sahnede gelir",
+            "sonuc": "{y} 'Sahnede gelir' dedi. Şef ona uzun uzun baktı ve not defterine bir şey yazdı. {y} o sayfayı hâlâ merak ediyor."
+          }
+        ]
+      }
+    },
+    {
+      "id": "varis-otel",
+      "bolum": "doruk",
+      "yer": "Otel lobisi",
+      "resim": "lobi",
+      "anlatim": [
+        "Otele varıldı. Resepsiyonda tek kişi var, elinde kırk anahtar ve bir liste. {s} listeye baktı: bizim değil, bir futbol takımının.",
+        "Lobide kırk kişi ve kırk bavul. Asansör dört kişilik. {r} merdivenin yerini çoktan buldu ve tek başına çıkıyor.",
+        "{k} resepsiyona anahtarları sormaya gitti. Resepsiyonist 'Koro mu? Konser iki saat sonra değil mi?' dedi. Öyleydi."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Otele vardık. Önce ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Odalara dağılalım",
+            "sonuc": "Herkes odasına çıktı. Dört kişi kapıda kaldı, çünkü anahtarlar otuz altıydı. Yarım saat sonra lobide çay vardı, ilk inen {r} oldu.",
+            "bayrak": [
+              "otel-karisik"
+            ]
+          },
+          {
+            "metin": "Lobide prova",
+            "sonuc": "Bavullar bir köşeye yığıldı ve lobide prova başladı. Resepsiyonist telefonu kapatıp dinledi, {y} bavulların üstüne oturdu.",
+            "sonraki": "otel-lobi"
+          },
+          {
+            "metin": "Önce yemek",
+            "sonuc": "Otelin restoranı açıldı, kırk kişilik çorba yapıldı. Konsere bir buçuk saat kala herkes çok sakindi. {s} fazla sakindi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "otel-lobi",
+      "bolum": "doruk",
+      "devam": true,
+      "yer": "Otel lobisi",
+      "resim": "lobi",
+      "anlatim": [
+        "Lobi provası bir gösteriye döndü. Otelin diğer misafirleri merdivenlere oturdu. Biri bir şarkı istedi. {r} şefe baktı.",
+        "Prova o kadar iyi gidiyor ki resepsiyonist otelin müdürünü çağırdı. Müdür {s:e} bakıp isteğini söyledi: tek kişilik bir şarkı.",
+        "{k} lobide arka sırada. Ön tarafta otel misafirleri telefonlarıyla çekim yapıyor. Şef bir solist arıyor."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Lobideki misafirlere kim tek başına söylesin?",
+        "sonuc": "{x} lobinin ortasına çıkıp tek başına söyledi. Otel müdürü kartvizitini uzattı. Arkasına 'Yılbaşı?' yazmıştı."
+      }
+    },
+    {
+      "id": "prova-salonu",
+      "bolum": "doruk",
+      "yer": "Prova salonu",
+      "resim": "prova",
+      "kosul": {
+        "yok": [
+          "prova-atlandi"
+        ]
+      },
+      "anlatim": [
+        "Prova salonu buz gibi. Piyano akortsuz, bir tuşu basınca geri gelmiyor. {r} o tuşu ısrarla deniyor.",
+        "Salona girildi. Şef ilk akoru verdi, piyanonun La notası çatladı. {s} 'Bu piyanoda başka La yok mu?' diye sordu.",
+        "{k} prova salonunun kapısını açtı. İçeride başka bir grup prova yapıyor. Saat bizim saatimiz."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Prova salonu sorunlu. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Piyanosuz prova",
+            "sonuc": "Prova piyanosuz yapıldı. La notasını {r} sesiyle verdi. Biraz pesti, koro da ona uydu."
+          },
+          {
+            "metin": "Koridorda prova",
+            "sonuc": "Prova koridorda yapıldı. Yankı güzeldi. Geçen salon görevlisi süpürgesini {s:e} verip dinlemeye durdu."
+          },
+          {
+            "metin": "Öbür grupla birlikte",
+            "sonuc": "İki grup birlikte prova yaptı, {y} öbür grubun şefini izledi. Ortaya çıkan şey hiçbir partisyonda yazmıyordu, ama iyiydi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kulis",
+      "bolum": "doruk",
+      "yer": "Kulis",
+      "resim": "kulis",
+      "anlatim": [
+        "Kulis tek oda: kırk kişi, bir ayna, bir priz. {k} gömleğini ters giydi ve fark etmedi.",
+        "Konsere on beş dakika. Kulis kalabalık, herkes birbirinin ceketini giyiyor. {k} papyonunu bağlamaya çalışıyor, üçüncü deneme.",
+        "{k} kulisin köşesinde notalarına son kez bakıyor. {r} gelip 'Papyonun ters' dedi. Papyonun tersi düzü yok."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "Sahneye on dakika. {k} ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Papyonu düzeltir",
+            "sonuc": "{k} papyonu çözdü. Bağlamayı bilmediğini o anda hatırladı.",
+            "sonraki": "kulis-papyon"
+          },
+          {
+            "metin": "Ses ısınması yapar",
+            "sonuc": "{k} kulisin köşesinde sessiz bir ısınma yaptı. Sessiz değildi. Kulisteki herkes katıldı, kapı görevlisi de."
+          },
+          {
+            "metin": "Herkese su dağıtır",
+            "sonuc": "{k} kırk bardak su dağıttı. Kırk birinci bardak şefe gitti ve şef onu elinde unutup sahneye çıktı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kulis-papyon",
+      "bolum": "doruk",
+      "devam": true,
+      "yer": "Kulis aynası",
+      "resim": "kulis",
+      "anlatim": [
+        "{k} elinde çözülmüş papyonla aynanın karşısında. Sahneye beş dakika. {r} 'Ben bağlarım' diyor ama kendi papyonu da çözük.",
+        "Papyon bağlamayı bilen tek kişi şef ve şef sahnede ışıklarla uğraşıyor. {k} papyonu tutuyor, papyon pes etmiyor.",
+        "{k} papyonla üç düğüm denedi. Üçü de başka bir düğüm türü oldu. Kulisin kapısından sahne anonsu duyuluyor."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "Beş dakika kaldı. {k} papyonu ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Şefe koşar",
+            "sonuc": "{k} şefe koştu, şef papyonu iki saniyede bağladı. Perde aralığından bakan seyirci bunu gösterinin başı sandı ve alkışladı."
+          },
+          {
+            "metin": "Cebine koyar",
+            "sonuc": "{k} papyonu cebine koydu. Sahnede papyonsuz tek kişi oydu. Fotoğraflarda en çok o dikkat çekti."
+          },
+          {
+            "metin": "Kurdele gibi bağlar",
+            "sonuc": "{k} papyonu kurdele gibi bağladı. Sonuç bir hediye paketine benzedi. Şef gördü ve hiçbir şey söylemedi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sahne-sirasi",
+      "bolum": "doruk",
+      "yer": "Sahne arkası",
+      "resim": "kulis",
+      "anlatim": [
+        "Perde açılmak üzere. Şef giriş sırasını yazdığı kâğıdı otelde unuttu. {s} kâğıdı gördüğünü hatırlıyor, nerede gördüğünü değil.",
+        "Sahne kapısı açıldı. Kimse ilk adımı atmıyor. {r} 'Sopranolar önden' dedi, sopranolar 'Basslar önden' dedi.",
+        "{k} sahne kapısının tam önünde duruyor, çünkü herkes bir adım geri attı. Salonda ışıklar karardı."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Sahneye ilk kim çıksın?",
+        "sonuc": "{x} sahneye ilk çıktı ve en baştaki yere geçti. Diğerleri arkasından geldi. Dizilince {x} nedense tam ortada kalmıştı."
+      }
+    },
+    {
+      "id": "konser-perde",
+      "bolum": "doruk",
+      "yer": "Konser salonu",
+      "resim": "salon",
+      "anlatim": [
+        "Son parça bitti. Salon alkışlıyor ve alkış durmuyor. Şef koroya bakıyor. {r} şefe gizlice bis işareti yapıyor.",
+        "Alkış uzadı, ön sıradan biri 'Bir daha' diye seslendi. Şef bis listesini cebinden çıkardı. Liste ıslak, {s:in} termosu devrilmiş.",
+        "Konser bitti, ama salon kalkmıyor. {k} bis listesinin şefin ceket cebinde olduğunu biliyor. Şef bilmiyor."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Salon bis istiyor. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Bis yapalım",
+            "sonuc": "Şef koroya döndü ve parmağıyla bir sayı gösterdi. Yarısı birinci parçayı, yarısı ikinciyi anladı. {r} üçüncüyü anladı.",
+            "sonraki": "sahne-bis"
+          },
+          {
+            "metin": "Selam verip çıkalım",
+            "sonuc": "Koro selam verip sahneden çıktı. Alkış kuliste de duyuldu. Şef 'Bir daha çıkalım' dedi. {s} ceketini çoktan çıkarmıştı."
+          },
+          {
+            "metin": "Seyirci söylesin",
+            "sonuc": "Şef salona dönüp seyirciye bir nota verdi. Salon söyledi, koro alkışladı, {y} ayağa kalktı. Konseri kimin verdiği belli değil."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sahne-bis",
+      "bolum": "doruk",
+      "devam": true,
+      "yer": "Sahne",
+      "resim": "sahne",
+      "anlatim": [
+        "Bis karışık başladı. Sopranolar bir parçada, basslar öbüründe. Seyirci bunun bilerek yapıldığını sanıyor. {r} gülmemeye çalışıyor.",
+        "İki parça aynı anda söyleniyor. Şef iki eliyle iki ayrı tempo veriyor. {s} hangi ele bakacağını bilmiyor.",
+        "{k} bisin ilk ölçüsünde yanındakinin başka bir şarkı söylediğini fark etti. Şef ona bakışıyla 'Devam' dedi."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Bis karıştı. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Birine geçelim",
+            "sonuc": "Üçüncü ölçüde herkes hızlı parçaya geçti, {r} dördüncüde. Seyirci geçişi alkışladı. Şef sonradan 'Planlıydı' dedi."
+          },
+          {
+            "metin": "İkisi birden devam",
+            "sonuc": "İki parça sonuna kadar aynı anda söylendi. Tesadüfen aynı akorda bittiler. Ayakta alkışlandı, {s} eğilmeyi unuttu."
+          },
+          {
+            "metin": "Durup baştan",
+            "sonuc": "Şef durdu, seyirciye 'Bir saniye' dedi ve baştan başladı. Bu sefer {y} dahil herkes aynı şarkıdaydı. İkinci alkış daha uzundu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "konser-sonrasi",
+      "bolum": "doruk",
+      "yer": "Lokanta",
+      "resim": "yemek",
+      "anlatim": [
+        "Konser bitti. Lokantada kırk kişilik tek uzun masa. Garson 'Menü yok, ne varsa' dedi. {r} 'Ne var?' diye sordu.",
+        "Lokantada masa uzun, sandalye eksik. {s} iki tabureyi birleştirdi ve üstüne üç kişi oturttu.",
+        "{k} lokantaya ilk giren oldu ve masanın başına oturdu. Şef geldiğinde başka yer kalmamıştı."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Konser sonrası yemekte ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Şef konuşsun",
+            "sonuc": "{r} şeften bir konuşma istedi. Şef ayağa kalktı, bardağına kaşıkla vurdu ve 'Kısa tutacağım' dedi.",
+            "sonraki": "konser-sonrasi-masa"
+          },
+          {
+            "metin": "Bir şarkı daha",
+            "sonuc": "Lokantada bir şarkı daha söylendi. Aşçı mutfaktan çıkıp son nakarata katıldı. Tatlılar ondan geldi, en büyüğü {y:e}."
+          },
+          {
+            "metin": "Sessizce yiyelim",
+            "sonuc": "Kırk kişi on dakika boyunca tek kelime etmeden yedi. Bu koro için bir rekor, {s} için iki."
+          }
+        ]
+      }
+    },
+    {
+      "id": "konser-sonrasi-masa",
+      "bolum": "doruk",
+      "devam": true,
+      "yer": "Lokanta",
+      "resim": "yemek",
+      "anlatim": [
+        "Şefin kısa konuşması yirminci dakikasına girdi. Şimdi teşekkür listesine geçti. Liste uzun. {r} kendi adını bekliyor.",
+        "Şef konuşmanın sonuna geldi: 'Ve bu yolculuğun en büyük teşekkürü...' Durdu. {s} çatalını havada bekletiyor.",
+        "{k} şefin konuşması sırasında tatlısını bitirdi. Şef tam o anda 'Bu yolun kahramanı' dedi ve masaya baktı."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Bu yolculuğun kahramanı kim?",
+        "sonuc": "Şef çay bardağını {x:e} doğru kaldırdı. {x} ayağa kalkıp bir şey söyleyecekti ama unuttu. Masa yine de alkışladı."
+      }
+    },
+    {
+      "id": "solo-ani",
+      "bolum": "doruk",
+      "yer": "Sahne",
+      "resim": "sahne",
+      "kosul": {
+        "var": [
+          "solo-sozu"
+        ]
+      },
+      "anlatim": [
+        "Solonun ölçüsü geldi. Şef {k:e} döndü ve başını salladı. Salon sustu. {k} derin bir nefes aldı.",
+        "{k} bir adım öne çıktı. Dört ölçü. Yolda dört kez çalışılmıştı, bu beşincisi. Ön sırada birinin telefonu çaldı.",
+        "Solo yaklaşıyor. {r} {k:e} fısıldadı: 'Sözler aklında mı?' {k} cevap vermedi. Bu bir cevaptı."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "Solo sırası geldi. {k} ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Yazıldığı gibi",
+            "sonuc": "{k} dört ölçüyü yazıldığı gibi söyledi. Şef gözlerini kapadı ve hafifçe gülümsedi. Sonradan bunu inkâr etti."
+          },
+          {
+            "metin": "Biraz süsler",
+            "sonuc": "{k} dördüncü ölçüye bir süsleme ekledi. Prova edilmemişti. Salon alkışladı, şef de, biraz geç."
+          },
+          {
+            "metin": "Koroyu da katar",
+            "sonuc": "{k} ilk ölçüden sonra koroya işaret etti. Solo koro oldu. Şef partisyonu sonradan bu hâliyle yeniden yazdı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kagit-papyon-sahne",
+      "bolum": "doruk",
+      "yer": "Sahne ışıkları",
+      "resim": "sahne",
+      "kosul": {
+        "var": [
+          "kagit-papyon"
+        ]
+      },
+      "anlatim": [
+        "{k} sahnede, kâğıt papyonuyla. Işıklar yanınca papyonun içindeki notalar arkadan göründü. Ön sırada biri gözlüğünü taktı.",
+        "Kâğıt papyon sahne ışığında parlıyor. {k} kımıldadıkça hışırdıyor. Şef sesin nereden geldiğini arıyor.",
+        "{k:in} kâğıt papyonu ilk dakikada yan yattı. {r} göz ucuyla gördü ve gülmemek için notasına gömüldü."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "Kâğıt papyon hışırdıyor. {k} ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Hiç kımıldamaz",
+            "sonuc": "{k} konser boyunca kıpırdamadı. Papyon sustu. Konserden sonra bir seyirci {k:in} heykel gibi duruşunu övdü."
+          },
+          {
+            "metin": "Papyonu çıkarır",
+            "sonuc": "{k} papyonu iki parça arasında çıkarıp cebine koydu. Ön sıradaki bir çocuk 'Ne oldu?' diye sordu. Cevap alamadı."
+          },
+          {
+            "metin": "Ritim tutar",
+            "sonuc": "{k} papyonun hışırtısını şarkının ritmine uydurdu. Şef fark etti ve tempoyu biraz yavaşlattı. Uydu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "davetliler-salonda",
+      "bolum": "doruk",
+      "yer": "Konser salonu",
+      "resim": "salon",
+      "kosul": {
+        "var": [
+          "davetli"
+        ]
+      },
+      "anlatim": [
+        "Salonun ön sırası dolu: yolda tanışılanlar gelmiş. Biri koca bir tepsi börek getirmiş. Görevli tepsiyle ne yapacağını bilmiyor, {s} biliyor.",
+        "Konser başlamadan ön sırada biri el sallıyor. {r} tanıdı: yoldaki tanıdık. Yanında bir mahalle dolusu insan.",
+        "{k} perde aralığından salona baktı. Ön sıradaki davetliler koroyu şimdiden alkışlıyor. Konser daha başlamadı."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Davetliler ön sırada. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Onlara bir parça",
+            "sonuc": "Şef ilk parçayı ön sıraya ithaf etti. Ön sıra ayağa kalktı, {r} sahneden el salladı. Arka sıralar nedenini anlamadı ama o da kalktı."
+          },
+          {
+            "metin": "Sahneye çağıralım",
+            "sonuc": "{s} davetlileri son parçada sahneye çağırdı. Koro sahneye kırk kişi çıktı, elli iki kişi indi."
+          },
+          {
+            "metin": "Normal devam",
+            "sonuc": "Konser normal başladı. Davetliler her parçanın ortasında alkışladı. Şef bunu tempoya kattı, {y} katamadı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kiyafet-kulis",
+      "bolum": "doruk",
+      "yer": "Kulis",
+      "resim": "kulis",
+      "kosul": {
+        "var": [
+          "kiyafet-karisik"
+        ]
+      },
+      "anlatim": [
+        "Kıyafet torbaları açıldı. {r:in} torbasından {s:in} ceketi çıktı. {s:in} torbasından ise başka birinin ceketi. Kırk torba, kırk sürpriz.",
+        "Kulis bir takas pazarına döndü. Herkes bir ceket kaldırıp 'Bu kimin?' diye soruyor. {r} üç ceketi birden giymiş.",
+        "{k} torbasını açtı: kendi gömleği, başkasının pantolonu ve tanımadığı bir papyon. Konsere on dakika."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Kıyafet karmaşasını kim çözsün?",
+        "sonuc": "{x} bütün torbaları yere döktü ve kıyafetleri boy sırasına dizdi. Herkes bir şey giydi. Koro hiç bu kadar düzgün görünmemişti. Kimse kendi kıyafetinde değildi."
+      }
+    },
+    {
+      "id": "notasiz-konser",
+      "bolum": "doruk",
+      "yer": "Sahne",
+      "resim": "sahne",
+      "kosul": {
+        "var": [
+          "canta-kaldi"
+        ]
+      },
+      "anlatim": [
+        "Nota çantası hâlâ otogarda. Sahnede herkesin elinde nota var, {k:in} elinde yok. {k} yan taraftaki notaya göz ucuyla bakıyor.",
+        "{k} sahneye eli boş çıktı. {r} notasını ikisinin arasında tutmaya çalışıyor, ama ışık notaya vurmuyor.",
+        "Notasız konser. {k} sözlerin bir kısmını telefonuna yazmış, telefon cebinde. Şef ilk akoru verdi."
+      ],
+      "secim": {
+        "tur": "kahraman",
+        "soru": "{k} notasız sahnede. Ne yapar?",
+        "secenekler": [
+          {
+            "metin": "Ezbere söyler",
+            "sonuc": "{k} ezbere söyledi. Unuttuğu yerleri 'la' ile doldurdu. Konserin en temiz la'ları onundu."
+          },
+          {
+            "metin": "Yanındakine bakar",
+            "sonuc": "{k} yandaki notaya baktı. Yandaki de ona bakıyordu, çünkü o da sayfayı kaybetmişti."
+          },
+          {
+            "metin": "Sadece dudak oynatır",
+            "sonuc": "{k} sadece dudak oynattı. Konserden sonra şef yanına gelip 'Bugün çok iyiydin' dedi."
+          }
+        ]
+      }
+    },
+    {
+      "id": "yol-sarkisi-sahnede",
+      "bolum": "doruk",
+      "yer": "Sahne",
+      "resim": "sahne",
+      "kosul": {
+        "var": [
+          "yol-sarkisi"
+        ]
+      },
+      "anlatim": [
+        "Program bitti, bis isteniyor. {r} şefe yaklaşıp fısıldadı: 'Yol şarkısı?' Şef bir an düşündü.",
+        "Programdaki son parça da bitti. Arka sırada {s} yol şarkısının ilk notasını mırıldanmaya başladı. Yanındakiler de.",
+        "{k} bisin ne olacağını biliyor: yolda uydurulan şarkı. Şef bilmiyor, henüz."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Yol şarkısını sahnede söyleyelim mi?",
+        "secenekler": [
+          {
+            "metin": "Söyleyelim",
+            "sonuc": "Yol şarkısı sahnede söylendi. Seyirci nakarata ikinci seferde katıldı. Köyün adını {r} tek başına söyledi, kimse anlamadı."
+          },
+          {
+            "metin": "Sadece nakarat",
+            "sonuc": "Sadece nakarat söylendi, iki kez. Seyirci daha istedi. {s} omuz silkti, daha yoktu."
+          },
+          {
+            "metin": "Dönüşe saklayalım",
+            "sonuc": "Yol şarkısı dönüş yoluna saklandı. Otobüse binilince ilk iş o söylendi, {y} ikinci sesi aldı. Şoför bu sefer eşlik etti."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gec-varis",
+      "bolum": "doruk",
+      "yer": "Salon kapısı",
+      "resim": "sehir",
+      "kosul": {
+        "var": [
+          "gec-kaldik"
+        ]
+      },
+      "anlatim": [
+        "Otobüs salona konserden yirmi dakika önce vardı. Prova yok, ısınma yok. Şef kapıda düdüğüyle bekliyor, {s} hâlâ uyuyor.",
+        "Geç kalındı. Salon görevlisi kapıda saatine bakıyor. {r} kıyafet torbasının fermuarını daha otobüs durmadan açtı.",
+        "{k} otobüsten ilk inip salona koştu. Arkasından otuz dokuz kişi ve otuz dokuz kıyafet torbası."
+      ],
+      "secim": {
+        "tur": "grup",
+        "soru": "Yirmi dakika kaldı. Ne yapalım?",
+        "secenekler": [
+          {
+            "metin": "Otobüs kulis olsun",
+            "sonuc": "Otobüs kulise döndü, perdeleri {r} çekti. Şoför kapıda nöbet tuttu ve yolculuk boyunca ilk kez gerçekten gerekli oldu."
+          },
+          {
+            "metin": "Yürürken ısınalım",
+            "sonuc": "Otoparktan salona kadar yürüyüş ısınma oldu. Kaldırımda 'mi-mi-mi' diyen kırk kişi. Bir köpek de katıldı ve {s:i} seçti."
+          },
+          {
+            "metin": "Şef oyalasın",
+            "sonuc": "Şef seyirciden on dakika istedi ve bu sürede iki fıkra anlattı. İkincisi güldürdü. Onu yolda {y} anlatmıştı."
+          }
+        ]
+      }
+    },
+    {
+      "id": "otel-oda",
+      "bolum": "doruk",
+      "yer": "Otel koridoru",
+      "resim": "lobi",
+      "kosul": {
+        "var": [
+          "otel-karisik"
+        ]
+      },
+      "anlatim": [
+        "Otelde otuz altı yatak, kırk kişi. Resepsiyonist 'Bir çözüm bulacağız' dedi ve {r} dahil dört kişiye uzun uzun baktı.",
+        "Odalar dağıtıldı, dört kişi koridorda kaldı. {r} koridordaki tek koltuğu çoktan kaptı.",
+        "{k} oda listesine baktı: kendi adı yok. {s:in} adı iki kez var."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Oda sorununu kim çözsün?",
+        "sonuc": "{x} resepsiyonla konuştu ve otelin toplantı salonunu ayarladı. Dört kişi orada kaldı. Sabah salonda bir sunum vardı, onu da dinlediler."
+      }
+    },
+    {
+      "id": "provasiz-kulis",
+      "bolum": "doruk",
+      "yer": "Kulis",
+      "resim": "kulis",
+      "kosul": {
+        "var": [
+          "prova-atlandi"
+        ]
+      },
+      "anlatim": [
+        "Prova yapılmadığı için kulis prova salonuna döndü. Kırk kişi tek bir aynanın önünde ısınıyor. {r} ilk girişi üçüncü kez soruyor.",
+        "Konsere on dakika. Şef 'Girişleri kim hatırlıyor?' diye sordu. {s} hatırlıyor, ama hangi parçanın girişi olduğunu değil.",
+        "{k} kulisin köşesinde girişleri parmaklarıyla sayıyor. Prova atlanınca girişlerin sırası da karışmış."
+      ],
+      "secim": {
+        "tur": "kim",
+        "soru": "Girişleri sahnede kim versin?",
+        "sonuc": "{x} şefin yanına, en öne dizildi ve her girişte başını salladı. Koro {x:e} baktı, şef de. Girişlerin hepsi doğruydu, biri hariç."
+      }
+    }
+  ],
+  "sonlar": [
+    {
+      "id": "son-provasiz",
+      "baslik": "Provası Gölde Kaldı",
+      "kosul": {
+        "var": [
+          "prova-atlandi"
+        ]
+      },
+      "satirlar": [
+        "Prova yapılmamıştı. Koro sahneye notalarına güvenerek çıktı. Notalar da ona güvendi, çoğunlukla.",
+        "Konserden sonra şef 'Bu, provasız en iyi konserimizdi' dedi. Başka provasız konserleri olmamıştı.",
+        "{r} dönüşte göle bir daha uğramayı önerdi. Şef düdüğünü çıkardı."
+      ]
+    },
+    {
+      "id": "son-notasiz",
+      "baslik": "Nota Çantasının Yolculuğu",
+      "kosul": {
+        "var": [
+          "canta-kaldi"
+        ]
+      },
+      "satirlar": [
+        "Nota çantası otogarda iki gün bekledi. Çaycı onu her sabah bir bardak çayla selamladı.",
+        "Dönüşte otobüs otogara girince {k} ilk önce banka koştu. Çanta yerindeydi, notalar da. Çay soğumuştu."
+      ]
+    },
+    {
+      "id": "son-solo",
+      "baslik": "Dört Ölçü",
+      "kosul": {
+        "var": [
+          "solo-sozu"
+        ]
+      },
+      "satirlar": [
+        "{k} dört ölçülük solosunu söyledi. Salondan biri sonradan 'Solo ne zamandı?' diye sordu. Dört ölçü kısaydı.",
+        "Dönüş yolunda koro o dört ölçüyü kırk kez söyledi, her seferinde biraz daha uzun.",
+        "Şef gelecek konser için {k:e} sekiz ölçü söz verdi. {k} bunu kimseye anlatmadı, herkes yine de duydu."
+      ]
+    },
+    {
+      "id": "son-kestirme",
+      "baslik": "Yirmi Dakikalık Kestirme",
+      "kosul": {
+        "var": [
+          "kestirme"
+        ]
+      },
+      "satirlar": [
+        "Kestirmeden gidildi. Yirmi dakika kazanılacaktı, bir saat kaybedildi. Karşılığında bir köy, otuz kaz ve bir traktörcü kazanıldı.",
+        "Dönüşte şoför otoyoldan gitti. Kimse kestirmeden söz etmedi. {r} haritayı sessizce katlayıp torpidoya geri koydu."
+      ]
+    },
+    {
+      "id": "son-sofor-dost",
+      "baslik": "Şoför de Bizden",
+      "kosul": {
+        "var": [
+          "sofor-dost"
+        ]
+      },
+      "satirlar": [
+        "Şoför konseri salonun en arkasında dinledi. Alkışa ilk o başladı.",
+        "Dönüş yolunda hoparlörü kendisi koroya verdi ve 'Bir de benim türküm' dedi. Türkü kırk bir kişiyle söylendi.",
+        "Gelecek yılın gezisi için tek bir şart kondu: aynı şoför."
+      ]
+    },
+    {
+      "id": "son-kabak",
+      "baslik": "Kırk Birinci Yolcu",
+      "kosul": {
+        "var": [
+          "kabak-yolcu"
+        ]
+      },
+      "satirlar": [
+        "Kabak salona alınmadı ama konseri otobüste, kendi koltuğunda bekledi. Dönüşte yine kemeriyle oturdu.",
+        "Kabak sonunda {r:in} evine gitti. Fotoğrafı koronun mesaj grubunun resmi oldu ve hâlâ öyle."
+      ]
+    },
+    {
+      "id": "son-kagit-papyon",
+      "baslik": "Kâğıttan Papyon",
+      "kosul": {
+        "var": [
+          "kagit-papyon"
+        ]
+      },
+      "satirlar": [
+        "Kâğıt papyon konser boyunca dayandı. Konserden sonra {k} onu açtı. İçinden bir tekrar işareti çıktı.",
+        "Koro bir sonraki konser için karar aldı: herkes kâğıt papyon takacak. Şef itiraz etmedi, kendine de bir tane katladı."
+      ]
+    },
+    {
+      "id": "son-iki-sef",
+      "baslik": "İki Şef",
+      "kosul": {
+        "var": [
+          "kardan-sef"
+        ]
+      },
+      "satirlar": [
+        "Kardan adam geçitte iki gün durdu. Geçen bir tur otobüsü önünde durup fotoğraf çekti.",
+        "Şef dönüşte fotoğrafı istedi. Çalışma odasının duvarına astı ve altına 'Daha az konuşkan olanı' yazdı."
+      ]
+    },
+    {
+      "id": "son-bizim-sarki",
+      "baslik": "Otobüsün Şarkısı",
+      "kosul": {
+        "var": [
+          "yol-sarkisi"
+        ]
+      },
+      "satirlar": [
+        "Yol şarkısı koronun repertuvarına girdi. Nota kâğıdında bestecinin adı yerine 'Otobüs' yazıyor.",
+        "{s} şarkıya bir kıta daha ekledi. Dönüş yolu o kıtayı söylemeye yetmedi."
+      ]
+    },
+    {
+      "id": "son-on-sira",
+      "baslik": "Ön Sıra Dolu",
+      "kosul": {
+        "var": [
+          "davetli"
+        ]
+      },
+      "satirlar": [
+        "Konserin ön sırası yolda tanışılan insanlarla doldu. Salonun geri kalanı onları alkışladı, onlar da koroyu.",
+        "Dönüşte otobüse bir tepsi börek, iki kavanoz reçel ve bir sayfa telefon numarası yüklendi.",
+        "{r} herkese teşekkür mesajı yazdı. Cevaplar hâlâ geliyor."
+      ]
+    },
+    {
+      "id": "son-duduk",
+      "baslik": "Düdük Kimde",
+      "kosul": {
+        "var": [
+          "duduk-bizde"
+        ]
+      },
+      "satirlar": [
+        "Şefin düdüğü konser boyunca kayıptı. Şef koroyu ilk kez sadece elleriyle yönetti. Konser çok iyi geçti.",
+        "Düdük dönüşte bir koltuğun altından çıktı. Kimin koltuğu olduğu sorulmadı. {k} yine de camdan dışarı baktı."
+      ]
+    },
+    {
+      "id": "son-torba",
+      "baslik": "Yanlış Torba",
+      "kosul": {
+        "var": [
+          "kiyafet-karisik"
+        ]
+      },
+      "satirlar": [
+        "Koro sahneye kimsenin kendi kıyafetini giymediği bir hâlde çıktı. Fotoğraflarda çok uyumlu görünüyorlar.",
+        "Kıyafetler eve dönünce de karışık kaldı. {r} hâlâ {s:in} ceketini giyiyor ve {s} buna bir şey demiyor."
+      ]
+    },
+    {
+      "id": "son-sessiz",
+      "baslik": "Üç Saat Sessizlik",
+      "kosul": {
+        "var": [
+          "sessiz-kural"
+        ]
+      },
+      "satirlar": [
+        "Sessizlik kuralı işe yaradı. Koro sahneye o kadar dinç çıktı ki ilk parçayı biraz fazla yüksek söyledi.",
+        "Dönüşte kural kaldırıldı. Otobüs üç saatlik konuşmayı iki saatte yetiştirdi."
+      ]
+    },
+    {
+      "id": "son-otel",
+      "baslik": "Otuz Altı Yatak",
+      "kosul": {
+        "var": [
+          "otel-karisik"
+        ]
+      },
+      "satirlar": [
+        "Otelde dört kişi toplantı salonunda kaldı. Sabah bir sunumun ortasında uyandılar ve sunumu sonuna kadar dinlediler.",
+        "Otel gelecek yıl için kırk kişilik yer ayırdı. Rezervasyon sisteminde yine 36 görünüyor."
+      ]
+    },
+    {
+      "id": "son-gec",
+      "baslik": "Yirmi Dakika Kala",
+      "kosul": {
+        "var": [
+          "gec-kaldik"
+        ]
+      },
+      "satirlar": [
+        "Otobüs salona konserden yirmi dakika önce vardı. Şef o gün saatine kırk iki kez baktı, {r} saydı.",
+        "Koro kıyafetini otobüste, ısınmasını koridorda, selamını sahnede yaptı. Hepsi sığdı.",
+        "Dönüşte şoför hiç acele etmedi. {k} bunu kişisel bir intikam olarak yorumladı."
+      ]
+    },
+    {
+      "id": "son-priz",
+      "baslik": "Priz Listesi",
+      "kosul": {
+        "var": [
+          "priz-nobeti"
+        ]
+      },
+      "satirlar": [
+        "Priz listesi yolculuğun sonunda dört sayfa olmuştu. Son sayfada kimin telefonunun neden bittiği tek tek yazıyordu.",
+        "{r} listeyi atmadı. Gelecek yılın gezisi için ilk satırı şimdiden kendine ayırdı.",
+        "Eve dönünce {k} telefonunu prize taktı ve kimseye sormadı. Tuhaf geldi."
+      ]
+    },
+    {
+      "id": "son-hoparlor",
+      "baslik": "Hoparlör Bizdeydi",
+      "kosul": {
+        "var": [
+          "radyo-bizde"
+        ]
+      },
+      "satirlar": [
+        "Otobüsün hoparlörü bütün yol korodaydı. Şoför radyosunu ancak koro uyuyunca açabildi, o da kısık.",
+        "Dönüşte şoför tek bir türkü istedi. Koro söyledi, {r} ikinci sesi verdi. Şoför radyoyu o gün hiç açmadı."
+      ]
+    },
+    {
+      "id": "son-termos",
+      "baslik": "Boş Termos",
+      "kosul": {
+        "var": [
+          "termos-bitti"
+        ]
+      },
+      "satirlar": [
+        "Termos yolun başında bitmişti. Geri kalan her molada kırk çay tek tek alındı ve tek tek soğudu.",
+        "{k} eve dönünce termosu yıkadı ve içinde {r:in} gözlüğünü buldu. Nasıl girdiğini kimse bilmiyor.",
+        "Gelecek gezi için iki termos kararı alındı. İkisi de {r:de} kalacak."
+      ]
+    },
+    {
+      "id": "son-yer-kavgasi",
+      "baslik": "Ön Sıra, Arka Sıra",
+      "kosul": {
+        "var": [
+          "yer-kavgasi"
+        ]
+      },
+      "satirlar": [
+        "Sopranolar ve altolar konser boyunca aynı sahnedeydi ama birbirine hiç bakmadı. Seyirci bunu disiplin sandı.",
+        "Dönüşte koltuk kavgası yeniden başladı. Bu kez {r} tam ortadaki koltuğu kaptı ve iki tarafa da eşit uzaklıkta oturdu.",
+        "Barış gece yarısı mesaj grubunda geldi: bir soprano bir altonun fotoğrafını beğendi. {k} ekran görüntüsünü aldı."
+      ]
+    },
+    {
+      "id": "son-sofor-kizgin",
+      "baslik": "Şoför Konuşmuyor",
+      "kosul": {
+        "var": [
+          "sofor-kizgin"
+        ]
+      },
+      "satirlar": [
+        "Şoför yol boyunca koroyla konuşmadı. Salonun önünde kapıyı açtı ve 'İyi şanslar' dedi. Bütün yolculuğun tek cümlesi buydu.",
+        "Dönüşte {r} şoföre bir simit uzattı. Şoför aldı. Barış bir simit kadar sürdü, yolun sonuna yetti.",
+        "Ertesi yıl şirket başka bir şoför gönderdi. {k} bunu üstüne aldı."
+      ]
+    },
+    {
+      "id": "son-sakin-yol",
+      "baslik": "Her Şey Yolunda",
+      "kosul": {
+        "yok": [
+          "gec-kaldik",
+          "sofor-kizgin",
+          "termos-bitti",
+          "yer-kavgasi"
+        ]
+      },
+      "satirlar": [
+        "Otobüs zamanında vardı, çay yetti, kimse yer kavgası yapmadı. Bu kadar düzgün bir yolculukta anlatacak bir şey bulmak zor oldu.",
+        "{r} yine de bir hikâye uydurdu. Dönüş yolunda herkes ona inandı."
+      ]
+    },
+    {
+      "id": "son-herkes-yerinde",
+      "baslik": "Herkes Yerinde",
+      "satirlar": [
+        "Otobüs konser şehrinden döndü. Şoför son kez saydı: kırk. Gidişte otuz dokuz saymıştı.",
+        "{k} eve vardığında kıyafet torbasını açtı. İçinde kendi gömleği, bir paket kraker ve sahibi belli olmayan bir termos kapağı vardı.",
+        "Koronun mesaj grubuna ilk mesaj gece yarısı geldi: 'Gelecek yıl nereye?'"
+      ]
+    }
+  ]
+}

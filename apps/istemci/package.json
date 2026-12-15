@@ -1,0 +1,34 @@
+{
+  "name": "@yol/istemci",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "build:android": "VITE_UYGULAMA=android vite build && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1",
+    "@fontsource/bungee": "5.3.1",
+    "@fontsource/rubik": "5.3.1",
+    "@yol/motor": "workspace:*",
+    "@yol/oda": "workspace:*",
+    "qrcode-generator": "2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "socket.io-client": "^4.8.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@yol/protokol": "workspace:*",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.2"
+  }
+}

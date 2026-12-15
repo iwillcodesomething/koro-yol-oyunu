@@ -1,0 +1,78 @@
+apply plugin: 'com.android.application'
+
+// CI sürüm numarasını -PsurumKodu ile verir; her APK bir öncekinin üzerine kurulabilsin diye artar.
+def surumKodu = (project.findProperty('surumKodu') ?: '1').toString().toInteger()
+def surumAdi = (project.findProperty('surumAdi') ?: '0.1.0').toString()
+
+android {
+    namespace = "tr.koro.yolhikayesi"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "tr.koro.yolhikayesi"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode surumKodu
+        versionName surumAdi
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    // Depoda yalnızca parolayla şifrelenmiş anahtar durur. CI onu KEYSTORE_PAROLA secret'ıyla geçici bir dosyaya
+    // açar ve yolunu YOL_KEYSTORE ortam değişkeniyle verir (docs/KARARLAR.md, karar 64).
+    // Değişken yoksa (yerel derleme) Android'in kendi hata ayıklama anahtarı kullanılır.
+    def anahtarDosyasi = System.getenv('YOL_KEYSTORE')
+    signingConfigs {
+        if (anahtarDosyasi) {
+            yol {
+                storeFile file(anahtarDosyasi)
+                storePassword System.getenv('YOL_KEYSTORE_SIFRE')
+                keyAlias 'yol'
+                keyPassword System.getenv('YOL_KEYSTORE_SIFRE')
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            if (anahtarDosyasi) {
+                signingConfig signingConfigs.yol
+            }
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    implementation 'org.nanohttpd:nanohttpd-websocket:2.3.1'
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+.env
+tarayici-hata.png
+ekran-goruntuleri/

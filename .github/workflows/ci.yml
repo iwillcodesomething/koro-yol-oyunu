@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Tip denetimi
+        run: pnpm typecheck
+      - name: İçerik doğrulama
+        run: pnpm icerik:dogrula --rapor
+      - name: Birim ve sunucu testleri
+        run: pnpm test
+      - name: Derleme
+        run: pnpm build
+      - name: Paket boyutu
+        run: pnpm boyut
+      - name: Bot oyunu (uçtan uca)
+        run: pnpm bot
+      - name: Bot oyunu, telefondaki yerel sunucu protokolüyle
+        run: pnpm bot:yerel
+      - name: Tarayıcıyla telefondaki odaya katılma (uçtan uca)
+        run: pnpm tarayici
+      - name: Ekran görüntülerini sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekran-goruntuleri
+          path: ekran-goruntuleri/
+          if-no-files-found: ignore
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: İmajı derle
+        run: docker build -t koro-yol-oyunu .
+      - name: İmajı çalıştırıp sağlık adresini dene
+        run: |
+          docker run -d --name oyun -p 3000:3000 koro-yol-oyunu
+          for i in $(seq 1 20); do
+            if curl -fsS http://localhost:3000/saglik; then exit 0; fi
+            sleep 1
+          done
+          docker logs oyun
+          exit 1
