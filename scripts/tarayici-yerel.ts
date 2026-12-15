@@ -283,8 +283,14 @@ try {
     await sayfa.getByRole("button", { name: tur, exact: true }).click();
     await sayfa.locator(".defter-girdi").first().fill(metin);
     if (kisi) await sayfa.locator(".defter-girdi").nth(1).fill(kisi);
+    const once = await sayfa.locator(".defter-oge").count();
     await sayfa.getByRole("button", { name: "Deftere yaz" }).click();
-    await sayfa.getByText("Deftere yazıldı.").waitFor({ timeout: 3_000 });
+    try {
+      await sayfa.waitForFunction((n) => document.querySelectorAll(".defter-oge").length > n, once, { timeout: 5_000 });
+    } catch {
+      const ekran = await sayfa.locator(".defter-ekrani").innerText();
+      hata(`"${metin}" deftere eklenmedi. Ekran: ${ekran.replace(/\s+/g, " ").slice(0, 300)}`);
+    }
   };
   await yaz("Söz", "Hadi kızılcık tınlatalım", "Şef");
   await yaz("Huy", "Tülay her molada herkese çay ısmarlar");

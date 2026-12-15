@@ -46,7 +46,8 @@ export function Defter({ g, kapat }: { g: OdaGorunumu; kapat: () => void }) {
       else setMesaj({ metin: y.hata ?? "Olmadı", iyi: false });
     });
 
-  const ekle = () =>
+  const ekle = () => {
+    setMesaj(undefined);
     soket.emit("defter:ekle", { tur, metin: metin.trim(), ...(kisi.trim() ? { kisi: kisi.trim() } : {}) }, (y) => {
       if (y.tamam) {
         ses.onay();
@@ -59,6 +60,7 @@ export function Defter({ g, kapat }: { g: OdaGorunumu; kapat: () => void }) {
         setMesaj({ metin: y.hata ?? "Olmadı", iyi: false });
       }
     });
+  };
 
   const sil = (id: string) =>
     soket.emit("defter:sil", { id }, (y) => {
