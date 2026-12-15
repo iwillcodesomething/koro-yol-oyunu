@@ -9,6 +9,8 @@ devam sahneleri ve yer tutucular denetlenir. Şema: `packages/motor/src/icerik.t
 | Dosya | İçinde ne var |
 | --- | --- |
 | `dizi.json` | Dallanan hikâye: `bayraklar`, `sahneler`, `sonlar`. |
+| `kisilik.json` | Kişilik testi: `eksenler`, 18 `sorular` (her seçenek eksenlere `etki`), 12 `tipler` (eksen, dilekler, sahne yerine göre `anlar`, `kapanis`), her bayrak için `dilekler` (`var`/`yok` cümlesi), `dilekSonu`. |
+| `koro.json` | Defter kayıtlarını sahneye işleyen kalıplar: `soz` (`{a}` söz sahibi, `{m}` söz), `sozHerkes`, `huy`, `ani` (`{m}` sonda) ve `koroSahnesi` (kim kararı, sonuçta `{x}`). |
 | `sarki-kelimeleri.json` | Şarkı Savaşı kelimeleri. |
 | `sarkilar.json` | Mırıldan şarkıları: `{ad, sanatci}`. |
 | `emojiler.json` | Eski sürümden kalan oyuncu emojileri (arayüz baş harf gösterir). |
@@ -37,6 +39,8 @@ devam sahneleri ve yer tutucular denetlenir. Şema: `packages/motor/src/icerik.t
 
 `{k}` kahraman, `{r}` ve `{s}` sahnenin iki yan karakteri (adı en az geçenlerden), `{x}` kim kararını kazanan,
 `{y}` başka seçeneğe oy veren biri (herkes aynı oyu verdiyse rastgele biri), `{n}` kazanan oy sayısı.
+`{m}` defterdeki kaydın metni, `{a}` söz sahibi (yalnız `koro.json`; ek almaz). Tiplerin `anlar` ve `kapanis`
+satırlarında yalnız `{r}` (başka bir oyuncu) kullanılır.
 Ek yer tutucuya yazılır: `{r:e}` → "Ayşe'ye", `{k:i}` → "Burak'ı". Ekler: e, i, in, de, den, le. Kesme işareti elle
 yazılmaz. Kalabalıkta herkesin adı geçsin diye her anlatım ve her sonuç satırında en az bir ad olsun.
 
@@ -49,5 +53,5 @@ yazılmaz. Kalabalıkta herkesin adı geçsin diye her anlatım ve her sonuç sa
 
 ## Yeni içerik eklemek
 
-1. `dizi.json`'a ekleyin. Yeni bir yer çizimi için önce `Sahne.tsx`'e çizim, `SAHNE_RESIMLERI`'ne etiket.
+1. `dizi.json`'a ekleyin. Yeni bir bayrak eklerseniz `kisilik.json` `dilekler`'e de iki cümlesini yazın. Yeni bir yer çizimi için önce `Sahne.tsx`'e çizim, `SAHNE_RESIMLERI`'ne etiket.
 2. `pnpm icerik:dogrula --rapor` ve `pnpm test` çalıştırın.

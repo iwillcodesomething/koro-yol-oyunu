@@ -162,3 +162,23 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
 68. **Dallanma:** bayrak koşulu tutan sahne 12 kat, devam sahnesi doğrudan gelir; son, açık bayraklara en çok uyan.
     Lobideki olası hikâye sayısı koşulsuz sahnelerden ve ad yerleşimlerinden hesaplanan alt sınırdır.
 69. **Süreler:** karar 35 sn, sonuç 14 sn; herkes seçince erken biter, oda sahibi geçebilir. Geç gelen hemen oy verir.
+70. **Yedinci sürüm: kişilik testi ve gizli dilek.** 18 soru, 6 eksen, 12 yol tipi (`content/kisilik.json`). Tip,
+    ortalaması çıkarılmış eksen puanının tiplere yön benzerliğiyle bulunur. Cevaplar oyuncunun telefonunda
+    (`yol-profil`) kalır, `oyuncu:profil` ile odaya gider; soruların üçte ikisi cevaplıysa test sayılır, yoksa tip
+    kurayla. Gizli dilek tipin dilek listesinden, az verilen ve açılması kolay bayrak öne; son bayraklara göre tutar,
+    +150 puan, sıralamadan önce eklenir.
+71. **Oyundan öğrenme:** finalde çoğunluk/azınlık, kahramanlık ve doğru tahmin sayısından eksenlere ±1'e kadar
+    düzeltme çıkar; istemci bunu oyun kimliğiyle bir kez profile ekler (her eksen en çok ±6).
+72. **Koronun defteri:** söz, huy, anı, lakap; en çok 120 harf, kişi başı 60, toplam 3000. Telefon modunda bütün odalar
+    aynı defteri kullanır ve defter `localStorage`'da (`yol-defter`) kalır; Node sunucusunda her oda kendi defteriyle
+    başlar. Kaydı yazan, adı geçen (söz ya da lakap sahibi, metinde adı geçen) ve oda sahibi kaldırır. Küfür süzgeci
+    uygulanır.
+73. **Defterin oyuna girişi:** koro sahnesi dışındaki sahnelerin %45'ine bir satır (söz, huy, anı); odadakilerden söz
+    eden ve az kullanılan önce. Bölümün ikinci yarısında, koşulsuz bir yol sahnesinin yerine bir kez koro sahnesi
+    (kim kararı). Lakap, anlatımda adın önüne %35 olasılıkla. Her kaydın kullanım sayısı tutulur.
+74. **Kararların dönüşü:** açılan her bayrak için kararı veren ve seçenek saklanır; o bayrağın koşul olduğu sahne
+    gelince hatırlatma satırı çıkar, finaldeki sahne sayfasında da görünür. Bayrak açan ya da kapatan kararda sonuç
+    "Bu karar hatırlanacak" der.
+75. **Sonuç bekletmesi ve çizimler:** sonuç istemcide 1,7 sn "oylar sayılıyor" ile bekletilir (hareket azaltma açıksa
+    hemen). 31 çizim; bir önceki sahneyle aynı çizimdeki sahnenin ağırlığı ×0,1, bölümde kullanılmış çizim ×0,4,
+    dileğe dokunan sahne ×2,5.

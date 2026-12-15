@@ -1,6 +1,6 @@
 # Durum
 
-_Son güncelleme: 2026-12-15 — Altıncı deneme: Netflix tarzı dallanan hikâye, 20–40 kişi (dal `claude/v1`, taslak PR #1)_
+_Son güncelleme: 2026-12-15 — Yedinci sürüm: kişilik testi, gizli dilek, koronun defteri (dal `claude/v1`, taslak PR #1)_
 
 ## Neden yeniden yapıldı
 
@@ -23,11 +23,19 @@ oyuncuların kendisi. Kavram: `docs/KONSEPT.md`.
 - **Denemeler:** motor, oda ve sunucu testleri; `pnpm bot` ve `pnpm bot:yerel` iki modu da oynar.
   `pnpm tarayici` gerçek Chrome'da 20 kişilik tam oyun oynar, her ekranı iki boyda çeker ve taşma denetler.
 
+- **Yedinci sürüm (Ekrem: "güzel ama bir şeyler eksik"):** lobide 18 soruluk kişilik testi ve 12 yol tipi; herkese
+  gizli dilek (seçeneklerde yarar/ters işareti, finalde açılır, tutarsa +150); her sahnede yalnız sana gelen satır;
+  koronun defteri (söz, huy, anı, lakap; oda sahibinin telefonunda birikir, sahnelere adlarla işlenir, bir koro
+  sahnesi, herkes kendisiyle ilgiliyi kaldırır); önceki kararın geri döndüğünü söyleyen satır; sonuç öncesi
+  "oylar sayılıyor"; 31 çizim; 97 sahne, 22 son; finalde dilekler ve "Senin yolculuğun" sayfası. Ayrıntı:
+  `docs/KONSEPT.md`, kararlar 70–75.
+
 ## Kalanlar / bilinen eksikler
 
 - Gerçek telefonlarla ve kalabalıkla deneme yapılmadı. Süreler (karar 35 sn, sonuç 14 sn) otobüste ayarlanmalı.
 - Telefon modu: uygulama arka plana geçince oda kapanabilir (karar 34).
-- Sahne çizimleri özgün SVG ama basit; 12 yer çizimi 86 sahneyi paylaşıyor.
+- Sahne çizimleri özgün SVG ama basit; 31 çizim 97 sahneyi paylaşıyor.
+- Defter yalnız oda sahibinin telefonunda; telefon değişirse defter de değişir (dışa aktarma yok).
 
 ## Sıradaki adım
 
