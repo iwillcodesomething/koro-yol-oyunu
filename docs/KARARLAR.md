@@ -143,8 +143,11 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
     her görüntüde taşmayı denetler ve taşma varsa CI'ı düşürür.
 63. **Final sayfalı:** önce otobüsün hikâyesi durak durak, en son sonuç; ileri geri düğmeyle. 40 kişide de sığsın
     diye sonuçta ilk beş ve oyuncunun kendi sırası gösterilir.
-64. **Depo herkese açık, anahtar secret'ta.** Ekrem Actions bütçesi bitince depoyu herkese açmayı seçti (2026-12-15).
+64. **Depo herkese açık, anahtar parolayla şifreli.** Ekrem Actions bütçesi bitince depoyu herkese açtı (2026-12-15).
     Eski `yol-test.keystore` ve şifresi git geçmişinde görünür kalır; o anahtar artık hiçbir APK'yı imzalamaz.
-    Yeni anahtar depoda değil, `ANDROID_KEYSTORE_B64` (base64 PKCS12, takma ad `yol`) ve `ANDROID_KEYSTORE_SIFRE`
-    Actions secret'larındadır; CI onu geçici dosyaya açar, derleme bitince siler. Secret yoksa APK işi açık bir hatayla durur.
+    Parolayı Ekrem belirler ve `KEYSTORE_PAROLA` Actions secret'ına kendisi yazar; parola hiçbir yere yazılmaz.
+    İlk APK derlemesi CI'da yeni bir PKCS12 anahtar (takma ad `yol`) üretir, bu parolayla şifreler
+    (openssl AES-256-CBC, PBKDF2 600.000 tur) ve `apps/istemci/android/imza/yol.keystore.enc` olarak dala ekler;
+    sonraki derlemeler onu çözüp aynı anahtarla imzalar. Secret yoksa ya da parola tutmazsa APK işi açık bir hatayla durur.
+    Parola değişirse ya da kaybolursa şifreli dosya silinir, yeni anahtar üretilir ve uygulamayı bir kez silip kurmak gerekir.
     Anahtar değiştiği için eski APK'yı (apk-10 ve öncesi) bir kez silip yenisini kurmak gerekir.

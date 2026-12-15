@@ -20,8 +20,8 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // APK anahtarı depoda durmaz: CI onu ANDROID_KEYSTORE_B64 ve ANDROID_KEYSTORE_SIFRE secret'larından
-    // geçici bir dosyaya açar ve yolunu YOL_KEYSTORE ortam değişkeniyle verir (docs/KARARLAR.md, karar 64).
+    // Depoda yalnızca parolayla şifrelenmiş anahtar durur. CI onu KEYSTORE_PAROLA secret'ıyla geçici bir dosyaya
+    // açar ve yolunu YOL_KEYSTORE ortam değişkeniyle verir (docs/KARARLAR.md, karar 64).
     // Değişken yoksa (yerel derleme) Android'in kendi hata ayıklama anahtarı kullanılır.
     def anahtarDosyasi = System.getenv('YOL_KEYSTORE')
     signingConfigs {
