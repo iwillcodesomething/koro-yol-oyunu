@@ -194,8 +194,12 @@ async function oyna(oyun: string) {
         await sayfa.locator(".sonuc .hikaye-satiri").waitFor({ timeout: 4_000 }).catch(() => {});
         continue;
       }
-      const satir = ((await sayfa.locator(".sonuc .hikaye-satiri").textContent().catch(() => "")) ?? "").trim();
-      if (!satir || /[{}]/.test(satir)) hata(`Sonuç satırı bozuk: ${JSON.stringify(satir)}`);
+      const satir = ((await sayfa.locator(".sonuc .hikaye-satiri").textContent({ timeout: 3_000 }).catch(() => "")) ?? "").trim();
+      if (!satir || /[{}]/.test(satir)) {
+        await goruntu(`${oyun}-sonuc-bozuk`);
+        const ekran = ((await sayfa.locator(".uygulama").innerText().catch(() => "")) ?? "").replace(/\s+/g, " ");
+        hata(`Sonuç satırı bozuk: ${JSON.stringify(satir)} (sınıf: ${sinif}; ekran: ${ekran.slice(0, 400)})`);
+      }
       if (!yapilan.has(`sonuc${anahtar}`)) {
         yapilan.add(`sonuc${anahtar}`);
         sayac.sonuc += 1;
