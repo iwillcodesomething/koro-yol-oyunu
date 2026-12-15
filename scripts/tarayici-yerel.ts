@@ -284,6 +284,7 @@ try {
     await sayfa.waitForTimeout(250);
   }
   await goruntu("hikaye-final-sonuc");
+  if ((await sayfa.getByRole("button", { name: /^(İleri|Sonuç)$/ }).count()) !== 0) hata("Son sayfada İleri düğmesi kalmış");
   const oduller = await sayfa.locator(".oduller li").count();
   if (oduller < 3) hata(`Finalde ${oduller} ödül var`);
   if ((await sayfa.locator(".siralama li").count()) !== 5) hata("Finalde ilk beş görünmüyor");

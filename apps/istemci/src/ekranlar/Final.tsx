@@ -111,9 +111,11 @@ export function Final({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
             <button className="dugme ikincil" disabled={no === 0} onClick={() => git(no - 1)}>
               Geri
             </button>
-            <button className="dugme ana" disabled={sonSayfa} onClick={() => git(no + 1)}>
-              {no === toplam - 2 ? "Sonuç" : "İleri"}
-            </button>
+            {!sonSayfa && (
+              <button className="dugme ana" onClick={() => git(no + 1)}>
+                {no === toplam - 2 ? "Sonuç" : "İleri"}
+              </button>
+            )}
           </div>
         )}
         {(sonSayfa || toplam === 1) && (
