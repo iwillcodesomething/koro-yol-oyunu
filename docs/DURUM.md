@@ -1,35 +1,33 @@
 # Durum
 
-_Son güncelleme: 2026-12-14 — Beşinci deneme: oyuncuların kendisiyle Yol Hikâyesi (dal `claude/v1`, taslak PR #1)_
+_Son güncelleme: 2026-12-15 — Altıncı deneme: Netflix tarzı dallanan hikâye, 20–40 kişi (dal `claude/v1`, taslak PR #1)_
 
 ## Neden yeniden yapıldı
 
-apk-10'da Ekrem fikrin uygulanışını, akışı, metinleri ve arayüzü beğenmedi: "aşırı yapay zekâ" görünüyor, ekran
-aşağı yukarı kayıyordu. İlk fikri duruyor (herkes bir karakter, etkileşimler görselli bir hikâye yazar, oyunlar
-tekrar etmez) ve karakterlerin **oyuncuların kendisi** olmasını seçti. Kavram: `docs/KONSEPT.md`.
+Ekrem beşinci denemeyi (kaptan soruyu cevaplar, ötekiler tahmin eder) istediği şey bulmadı: Netflix'in interaktif
+dizileri gibi dallanan bir hikâye istiyor, ama tek kişi değil, aynı anda 20–40 kişi oynayacak. Karakterler yine
+oyuncuların kendisi. Kavram: `docs/KONSEPT.md`.
 
 ## Bitenler
 
-- **Akış:** lobi → tanışma (herkes bir eşya yazar) → durak durak soru ve açılış → final.
-- **Soru türleri:** kim (kaptan gizlice birini seçer, diğerleri tahmin eder), sırala (kaptan ilk üçü sıralar,
-  diğerleri bir numarayı tahmin eder), herkes (herkes oy verir). Kaptan soruyu sesli okur.
-- **Açılış:** cevap, onun hikâye satırı, bilenler ve puan; durağın yıldızı iki hamleden birini seçer (bazısı birini
-  seçtirir), bu da bir satır yazar. Yıldız sonraki durağın kaptanı olur.
-- **Kalabalık:** 12 kişiden fazlası otomatik olarak otobüslere bölünür (en çok 4); her otobüs aynı durağı yaşar,
-  kendi sorusunu cevaplar, kendi hikâyesini yazar. Geç gelen en küçük otobüse girer, sonraki duraktan oynar.
-- **Final:** otobüsün yolculuğu durak durak sayfalar (çizim ve üç satır), sonra ilk beş, dört ödül, otobüs sırası.
-- **İçerik:** 34 durak (kalkış, yol, varış), her durakta 2 giriş, 10 soru, 3 hamle; 6 tanışma sorusu, 18 yedek eşya.
-  Rastgele iki oyunda soruların yarıdan fazlasının ortak olma ihtimali ölçümde %0.
-- **Arayüz:** her ekran telefona sığar, sayfa kaymaz; koyu zemin, tek vurgu rengi, baş harfli yuvarlaklar,
-  hikâye satırları serif, emoji süsü yok. Şarkı Savaşı lobide ek oyun.
-- **Denemeler:** motor 43, oda 12, sunucu 11 test; `pnpm bot` ve `pnpm bot:yerel` iki modu da oynar.
-  `pnpm tarayici` gerçek Chrome'da tam oyun oynar, her ekranı 390×844 ve 360×640 boyunda çeker ve taşma denetler.
+- **Akış:** lobi → sahne sahne karar ve sonuç → final. Herkesin ekranında aynı sahne aynı anda.
+- **Karar türleri:** grup (bütün otobüs oy verir), kahraman (kahraman gizlice seçer, herkes tahmin eder; bilenlerden
+  biri sahneyi devralır), kim (6 aday, kazanan yeni kahraman). Karar sırası tekdüze olmasın diye dönüşümlü.
+- **Dallanma:** seçenekler bayrak açar ya da kapatır, bazıları doğrudan devam sahnesine gider; bayraklı sahneler
+  öne alınır, böylece eski bir karar birkaç sahne sonra geri döner. Son, açık bayraklara göre 16 sondan seçilir.
+- **Çeşitlilik:** 86 sahne (14 devam), 258 anlatım, 208 seçenek, 16 son, 20 bayrak. 20 kişi ve 8 sahnede olası hikâye
+  sayısı trilyonlarla ölçülür ve lobide yazar. 1000 oyunluk denemede sahne dizilerinin en az 990'ı farklı.
+- **Kalabalık:** tek hikâye, en çok 48 kişi. Yan karakterler ve kim adayları adı en az geçenlerden seçilir.
+- **Final:** önce son, sonra sahne sahne yolculuk (çizim, iki satır, verilen karar), sonra ilk beş ve beş ödül.
+- **Arayüz:** her ekran telefona sığar, sayfa kaymaz; oy dağılımı çubuklarla. Şarkı Savaşı lobide ek oyun.
+- **Denemeler:** motor, oda ve sunucu testleri; `pnpm bot` ve `pnpm bot:yerel` iki modu da oynar.
+  `pnpm tarayici` gerçek Chrome'da 20 kişilik tam oyun oynar, her ekranı iki boyda çeker ve taşma denetler.
 
 ## Kalanlar / bilinen eksikler
 
-- Gerçek telefonlarla deneme yapılmadı. Süreler (soru 60 sn, açılış 40 sn) otobüste ayarlanmalı.
-- Telefon modu gerçek telefonlarda denenmedi: hotspot'tan erişim, uygulama arka plana geçince oda kapanabilir (karar 34).
-- Sahne çizimleri özgün SVG ama basit.
+- Gerçek telefonlarla ve kalabalıkla deneme yapılmadı. Süreler (karar 35 sn, sonuç 14 sn) otobüste ayarlanmalı.
+- Telefon modu: uygulama arka plana geçince oda kapanabilir (karar 34).
+- Sahne çizimleri özgün SVG ama basit; 12 yer çizimi 86 sahneyi paylaşıyor.
 
 ## Sıradaki adım
 

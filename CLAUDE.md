@@ -16,8 +16,8 @@ Neden böyle olduğu: `docs/ARASTIRMA.md`.
 - **Harici API yok.** Oyun çalışırken hiçbir yapay zekâ, metin, görsel, analitik ya da reklam servisi çağrılmaz.
   Sorular ve metinler `content/` içerik bankasından gelir; sesler WebAudio ile telefonda üretilir.
 - **Dil Türkçe, ton temiz.** Komik ve sürükleyici; küfür, cinsellik, romantik içerik yok.
-- **Sunucu yetkilidir.** İstemci yalnızca seçim gönderir (tanışma cevabı, seçim, hamle, söyledik, hakem oyu, bildiler);
-  puanlar oda çekirdeğinde hesaplanır. Açılıştan önce kaptanın cevabı ya da başkasının tahmini kimseye gönderilmez.
+- **Sunucu yetkilidir.** İstemci yalnızca seçim gönderir (karar, söyledik, hakem oyu, bildiler);
+  puanlar oda çekirdeğinde hesaplanır. Sonuçtan önce kahramanın seçimi ya da başkasının oyu kimseye gönderilmez.
 - **Ekran kaymaz.** Her ekran telefona sığar (360×640 dahil); `pnpm tarayici` her görüntüde taşmayı denetler.
   Görünüm sade: koyu zemin, tek vurgu rengi, emoji süsü yok, hikâye satırları serif.
 - **Belirleyici rastgelelik.** Motordaki tüm rastgelelik tek tohumdan (`Rng`) türetilir. `Math.random` motorda yasak.
@@ -43,7 +43,7 @@ packages/motor   Saf motor: Rng, Türkçe yardımcılar, içerik şeması, Yol H
 packages/protokol İstemci–sunucu mesaj tipleri ve istemci taşımaları (HafifSoket, BellekTasima).
 packages/oda     Taşımadan bağımsız oda çekirdeği (fazlar, süreler, botlar): hem Node sunucusu hem telefondaki sunucu kullanır.
 apps/istemci/android  Capacitor projesi; YerelSunucu.java telefonda HTTP + WebSocket sunucusu.
-content/         Tüm metinler: duraklar (giriş, sorular, hamleler), tanışma, şarkı kelimeleri, şarkılar, emojiler.
+content/         Tüm metinler: dizi.json (dallanan hikâye: sahneler, bayraklar, sonlar), şarkı kelimeleri, şarkılar, emojiler.
 apps/istemci/src/bilesenler/Sahne.tsx  Sahne çizimleri (SVG); içerikteki "resim" etiketleri buradaki anahtarlar.
 scripts/         İçerik doğrulama, bot oyunu, tarayıcı denemesi (ekran görüntüleri), paket boyutu.
 docs/            Durum, kararlar, yol haritası, içerik rehberi, kurulum.
@@ -58,20 +58,18 @@ pnpm test             # motor + sunucu birim testleri (Vitest)
 pnpm typecheck
 pnpm lint
 pnpm icerik:dogrula   # içerik şeması ve şablon denetimi
-pnpm bot              # gerçek sunucuda 8 kişiyle iki otobüslü bir Yol Hikâyesi, sonra bir Şarkı Savaşı oynatır
+pnpm bot              # gerçek sunucuda botlarla bir Yol Hikâyesi, sonra bir Şarkı Savaşı oynatır
 pnpm tarayici         # build sonrası: gerçek Chrome iki oyunu da oynar, iki ekran boyunda görüntü alır ve taşmayı denetler
 pnpm boyut            # ilk yükleme < 1 MB kontrolü (build sonrası)
 ```
 
 ## Oyun kısaca
-- Akış: lobi (oyun, durak sayısı, bot) → tanışma → durak durak soru ve açılış → final (hikâye sayfaları, sonuç).
-- **Yol Hikâyesi:** tanışmada herkes bir eşya yazar ("çantandan ilk ne çıkar?"), hikâyede bir yerde çıkar.
-  Her durakta çizim ve bir açılış cümlesi gelir, sonra grup hakkında bir soru:
-  *kim* (kaptan gizlice birini seçer, diğerleri tahmin eder), *sırala* (kaptan ilk üçü sıralar, diğerleri bir numarayı
-  tahmin eder), *herkes* (herkes oy verir). Kaptan soruyu sesli okur; tartışma ağızdan olur. Açılışta cevap ve onun
-  hikâye satırı gelir; durağın yıldızı iki hamleden birini seçer, bu da bir satır yazar. Yıldız sonraki durağın kaptanı
-  olur. 12 kişiden kalabalıkta oyun otobüslere bölünür; her otobüsün kendi hikâyesi olur.
-  Final: otobüsün yolculuğu durak durak (her sayfada çizim ve üç satır), sonra ilk beş, ödüller, otobüs sırası.
+- Akış: lobi (oyun, sahne sayısı, bot, olası hikâye sayısı) → sahne sahne karar ve sonuç → final.
+- **Yol Hikâyesi:** Netflix'in interaktif dizileri gibi dallanan bir hikâye; karakterler oyuncuların kendisi, 20–40 kişi
+  tek hikâyede. Her sahnede çizim, anlatım ve bir karar: *grup* (herkes oy verir, çoğunluk), *kahraman* (kahraman gizlice
+  seçer, herkes tahmin eder, bilenlerden biri sahneyi devralır), *kim* (6 aday, kazanan yeni kahraman). Seçenekler
+  bayrak açar, devam sahnesine gider; bayraklı sahneler öne alınır, son bayraklara göre seçilir.
+  Final: son, sahne sahne yolculuk (çizim, iki satır, karar), ilk beş, ödüller.
 - **Şarkı Savaşı (ek oyun):** 2–4 takım. Kelime elinde takımlar sırayla içinde o kelime geçen bir şarkı söyler, "Söyledik"e basar,
   diğer takımlar hakemdir; söyleyemeyen ya da sayılmayan yanar. Mırıldan elinde her takımın bir kişisi telefondaki şarkıyı
   sözsüz mırıldanır, takımı bilince "Bildiler". Son el her zaman kelime ve iki kat.

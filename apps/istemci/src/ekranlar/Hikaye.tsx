@@ -1,13 +1,13 @@
 /**
- * Yol Hikâyesi ekranları: tanışma, soru, açılış.
- * Her ekran telefona sığar; kaydırma yok. Oyun ağızdan oynanır, telefon soruyu ve cevabı tutar.
+ * Yol Hikâyesi ekranları: karar anı ve sonuç.
+ * Her ekran telefona sığar; kaydırma yok. Hikâye herkesin ekranında aynı anda ilerler.
  */
 import { ekle } from "@yol/motor";
-import { CEVAP_UZUNLUGU, type OdaGorunumu, type OyuncuOzeti, type Yanit } from "@yol/protokol";
+import type { OdaGorunumu, OyuncuOzeti, Yanit } from "@yol/protokol";
 import { useEffect, useState } from "react";
 import { soket } from "../baglanti";
-import { Bas, Bekleyenler } from "../bilesenler/Oyuncu";
-import { adBul, adlariBagla, GecDugmesi, grubum, oyuncuBul } from "../bilesenler/ortak";
+import { Bas } from "../bilesenler/Oyuncu";
+import { adBul, GecDugmesi, oyuncuBul } from "../bilesenler/ortak";
 import { SahneResmi } from "../bilesenler/Sahne";
 import { ses } from "../ses";
 
@@ -21,344 +21,226 @@ function yanitla(setHata: (h?: string) => void) {
   };
 }
 
+/** Kalabalıkta uzun ad listesi yerine kısa: "Ayşe, Burak ve 12 kişi". */
+function adlarKisa(adlar: string[], enCok = 3): string {
+  if (adlar.length <= 1) return adlar[0] ?? "";
+  if (adlar.length <= enCok) return `${adlar.slice(0, -1).join(", ")} ve ${adlar.at(-1)}`;
+  return `${adlar.slice(0, enCok - 1).join(", ")} ve ${adlar.length - enCok + 1} kişi`;
+}
+
 /** Kişi seçme ızgarası. Satırlar alanı paylaşır, kaydırma yok. */
-function KisiIzgarasi({
-  g,
-  adaylar,
-  secili,
-  sirali,
-  sec,
-  kapali,
-}: {
-  g: OdaGorunumu;
-  adaylar: string[];
-  secili: string[];
-  sirali?: boolean;
-  sec: (id: string) => void;
-  kapali?: boolean;
-}) {
+function KisiIzgarasi({ g, adaylar, secili, sec }: { g: OdaGorunumu; adaylar: string[]; secili?: string; sec: (id: string) => void }) {
   const kisiler = adaylar.map((id) => oyuncuBul(g, id)).filter((o): o is OyuncuOzeti => !!o);
-  const sutun = kisiler.length <= 4 ? 2 : kisiler.length <= 9 ? 3 : 4;
+  const sutun = kisiler.length <= 4 ? 2 : 3;
   const satir = Math.max(1, Math.ceil(kisiler.length / sutun));
   return (
     <div className={`izgara s${sutun}`} style={{ gridTemplateRows: `repeat(${satir}, minmax(0, 1fr))` }}>
-      {kisiler.map((o) => {
-        const sira = secili.indexOf(o.id);
-        return (
-          <button
-            key={o.id}
-            className={`kisi ${sira >= 0 ? "secili" : ""}`}
-            disabled={kapali}
-            aria-pressed={sira >= 0}
-            onClick={() => {
-              ses.tik();
-              sec(o.id);
-            }}
-          >
-            <Bas o={o} />
-            <span className="kisi-ad">{o.ad}</span>
-            {sirali && sira >= 0 && <span className="kisi-sira">{sira + 1}</span>}
-          </button>
-        );
-      })}
+      {kisiler.map((o) => (
+        <button
+          key={o.id}
+          className={`kisi ${secili === o.id ? "secili" : ""}`}
+          aria-pressed={secili === o.id}
+          onClick={() => {
+            ses.tik();
+            sec(o.id);
+          }}
+        >
+          <Bas o={o} />
+          <span className="kisi-ad">{o.ad}</span>
+        </button>
+      ))}
     </div>
   );
 }
 
-/** Ekranın üstü: durağın çizimi, adı ve açılış cümlesi. */
-function DurakBasi({ g, kisa }: { g: OdaGorunumu; kisa?: boolean }) {
-  const d = g.hikaye?.durak;
-  if (!d) return null;
+/** Ekranın üstü: sahnenin çizimi, yeri ve anlatımı. */
+function SahneBasi({ g, kisa }: { g: OdaGorunumu; kisa?: boolean }) {
+  const s = g.hikaye?.sahne;
+  if (!s) return null;
   return (
     <header className={`durak-basi ${kisa ? "kisa" : ""}`}>
-      {!kisa && <SahneResmi resim={d.resim} />}
+      {!kisa && <SahneResmi resim={s.resim} />}
       <div className="durak-yazi">
         <p className="durak-ad">
           <span className="durak-no">
-            {d.no}/{d.toplam}
+            {s.no}/{s.toplam}
           </span>
-          <span>{d.yer}</span>
-          {d.ikiKat && <span className="iki-kat">puanlar iki kat</span>}
+          <span>{s.yer}</span>
+          {s.ikiKat && <span className="iki-kat">son sahne, puanlar iki kat</span>}
         </p>
-        {!kisa && <p className="hikaye-satiri giris">{d.giris}</p>}
+        {!kisa && <p className="hikaye-satiri giris">{s.anlatim}</p>}
       </div>
     </header>
   );
 }
 
-export function Tanisma({ g }: { g: OdaGorunumu }) {
-  const t = g.hikaye?.tanisma;
-  const [metin, setMetin] = useState("");
+function yonerge(g: OdaGorunumu): { etiket: string; aciklama: string } {
+  const s = g.hikaye!.sahne!;
+  const r = g.hikaye!.secim!;
+  const kahraman = adBul(g, s.kahraman);
+  if (r.rolum === "izle") return { etiket: "İzliyorsun", aciklama: "Sonraki kararda sen de varsın." };
+  if (s.tur === "grup") return { etiket: "Otobüs karar veriyor", aciklama: "Çoğunluk ne derse hikâye o yöne gider." };
+  if (s.tur === "kim") return { etiket: "Herkes birini seçiyor", aciklama: "En çok oyu alan hikâyenin yeni kahramanı olur." };
+  if (r.rolum === "kahraman") return { etiket: "Kahraman sensin", aciklama: "Kimseye göstermeden seç. Herkes seni tahmin ediyor." };
+  return { etiket: `Kahraman: ${kahraman}`, aciklama: `${kahraman} ne yapar? Tahmin et, bilirsen puan.` };
+}
+
+export function Secim({ g }: { g: OdaGorunumu }) {
+  const s = g.hikaye?.sahne;
+  const r = g.hikaye?.secim;
   const [hata, setHata] = useState<string>();
-  if (!t) return null;
-  const gonder = (m: string) => {
-    ses.onay();
-    soket.emit("oyun:cevap", { metin: m }, yanitla(setHata));
-  };
+  const kahramanim = r?.rolum === "kahraman";
+  const no = s?.no;
+  useEffect(() => {
+    if (kahramanim) ses.sira();
+    else ses.el();
+  }, [kahramanim, no]);
+  if (!s || !r) return null;
+  const sec = (secim: string) => soket.emit("oyun:sec", { secim }, yanitla(setHata));
+  const y = yonerge(g);
   return (
-    <div className="ekran tanisma">
-      <SahneResmi resim="otobus" />
-      <div className="orta-blok">
-        <p className="etiket">Yola çıkmadan</p>
-        <h1 className="soru-metni">{t.soru}</h1>
-        {t.cevabim === undefined ? (
-          <>
-            <form
-              className="cevap-formu"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (metin.trim()) gonder(metin.trim());
+    <div className={`ekran secim tur-${s.tur}`}>
+      <SahneBasi g={g} />
+      <div className="soru-blok">
+        <p className="etiket">{y.etiket}</p>
+        <h1 className="soru-metni">{s.soru}</h1>
+        <p className="aciklama">{r.secimim !== undefined ? "Seçtin. Süre bitene kadar değiştirebilirsin." : y.aciklama}</p>
+      </div>
+      {r.rolum === "izle" ? (
+        <div className="izgara-bos" />
+      ) : r.adaylar ? (
+        <KisiIzgarasi g={g} adaylar={r.adaylar} secili={r.secimim} sec={sec} />
+      ) : (
+        <div className="secenekler">
+          {(r.secenekler ?? []).map((m, i) => (
+            <button
+              key={m}
+              className={`secenek ${r.secimim === String(i) ? "secili" : ""}`}
+              aria-pressed={r.secimim === String(i)}
+              onClick={() => {
+                ses.tik();
+                sec(String(i));
               }}
             >
-              <input
-                value={metin}
-                maxLength={CEVAP_UZUNLUGU}
-                placeholder="Örnek: bir paket çekirdek"
-                aria-label="Cevabın"
-                enterKeyHint="send"
-                onChange={(e) => setMetin(e.target.value)}
-              />
-              <button className="dugme ana" disabled={!metin.trim()}>
-                Yaz
-              </button>
-            </form>
-            <p className="aciklama">Cevabın yolda bir yerde hikâyeye girer.</p>
-            <button className="dugme sade" onClick={() => gonder("")}>
-              Aklıma bir şey gelmedi
+              {m}
             </button>
-          </>
-        ) : (
-          <p className="aciklama">{t.cevabim ? `Not aldım: ${t.cevabim}.` : "Sana bir şey uydururum."} Diğerleri yazıyor.</p>
-        )}
-        {hata && <p className="hata">{hata}</p>}
-      </div>
-      <footer className="alt">
-        <Bekleyenler oyuncular={g.oyuncular} yazi="yazdı" />
-        <GecDugmesi g={g} yazi="Beklemeden başla" />
-      </footer>
-    </div>
-  );
-}
-
-function soruYonergesi(g: OdaGorunumu): string {
-  const s = g.hikaye!.soru!;
-  const kaptan = s.kaptan ? adBul(g, s.kaptan) : "";
-  if (s.rolum === "izle") return "Bu soruyu izliyorsun. Sonraki durakta sen de varsın.";
-  if (s.rolum === "kaptan")
-    return s.tur === "sirala" ? "Soruyu yüksek sesle oku. İlk üçü sırayla seç, kimseye gösterme." : "Soruyu yüksek sesle oku. Cevabını kimseye göstermeden seç.";
-  if (s.rolum === "tahmin") return s.tur === "sirala" ? `${ekle(kaptan, "in", true)} bir numarası kim? Tahmin et.` : `${kaptan} kimi seçti? Tahmin et.`;
-  return "Sen kimi seçersin? Kendine oy veremezsin.";
-}
-
-function soruEtiketi(g: OdaGorunumu): string {
-  const s = g.hikaye!.soru!;
-  if (s.tur === "herkes") return "Herkes oy veriyor";
-  const kaptan = s.kaptan ? adBul(g, s.kaptan) : "";
-  if (s.rolum === "kaptan") return s.tur === "sirala" ? "Kaptan sensin, ilk üç" : "Kaptan sensin";
-  return s.tur === "sirala" ? `Kaptan ${kaptan}, ilk üç` : `Kaptan ${kaptan}`;
-}
-
-export function Soru({ g }: { g: OdaGorunumu }) {
-  const s = g.hikaye?.soru;
-  const [sira, setSira] = useState<string[]>([]);
-  const [hata, setHata] = useState<string>();
-  const kaptanim = s?.rolum === "kaptan";
-  useEffect(() => {
-    if (kaptanim) ses.sira();
-    else ses.el();
-  }, [kaptanim]);
-  if (!s) return null;
-  const siralama = s.rolum === "kaptan" && s.tur === "sirala";
-  const gereken = siralama ? Math.min(3, s.adaylar.length) : 1;
-  const gonderildi = !!s.secimim;
-  const secili = siralama && !gonderildi ? sira : (s.secimim ?? []);
-
-  const sec = (id: string) => {
-    if (siralama) {
-      if (gonderildi) return;
-      setSira((x) => (x.includes(id) ? x.filter((y) => y !== id) : x.length < gereken ? [...x, id] : x));
-      return;
-    }
-    soket.emit("oyun:sec", { kisiler: [id] }, yanitla(setHata));
-  };
-
-  return (
-    <div className="ekran soru">
-      <DurakBasi g={g} />
-      <div className="soru-blok">
-        <p className="etiket">{soruEtiketi(g)}</p>
-        <h1 className="soru-metni">{s.metin}</h1>
-        <p className="aciklama">{gonderildi && !siralama ? "Seçtin. Süre bitene kadar değiştirebilirsin." : soruYonergesi(g)}</p>
-      </div>
-      {s.rolum === "izle" ? (
-        <div className="izgara-bos" />
-      ) : (
-        <KisiIzgarasi g={g} adaylar={s.adaylar} secili={secili} sirali={siralama} sec={sec} kapali={siralama && gonderildi} />
+          ))}
+        </div>
       )}
       <footer className="alt">
         {hata && <p className="hata">{hata}</p>}
-        {siralama && !gonderildi ? (
-          <button
-            className="dugme ana genis"
-            disabled={sira.length !== gereken}
-            onClick={() => {
-              ses.onay();
-              soket.emit("oyun:sec", { kisiler: sira }, yanitla(setHata));
-            }}
-          >
-            {sira.length === gereken ? "Sıralamayı gönder" : `${gereken - sira.length} kişi daha seç`}
-          </button>
-        ) : (
-          <Bekleyenler oyuncular={grubum(g)} />
-        )}
+        <p className="secen-sayi">
+          {r.secen}/{r.toplam} seçti
+        </p>
         <GecDugmesi g={g} yazi="Süre doldu say" />
       </footer>
     </div>
   );
 }
 
-/** Açılışın üst yarısı: cevap, hikâye satırı, bilenler. */
-function Sonuc({ g }: { g: OdaGorunumu }) {
-  const a = g.hikaye!.acilis!;
-  const yildiz = oyuncuBul(g, a.yildiz);
-  const kaptan = a.kaptan ? adBul(g, a.kaptan) : "";
-  const dogrular = a.dogrular.map((id) => adBul(g, id));
-  const benim = a.puanlar[g.ben.id] ?? 0;
-  let ust: string;
-  if (a.tur === "herkes") ust = a.oylar?.[0] ? `En çok oy, ${a.oylar[0].sayi} oy` : "Oy çıkmadı";
-  else if (a.tur === "sirala") ust = `${ekle(kaptan, "in", true)} ilk üçü`;
-  else ust = `${ekle(kaptan, "in", true)} cevabı`;
-  let bilen: string;
-  if (a.tur === "herkes") bilen = dogrular.length ? `Çoğunlukla aynı oyu veren: ${adlariBagla(dogrular)}` : "Herkes başka birini seçti";
-  else bilen = dogrular.length ? `Bilen: ${adlariBagla(dogrular)}` : "Kimse bilemedi";
+interface Cubuk {
+  ad: string;
+  sayi: number;
+  kazanan: boolean;
+  benim: boolean;
+}
+
+/** Oy dağılımı: her seçenek bir çubuk, kazanan vurgulu. */
+function Cubuklar({ satirlar }: { satirlar: Cubuk[] }) {
+  const toplam = Math.max(1, satirlar.reduce((t, x) => t + x.sayi, 0));
   return (
-    <section className="sonuc">
-      <p className="etiket">{ust}</p>
-      {a.tur === "sirala" ? (
-        <ol className="ilk-uc">
-          {[a.yildiz, a.ikinci, a.ucuncu].map((id, i) => {
-            const o = id ? oyuncuBul(g, id) : undefined;
-            return o ? (
-              <li key={o.id}>
-                <span className="no">{i + 1}</span>
-                <Bas o={o} boy="kucuk" />
-                <span>{o.ad}</span>
-              </li>
-            ) : null;
-          })}
-        </ol>
-      ) : (
-        yildiz && (
-          <p className="yildiz">
-            <Bas o={yildiz} boy="buyuk" />
-            <span>{yildiz.ad}</span>
-          </p>
-        )
-      )}
-      <p className="hikaye-satiri">{a.satir}</p>
-      <p className="bilenler">
-        <span>{bilen}</span>
-        {benim > 0 && <span className="puan-artis">+{benim}</span>}
-      </p>
-    </section>
+    <ul className="cubuklar">
+      {satirlar.map((x) => (
+        <li key={x.ad} className={`${x.kazanan ? "kazanan" : ""} ${x.benim ? "benim" : ""}`}>
+          <span className="cubuk" style={{ width: `${Math.round((x.sayi / toplam) * 100)}%` }} />
+          <span className="cubuk-ad">{x.ad}</span>
+          <span className="cubuk-sayi">{x.sayi}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
-export function Acilis({ g }: { g: OdaGorunumu }) {
-  const a = g.hikaye?.acilis;
-  const [secenek, setSecenek] = useState<number>();
-  const [hata, setHata] = useState<string>();
-  const kazandim = (a?.puanlar[g.ben.id] ?? 0) > 0;
+export function Sonuc({ g }: { g: OdaGorunumu }) {
+  const r = g.hikaye?.sonuc;
+  const kazandim = (r?.puanlar[g.ben.id] ?? 0) > 0;
+  const no = g.hikaye?.sahne?.no;
   useEffect(() => {
     if (kazandim) ses.acilis();
     else ses.kart();
-  }, [kazandim]);
-  const hamleVar = !!a?.hamle;
-  useEffect(() => {
-    if (hamleVar) ses.onay();
-  }, [hamleVar]);
-  if (!a) return null;
-  const benYildiz = a.yildiz === g.ben.id;
-  const yildizAd = adBul(g, a.yildiz);
-
-  const hamleYap = (no: number, kisi?: string) => {
-    ses.onay();
-    soket.emit("oyun:hamle", { no, ...(kisi ? { kisi } : {}) }, yanitla(setHata));
-  };
-
-  // Yıldız birini seçen bir hamle seçtiyse ekran kişi ızgarasına döner.
-  if (benYildiz && a.secenekler && !a.hamle && secenek !== undefined) {
-    const s = a.secenekler.find((x) => x.no === secenek);
-    const digerleri = grubum(g)
-      .filter((o) => o.id !== g.ben.id)
-      .map((o) => o.id);
-    return (
-      <div className="ekran acilis kisi-sec">
-        <DurakBasi g={g} kisa />
-        <div className="soru-blok">
-          <p className="etiket">{s?.metin}</p>
-          <h1 className="soru-metni">Kimi?</h1>
-        </div>
-        <KisiIzgarasi g={g} adaylar={digerleri} secili={[]} sec={(id) => hamleYap(secenek, id)} />
-        <footer className="alt">
-          {hata && <p className="hata">{hata}</p>}
-          <button className="dugme sade" onClick={() => setSecenek(undefined)}>
-            Vazgeç
-          </button>
-        </footer>
-      </div>
-    );
-  }
-
-  let alt;
-  if (a.hamle) {
-    alt = (
-      <section className="hamle">
-        <p className="hikaye-satiri">{a.hamle.satir}</p>
-        {a.sonrakiKaptan && (
-          <p className="sonraki">
-            Sonraki durağın kaptanı: <b>{a.sonrakiKaptan === g.ben.id ? "sen" : adBul(g, a.sonrakiKaptan)}</b>
+  }, [kazandim, no]);
+  const s = g.hikaye?.sahne;
+  if (!r || !s) return null;
+  const benim = r.puanlar[g.ben.id] ?? 0;
+  const kahraman = adBul(g, s.kahraman);
+  let ust: string;
+  let alt: string;
+  let govde;
+  if (r.tur === "kim") {
+    const o = r.kisi ? oyuncuBul(g, r.kisi) : undefined;
+    const ilkler: Cubuk[] = r.dagilim.slice(0, 3).map((d) => ({
+      ad: adBul(g, d.anahtar),
+      sayi: d.sayi,
+      kazanan: d.anahtar === r.kisi,
+      benim: d.anahtar === r.secimim,
+    }));
+    ust = "Otobüs seçti";
+    alt = r.kisi === g.ben.id ? "Hikâyenin kahramanı artık sensin." : r.secimim && r.secimim === r.kisi ? "Sen de onu seçtin." : "";
+    govde = (
+      <>
+        {o && (
+          <p className="yildiz">
+            <Bas o={o} boy="buyuk" />
+            <span>{o.ad}</span>
           </p>
         )}
-      </section>
-    );
-  } else if (benYildiz && a.secenekler) {
-    alt = (
-      <section className="hamle">
-        <p className="etiket">Hikâyede sıra sende. Ne yapıyorsun?</p>
-        <div className="hamle-dugmeler">
-          {a.secenekler.map((s) => (
-            <button
-              key={s.no}
-              className="dugme ikincil"
-              onClick={() => {
-                ses.tik();
-                if (s.kisi) setSecenek(s.no);
-                else hamleYap(s.no);
-              }}
-            >
-              {s.metin}
-            </button>
-          ))}
-        </div>
-        {hata && <p className="hata">{hata}</p>}
-      </section>
+        {ilkler.length > 1 && <Cubuklar satirlar={ilkler} />}
+      </>
     );
   } else {
-    alt = (
-      <section className="hamle">
-        <p className="aciklama">{yildizAd} ne yapacağını seçiyor.</p>
-      </section>
+    const secenekler = r.secenekler ?? [];
+    const benKahraman = r.tur === "kahraman" && g.ben.id === s.kahraman;
+    const satirlar: Cubuk[] = secenekler.map((ad, i) => ({
+      ad,
+      sayi: r.dagilim.find((d) => d.anahtar === String(i))?.sayi ?? 0,
+      kazanan: i === r.secilen,
+      benim: !benKahraman && r.secimim === String(i),
+    }));
+    if (r.tur === "grup") {
+      ust = "Otobüs seçti";
+      alt = r.secimim === undefined ? "" : r.secimim === String(r.secilen) ? "Çoğunluktaydın." : "Azınlıkta kaldın.";
+    } else {
+      ust = benKahraman ? "Sen seçtin" : `${kahraman} seçti`;
+      const bilenler = r.dogrular.map((id) => adBul(g, id));
+      alt = bilenler.length ? `Bilen: ${adlarKisa(bilenler)}` : `Kimse ${ekle(kahraman, "i", true)} bilemedi.`;
+    }
+    govde = (
+      <>
+        <p className="secilen">{secenekler[r.secilen] ?? ""}</p>
+        <Cubuklar satirlar={satirlar} />
+      </>
     );
   }
-
+  const sonraki = r.kahraman === g.ben.id ? "sen" : adBul(g, r.kahraman);
   return (
-    <div className="ekran acilis">
-      <DurakBasi g={g} kisa />
-      <Sonuc g={g} />
-      {alt}
+    <div className={`ekran sonuc-ekrani tur-${r.tur}`}>
+      <SahneBasi g={g} kisa />
+      <section className="sonuc">
+        <p className="etiket">{ust}</p>
+        {govde}
+        <p className="hikaye-satiri">{r.satir}</p>
+        <p className="bilenler">
+          <span>{alt}</span>
+          {benim > 0 && <span className="puan-artis">+{benim}</span>}
+        </p>
+      </section>
       <footer className="alt">
-        <GecDugmesi g={g} yazi={a.hamle ? "Sonraki durak" : "Beklemeden geç"} />
+        {s.no < s.toplam && (
+          <p className="sonraki">
+            Sonraki sahnenin kahramanı: <b>{sonraki}</b>
+          </p>
+        )}
+        <GecDugmesi g={g} yazi={s.no >= s.toplam ? "Sona geç" : "Sonraki sahne"} />
       </footer>
     </div>
   );

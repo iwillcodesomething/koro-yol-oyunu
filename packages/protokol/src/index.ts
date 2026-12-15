@@ -2,34 +2,28 @@
  * İstemci–sunucu mesaj tipleri ve sabitleri.
  *
  * İki mod var:
- * - hikaye: "Yol Hikâyesi". Hikâyenin karakterleri oyuncuların kendisi. Otobüs durak durak ilerler;
- *   her durakta bir soru gelir ("Molada otobüsü kim kaçırır?"). Kaptan gizlice cevaplar, ötekiler
- *   kaptanın kimi seçtiğini tahmin eder (ya da herkes oy verir). Seçilen kişi hikâyede o durağın
- *   yıldızı olur, ne yapacağını seçer ve sonraki durağın kaptanı olur. Oyun sonunda yolculuk,
- *   oyuncuların adlarıyla, resimli bir hikâye olarak okunur.
- *   Akış: tanisma → (soru → acilis)… → final.
+ * - hikaye: "Yol Hikâyesi". Netflix'in etkileşimli dizileri gibi dallanan, bütün otobüsün aynı anda oynadığı
+ *   hikâye. Karakterler oyuncuların kendisi. Her sahnede bir karar: herkes oy verir (grup), kahraman gizlice
+ *   seçer ve ötekiler tahmin eder (kahraman) ya da herkes birini seçer ve o yeni kahraman olur (kim).
+ *   Kararlar bayrak açar; sonraki sahneler ve son bu bayraklara göre gelir. Akış: (secim → sonuc)… → final.
  * - sarki: "Şarkı Savaşı" (ek oyun). Takımlar sırayla, ekrandaki kelime geçen bir şarkıdan dize
  *   söyler, öbür takımlar hakemdir; araya mırıldanma elleri girer.
  */
 
 export type Mod = "hikaye" | "sarki";
 
-export type OdaFazi = "lobi" | "tanisma" | "soru" | "acilis" | "anons" | "sira" | "hakem" | "mirildan" | "final";
+export type OdaFazi = "lobi" | "secim" | "sonuc" | "acilis" | "anons" | "sira" | "hakem" | "mirildan" | "final";
 
 export const EN_AZ_OYUNCU = 3;
-export const EN_COK_OYUNCU = 40;
+export const EN_COK_OYUNCU = 48;
 export const AD_UZUNLUGU = 16;
-/** Tanışma cevabı (bir eşya). */
-export const CEVAP_UZUNLUGU = 30;
-/** Bir otobüste (hikâye grubunda) en fazla bu kadar kişi; fazlası otomatik bölünür. */
-export const OTOBUS_KAPASITESI = 12;
 export const EN_COK_GRUP = 4;
 /** Şarkı Savaşı el sayısı. */
 export const SARKI_EL = { enAz: 3, enCok: 8, varsayilan: 4 } as const;
-/** Yol Hikâyesi durak sayısı. */
-export const DURAK = { enAz: 4, enCok: 12, varsayilan: 8 } as const;
+/** Yol Hikâyesi sahne sayısı. */
+export const SAHNE = { enAz: 5, enCok: 12, varsayilan: 8 } as const;
 
-/** Takım (Şarkı Savaşı) ve otobüs (Yol Hikâyesi) adları. Renkleri istemci verir; sıra aynıdır. */
+/** Şarkı Savaşı takım adları. Renkleri istemci verir; sıra aynıdır. */
 export const GRUPLAR = [
   { ad: "Kırmızı", cogul: "Kırmızılar" },
   { ad: "Mavi", cogul: "Maviler" },
@@ -39,9 +33,9 @@ export const GRUPLAR = [
 
 export interface Ayarlar {
   mod: Mod;
-  /** Takım ya da otobüs sayısı. Hikâyede 1 tek otobüs demek. */
+  /** Şarkı Savaşı takım sayısı. Hikâyede herkes tek hikâyede: 1. */
   grupSayisi: number;
-  /** Hikâyede durak, Şarkı Savaşı'nda el sayısı. */
+  /** Hikâyede sahne, Şarkı Savaşı'nda el sayısı. */
   elSayisi: number;
 }
 
@@ -58,69 +52,62 @@ export interface OyuncuOzeti {
   tamam: boolean;
 }
 
-export type SoruTuru = "kim" | "sirala" | "herkes";
+export type SecimTuru = "grup" | "kahraman" | "kim";
 
-export interface DurakGorunumu {
+export interface SahneGorunumu {
   /** 1'den başlar. */
   no: number;
   toplam: number;
   yer: string;
   resim: string;
-  giris: string;
-  /** Son durak: puanlar iki kat. */
+  anlatim: string;
+  /** Son sahne: puanlar iki kat. */
   ikiKat: boolean;
-}
-
-export interface SoruGorunumu {
-  tur: SoruTuru;
-  metin: string;
-  /** Kim ve sırala sorularında soruyu cevaplayan. */
-  kaptan?: string;
-  /** Benim bu sorudaki işim. izle: geç katıldım ya da tek kaldım. */
-  rolum: "kaptan" | "tahmin" | "oy" | "izle";
-  /** Gönderdiğim seçim (kaptanın sıralamasında üç kişi). */
-  secimim?: string[];
-  /** Seçebileceğim kişiler. */
-  adaylar: string[];
-}
-
-export interface AcilisGorunumu {
-  tur: SoruTuru;
+  tur: SecimTuru;
   soru: string;
-  kaptan?: string;
-  /** Kaptanın cevabı ya da en çok oy alan: durağın yıldızı. */
-  yildiz: string;
-  /** Sırala: kaptanın ikinci ve üçüncüsü. */
-  ikinci?: string;
-  ucuncu?: string;
-  /** Herkes sorusu: oy alanlar, çoktan aza. */
-  oylar?: { id: string; sayi: number }[];
-  /** Hikâye satırı. */
+  /** Sahnenin kahramanı (kahraman kararını o verir). */
+  kahraman: string;
+}
+
+export interface SecimGorunumu {
+  /** Benim bu karardaki işim. izle: geç katıldım. */
+  rolum: "oy" | "kahraman" | "tahmin" | "izle";
+  /** Grup ve kahraman kararı. */
+  secenekler?: string[];
+  /** Kim kararı. */
+  adaylar?: string[];
+  /** Seçenek sırası ya da kişi kimliği. */
+  secimim?: string;
+  /** Kaç kişi seçti / kaç kişi seçecek. */
+  secen: number;
+  toplam: number;
+}
+
+export interface SonucGorunumu {
+  tur: SecimTuru;
+  soru: string;
+  /** Grup ve kahraman: seçenek yazıları ve kazanan. */
+  secenekler?: string[];
+  secilen: number;
+  /** Kim: seçilen kişi. */
+  kisi?: string;
+  /** Oy ya da tahmin dağılımı; anahtar seçenek sırası ya da kişi kimliği. */
+  dagilim: { anahtar: string; sayi: number }[];
+  /** Hikâyeye giren satır. */
   satir: string;
-  /** Kim kimi tahmin etti (ya da kime oy verdi). */
-  tahminler: Record<string, string>;
-  /** Tam bilenler. */
+  /** Kahraman kararında bilenler; grupta çoğunluk; kimde kazanana oy verenler. */
   dogrular: string[];
-  /** Sırala: ilk üçten birini bilenler. */
-  yakinlar: string[];
+  /** Benim seçimim (seçenek sırası ya da kişi). */
+  secimim?: string;
   puanlar: Record<string, number>;
-  /** Yalnız yıldıza: seçebileceği iki hamle. */
-  secenekler?: { no: number; metin: string; kisi: boolean }[];
-  /** Yıldız seçtikten sonra herkese. */
-  hamle?: { metin: string; satir: string; kisi?: string };
-  /** Sonraki durağın kaptanı (hamleden sonra). */
-  sonrakiKaptan?: string;
+  /** Sonraki sahnenin kahramanı. */
+  kahraman: string;
 }
 
 export interface HikayeGorunumu {
-  /** Benim otobüsüm. */
-  grup: number;
-  grupSayisi: number;
-  /** Tanışma: soru ve benim cevabım. */
-  tanisma?: { soru: string; cevabim?: string };
-  durak?: DurakGorunumu;
-  soru?: SoruGorunumu;
-  acilis?: AcilisGorunumu;
+  sahne?: SahneGorunumu;
+  secim?: SecimGorunumu;
+  sonuc?: SonucGorunumu;
 }
 
 export type HakemOyu = "evet" | "hayir";
@@ -153,16 +140,18 @@ export interface HikayeSayfasi {
   yer: string;
   resim: string;
   satirlar: string[];
+  /** Verilen karar, kısaca: "Otobüs: Yola çıkalım", "Ayşe: Şoföre söyler", "Seçilen: Burak". */
+  karar?: string;
 }
 
 export interface FinalGorunumu {
   mod: Mod;
   siralama: string[];
-  /** Birden çok takım ya da otobüs varsa, iyiden kötüye. Hikâyede otobüs puanı kişi başı ortalamadır. */
+  /** Şarkı Savaşı: takımlar, iyiden kötüye. */
   takimSiralama: number[];
   oduller: Odul[];
-  /** Hikâye: benim otobüsümün yolculuğu, durak durak. */
-  hikaye?: { baslik: string; sayfalar: HikayeSayfasi[] };
+  /** Hikâye: sahne sahne yolculuk ve son. */
+  hikaye?: { baslik: string; sayfalar: HikayeSayfasi[]; son: { baslik: string; satirlar: string[] } };
 }
 
 export interface ElBilgisi {
@@ -187,6 +176,8 @@ export interface OdaGorunumu {
   sarki?: SarkiGorunumu;
   elPuanlari?: Record<string, number>;
   final?: FinalGorunumu;
+  /** Lobide, hikâye modunda: bu odada oynanabilecek farklı hikâye sayısı (okunur yazı). */
+  olasilik?: string;
 }
 
 export interface Yanit {
@@ -207,12 +198,8 @@ export interface IstemciOlaylari {
   "oda:botCikar": () => void;
   "oda:ayril": () => void;
   "oyun:baslat": (cb: (y: Yanit) => void) => void;
-  /** Tanışma cevabı; boş gelirse oyun bir eşya uydurur. */
-  "oyun:cevap": (veri: { metin: string }, cb: (y: Yanit) => void) => void;
-  /** Soruda seçim: kaptanın cevabı (sırala'da üç kişi, sırayla), tahmin ya da oy. Süre bitene kadar değişebilir. */
-  "oyun:sec": (veri: { kisiler: string[] }, cb: (y: Yanit) => void) => void;
-  /** Yıldızın hamlesi: seçeneğin numarası, gerekiyorsa yanına aldığı kişi. */
-  "oyun:hamle": (veri: { no: number; kisi?: string }, cb: (y: Yanit) => void) => void;
+  /** Karar: seçenek sırası (grup, kahraman, tahmin) ya da kişi kimliği (kim). Süre bitene kadar değişebilir. */
+  "oyun:sec": (veri: { secim: string }, cb: (y: Yanit) => void) => void;
   /** Şarkı Savaşı: takımımız söyledi. */
   "oyun:soyledik": () => void;
   "oyun:hakem": (veri: { oy: HakemOyu }) => void;

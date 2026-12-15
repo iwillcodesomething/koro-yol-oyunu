@@ -151,3 +151,14 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
     sonraki derlemeler onu çözüp aynı anahtarla imzalar. Secret yoksa ya da parola tutmazsa APK işi açık bir hatayla durur.
     Parola değişirse ya da kaybolursa şifreli dosya silinir, yeni anahtar üretilir ve uygulamayı bir kez silip kurmak gerekir.
     Anahtar değiştiği için eski APK'yı (apk-10 ve öncesi) bir kez silip yenisini kurmak gerekir.
+65. **Altıncı deneme: dallanan hikâye.** Ekrem Netflix'in interaktif dizileri gibi bir hikâye istedi, 20–40 kişi
+    aynı anda. Kaptan, durak soruları, tanışma ve otobüslere bölme kaldırıldı (57–60 geçersiz). İçerik `content/dizi.json`:
+    sahneler, bayraklar, sonlar (`docs/KONSEPT.md`, `docs/ICERIK-REHBERI.md`).
+66. **Karar türleri ve puan:** grup (çoğunlukta olan 50), kahraman (doğru tahmin 100; kahramana bilemeyen başına 20,
+    en çok 200), kim (kazanana oy veren 50, seçilen 100). Son sahne iki kat. Sıra: iki kim dışı karardan sonra kim,
+    kahramandan sonra grup, kimden sonra kahraman; ağırlıklı kura ile.
+67. **Kalabalıkta herkes:** tek hikâye, en çok 48 kişi. Yan karakterler, kim adayları ve `{y}` adı en az geçenlerden;
+    kahraman kararını bilenlerden adı en az geçen sahneyi devralır. Her anlatım ve sonuç satırında en az bir ad.
+68. **Dallanma:** bayrak koşulu tutan sahne 12 kat, devam sahnesi doğrudan gelir; son, açık bayraklara en çok uyan.
+    Lobideki olası hikâye sayısı koşulsuz sahnelerden ve ad yerleşimlerinden hesaplanan alt sınırdır.
+69. **Süreler:** karar 35 sn, sonuç 14 sn; herkes seçince erken biter, oda sahibi geçebilir. Geç gelen hemen oy verir.

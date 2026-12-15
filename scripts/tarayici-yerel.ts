@@ -2,9 +2,9 @@
 /**
  * Tarayıcıyla uçtan uca deneme: "oda sahibinin telefonu" burada Node'da taklit edilir
  * (istemci dosyalarını sunar + /ws), gerçek bir Chrome sayfası QR bağlantısını açar,
- * odaya katılır, sayfayı yeniler, önce altı kişilik bir Yol Hikâyesi sonra bir Şarkı Savaşı oyununu baştan sona
- * gerçekten oynar (tanışma cevabı yazar, kaptanken seçer ya da sıralar, tahmin eder, oy verir, yıldızken hamle seçer,
- * finalde hikâyeyi sayfa sayfa okur; şarkı söyledik der, hakemlik yapar, mırıldanır).
+ * odaya katılır, sayfayı yeniler, önce yirmi kişilik bir Yol Hikâyesi sonra bir Şarkı Savaşı oyununu baştan sona
+ * gerçekten oynar (otobüs kararında oy verir, kahramanken seçer, kahramanı tahmin eder, kim kararında birini seçer,
+ * sonuçları okur, finalde sonu ve yolculuğu sayfa sayfa okur; şarkı söyledik der, hakemlik yapar, mırıldanır).
  * Her ekranın görüntüsü iki boyda (390×844 ve küçük telefon 360×640) ekran-goruntuleri/ klasörüne kaydedilir.
  * Her görüntüde ekranın taşmadığı da denetlenir: hiçbir parça ekranın dışına ya da altına kaymamalı.
  *
@@ -53,10 +53,8 @@ mkdirSync(CIKTI, { recursive: true });
 const sunucu = await yerelSunucuBaslat(
   icerikYukle(),
   {
-    tanismaMs: 12_000,
-    soruMs: 14_000,
-    acilisMs: 12_000,
-    hamleSonMs: 3_500,
+    secimMs: 14_000,
+    sonucMs: 6_000,
     anonsMs: 2_200,
     siraMs: 7_000,
     hakemMs: 5_000,
@@ -76,8 +74,8 @@ for (const a of arkadaslar) {
   const y = await a.katil(kod);
   if (!y.tamam) hata(`${a.ad} katılamadı: ${y.hata}`);
 }
-host.gonder("oda:botEkle");
-host.gonder("oda:botEkle");
+// Kalabalık otobüs: 3 kişi + tarayıcı + 16 bot = 20 oyuncu.
+for (let i = 0; i < 16; i++) host.gonder("oda:botEkle");
 
 const tarayici = await chromium.launch({ executablePath: chrome, args: ["--no-sandbox"] });
 const sayfa = await tarayici.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
@@ -151,7 +149,7 @@ async function birKezGoruntu(anahtar: string, ad: string, bekleMs = 700) {
 
 /** Tarayıcıdaki oyuncu olarak bir oyunu sonuna kadar oynar; yaptıklarını sayar. */
 async function oyna(oyun: string) {
-  const sayac = { cevap: 0, secim: 0, siralama: 0, hamle: 0, soyledik: 0, hakem: 0, bildi: 0 };
+  const sayac = { secim: 0, grup: 0, kahraman: 0, tahmin: 0, kim: 0, sonuc: 0, soyledik: 0, hakem: 0, bildi: 0 };
   const yapilan = new Set<string>();
   const bitis = Date.now() + 300_000;
   for (;;) {
@@ -165,53 +163,38 @@ async function oyna(oyun: string) {
     const tik = (ad: string) => sayfa.getByRole("button", { name: ad, exact: true });
     if (faz === "anons") {
       await birKezGoruntu(`${oyun}-anons-${ust}`, `${oyun}-anons`, 1_400);
-    } else if (faz === "tanisma" && !yapilan.has(anahtar)) {
-      await birKezGoruntu(`${oyun}-tanisma`, `${oyun}-tanisma`, 900);
-      await sayfa.getByLabel("Cevabın").fill("kırmızı termos");
-      await tik("Yaz").click();
-      sayac.cevap += 1;
-      yapilan.add(anahtar);
-      await birKezGoruntu(`${oyun}-tanisma-yazdi`, `${oyun}-tanisma-yazdi`, 500);
-    } else if (faz === "soru" && !yapilan.has(anahtar)) {
-      const kisiler = sayfa.locator(".kisi:not(:disabled)");
-      if (!(await kisiler.count())) {
-        await birKezGoruntu(`${oyun}-izle`, `${oyun}-soru-izle`, 400);
-        yapilan.add(anahtar);
-        continue;
-      }
-      const sirala = await sayfa.getByRole("button", { name: /kişi daha seç|Sıralamayı gönder/ }).count();
+    } else if (faz === "secim" && !yapilan.has(anahtar)) {
       const etiket = ((await sayfa.locator(".soru-blok .etiket").textContent()) ?? "").trim();
-      const tur = etiket.startsWith("Herkes") ? "oy" : etiket.startsWith("Kaptan sensin") ? "kaptan" : "tahmin";
-      await birKezGoruntu(`${oyun}-soru-${sirala ? "sirala" : tur}`, `${oyun}-soru-${sirala ? "sirala" : tur}`, 600);
-      if (sirala) {
-        const n = Math.min(3, await kisiler.count());
-        for (let i = 0; i < n; i++) await kisiler.nth(i).click();
-        await birKezGoruntu(`${oyun}-sirala-secti`, `${oyun}-soru-sirala-secti`, 200);
-        await tik("Sıralamayı gönder").click();
-        sayac.siralama += 1;
-      } else {
-        await kisiler.nth(sayac.secim % (await kisiler.count())).click();
+      const tur = etiket.startsWith("Otobüs")
+        ? "grup"
+        : etiket.startsWith("Herkes")
+          ? "kim"
+          : etiket.startsWith("Kahraman sensin")
+            ? "kahraman"
+            : etiket.startsWith("Kahraman")
+              ? "tahmin"
+              : "izle";
+      await birKezGoruntu(`${oyun}-secim-${tur}`, `${oyun}-secim-${tur}`, 600);
+      const dugmeler = sayfa.locator(tur === "kim" ? ".kisi" : ".secenek");
+      const n = await dugmeler.count();
+      if (n) {
+        await dugmeler.nth(sayac.secim % n).click();
+        await sayfa.locator(".secili").first().waitFor({ timeout: 3_000 }).catch(() => {});
         sayac.secim += 1;
-        await sayfa.locator(".kisi.secili").waitFor({ timeout: 3_000 }).catch(() => {});
-        await birKezGoruntu(`${oyun}-secti-${tur}`, `${oyun}-soru-${tur}-secti`, 200);
+        sayac[tur as keyof typeof sayac] = (sayac[tur as keyof typeof sayac] ?? 0) + 1;
+        await birKezGoruntu(`${oyun}-secti-${tur}`, `${oyun}-secim-${tur}-secti`, 200);
       }
       yapilan.add(anahtar);
-    } else if (faz === "acilis" && (await sayfa.locator(".ekran.acilis").count())) {
-      const hamleDugmeleri = sayfa.locator(".hamle-dugmeler .dugme");
-      if ((await hamleDugmeleri.count()) && !yapilan.has(`hamle${anahtar}`)) {
-        yapilan.add(`hamle${anahtar}`);
-        await birKezGoruntu(`${oyun}-yildiz`, `${oyun}-acilis-yildiz`, 800);
-        await hamleDugmeleri.nth(sayac.hamle % 2).click();
-        if (await sayfa.getByText("Kimi?").count()) {
-          await birKezGoruntu(`${oyun}-kimi`, `${oyun}-acilis-kimi`, 300);
-          await sayfa.locator(".kisi:not(:disabled)").first().click();
-        }
-        sayac.hamle += 1;
-      } else if (await sayfa.locator(".hamle .hikaye-satiri").count()) {
-        await birKezGoruntu(`${oyun}-hamle-${durak}`, `${oyun}-acilis-hamle`, 600);
-      } else {
-        await birKezGoruntu(`${oyun}-acilis-${durak}`, `${oyun}-acilis`, 700);
+    } else if (faz === "sonuc") {
+      const sinif = (await sayfa.locator(".sonuc-ekrani").getAttribute("class").catch(() => "")) ?? "";
+      const tur = sinif.match(/tur-(\w+)/)?.[1] ?? "";
+      const satir = ((await sayfa.locator(".sonuc .hikaye-satiri").textContent().catch(() => "")) ?? "").trim();
+      if (!satir || /[{}]/.test(satir)) hata(`Sonuç satırı bozuk: ${JSON.stringify(satir)}`);
+      if (!yapilan.has(`sonuc${anahtar}`)) {
+        yapilan.add(`sonuc${anahtar}`);
+        sayac.sonuc += 1;
       }
+      await birKezGoruntu(`${oyun}-sonuc-${tur}`, `${oyun}-sonuc-${tur}`, 900);
     } else if (faz === "acilis") {
       await birKezGoruntu(`${oyun}-acilis-${ust}`, `${oyun}-acilis`, 2_400);
     } else if (faz === "sira") {
@@ -273,22 +256,28 @@ try {
   let y = await host.istek("oyun:baslat");
   if (!y.tamam) hata(`Yol Hikâyesi başlamadı: ${y.hata}`);
   const hikaye = await oyna("hikaye");
-  if (hikaye.cevap !== 1 || hikaye.secim + hikaye.siralama < 3) hata(`Tarayıcı Yol Hikâyesi oynayamadı: ${JSON.stringify(hikaye)}`);
+  if (hikaye.secim < 4 || hikaye.sonuc < 4) hata(`Tarayıcı Yol Hikâyesi oynayamadı: ${JSON.stringify(hikaye)}`);
   const noktalar = await sayfa.locator(".sayfa-noktalari span").count();
-  if (noktalar !== 6) hata(`Finalde ${noktalar} sayfa var, 6 bekleniyordu (5 durak ve sonuç)`);
-  for (let i = 1; i < noktalar; i++) {
+  if (noktalar !== 7) hata(`Finalde ${noktalar} sayfa var, 7 bekleniyordu (son, 5 sahne ve puanlar)`);
+  const sonBaslik = ((await sayfa.locator(".son-baslik").textContent()) ?? "").trim();
+  const sonSatirlar = await sayfa.locator(".son-sayfa .hikaye-satiri").allTextContents();
+  if (!sonBaslik || !sonSatirlar.length || sonSatirlar.some((x) => /[{}]/.test(x))) hata(`Son sayfası bozuk: ${sonBaslik} ${JSON.stringify(sonSatirlar)}`);
+  await sayfa.getByRole("button", { name: "Yolculuğu oku", exact: true }).click();
+  await sayfa.waitForTimeout(250);
+  for (let i = 1; i < noktalar - 1; i++) {
     const satirlar = await sayfa.locator(".sayfa .hikaye-satiri").allTextContents();
-    if (satirlar.length !== 3 || satirlar.some((x) => /[{}]/.test(x))) hata(`Final sayfası ${i}: ${JSON.stringify(satirlar)}`);
+    const karar = ((await sayfa.locator(".sayfa .karar").textContent().catch(() => "")) ?? "").trim();
+    if (satirlar.length < 2 || satirlar.some((x) => /[{}]/.test(x)) || !karar) hata(`Final sayfası ${i}: ${JSON.stringify(satirlar)} karar: ${karar}`);
     if (i <= 2) await goruntu(`hikaye-final-sayfa-${i}`);
-    await sayfa.getByRole("button", { name: /^(İleri|Sonuç)$/ }).click();
+    await sayfa.getByRole("button", { name: /^(İleri|Puanlar)$/ }).click();
     await sayfa.waitForTimeout(250);
   }
   await goruntu("hikaye-final-sonuc");
-  if ((await sayfa.getByRole("button", { name: /^(İleri|Sonuç)$/ }).count()) !== 0) hata("Son sayfada İleri düğmesi kalmış");
+  if ((await sayfa.getByRole("button", { name: /^(İleri|Puanlar)$/ }).count()) !== 0) hata("Son sayfada İleri düğmesi kalmış");
   const oduller = await sayfa.locator(".oduller li").count();
   if (oduller < 3) hata(`Finalde ${oduller} ödül var`);
   if ((await sayfa.locator(".siralama li").count()) !== 5) hata("Finalde ilk beş görünmüyor");
-  console.log(`✓ Yol Hikâyesi oynandı: ${JSON.stringify(hikaye)}, ${oduller} ödül.`);
+  console.log(`✓ Yol Hikâyesi oynandı: ${JSON.stringify(hikaye)}, ${oduller} ödül, son: ${sonBaslik}.`);
 
   // Şarkı Savaşı: iki takım, botlarla.
   host.gonder("oyun:lobiyeDon");

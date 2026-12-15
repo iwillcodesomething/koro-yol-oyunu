@@ -10,35 +10,75 @@ const kisa = (en: number) => z.string().trim().min(1).max(en);
 export const SAHNE_RESIMLERI = ["otobus", "yol", "mola", "benzinlik", "otel", "prova", "sahne", "yemek", "sehir", "doga", "kar", "pazar"] as const;
 export type SahneResmi = (typeof SAHNE_RESIMLERI)[number];
 
-export const SORU_TURLERI = ["kim", "sirala", "herkes"] as const;
-export const ASAMALAR = ["kalkis", "yol", "varis"] as const;
+/** Hikâyenin bölümleri: açılış ilk sahne, doruk son sahne, yol aradakiler. */
+export const BOLUMLER = ["acilis", "yol", "doruk"] as const;
+/**
+ * Seçim türleri.
+ * grup: herkes oy verir, çoğunluk hikâyeyi dallandırır.
+ * kahraman: o anki kahraman tek başına seçer, ötekiler onun ne seçeceğini tahmin eder.
+ * kim: herkes adaylardan birini seçer; seçilen hikâyenin yeni kahramanı olur.
+ */
+export const SECIM_TURLERI = ["grup", "kahraman", "kim"] as const;
 
-export const SoruSemasi = z.object({
-  tur: z.enum(SORU_TURLERI),
-  /** Kaptanın sesli okuduğu soru. */
-  soru: kisa(64),
-  /** Sonuç satırı. {x} seçilen; sırala'da {y} ve {z} ikinci ve üçüncü; herkes'te {n} oy sayısı. */
-  satir: kisa(160),
+const bayrakAdi = z.string().regex(/^[a-z][a-z0-9-]*$/);
+
+export const KosulSemasi = z.object({
+  /** Bu bayrakların hepsi açık olmalı. */
+  var: z.array(bayrakAdi).optional(),
+  /** Bu bayrakların hiçbiri açık olmamalı. */
+  yok: z.array(bayrakAdi).optional(),
 });
 
-export const HamleSemasi = z.object({
-  /** Yıldızın düğmesi. */
-  metin: kisa(24),
-  satir: kisa(160),
-  /** Yıldız bir kişi de seçer: {k}. */
-  kisi: z.boolean().optional(),
+export const SecenekSemasi = z.object({
+  /** Düğme yazısı. */
+  metin: kisa(30),
+  /** Seçim sonucunda hikâyeye giren satır. */
+  sonuc: kisa(200),
+  /** Açılan bayraklar. */
+  bayrak: z.array(bayrakAdi).optional(),
+  /** Kapanan bayraklar. */
+  sil: z.array(bayrakAdi).optional(),
+  /** Hemen ardından gelecek "devam" sahnesinin id'si. */
+  sonraki: z.string().optional(),
 });
 
-export const DurakSemasi = z.object({
+export const SecimSemasi = z.discriminatedUnion("tur", [
+  z.object({ tur: z.literal("grup"), soru: kisa(64), secenekler: z.array(SecenekSemasi).min(2).max(3) }),
+  z.object({ tur: z.literal("kahraman"), soru: kisa(64), secenekler: z.array(SecenekSemasi).min(2).max(3) }),
+  z.object({
+    tur: z.literal("kim"),
+    soru: kisa(64),
+    /** Seçilen kişiyle hikâyeye giren satır; {x} seçilen. */
+    sonuc: kisa(200),
+    bayrak: z.array(bayrakAdi).optional(),
+  }),
+]);
+
+export const SahneSemasi = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
+  bolum: z.enum(BOLUMLER),
+  /** true ise yalnızca bir seçeneğin "sonraki"siyle gelinir. */
+  devam: z.boolean().optional(),
   yer: kisa(24),
   resim: z.enum(SAHNE_RESIMLERI),
-  asama: z.enum(ASAMALAR),
-  /** Yolculuktaki sırası: küçük olan önce gelir. */
-  saat: z.number().int().min(1).max(9),
-  girisler: z.array(kisa(120)).min(1),
-  sorular: z.array(SoruSemasi).min(4),
-  hamleler: z.array(HamleSemasi).min(3),
+  kosul: KosulSemasi.optional(),
+  /** Sahneyi açan anlatım; oyun bunlardan birini seçer. */
+  anlatim: z.array(kisa(220)).min(2),
+  secim: SecimSemasi,
+});
+
+export const SonSemasi = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  baslik: kisa(40),
+  kosul: KosulSemasi.optional(),
+  satirlar: z.array(kisa(200)).min(2).max(3),
+});
+
+export const DiziSemasi = z.object({
+  /** Kullanılan her bayrak burada açıklanır. */
+  bayraklar: z.record(bayrakAdi, kisa(120)),
+  sahneler: z.array(SahneSemasi).min(40),
+  sonlar: z.array(SonSemasi).min(8),
 });
 
 export const Sarki = z.object({
@@ -47,13 +87,7 @@ export const Sarki = z.object({
 });
 
 export const IcerikSemasi = z.object({
-  duraklar: z.array(DurakSemasi).min(30),
-  tanisma: z.object({
-    /** Oyun başında herkese sorulan, cevabı bir eşya olan sorular. */
-    sorular: z.array(kisa(50)).min(4),
-    /** Cevap vermeyen ya da bot için. */
-    esyalar: z.array(kisa(30)).min(12),
-  }),
+  dizi: DiziSemasi,
   /** Şarkı Savaşı: içinde geçen bir şarkı dizesi söylenecek kelimeler. */
   sarkiKelimeleri: z.array(kisa(22)).min(60),
   /** Mırıldan: herkesin bildiği şarkılar. */
@@ -62,8 +96,11 @@ export const IcerikSemasi = z.object({
 });
 
 export type Icerik = z.infer<typeof IcerikSemasi>;
-export type Durak = z.infer<typeof DurakSemasi>;
-export type Soru = z.infer<typeof SoruSemasi>;
+export type Dizi = z.infer<typeof DiziSemasi>;
+export type Sahne = z.infer<typeof SahneSemasi>;
+export type Secenek = z.infer<typeof SecenekSemasi>;
+export type Son = z.infer<typeof SonSemasi>;
+export type Kosul = z.infer<typeof KosulSemasi>;
 export type Sarki = z.infer<typeof Sarki>;
 
 export interface DenetimSonucu {
@@ -105,33 +142,7 @@ export function icerikDenetle(ham: unknown): DenetimSonucu {
     }
     for (const g of gerekli) if (!yerler.some((y) => y.ad === g)) hatalar.push(`${alan}: {${g}} eksik "${metin}"`);
   };
-  const izin = { kim: ["xpe", "x"], sirala: ["xyzp", "xyz"], herkes: ["xne", "x"] } as const;
-  const idler = new Set<string>();
-  icerik.duraklar.forEach((d, i) => {
-    const yer = `duraklar.${i} (${d.id})`;
-    if (idler.has(d.id)) hatalar.push(`${yer}: tekrar eden id`);
-    idler.add(d.id);
-    d.girisler.forEach((m, j) => sablon(`${yer}.girisler.${j}`, m, ""));
-    d.sorular.forEach((s, j) => {
-      sablon(`${yer}.sorular.${j}.soru`, s.soru, "");
-      sablon(`${yer}.sorular.${j}.satir`, s.satir, izin[s.tur][0], izin[s.tur][1]);
-    });
-    const say = (t: string) => d.sorular.filter((s) => s.tur === t).length;
-    if (say("kim") < 2 || say("sirala") < 1 || say("herkes") < 1) hatalar.push(`${yer}: en az 2 kim, 1 sırala, 1 herkes sorusu olmalı`);
-    d.hamleler.forEach((h, j) => {
-      sablon(`${yer}.hamleler.${j}.metin`, h.metin, "");
-      sablon(`${yer}.hamleler.${j}.satir`, h.satir, h.kisi ? "xke" : "xe", h.kisi ? "xk" : "x");
-    });
-    if (!d.hamleler.some((h) => h.kisi)) hatalar.push(`${yer}: kişi seçilen bir hamle olmalı`);
-  });
-  tekrar("girişler", icerik.duraklar.flatMap((d) => d.girisler));
-  tekrar("sorular", icerik.duraklar.flatMap((d) => d.sorular.map((s) => s.soru)));
-  tekrar("soru satırları", icerik.duraklar.flatMap((d) => d.sorular.map((s) => s.satir)));
-  tekrar("hamle satırları", icerik.duraklar.flatMap((d) => d.hamleler.map((h) => h.satir)));
-  for (const a of ASAMALAR) if (!icerik.duraklar.some((d) => d.asama === a)) hatalar.push(`"${a}" aşamasında durak yok`);
-  if (icerik.duraklar.filter((d) => d.asama === "varis").length < 3) hatalar.push("en az 3 varış durağı olmalı");
-  tekrar("tanışma soruları", icerik.tanisma.sorular);
-  tekrar("varsayılan eşyalar", icerik.tanisma.esyalar);
+  diziDenetle(icerik.dizi, sablon, tekrar, hatalar);
   tekrar("sarkiKelimeleri", icerik.sarkiKelimeleri);
   tekrar("sarkilar", icerik.sarkilar.map((s) => `${s.ad} / ${s.sanatci}`));
   if (new Set(icerik.emojiler).size !== icerik.emojiler.length) hatalar.push("tekrar eden emoji var");
@@ -139,22 +150,22 @@ export function icerikDenetle(ham: unknown): DenetimSonucu {
 }
 
 export function icerikSayilari(i: Icerik): Record<string, number> {
-  const d = i.duraklar;
+  const s = i.dizi.sahneler;
   return {
-    duraklar: d.length,
-    sahneResimleri: new Set(d.map((x) => x.resim)).size,
-    girisler: d.reduce((t, x) => t + x.girisler.length, 0),
-    sorular: d.reduce((t, x) => t + x.sorular.length, 0),
-    hamleler: d.reduce((t, x) => t + x.hamleler.length, 0),
-    tanismaSorulari: i.tanisma.sorular.length,
+    sahneler: s.length,
+    devamSahneleri: s.filter((x) => x.devam).length,
+    sahneResimleri: new Set(s.map((x) => x.resim)).size,
+    anlatimlar: s.reduce((t, x) => t + x.anlatim.length, 0),
+    secenekler: s.reduce((t, x) => t + (x.secim.tur === "kim" ? 1 : x.secim.secenekler.length), 0),
+    sonlar: i.dizi.sonlar.length,
+    bayraklar: Object.keys(i.dizi.bayraklar).length,
     sarkiKelimeleri: i.sarkiKelimeleri.length,
     sarkilar: i.sarkilar.length,
   };
 }
 
 export interface HamIcerikDosyalari {
-  duraklar: unknown;
-  tanisma: unknown;
+  dizi: unknown;
   sarkiKelimeleri: unknown;
   sarkilar: unknown;
   emojiler: unknown;
@@ -163,4 +174,76 @@ export interface HamIcerikDosyalari {
 /** Dosyaları tek nesnede birleştirir; sunucu (node/yukleyici) ve telefondaki oda aynı birleştirmeyi kullanır. */
 export function hamIcerikBirlestir(d: HamIcerikDosyalari): unknown {
   return { ...d };
+}
+
+type SablonDenetle = (alan: string, metin: string, izinli: string, gerekli?: string) => void;
+
+/**
+ * Dizinin kendi tutarlılığı: bayraklar tanımlı ve hem açılıyor hem kullanılıyor mu,
+ * devam sahnelerine bir yerden geliniyor mu, her bölümde yeterli sahne var mı.
+ */
+function diziDenetle(d: Dizi, sablon: SablonDenetle, tekrar: (alan: string, liste: readonly string[]) => void, hatalar: string[]): void {
+  const idler = new Map<string, Sahne>();
+  const tanimli = new Set(Object.keys(d.bayraklar));
+  const acilan = new Set<string>();
+  const sorulan = new Set<string>();
+  const gidilen = new Set<string>();
+  const bayrakBak = (alan: string, liste: readonly string[] | undefined, hedef?: Set<string>) => {
+    for (const b of liste ?? []) {
+      if (!tanimli.has(b)) hatalar.push(`${alan}: "${b}" bayrağı bayraklar listesinde yok`);
+      hedef?.add(b);
+    }
+  };
+  for (const s of d.sahneler) {
+    if (idler.has(s.id)) hatalar.push(`sahne ${s.id}: tekrar eden id`);
+    idler.set(s.id, s);
+  }
+  for (const s of d.sahneler) {
+    const yer = `sahne ${s.id}`;
+    s.anlatim.forEach((m, j) => sablon(`${yer}.anlatim.${j}`, m, "krs"));
+    bayrakBak(`${yer}.kosul`, s.kosul?.var, sorulan);
+    bayrakBak(`${yer}.kosul`, s.kosul?.yok, sorulan);
+    sablon(`${yer}.soru`, s.secim.soru, s.secim.tur === "kahraman" ? "k" : "");
+    if (s.secim.tur === "kim") {
+      sablon(`${yer}.sonuc`, s.secim.sonuc, "xkrsn", "x");
+      bayrakBak(`${yer}.bayrak`, s.secim.bayrak, acilan);
+      continue;
+    }
+    if (s.secim.tur === "kahraman" && !`${s.secim.soru} ${s.anlatim.join(" ")}`.includes("{k")) {
+      hatalar.push(`${yer}: kahraman seçiminde soru ya da anlatım {k} içermeli`);
+    }
+    s.secim.secenekler.forEach((c, j) => {
+      sablon(`${yer}.secenekler.${j}.metin`, c.metin, "");
+      sablon(`${yer}.secenekler.${j}.sonuc`, c.sonuc, "krsyn");
+      bayrakBak(`${yer}.secenekler.${j}.bayrak`, c.bayrak, acilan);
+      bayrakBak(`${yer}.secenekler.${j}.sil`, c.sil);
+      if (c.sonraki) {
+        const h = idler.get(c.sonraki);
+        if (!h) hatalar.push(`${yer}.secenekler.${j}: "${c.sonraki}" diye sahne yok`);
+        else if (!h.devam) hatalar.push(`${yer}.secenekler.${j}: "${c.sonraki}" devam sahnesi değil`);
+        else if (h.bolum === "acilis") hatalar.push(`${yer}.secenekler.${j}: devam sahnesi açılış olamaz`);
+        gidilen.add(c.sonraki);
+      }
+    });
+    tekrar(`${yer} seçenekleri`, s.secim.secenekler.map((c) => c.metin));
+  }
+  for (const s of d.sahneler) if (s.devam && !gidilen.has(s.id)) hatalar.push(`sahne ${s.id}: devam sahnesine hiçbir seçenek gitmiyor`);
+  d.sonlar.forEach((son, i) => {
+    const yer = `son ${son.id}`;
+    bayrakBak(`${yer}.kosul`, son.kosul?.var, sorulan);
+    bayrakBak(`${yer}.kosul`, son.kosul?.yok, sorulan);
+    son.satirlar.forEach((m, j) => sablon(`${yer}.satirlar.${j}`, m, "krs"));
+    if (d.sonlar.findIndex((x) => x.id === son.id) !== i) hatalar.push(`${yer}: tekrar eden id`);
+  });
+  if (!d.sonlar.some((s) => !s.kosul?.var?.length)) hatalar.push("koşulsuz (her duruma uyan) en az bir son olmalı");
+  for (const b of sorulan) if (!acilan.has(b)) hatalar.push(`"${b}" bayrağı soruluyor ama hiçbir seçenek açmıyor`);
+  for (const b of tanimli) if (!sorulan.has(b)) hatalar.push(`"${b}" bayrağı açılıyor ama hiçbir sahne ya da son ona bakmıyor`);
+  const bolumSay = (b: string) => d.sahneler.filter((s) => s.bolum === b && !s.devam && !s.kosul?.var?.length).length;
+  if (bolumSay("acilis") < 4) hatalar.push("koşulsuz en az 4 açılış sahnesi olmalı");
+  if (bolumSay("yol") < 20) hatalar.push("koşulsuz en az 20 yol sahnesi olmalı");
+  if (bolumSay("doruk") < 4) hatalar.push("koşulsuz en az 4 doruk sahnesi olmalı");
+  for (const t of SECIM_TURLERI) if (d.sahneler.filter((s) => s.secim.tur === t).length < 8) hatalar.push(`en az 8 "${t}" seçimli sahne olmalı`);
+  tekrar("anlatımlar", d.sahneler.flatMap((s) => s.anlatim));
+  tekrar("sonuç satırları", d.sahneler.flatMap((s) => (s.secim.tur === "kim" ? [s.secim.sonuc] : s.secim.secenekler.map((c) => c.sonuc))));
+  tekrar("son satırları", d.sonlar.flatMap((s) => s.satirlar));
 }

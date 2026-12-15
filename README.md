@@ -3,8 +3,8 @@
 Koro yolculukları, kamplar ve etkinlikler için telefondan oynanan, çok oyunculu, Türkçe bir parti oyunu.
 Herkes kendi telefonundan aynı odaya girer. Telefon kart gibidir, oyun ağızdan oynanır.
 
-- **Yol Hikâyesi:** her durakta biri grup hakkında bir soruyu cevaplar ("kim en çok dizi izler?"), diğerleri tahmin
-  eder. Cevaplar adlarınızla yolculuğun hikâyesini yazar; sonunda hikâye durak durak çizimleriyle okunur.
+- **Yol Hikâyesi:** Netflix'in interaktif dizileri gibi dallanan bir hikâye, ama bütün otobüs birlikte oynar (20–40 kişi).
+  Hikâyedeki adlar sizin adlarınız; her sahnede otobüs ya da kahraman karar verir, hikâye o yöne döner.
 - **Şarkı Savaşı (ek oyun):** takımlar sırayla içinde o kelime geçen bir şarkı söyler; takılan yanar.
 
 Oda bir telefonda açılır (internet gerekmez), diğerleri QR ile tarayıcıdan katılır.

@@ -201,14 +201,8 @@ export class Oturum {
       case "oyun:baslat":
         cevap(guvenli(() => this.odaAl().baslat(this.oyuncuId!)));
         return;
-      case "oyun:cevap":
-        cevap(guvenli(() => this.odaAl().cevap(this.oyuncuId!, veri.metin)));
-        return;
       case "oyun:sec":
-        cevap(guvenli(() => this.odaAl().sec(this.oyuncuId!, veri.kisiler)));
-        return;
-      case "oyun:hamle":
-        cevap(guvenli(() => this.odaAl().hamle(this.oyuncuId!, veri.no, veri.kisi)));
+        cevap(guvenli(() => this.odaAl().sec(this.oyuncuId!, veri.secim)));
         return;
       case "oyun:soyledik":
         return islem((oda, id) => oda.soyledik(id));

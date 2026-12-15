@@ -1,4 +1,4 @@
-import { GRUPLAR, type OdaGorunumu } from "@yol/protokol";
+import type { OdaGorunumu } from "@yol/protokol";
 import { useEffect, useRef, useState } from "react";
 import { odadanAyril, soket, useOda } from "./baglanti";
 import { Ayarlar } from "./bilesenler/Ayarlar";
@@ -6,7 +6,7 @@ import { Sayac, SureSeridi } from "./bilesenler/Sayac";
 import { Anons } from "./ekranlar/Anons";
 import { Final } from "./ekranlar/Final";
 import { Giris } from "./ekranlar/Giris";
-import { Acilis, Soru, Tanisma } from "./ekranlar/Hikaye";
+import { Secim, Sonuc } from "./ekranlar/Hikaye";
 import { Lobi } from "./ekranlar/Lobi";
 import { Mirildan, SarkiAcilis, Sira } from "./ekranlar/Sarki";
 import { ses, sesiUyandir } from "./ses";
@@ -52,9 +52,10 @@ function ustYazi(g?: OdaGorunumu): string {
   if (!g) return "";
   if (g.faz === "lobi") return "Lobi";
   if (g.faz === "final") return g.ayarlar.mod === "hikaye" ? "Yolculuk bitti" : "Şarkı Savaşı bitti";
-  if (g.faz === "tanisma") return "Yol Hikâyesi";
-  const h = g.hikaye;
-  if (g.ayarlar.mod === "hikaye") return h && h.grupSayisi > 1 ? `${GRUPLAR[h.grup]?.ad ?? ""} otobüs` : "Yol Hikâyesi";
+  if (g.ayarlar.mod === "hikaye") {
+    const s = g.hikaye?.sahne;
+    return s ? `Yol Hikâyesi, sahne ${s.no}/${s.toplam}` : "Yol Hikâyesi";
+  }
   if (!g.el) return "";
   return `Şarkı Savaşı, el ${g.el.no}/${g.el.toplam}`;
 }
@@ -93,14 +94,13 @@ export function Uygulama() {
   };
 
   const sureli = g && !["lobi", "final", "anons"].includes(g.faz) && !(g.faz === "acilis" && g.ayarlar.mod === "sarki");
-  const elAnahtari = `${g?.el?.no ?? 0}`;
+  const elAnahtari = `${g?.el?.no ?? 0}-${g?.hikaye?.sahne?.no ?? 0}`;
   let ekran;
   if (!g) ekran = <Giris />;
   else if (g.faz === "lobi") ekran = <Lobi g={g} cikis={oda.sifirla} />;
   else if (g.faz === "anons") ekran = <Anons key={`a${elAnahtari}`} g={g} />;
-  else if (g.faz === "tanisma") ekran = <Tanisma g={g} />;
-  else if (g.faz === "soru") ekran = <Soru key={`q${elAnahtari}`} g={g} />;
-  else if (g.faz === "acilis" && g.ayarlar.mod === "hikaye") ekran = <Acilis key={`ha${elAnahtari}`} g={g} />;
+  else if (g.faz === "secim") ekran = <Secim key={`h${elAnahtari}`} g={g} />;
+  else if (g.faz === "sonuc") ekran = <Sonuc key={`hs${elAnahtari}`} g={g} />;
   else if (g.faz === "acilis") ekran = <SarkiAcilis key={`s${elAnahtari}`} g={g} />;
   else if (g.faz === "sira" || g.faz === "hakem") ekran = <Sira key={`r${elAnahtari}`} g={g} />;
   else if (g.faz === "mirildan") ekran = <Mirildan key={`m${elAnahtari}`} g={g} />;

@@ -1,8 +1,8 @@
 /**
- * Final: önce yolculuğun hikâyesi sayfa sayfa (çizimiyle), sonra sıralama ve ödüller.
+ * Final: önce hikâyenin sonu, sonra yolculuk sahne sahne (çizimi ve verilen kararla), en sonda sıralama ve ödüller.
  * Her sayfa ekrana sığar; ileri geri düğmeyle gezilir.
  */
-import { GRUPLAR, type OdaGorunumu } from "@yol/protokol";
+import type { HikayeSayfasi, OdaGorunumu } from "@yol/protokol";
 import { useEffect, useState } from "react";
 import { soket } from "../baglanti";
 import { Bas } from "../bilesenler/Oyuncu";
@@ -14,12 +14,11 @@ function Sonuclar({ g }: { g: OdaGorunumu }) {
   const f = g.final!;
   const ilkler = f.siralama.slice(0, 5);
   const benimSiram = f.siralama.indexOf(g.ben.id) + 1;
-  const otobus = f.mod === "hikaye";
   return (
     <div className="sonuclar">
       {f.takimSiralama.length > 1 && (
         <p className="takim-sonucu">
-          {otobus ? `${GRUPLAR[f.takimSiralama[0]!]?.ad ?? ""} otobüs` : takimAdi(f.takimSiralama[0]!)} birinci
+          {takimAdi(f.takimSiralama[0]!)} birinci
           {f.takimSiralama[0] === g.ben.grup ? ", siz de varsınız." : "."}
         </p>
       )}
@@ -58,15 +57,19 @@ function Sonuclar({ g }: { g: OdaGorunumu }) {
   );
 }
 
+type Sayfa = { tur: "son" } | { tur: "sahne"; sayfa: HikayeSayfasi } | { tur: "sonuc" };
+
 export function Final({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
   const f = g.final!;
-  const sayfalar = f.hikaye?.sayfalar ?? [];
-  const toplam = sayfalar.length + 1;
+  const h = f.hikaye;
+  const sayfalar: Sayfa[] = h ? [{ tur: "son" }, ...h.sayfalar.map((sayfa): Sayfa => ({ tur: "sahne", sayfa })), { tur: "sonuc" }] : [{ tur: "sonuc" }];
+  const toplam = sayfalar.length;
   const [no, setNo] = useState(0);
   useEffect(() => {
     ses.final();
   }, []);
-  const sayfa = sayfalar[no];
+  const sayfa = sayfalar[no] ?? { tur: "sonuc" };
+  const sonResim = h?.sayfalar.at(-1)?.resim ?? "otobus";
   const sonSayfa = no === toplam - 1;
   const git = (n: number) => {
     ses.kart();
@@ -76,7 +79,7 @@ export function Final({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
   return (
     <div className="ekran final">
       <header className="final-basi">
-        <p className="etiket">{sayfa ? f.hikaye!.baslik : "Sonuç"}</p>
+        <p className="etiket">{sayfa.tur === "son" ? "Hikâyenin sonu" : sayfa.tur === "sahne" ? "Yolculuk" : "Puanlar"}</p>
         {toplam > 1 && (
           <div className="sayfa-noktalari" aria-label={`${toplam} sayfadan ${no + 1}.`}>
             {Array.from({ length: toplam }, (_, i) => (
@@ -86,20 +89,33 @@ export function Final({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
         )}
       </header>
 
-      {sayfa ? (
-        <article className="sayfa" key={sayfa.no}>
-          <SahneResmi resim={sayfa.resim} />
-          <p className="durak-ad">
-            <span className="durak-no">{sayfa.no}</span>
-            <span>{sayfa.yer}</span>
-          </p>
+      {sayfa.tur === "son" && h ? (
+        <article className="sayfa son-sayfa">
+          <SahneResmi resim={sonResim} />
+          <h1 className="son-baslik">{h.son.baslik}</h1>
           <div className="sayfa-metni">
-            {sayfa.satirlar.map((s, i) => (
+            {h.son.satirlar.map((s, i) => (
               <p key={i} className="hikaye-satiri">
                 {s}
               </p>
             ))}
           </div>
+        </article>
+      ) : sayfa.tur === "sahne" ? (
+        <article className="sayfa" key={sayfa.sayfa.no}>
+          <SahneResmi resim={sayfa.sayfa.resim} />
+          <p className="durak-ad">
+            <span className="durak-no">{sayfa.sayfa.no}</span>
+            <span>{sayfa.sayfa.yer}</span>
+          </p>
+          <div className="sayfa-metni">
+            {sayfa.sayfa.satirlar.map((s, i) => (
+              <p key={i} className="hikaye-satiri">
+                {s}
+              </p>
+            ))}
+          </div>
+          {sayfa.sayfa.karar && <p className="karar">{sayfa.sayfa.karar}</p>}
         </article>
       ) : (
         <Sonuclar g={g} />
@@ -113,7 +129,7 @@ export function Final({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
             </button>
             {!sonSayfa && (
               <button className="dugme ana" onClick={() => git(no + 1)}>
-                {no === toplam - 2 ? "Sonuç" : "İleri"}
+                {no === 0 ? "Yolculuğu oku" : no === toplam - 2 ? "Puanlar" : "İleri"}
               </button>
             )}
           </div>

@@ -1,4 +1,4 @@
-import { DURAK, EN_AZ_OYUNCU, EN_COK_GRUP, OTOBUS_KAPASITESI, SARKI_EL, type Mod, type OdaGorunumu } from "@yol/protokol";
+import { EN_AZ_OYUNCU, EN_COK_GRUP, EN_COK_OYUNCU, SAHNE, SARKI_EL, type Mod, type OdaGorunumu } from "@yol/protokol";
 import { useState } from "react";
 import { odadanAyril, soket } from "../baglanti";
 import { Bas } from "../bilesenler/Oyuncu";
@@ -11,7 +11,7 @@ import { useYerelOda } from "../yerel-durum";
 const MODLAR: Record<Mod, { ad: string; ozet: string }> = {
   hikaye: {
     ad: "Yol Hikâyesi",
-    ozet: "Her durakta biri grup hakkında bir soruyu cevaplar, diğerleri tahmin eder. Cevaplar yolculuğun hikâyesini yazar.",
+    ozet: "Hepiniz hikâyenin içindesiniz. Her sahnede otobüs karar verir, hikâye o yöne döner. Her yolculuk başka biter.",
   },
   sarki: { ad: "Şarkı Savaşı", ozet: "Ek oyun. Takımlar sırayla içinde o kelime geçen bir şarkı söyler." },
 };
@@ -42,8 +42,7 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
   const baglanti = yerel ? yerelAdresler[0] && `http://${yerelAdresler[0]}/?oda=${g.kod}` : `${webAdresi()}/?oda=${g.kod}`;
   const botlar = g.oyuncular.filter((o) => o.bot).length;
   const takimli = mod === "sarki";
-  const otobus = mod === "hikaye" ? Math.min(EN_COK_GRUP, Math.ceil(n / OTOBUS_KAPASITESI)) : 1;
-  const sinir = mod === "hikaye" ? DURAK : SARKI_EL;
+  const sinir = mod === "hikaye" ? SAHNE : SARKI_EL;
   const kalabalik = n > 16;
 
   const ayar = (yeni: Partial<OdaGorunumu["ayarlar"]>) => {
@@ -104,12 +103,16 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
           <p className="mod-ad">{MODLAR[mod].ad}</p>
         )}
         <p className="aciklama">{MODLAR[mod].ozet}</p>
+        {mod === "hikaye" && g.olasilik && (
+          <p className="olasilik">
+            Bu kadroyla <b>{g.olasilik}</b> farklı hikâye çıkabilir.
+          </p>
+        )}
       </section>
 
       <section className="lobi-oyuncular">
         <p className="etiket">
           {n} kişi
-          {otobus > 1 && `, oyunda ${otobus} otobüse ayrılırsınız`}
         </p>
         {takimli ? (
           <div className={`takimlar n${grupSayisi}`}>
@@ -142,13 +145,13 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
       {host ? (
         <footer className="alt">
           <div className="adimlar">
-            <Adim ad={mod === "hikaye" ? "Durak" : "El"} deger={elSayisi} az={sinir.enAz} cok={sinir.enCok} degistir={(x) => ayar({ elSayisi: x })} />
+            <Adim ad={mod === "hikaye" ? "Sahne" : "El"} deger={elSayisi} az={sinir.enAz} cok={sinir.enCok} degistir={(x) => ayar({ elSayisi: x })} />
             {takimli && <Adim ad="Takım" deger={grupSayisi} az={2} cok={EN_COK_GRUP} degistir={(x) => ayar({ grupSayisi: x })} />}
             <Adim
               ad="Bot"
               deger={botlar}
               az={0}
-              cok={20}
+              cok={Math.max(botlar, EN_COK_OYUNCU - (n - botlar))}
               degistir={(x) => {
                 ses.tik();
                 soket.emit(x > botlar ? "oda:botEkle" : "oda:botCikar");
@@ -187,7 +190,7 @@ export function Lobi({ g, cikis }: { g: OdaGorunumu; cikis: () => void }) {
       ) : (
         <footer className="alt">
           <p className="aciklama">
-            Oda sahibi başlatınca oyun açılır. {elSayisi} {mod === "hikaye" ? "durak" : "el"}.
+            Oda sahibi başlatınca oyun açılır. {elSayisi} {mod === "hikaye" ? "sahne" : "el"}.
           </p>
           <button
             className="dugme sade"

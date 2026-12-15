@@ -1,29 +1,40 @@
 /**
- * Yol Hikâyesi kuralları. Saf fonksiyonlar; akış packages/oda içinde.
+ * Yol Hikâyesi kuralları: Netflix'in etkileşimli dizileri gibi dallanan, bütün otobüsün birlikte oynadığı hikâye.
+ * Saf fonksiyonlar; akış packages/oda içinde.
  *
- * Otobüs durak durak ilerler. Her durakta bir soru: kaptan gizlice cevaplar, ötekiler tahmin eder,
- * ya da herkes oy verir. Seçilen kişi o durağın yıldızıdır; hikâye satırı onun adıyla yazılır,
- * yıldız ne yapacağını seçer ve sonraki durağın kaptanı olur.
+ * Her sahnede bir karar var:
+ * - grup: herkes oy verir, çoğunluk kazanır.
+ * - kahraman: o anki kahraman gizlice seçer, ötekiler onun seçimini tahmin eder.
+ * - kim: herkes birini seçer, en çok oy alan yeni kahraman olur.
+ * Seçenekler bayrak açar ya da kapatır; sonraki sahneler ve son bu bayraklara göre gelir.
  */
-import type { SoruTuru } from "@yol/protokol";
-import type { Durak, Icerik, Soru } from "./icerik";
+import type { Dizi, Kosul, Sahne, Son } from "./icerik";
 import type { Rng } from "./rng";
 import { ekle, ekMi } from "./turkce";
 
+export type SecimTuru = Sahne["secim"]["tur"];
+export type Bolum = Sahne["bolum"];
+
 export const HIKAYE_PUAN = {
-  /** Kaptanın cevabını (ya da sıralamadaki birinciyi, ya da en çok oyu) bilene. */
+  /** Grup kararında çoğunlukla aynı seçen. */
+  cogunluk: 50,
+  /** Kahramanın seçimini doğru tahmin eden. */
   dogru: 100,
-  /** Sırala: birinciyi bilemedi ama ilk üçten birini söyledi. */
-  yakin: 40,
-  /** Kaptana, onu tam bilen her kişi için. */
-  kaptanBasina: 50,
-  kaptanEnCok: 250,
+  /** Kahramana, onu bilemeyen her kişi için. */
+  kahramanBasina: 20,
+  kahramanEnCok: 200,
+  /** Kim kararında seçilen kişiye oy veren. */
+  kimOy: 50,
+  /** Kim kararında seçilen kişi. */
+  secilen: 100,
 } as const;
 
+/** Kim kararında ekranda gösterilen aday sayısı. */
+export const ADAY_SAYISI = 6;
+
 /**
- * Şablonu doldurur: {x} → "Ayşe", {x:e} → "Ayşe'ye", {k:in} → "Can'ın".
- * {e} (eşya) ve {n} (sayı) ek almaz, kesme işareti de almaz.
- * Bilinmeyen yer tutucu olduğu gibi kalmaz, "biri" olur.
+ * Şablonu doldurur: {k} → "Ayşe", {k:e} → "Ayşe'ye", {r:in} → "Can'ın".
+ * {n} (sayı) ek almaz. Bilinmeyen yer tutucu "biri" olur.
  */
 export function doldur(sablon: string, adlar: Readonly<Record<string, string>>): string {
   return sablon.replace(/\{([a-z]+)(?::([a-z]+))?\}/g, (_, ad: string, ek?: string) => {
@@ -32,172 +43,225 @@ export function doldur(sablon: string, adlar: Readonly<Record<string, string>>):
   });
 }
 
-// ---------- Plan ----------
+export function kosulTutar(kosul: Kosul | undefined, bayraklar: ReadonlySet<string>): boolean {
+  if (!kosul) return true;
+  return (kosul.var ?? []).every((b) => bayraklar.has(b)) && !(kosul.yok ?? []).some((b) => bayraklar.has(b));
+}
 
-/**
- * Oyunun durakları, yolculuk sırasıyla: bir kalkış, ortada yol durakları, sonda varış (7 ve üstünde iki).
- * Kullanılmamış duraklar önce gelir; yol duraklarında aynı resim mümkün olduğunca tekrarlanmaz.
- * Dönen değer durak sıra numaraları.
- */
-export function durakPlani(rng: Rng, duraklar: readonly Durak[], adet: number, kullanilan: ReadonlySet<string> = new Set()): number[] {
-  const varisSayi = adet >= 7 ? 2 : 1;
-  const yolSayi = Math.max(0, adet - 1 - varisSayi);
-  const sec = (asama: Durak["asama"], n: number, r: Rng): number[] => {
-    const tum = duraklar.map((d, i) => ({ d, i })).filter((x) => x.d.asama === asama);
-    const taze = r.karistir(tum.filter((x) => !kullanilan.has(x.d.id)));
-    const eski = r.karistir(tum.filter((x) => kullanilan.has(x.d.id)));
-    const secilen: typeof tum = [];
-    const resimler = new Set<string>();
-    // Önce kullanılmamışlar, her grupta önce farklı resimler.
-    for (const grup of [taze, eski]) {
-      for (const farkli of [true, false]) {
-        for (const x of grup) {
-          if (secilen.length >= n) break;
-          if (secilen.includes(x) || (farkli && resimler.has(x.d.resim))) continue;
-          secilen.push(x);
-          resimler.add(x.d.resim);
-        }
-      }
-    }
-    // Yolculuk sırası; aynı saatte rastgele.
-    const sira = new Map(secilen.map((x) => [x, r.sayi()]));
-    return secilen.sort((a, b) => a.d.saat - b.d.saat || sira.get(a)! - sira.get(b)!).map((x) => x.i);
-  };
-  const yol = sec("yol", yolSayi, rng.catal("yol"));
-  // Art arda aynı resim varsa yer değiştirmeyi dene.
-  for (let i = 1; i < yol.length; i++) {
-    if (duraklar[yol[i]!]!.resim !== duraklar[yol[i - 1]!]!.resim) continue;
-    const j = yol.findIndex((x, k) => k > i && duraklar[x]!.resim !== duraklar[yol[i - 1]!]!.resim);
-    if (j > i) [yol[i], yol[j]] = [yol[j]!, yol[i]!];
-  }
-  return [...sec("kalkis", 1, rng.catal("kalkis")), ...yol, ...sec("varis", varisSayi, rng.catal("varis"))].slice(0, Math.max(adet, 1));
+/** Sahnenin hangi bölümden geleceği: ilk sahne açılış, son sahne doruk. */
+export function bolumu(adim: number, toplam: number): Bolum {
+  if (adim === 0) return "acilis";
+  return adim === toplam - 1 ? "doruk" : "yol";
 }
 
 /**
- * Her durağın soru türü. İlk durak herkesin oy verdiği soru (ısınma, kaptan yok).
- * Sonra çoğunlukla "kim", arada "sırala" ve "herkes"; herkes art arda gelmez.
- * Sırala için en küçük otobüste en az 4 kişi gerekir; 5 ve üstünde en az bir sırala olur.
+ * Bu adımda hangi tür karar tercih edilir. Üst üste aynı tür gelmesin, en geç üç sahnede bir "kim" olsun
+ * (kahraman değişsin, herkes birine oy versin).
  */
-export function soruTurPlani(rng: Rng, adet: number, enKucukGrup: number): SoruTuru[] {
-  const siralaOlur = enKucukGrup >= 4;
-  const turler: SoruTuru[] = ["herkes"];
-  for (let i = 1; i < adet; i++) {
-    const onceki = turler[i - 1];
-    const secenek: [SoruTuru, number][] = [
-      ["kim", 0.5],
-      ["sirala", siralaOlur && onceki !== "sirala" ? 0.25 : 0],
-      ["herkes", onceki === "herkes" ? 0 : 0.25],
-    ];
-    turler.push(rng.agirlikliSec(secenek.filter((s) => s[1] > 0), (s) => s[1])[0]);
-  }
-  if (enKucukGrup >= 5 && adet >= 4 && !turler.includes("sirala")) {
-    const kimler = turler.map((t, i) => (t === "kim" && i >= 2 ? i : -1)).filter((i) => i >= 0);
-    if (kimler.length) turler[rng.sec(kimler)] = "sirala";
-  }
-  return turler;
+export function turTercihi(gecmis: readonly SecimTuru[]): SecimTuru | undefined {
+  const son = gecmis[gecmis.length - 1];
+  if (gecmis.length >= 2 && !gecmis.slice(-2).includes("kim")) return "kim";
+  if (son === "kahraman") return "grup";
+  if (son === "kim") return "kahraman";
+  return undefined;
 }
 
-/** Duraktan istenen türde bir soru. */
-export function soruSec(rng: Rng, durak: Durak, tur: SoruTuru): Soru {
-  const uygun = durak.sorular.filter((s) => s.tur === tur);
-  return rng.sec(uygun.length ? uygun : durak.sorular);
-}
-
-/** Durağın iki giriş satırından biri. */
-export function girisSec(rng: Rng, durak: Durak): string {
-  return rng.sec(durak.girisler);
-}
-
-/** Yıldıza gösterilecek iki hamlenin numaraları (içerikteki sırayla). */
-export function hamleSecenekleri(rng: Rng, durak: Durak): number[] {
-  const tum = durak.hamleler.map((_, i) => i);
-  return rng.ornekle(tum, Math.min(2, tum.length)).sort((a, b) => a - b);
-}
-
-/** Tanışmada cevap vermeyene eşya: oyunda kullanılmamış olanlardan. */
-export function esyaSec(rng: Rng, icerik: Icerik, kullanilan: ReadonlySet<string>): string {
-  const taze = icerik.tanisma.esyalar.filter((e) => !kullanilan.has(e));
-  return rng.sec(taze.length ? taze : icerik.tanisma.esyalar);
+export interface SahneSecimi {
+  bolum: Bolum;
+  bayraklar: ReadonlySet<string>;
+  /** Bu oyunda gelmiş sahneler: tekrar gelmez. */
+  kullanilan: ReadonlySet<string>;
+  /** Önceki oyunlarda gelmiş sahneler: mümkünse gelmez. */
+  eskiler?: ReadonlySet<string>;
+  gecmis: readonly SecimTuru[];
 }
 
 /**
- * Sonraki kaptan: önceki durağın yıldızı. Ama kaptanlık bir kişide toplanmasın:
- * aday en az kaptanlık yapandan iki fazla yapmışsa ya da az önce kaptansa, en az yapanlardan biri seçilir.
+ * Sıradaki sahneyi seçer. Açık bayraklara bağlanan sahneler (verilen kararın geri dönüşü) ve tercih edilen tür öne çıkar.
+ * Uygun sahne kalmazsa koşullar gevşer; dizi denetimi her bölümde yeterli kosulsuz sahne olduğunu garanti eder.
  */
-export function kaptanSec(
-  rng: Rng,
-  uyeler: readonly string[],
-  aday: string | undefined,
-  sayac: ReadonlyMap<string, number>,
-  son?: string,
-): string | undefined {
-  if (!uyeler.length) return undefined;
-  const say = (id: string) => sayac.get(id) ?? 0;
-  const enAz = Math.min(...uyeler.map(say));
-  if (aday && uyeler.includes(aday) && aday !== son && say(aday) <= enAz + 1) return aday;
-  const enAzlar = uyeler.filter((id) => say(id) === enAz && id !== son);
-  const havuz = enAzlar.length ? enAzlar : uyeler.filter((id) => id !== son);
-  return rng.sec(havuz.length ? havuz : uyeler);
+export function sahneSec(rng: Rng, dizi: Dizi, s: SahneSecimi): Sahne {
+  const tercih = turTercihi(s.gecmis);
+  const bolumde = dizi.sahneler.filter((x) => x.bolum === s.bolum && !x.devam);
+  const uygun = bolumde.filter((x) => !s.kullanilan.has(x.id) && kosulTutar(x.kosul, s.bayraklar));
+  const taze = uygun.filter((x) => !s.eskiler?.has(x.id));
+  const havuz = taze.length ? taze : uygun.length ? uygun : bolumde.filter((x) => !s.kullanilan.has(x.id));
+  const son = havuz.length ? havuz : bolumde;
+  return rng.agirlikliSec(son, (x) => {
+    let a = 1;
+    if (x.kosul?.var?.length) a *= 12;
+    if (tercih && x.secim.tur === tercih) a *= 3;
+    else if (s.gecmis.length && x.secim.tur === s.gecmis[s.gecmis.length - 1]) a *= 0.4;
+    return a;
+  });
 }
 
-// ---------- Puan ----------
+/** Açık bayraklara en çok uyan son; eşitlikte kura. */
+export function sonSec(rng: Rng, dizi: Dizi, bayraklar: ReadonlySet<string>): Son {
+  const uyan = dizi.sonlar.filter((s) => kosulTutar(s.kosul, bayraklar));
+  const havuz = uyan.length ? uyan : dizi.sonlar.filter((s) => !s.kosul?.var?.length);
+  const puan = (s: Son) => (s.kosul?.var?.length ?? 0) * 2 + (s.kosul?.yok?.length ? 1 : 0);
+  const enIyi = Math.max(...havuz.map(puan));
+  return rng.sec(havuz.filter((s) => puan(s) === enIyi));
+}
 
-export interface SoruSonucu {
-  /** Durağın yıldızı. */
-  yildiz?: string;
-  ikinci?: string;
-  ucuncu?: string;
-  dogrular: string[];
-  yakinlar: string[];
+/** Bayrakları seçeneğe göre günceller. */
+export function bayrakUygula(bayraklar: Set<string>, ac?: readonly string[], kapat?: readonly string[]): void {
+  for (const b of kapat ?? []) bayraklar.delete(b);
+  for (const b of ac ?? []) bayraklar.add(b);
+}
+
+/**
+ * Adı hikâyede en az geçenler öne çıkar. Eşitlikte kura. haric listesindekiler seçilmez (yetmezse seçilir).
+ */
+export function azGecenler(rng: Rng, kisiler: readonly string[], gorunme: ReadonlyMap<string, number>, adet: number, haric: readonly string[] = []): string[] {
+  const sirala = (liste: readonly string[]) =>
+    rng
+      .karistir(liste)
+      .map((id, i) => ({ id, i, g: gorunme.get(id) ?? 0 }))
+      .sort((a, b) => a.g - b.g || a.i - b.i)
+      .map((x) => x.id);
+  const once = sirala(kisiler.filter((k) => !haric.includes(k)));
+  const sonra = sirala(kisiler.filter((k) => haric.includes(k)));
+  return [...once, ...sonra].slice(0, adet);
+}
+
+export interface KararSonucu {
+  /** Grup ve kahraman: kazanan seçeneğin sırası. Kim: -1. */
+  secilen: number;
+  /** Kim: seçilen kişi. */
+  kisi?: string;
+  /** Seçenek (ya da kişi) başına oy, çoktan aza değil, seçenek sırasıyla; kimde çoktan aza. */
+  dagilim: { anahtar: string; sayi: number }[];
+  /** Puan alanlar. */
   puanlar: Record<string, number>;
-  /** Herkes sorusu: oy sayımı. */
-  oylar?: { id: string; sayi: number }[];
+  /** Kahraman kararında bilenler; grupta çoğunluk; kimde kazanana oy verenler. */
+  dogrular: string[];
+  /** Azınlıkta kalanlar ya da yanlış tahmin edenler. */
+  yanilanlar: string[];
 }
 
-const ekle_ = (p: Record<string, number>, id: string, n: number) => {
-  if (n) p[id] = (p[id] ?? 0) + n;
+function ekle1(p: Record<string, number>, id: string, x: number): void {
+  p[id] = (p[id] ?? 0) + x;
+}
+
+/** Grup kararı: çoğunluk kazanır, eşitlikte kura; kimse oy vermezse kura. */
+export function grupSonucu(rng: Rng, oylar: ReadonlyMap<string, number>, secenekSayisi: number, kat = 1): KararSonucu {
+  const sayilar = new Array<number>(secenekSayisi).fill(0);
+  for (const no of oylar.values()) if (no >= 0 && no < secenekSayisi) sayilar[no]! += 1;
+  const enCok = Math.max(...sayilar);
+  const secilen = rng.sec(sayilar.map((s, i) => (s === enCok ? i : -1)).filter((i) => i >= 0));
+  const puanlar: Record<string, number> = {};
+  const dogrular: string[] = [];
+  const yanilanlar: string[] = [];
+  for (const [id, no] of oylar) {
+    if (no === secilen) {
+      dogrular.push(id);
+      ekle1(puanlar, id, HIKAYE_PUAN.cogunluk * kat);
+    } else yanilanlar.push(id);
+  }
+  return { secilen, dagilim: sayilar.map((sayi, i) => ({ anahtar: String(i), sayi })), puanlar, dogrular, yanilanlar };
+}
+
+/** Kahraman kararı: kahraman seçmediyse oyun onun yerine seçer. */
+export function kahramanSonucu(
+  rng: Rng,
+  kahraman: string,
+  secim: number | undefined,
+  tahminler: ReadonlyMap<string, number>,
+  secenekSayisi: number,
+  kat = 1,
+): KararSonucu {
+  const secilen = secim !== undefined && secim >= 0 && secim < secenekSayisi ? secim : rng.tamsayi(secenekSayisi);
+  const sayilar = new Array<number>(secenekSayisi).fill(0);
+  const puanlar: Record<string, number> = {};
+  const dogrular: string[] = [];
+  const yanilanlar: string[] = [];
+  for (const [id, no] of tahminler) {
+    if (id === kahraman) continue;
+    if (no >= 0 && no < secenekSayisi) sayilar[no]! += 1;
+    if (no === secilen) {
+      dogrular.push(id);
+      ekle1(puanlar, id, HIKAYE_PUAN.dogru * kat);
+    } else yanilanlar.push(id);
+  }
+  const kahramanPuani = Math.min(HIKAYE_PUAN.kahramanEnCok, yanilanlar.length * HIKAYE_PUAN.kahramanBasina) * kat;
+  if (kahramanPuani) ekle1(puanlar, kahraman, kahramanPuani);
+  return { secilen, dagilim: sayilar.map((sayi, i) => ({ anahtar: String(i), sayi })), puanlar, dogrular, yanilanlar };
+}
+
+/** Kim kararı: en çok oy alan aday; eşitlikte kura; kimse oy vermezse adaylardan kura. */
+export function kimSonucu(rng: Rng, oylar: ReadonlyMap<string, string>, adaylar: readonly string[], kat = 1): KararSonucu {
+  const sayac = new Map<string, number>();
+  for (const k of oylar.values()) if (adaylar.includes(k)) sayac.set(k, (sayac.get(k) ?? 0) + 1);
+  const enCok = Math.max(0, ...sayac.values());
+  const enIyiler = enCok > 0 ? adaylar.filter((a) => sayac.get(a) === enCok) : [...adaylar];
+  const kisi = rng.sec(enIyiler);
+  const puanlar: Record<string, number> = {};
+  const dogrular: string[] = [];
+  const yanilanlar: string[] = [];
+  for (const [id, k] of oylar) {
+    if (k === kisi) {
+      dogrular.push(id);
+      ekle1(puanlar, id, HIKAYE_PUAN.kimOy * kat);
+    } else yanilanlar.push(id);
+  }
+  ekle1(puanlar, kisi, HIKAYE_PUAN.secilen * kat);
+  const dagilim = [...sayac].sort((a, b) => b[1] - a[1]).map(([anahtar, sayi]) => ({ anahtar, sayi }));
+  return { secilen: -1, kisi, dagilim, puanlar, dogrular, yanilanlar };
+}
+
+// ---------- Olasılık sayısı ----------
+
+const adCarpani = (metin: string, oyuncu: number): bigint => {
+  let c = 1n;
+  if (metin.includes("{r")) c *= BigInt(Math.max(1, oyuncu - 1));
+  if (metin.includes("{s")) c *= BigInt(Math.max(1, oyuncu - 2));
+  if (metin.includes("{y")) c *= BigInt(Math.max(1, oyuncu - 1));
+  return c;
 };
 
-/** Kim: kaptanın seçtiğini bilen 100, kaptan bilen başına 50 (en çok 250). */
-export function kimSonucu(kaptan: string, secim: string | undefined, tahminler: ReadonlyMap<string, string>, kat = 1): SoruSonucu {
-  const puanlar: Record<string, number> = {};
-  if (!secim) return { dogrular: [], yakinlar: [], puanlar };
-  const dogrular = [...tahminler].filter(([id, t]) => id !== kaptan && t === secim).map(([id]) => id);
-  for (const id of dogrular) ekle_(puanlar, id, HIKAYE_PUAN.dogru * kat);
-  ekle_(puanlar, kaptan, Math.min(HIKAYE_PUAN.kaptanEnCok, dogrular.length * HIKAYE_PUAN.kaptanBasina) * kat);
-  return { yildiz: secim, dogrular, yakinlar: [], puanlar };
+/** Bir sahnenin, oyuncu adlarıyla birlikte, kaç farklı metinle oynanabileceği (anlatım × sonuç). */
+export function sahneCesidi(s: Sahne, oyuncu: number): bigint {
+  const anlatim = s.anlatim.reduce((t, m) => t + adCarpani(m, oyuncu), 0n);
+  const sonuclar =
+    s.secim.tur === "kim"
+      ? BigInt(Math.max(1, oyuncu)) * adCarpani(s.secim.sonuc, oyuncu)
+      : s.secim.secenekler.reduce((t, c) => t + adCarpani(c.sonuc, oyuncu), 0n);
+  return anlatim * sonuclar;
 }
 
-/** Sırala: ötekiler birinciyi tahmin eder. Birinci 100, ilk üçten biri 40; kaptan tam bilen başına 50. */
-export function siralaSonucu(kaptan: string, sira: readonly string[], tahminler: ReadonlyMap<string, string>, kat = 1): SoruSonucu {
-  const puanlar: Record<string, number> = {};
-  const [bir, iki, uc] = sira;
-  if (!bir) return { dogrular: [], yakinlar: [], puanlar };
-  const dogrular: string[] = [];
-  const yakinlar: string[] = [];
-  for (const [id, t] of tahminler) {
-    if (id === kaptan) continue;
-    if (t === bir) dogrular.push(id);
-    else if (t === iki || t === uc) yakinlar.push(id);
+/**
+ * Bu odada oynanabilecek farklı hikâye sayısı için alt sınır. Yalnızca kosulsuz sahneler sayılır:
+ * açılış seçimi × yol sahnelerinin sıralı dizilişi × doruk × son, her sahnede anlatım ve sonuç çeşidi,
+ * adı geçen oyuncuların dağılımıyla. Koşullu ve devam sahneleri sayıyı yalnızca büyütür.
+ */
+export function olasilikSayisi(dizi: Dizi, sahneAdedi: number, oyuncu: number): bigint {
+  const kosulsuz = (b: Bolum) => dizi.sahneler.filter((s) => s.bolum === b && !s.devam && !s.kosul?.var?.length);
+  const toplam = (liste: Sahne[]) => liste.reduce((t, s) => t + sahneCesidi(s, oyuncu), 0n);
+  const yol = kosulsuz("yol");
+  const yolAdim = Math.max(0, Math.min(sahneAdedi - 2, yol.length));
+  // Sıralı seçim: ilk adımda bütün yol sahnelerinin toplamı, sonraki adımlarda ortalaması kadar azalan.
+  const ortalama = toplam(yol) / BigInt(Math.max(1, yol.length));
+  let yolSayi = 1n;
+  for (let i = 0; i < yolAdim; i++) yolSayi *= BigInt(yol.length - i) * ortalama;
+  const sonlar = BigInt(dizi.sonlar.length);
+  return toplam(kosulsuz("acilis")) * yolSayi * toplam(kosulsuz("doruk")) * sonlar;
+}
+
+/** Büyük sayıyı okunur Türkçe yazar: "3,2 milyon", "41 trilyon", "1 sekstilyon üstü". */
+export function sayiOku(n: bigint): string {
+  const adlar = ["", "bin", "milyon", "milyar", "trilyon", "katrilyon", "kentilyon", "sekstilyon", "septilyon", "oktilyon"];
+  if (n < 1000n) return String(n);
+  let us = 0;
+  let x = n;
+  while (x >= 1000n && us < adlar.length - 1) {
+    x /= 1000n;
+    us++;
   }
-  for (const id of dogrular) ekle_(puanlar, id, HIKAYE_PUAN.dogru * kat);
-  for (const id of yakinlar) ekle_(puanlar, id, HIKAYE_PUAN.yakin * kat);
-  ekle_(puanlar, kaptan, Math.min(HIKAYE_PUAN.kaptanEnCok, dogrular.length * HIKAYE_PUAN.kaptanBasina) * kat);
-  return { yildiz: bir, ...(iki ? { ikinci: iki } : {}), ...(uc ? { ucuncu: uc } : {}), dogrular, yakinlar, puanlar };
-}
-
-/** Herkes: en çok oyu alan yıldızdır (eşitlikte kura); ona oy veren 100 alır. */
-export function herkesSonucu(rng: Rng, oylar: ReadonlyMap<string, string>, kat = 1): SoruSonucu {
-  const puanlar: Record<string, number> = {};
-  const sayim = new Map<string, number>();
-  for (const [id, t] of oylar) if (id !== t) sayim.set(t, (sayim.get(t) ?? 0) + 1);
-  const sirali = [...sayim].map(([id, sayi]) => ({ id, sayi })).sort((a, b) => b.sayi - a.sayi);
-  const enCok = sirali[0]?.sayi ?? 0;
-  if (!enCok) return { dogrular: [], yakinlar: [], puanlar, oylar: [] };
-  const yildiz = rng.sec(sirali.filter((s) => s.sayi === enCok)).id;
-  const dogrular = [...oylar].filter(([id, t]) => t === yildiz && id !== yildiz).map(([id]) => id);
-  for (const id of dogrular) ekle_(puanlar, id, HIKAYE_PUAN.dogru * kat);
-  // Yıldız öne, sonra çoktan aza.
-  const oySirasi = [...sirali.filter((s) => s.id === yildiz), ...sirali.filter((s) => s.id !== yildiz)];
-  return { yildiz, dogrular, yakinlar: [], puanlar, oylar: oySirasi };
+  if (n >= 1000n ** BigInt(adlar.length)) return `${adlar[adlar.length - 1]} üstü`;
+  const bolen = 1000n ** BigInt(us);
+  const ondalik = Number((n * 10n) / bolen) / 10;
+  const metin = ondalik >= 100 ? String(Math.floor(ondalik)) : ondalik.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
+  return `${metin} ${adlar[us]}`;
 }

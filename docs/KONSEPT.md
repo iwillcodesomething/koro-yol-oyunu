@@ -1,91 +1,95 @@
-# Yol Hikâyesi: oyuncuların kendisiyle (14 Aralık 2026)
+# Yol Hikâyesi: kavram
 
-Ekrem apk-10'u beğenmedi (fikir, akış, metinler, arayüz). Ana fikir onun ilk fikri olarak kalıyor:
-herkes bir karakter, aralarındaki etkileşimler görselli bir hikâye yazıyor, oyunlar neredeyse hiç tekrar etmiyor.
-Ekrem'in seçimi: **karakterler oyuncuların kendisi.** Uydurma unvan, gizli görev, kazık puanı yok.
+_2026-12-15. Altıncı sürüm. Ekrem'in isteği: "Netflix'in interaktif dizileri gibi, ama tek kişi değil, bir seferde
+20–40 kişinin oynadığı oyun. Gerekirse trilyon adet senaryo ve olasılık."_
 
 ## Tek cümle
-Otobüs yolculuğunun hikâyesi durak durak yazılır; her durakta grup birbiri hakkında bir soruya cevap verir,
-cevap hikâyede o kişinin başına gelen olur, o kişi de hikâyenin devamını seçer.
 
-## Bir durak (yaklaşık bir dakika)
-1. **Sahne:** yer çizimi ve tek satırlık giriş. "Gece 02.10. Otobüs Bolu Dağı'nda durdu."
-2. **Soru, grubun kendisi hakkında.** Üç türü var:
-   - **Kim?** Kaptan gizlice bir kişi seçer ("Sizce ilk kim panik yapar?"), diğerleri kaptanın kimi seçtiğini tahmin eder.
-   - **Sırala:** Kaptan ilk üçü sıralar ("Otelde tek oda kaldı. Kim hak eder?"), diğerleri birinciyi tahmin eder.
-   - **Herkes:** Herkes gizlice birini seçer ("Gece yanına kimi oturtursun?"), en çok seçilen hikâyeye girer.
-3. **Açılış:** bütün telefonlar aynı anda açılır. Seçilen kişinin adı büyük, hikâye satırı altında.
-   Bilenler puan alır. Konuşma burada kendiliğinden çıkar: "Neden ben?!"
-4. **Seçilenin hamlesi:** seçilen kişi hikâyenin devamını iki seçenekten seçer, bazen yanına birini de alır
-   ("Şoföre gitti, yanına Ekrem'i aldı"). Bu satır da hikâyeye girer.
-5. Seçilen kişi bir sonraki durağın **kaptanı** olur. Seçen seçilir, intikam fırsatı doğar.
+Otobüsteki herkesin kendi adıyla oynadığı, her sahnede telefonlardan verilen kararlarla dallanan bir yolculuk dizisi.
+Hikâye herkesin ekranında aynı anda ilerler. Kararı bazen bütün otobüs verir, bazen otobüsün seçtiği kahraman verir
+ve ötekiler onun ne yapacağını tahmin eder.
 
-## Hikâye nasıl yazılır
-- Her durak üç satır bırakır: giriş, cevap satırı, hamle satırı. Hepsi elle yazılmış, kısa, adlarla.
-- Oyun başında herkes tek bir soruya kısa cevap yazar: "Çantanda hep olan bir şey?" Cevaplar hikâyede
-  o kişinin eşyası olarak geçer ("Selin çantasından çekirdek çıkardı"). Geçmek serbest.
-- Duraklar bir yolculuk sırası izler: kalkış → yol → varış. Hikâye bir yolculuk gibi okunur.
+## Neden böyle
 
-## Görsel
-Her durağın yeri için özgün çizim (otobüs, yol, mola, benzinlik, otel, prova, sahne, yemek, şehir, doğa, kar, pazar).
-Açılışta seçilen kişinin adı çizimin üstüne etiket olarak düşer. Finalde hikâye durak durak, çizimiyle okunur.
+- **Netflix gibi:** sahne açılır, karar anı gelir, sayaç işler, seçim hikâyenin yönünü değiştirir. Her karar
+  sonraki sahneleri ve sonu etkiler (bayraklar ve devam sahneleri).
+- **Kalabalık için:** 40 kişi tek bir hikâyeyi birlikte yaşar. Her sahnede herkesin telefonunda bir iş vardır:
+  oy vermek, birini seçmek ya da kahramanın kararını tahmin etmek. Kimse seyirci kalmaz.
+- **Oyuncular kendisi:** hikâyedeki adlar oyuncuların adları. Kahramanı otobüs seçer; ötekiler de anlatımda geçer.
+  Oyun adı az geçenleri öne çıkarır, böylece sonunda herkes hikâyede yer almış olur.
+- **Ses kendiliğinden:** sonuç ekranında oy dağılımı ve azınlıkta kalanlar görünür; tartışma bundan doğar.
+  Zorla "şimdi bağırın" yok.
 
-## Neden tekrar etmez
-- 36 durak, her birinde birden çok soru, giriş ve hamle seçeneği. Bir oyun 8 durak seçer, soru türleri karışır.
-- Seçimleri oyuncular yapar, adlar ve eşyalar her grupta farklıdır.
-- İçerik denetimi: rastgele iki oyunun aynı durak setine düşme oranı %1'in altında olmalı (CI'da ölçülür).
+## Akış
 
-## Sesli ama zorlamasız
-Telefon yalnızca soruyu ve seçimi taşır. Konuşma, sorunun grubun kendisi hakkında olmasından çıkar:
-tahmin ederken tartışılır, açılışta itiraz edilir. "Şimdi bağır", "şarkı söyle" gibi zorlama yok.
-Şarkı Savaşı lobide ayrı bir ek oyun olarak kalır; hikâyenin içine girmez.
+1. **Lobi:** oda sahibi odayı açar, herkes QR ile girer. Oda sahibi bölüm uzunluğunu seçer (5–12 sahne,
+   varsayılan 8). Lobide bu oda için olası hikâye sayısı yazar.
+2. **Sahne:** üstte sahnenin çizimi ve yeri, altında iki üç cümlelik anlatım, en altta karar ve sayaç (35 sn).
+   - **Grup kararı:** herkes iki ya da üç seçenekten birine basar. Çoğunluk kazanır; eşitlikte kura.
+   - **Kahraman kararı:** o anki kahraman tek başına seçer. Herkes onun ne seçeceğini tahmin eder. Bilenlerden
+     adı hikâyede en az geçen sahneyi devralır; kalabalıkta herkes sırayla öne çıkar.
+   - **Kim kararı:** "Haritayı kime verelim?" gibi bir soru, ekranda 6 aday (adı en az geçenler öncelikli).
+     En çok oyu alan hikâyenin yeni kahramanı olur.
+   Herkes seçince ya da süre bitince sahne kapanır.
+3. **Sonuç:** seçilen yol, oy dağılımı (çubuklar), sonucun hikâye satırı. Kahraman kararında kahramanın seçimi ve
+   onu bilenler. Oda sahibi "Sonraki sahne" der ya da 14 sn sonra sonraki sahne gelir.
+4. **Final:** önce hikâyenin sonu (açık bayraklara göre seçilir), sonra hikâye sahne sahne okunur (çizim, iki satır
+   ve verilen karar), en sonda puan sırası ve ödüller.
 
-## Kalabalık
-3–40 kişi. 12 kişiden kalabalıksa oda sahibi otobüsü 2–4 gruba böler: her grup kendi kaptanıyla kendi hikâyesini
-yazar, sahneler ve sorular ortaktır, puan tablosu tektir.
+## Dallanma
 
-## Puan
-- Kim?: kaptanın seçtiğini bilen 100. Kaptan her bilen için 50 (en çok 250).
-- Sırala: birinciyi bilen 100, ilk üçten birini bilen 40. Kaptan her tam bilen için 50.
-- Herkes: en çok seçileni seçen 100.
-- Son durak iki kat.
-- Final ödülleri: Otobüsün dilinde (en çok seçilen), Herkesi tanıyan (en çok bilen), Açık kitap
-  (kaptanken en çok bilinen), Kapalı kutu (kaptanken en az bilinen).
+- **Bayraklar:** her seçenek hikâyeye bayrak koyabilir ya da kaldırabilir (örn. `nota-kayip`, `sofor-kizgin`).
+  Sahnelerin ve sonların koşulları bayraklara bakar; oyun uygun sahneler arasından seçer ve açık bayraklara bağlanan
+  sahneleri öne alır. Böylece verilen bir karar birkaç sahne sonra geri döner.
+- **Devam sahneleri:** bir seçenek doğrudan kendi devamına gidebilir ("Kestirmeden git" → "Kestirmede kayıp").
+- **Sonlar:** en çok bayrağı tutan son seçilir; hiçbiri tutmazsa koşulsuz sonlardan biri.
+- **Bölümler:** ilk sahne açılış, son sahne doruk, aradakiler yol sahneleri.
 
-## Örnek: 6 kişi (Ekrem, Selin, Murat, Ayşe, Can, Zeynep)
-Başta herkes yazdı: Selin "çekirdek", Murat "powerbank", Ekrem "nota defteri".
+## Olasılık sayısı
 
-**Durak 1, Kalkış. Herkes**
-> Saat 23.40. Otobüs okulun önünden kalktı. Arkada bir poşet hışırdıyor.
-> Soru: Bu gece yanına kimi oturtursun?
+Bir oyunun metni şunlarla belirlenir: hangi sahnelerin hangi sırayla geldiği, her sahnenin hangi anlatımla açıldığı,
+her kararın sonucu, adı geçen oyuncular ve son. Lobi bu sayıyı oyuncu sayısına göre hesaplar ve yazar. 20 kişilik
+bir otobüste sayı trilyonları geçer; aynı kişilerle oynanan iki oyunun aynı çıkma ihtimali pratikte sıfırdır.
+`pnpm icerik:dogrula --rapor` hesabı ve sahne dizisi tekrar ölçümünü gösterir.
 
-Herkes gizlice seçer. Açılış: Selin (3 oy). Telefonlarda:
-> Selin'in yanı üç kişiye söz verilmiş. Koltuk tek.
+## Puan ve ödüller
 
-Selin'e iki seçenek gelir: "Cam kenarını kaptı" / "Birini yanına çağırdı". İkinciyi seçer, Ekrem'i seçer:
-> Selin, Ekrem'i yanına çağırdı. Diğer ikisi arkada küstü.
+| Durum | Puan |
+| --- | --- |
+| Grup kararında çoğunlukla aynı seçim | 50 |
+| Kahramanın seçimini doğru tahmin | 100 |
+| Kahraman: onu bilemeyen her kişi için | 20 (en çok 200) |
+| Kim kararında seçilen kişiye oy | 50 |
+| Kim kararında seçilen kişi | 100 |
 
-Selin'i seçen üç kişi 100 puan alır. Selin bir sonraki durağın kaptanı.
+Son sahne iki kat sayılır. Ödüller: Kahin (en çok doğru tahmin), Muhalif (en çok azınlıkta kalan),
+Sürpriz kahraman (en az tahmin edilen kahraman), Hikâyenin yıldızı (adı en çok geçen),
+Otobüsün sesi (en çok çoğunlukla aynı seçen).
 
-**Durak 2, Yol. Kim?** Kaptan: Selin
-> Gece 02.10. Otobüs Bolu Dağı'nda durdu. Şoför "beş dakika" dedi.
-> Soru (herkese): Sizce ilk kim "biz burada mı kalacağız" der?
+## Örnek: 6 kişi, ilk üç sahne
 
-Selin gizlice Murat'ı seçer. Diğerleri Selin'in kimi seçtiğini tahmin eder; otobüste tartışma başlar.
-Açılış: MURAT. Ayşe ile Can bildi (+100), Selin iki bilen için +100.
-> Murat otuz saniye dayandı. Sonra "biz burada mı kalacağız" dedi.
+Oyuncular: Ayşe, Burak, Cemre, Deniz, Ece, Fatih. Kura ile ilk kahraman Deniz.
 
-Murat'a seçenekler: "Powerbank'ini çıkardı" / "Şoföre gitti". Birinciyi seçer:
-> Murat çantasından powerbank çıkardı. Yarım otobüs kablosuna bağlandı.
+**Sahne 1, Otogar, grup kararı.** "Otobüs kalkmak üzere. Şoför son kez sayıyor: biri eksik. Burak'ın yanındaki koltuk
+boş, üstünde bir nota çantası duruyor." Soru: "Ne yapalım?" Seçenekler: "Bekleyelim" / "Yola çıkalım".
+4 kişi "Yola çıkalım" dedi, Ece ile Fatih "Bekleyelim". Sonuç satırı: "Otobüs kalktı. Ece camdan koşan birini gördü,
+ama kimseye söylemedi." Bayrak: `biri-kaldi`. Ayşe, Burak, Cemre, Deniz +50.
 
-Murat bir sonraki durağın kaptanı.
+**Sahne 2, Otoyol, kim kararı (koşul: biri-kaldi).** "Telefon titriyor: geride kalan arıyor. Biri açmalı."
+Soru: "Telefonu kim açsın?" 3 oy Cemre'ye. Sonuç satırı: "Cemre telefonu açtı, 'Neredesin?' dedi.
+Karşıdan 'Arkanızdayım' cevabı geldi." Cemre yeni kahraman, ona oy verenler +50, Cemre +100.
 
-**Final:** Yolun hikâyesi durak durak çizimleriyle okunur, sonra sıralama ve dört ödül.
+**Sahne 3, Mola yeri, kahraman kararı.** "Cemre arkadaki minibüsü gördü." Soru: "Cemre ne yapar?"
+Cemre gizlice "Şoföre söyler" seçti; ötekiler tahmin etti. Bilen Ayşe ile Fatih +100, bilemeyen her kişi için
+Cemre +20.
 
-## Yeni sürümün arayüz kuralları
-- Hiçbir ekran kaymaz. Her ekran telefonun boyuna sığar; içerik eklendikçe aşağı itilmez, yeri baştan ayrılır.
-- Bir ekranda tek iş: ya seç, ya bekle, ya oku.
-- Sade görünüm: koyu düz zemin, tek vurgu rengi, düz kartlar. Emoji süsü, parlama, damga, degrade yok.
-- Hikâye satırları kitap yazısıyla (serif), arayüz düz yazıyla. Satırlar en fazla iki-üç kısa cümle.
-- Kişiler baş harfli yuvarlakla gösterilir. İsim ızgarası kalabalıkta küçülür ama kaymaz.
-- Hareket az ve tek seferlik: açılışta ad belirir, o kadar.
+## Ekran kuralları (değişmedi)
+
+- Her ekran telefona sığar, sayfa kaymaz (100dvh). Gerçek Chrome denemesi her ekranı iki boyda denetler.
+- Koyu düz zemin, tek vurgu rengi, gölge ve gradyan yok, emoji süsü yok.
+- Anlatım satırları serif, arayüz düz yazı.
+- Dış API yok; bütün içerik `content/dizi.json` içinde, oda telefonda açılır.
+
+## Ek oyunlar
+
+Şarkı Savaşı lobide ek oyun olarak kalır. Sıralama, tabu ve köy tipi oyunlar sonra ek seçenek olabilir.

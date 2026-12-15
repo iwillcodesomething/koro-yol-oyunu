@@ -25,7 +25,7 @@ export class OtomatikOyuncu {
   readonly oyuncuId: string;
   readonly soket: Tasima;
   son?: OdaGorunumu;
-  /** Görülen el açılışları (el numarasına göre). */
+  /** Görülen el sonuçları (el numarasına göre): hikâyede kararın sonucu, Şarkı Savaşı'nda el açılışı. */
   readonly acilislar = new Map<number, OdaGorunumu>();
   readonly bildirimler: string[] = [];
   private readonly yapilanlar = new Set<string>();
@@ -43,7 +43,7 @@ export class OtomatikOyuncu {
         : (io(url, { transports: ["websocket"], forceNew: true, reconnection: false }) as unknown as Tasima));
     this.soket.on("durum", (g: OdaGorunumu) => {
       this.son = g;
-      if (g.faz === "acilis" && g.el && (!g.hikaye || g.hikaye.acilis?.hamle)) this.acilislar.set(g.el.no, g);
+      if (g.el && (g.faz === "sonuc" || (g.faz === "acilis" && !g.hikaye))) this.acilislar.set(g.el.no, g);
       this.tepkiVer(g);
       for (const d of this.dinleyiciler) d(g);
     });
@@ -130,29 +130,15 @@ export class OtomatikOyuncu {
     const rastgele = this.secenekler.rastgele ?? Math.random;
     const ben = g.ben.id;
     const hikaye = g.hikaye;
-    if (g.faz === "tanisma" && hikaye?.tanisma && hikaye.tanisma.cevabim === undefined) {
-      this.birKez(`tanisma:${g.kod}:${hikaye.tanisma.soru}`, () =>
-        this.sonra(() => this.istekVeKaydet("oyun:cevap", { metin: rastgele() < 0.5 ? "" : "kırmızı termos" })),
-      );
-      return;
-    }
     if (!g.el) return;
     const el = `${g.kod}:${g.el.no}`;
     const sarki = g.sarki;
-    const soru = hikaye?.soru;
-    const acilis = hikaye?.acilis;
-    if (g.faz === "soru" && soru && soru.rolum !== "izle" && !soru.secimim) {
-      this.birKez(`soru:${el}`, () => {
-        const n = soru.rolum === "kaptan" && soru.tur === "sirala" ? Math.min(3, soru.adaylar.length) : 1;
-        const kisiler = [...soru.adaylar].sort(() => rastgele() - 0.5).slice(0, n);
-        this.sonra(() => this.istekVeKaydet("oyun:sec", { kisiler }));
-      });
-    } else if (g.faz === "acilis" && acilis?.secenekler && !acilis.hamle) {
-      this.birKez(`hamle:${el}`, () => {
-        const s = acilis.secenekler![Math.floor(rastgele() * acilis.secenekler!.length)]!;
-        const digerleri = g.oyuncular.filter((o) => o.id !== ben && o.grup === g.ben.grup).map((o) => o.id);
-        const kisi = s.kisi ? digerleri[Math.floor(rastgele() * digerleri.length)] : undefined;
-        this.sonra(() => this.istekVeKaydet("oyun:hamle", { no: s.no, ...(kisi ? { kisi } : {}) }));
+    const secim = hikaye?.secim;
+    if (g.faz === "secim" && secim && secim.rolum !== "izle" && secim.secimim === undefined) {
+      this.birKez(`secim:${el}`, () => {
+        const liste = secim.adaylar ?? (secim.secenekler ?? []).map((_, i) => String(i));
+        const sec = liste[Math.floor(rastgele() * liste.length)];
+        if (sec !== undefined) this.sonra(() => this.istekVeKaydet("oyun:sec", { secim: sec }));
       });
     } else if (g.faz === "sira" && sarki && sarki.sira === g.ben.grup) {
       // Takım sırası bende: söyledik der (bazen yanar).

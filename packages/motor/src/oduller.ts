@@ -4,13 +4,17 @@ import type { Mod, Odul } from "@yol/protokol";
 export interface OyuncuIstatistigi {
   id: string;
   puan: number;
-  /** Hikâye: kaç durağın yıldızı oldu. */
-  yildiz: number;
-  /** Hikâye: kaç kez tam bildi. */
+  /** Hikâye: kaç sahnede adı geçti. */
+  gorunme: number;
+  /** Hikâye: kaç kez kahraman oldu. */
+  kahraman: number;
+  /** Hikâye: kahramanın seçimini kaç kez bildi. */
   dogru: number;
-  /** Hikâye: kaptanken onu bilenlerin toplamı. */
-  bilindi: number;
-  /** Hikâye: kaptanken onu bilemeyenlerin toplamı. */
+  /** Hikâye: grup kararında kaç kez azınlıkta kaldı. */
+  muhalif: number;
+  /** Hikâye: grup kararında kaç kez çoğunlukla aynı seçti. */
+  cogunluk: number;
+  /** Hikâye: kahramanken onu bilemeyenlerin toplamı. */
   bilinmedi: number;
   /** Şarkı Savaşı. */
   dize: number;
@@ -18,15 +22,16 @@ export interface OyuncuIstatistigi {
 }
 
 export function bosIstatistik(id: string): OyuncuIstatistigi {
-  return { id, puan: 0, yildiz: 0, dogru: 0, bilindi: 0, bilinmedi: 0, dize: 0, mirildandi: 0 };
+  return { id, puan: 0, gorunme: 0, kahraman: 0, dogru: 0, muhalif: 0, cogunluk: 0, bilinmedi: 0, dize: 0, mirildandi: 0 };
 }
 
 const ODULLER: Record<Mod, { alan: keyof OyuncuIstatistigi; baslik: string; aciklama: string }[]> = {
   hikaye: [
-    { alan: "yildiz", baslik: "Otobüsün dilinde", aciklama: "hikâyede adı en çok geçen" },
-    { alan: "dogru", baslik: "Herkesi tanıyan", aciklama: "en çok tam bilen" },
-    { alan: "bilindi", baslik: "Açık kitap", aciklama: "kaptanken herkesin okuduğu" },
-    { alan: "bilinmedi", baslik: "Kapalı kutu", aciklama: "kaptanken kimsenin çözemediği" },
+    { alan: "gorunme", baslik: "Hikâyenin yıldızı", aciklama: "adı en çok geçen" },
+    { alan: "dogru", baslik: "Kahin", aciklama: "kahramanı en çok bilen" },
+    { alan: "bilinmedi", baslik: "Sürpriz kahraman", aciklama: "kahramanken kimsenin tahmin edemediği" },
+    { alan: "muhalif", baslik: "Muhalif", aciklama: "en çok azınlıkta kalan" },
+    { alan: "cogunluk", baslik: "Otobüsün sesi", aciklama: "en çok çoğunlukla aynı seçen" },
   ],
   sarki: [
     { alan: "dize", baslik: "Solist", aciklama: "en çok dizeyi başlatan" },

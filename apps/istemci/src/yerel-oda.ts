@@ -8,8 +8,7 @@ import { registerPlugin } from "@capacitor/core";
 import { hamIcerikBirlestir, icerikDenetle } from "@yol/motor";
 import { metinKoprusu, OdaYoneticisi } from "@yol/oda";
 import { BellekTasima } from "@yol/protokol";
-import duraklar from "../../../content/duraklar.json";
-import tanisma from "../../../content/tanisma.json";
+import dizi from "../../../content/dizi.json";
 import sarkiKelimeleri from "../../../content/sarki-kelimeleri.json";
 import sarkilar from "../../../content/sarkilar.json";
 import emojiler from "../../../content/emojiler.json";
@@ -37,7 +36,7 @@ const YerelSunucu = registerPlugin<YerelSunucuEklentisi>("YerelSunucu");
 
 function icerikOlustur() {
   // Sunucudaki yükleyiciyle aynı birleştirme ve denetim (packages/motor/src/node/yukleyici.ts).
-  const sonuc = icerikDenetle(hamIcerikBirlestir({ duraklar, tanisma, sarkiKelimeleri, sarkilar, emojiler }));
+  const sonuc = icerikDenetle(hamIcerikBirlestir({ dizi, sarkiKelimeleri, sarkilar, emojiler }));
   if (!sonuc.icerik) throw new Error(`İçerik geçersiz: ${sonuc.hatalar.slice(0, 3).join("; ")}`);
   return sonuc.icerik;
 }
