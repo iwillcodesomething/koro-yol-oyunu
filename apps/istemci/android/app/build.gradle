@@ -20,19 +20,25 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Test APK'ları için sabit anahtar: her sürüm bir öncekinin üzerine güncellenebilir.
-    // Play Store için ayrı, gizli tutulan bir anahtar gerekir (docs/KARARLAR.md).
+    // APK anahtarı depoda durmaz: CI onu ANDROID_KEYSTORE_B64 ve ANDROID_KEYSTORE_SIFRE secret'larından
+    // geçici bir dosyaya açar ve yolunu YOL_KEYSTORE ortam değişkeniyle verir (docs/KARARLAR.md, karar 64).
+    // Değişken yoksa (yerel derleme) Android'in kendi hata ayıklama anahtarı kullanılır.
+    def anahtarDosyasi = System.getenv('YOL_KEYSTORE')
     signingConfigs {
-        test {
-            storeFile file('yol-test.keystore')
-            storePassword 'yolhikayesi'
-            keyAlias 'yol'
-            keyPassword 'yolhikayesi'
+        if (anahtarDosyasi) {
+            yol {
+                storeFile file(anahtarDosyasi)
+                storePassword System.getenv('YOL_KEYSTORE_SIFRE')
+                keyAlias 'yol'
+                keyPassword System.getenv('YOL_KEYSTORE_SIFRE')
+            }
         }
     }
     buildTypes {
         debug {
-            signingConfig signingConfigs.test
+            if (anahtarDosyasi) {
+                signingConfig signingConfigs.yol
+            }
         }
         release {
             minifyEnabled false

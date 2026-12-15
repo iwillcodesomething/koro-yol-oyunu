@@ -42,13 +42,26 @@ jobs:
           VITE_UYGULAMA: android
           VITE_SUNUCU_ADRESI: ${{ env.SUNUCU_ADRESI }}
         run: pnpm build && pnpm exec cap sync android
+      - name: İmza anahtarını aç
+        env:
+          ANAHTAR_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$ANAHTAR_B64" ]; then
+            echo "::error::ANDROID_KEYSTORE_B64 secret'ı yok. APK imzalanamaz (docs/KARARLAR.md, karar 64)."
+            exit 1
+          fi
+          printf '%s' "$ANAHTAR_B64" | base64 -d > "$RUNNER_TEMP/yol.keystore"
+          echo "YOL_KEYSTORE=$RUNNER_TEMP/yol.keystore" >> "$GITHUB_ENV"
       - name: APK'yı derle
         working-directory: apps/istemci/android
+        env:
+          YOL_KEYSTORE_SIFRE: ${{ secrets.ANDROID_KEYSTORE_SIFRE }}
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon testDebugUnitTest
           ./gradlew --no-daemon assembleDebug -PsurumKodu=${{ github.run_number }} -PsurumAdi=0.1.${{ github.run_number }}
           cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/yol-hikayesi.apk"
+          rm -f "$YOL_KEYSTORE"
       - uses: actions/upload-artifact@v4
         with:
           name: yol-hikayesi-apk

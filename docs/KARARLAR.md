@@ -45,7 +45,7 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
     hem sunucu testleri hem `pnpm bot` bunu kullanır.
 24. **Android APK:** İstemci Capacitor 8 ile sarılır (`apps/istemci/android`, proje repoda). APK GitHub Actions'ta derlenir ve
     her derleme bir GitHub Release olur; `releases/latest/download/yol-hikayesi.apk` hep en yenisini indirir.
-25. **Test imza anahtarı repoda:** `apps/istemci/android/app/yol-test.keystore` yalnızca test APK'ları içindir; sabit olduğu için
+25. **Test imza anahtarı repoda (karar 64 ile geçersiz):** `apps/istemci/android/app/yol-test.keystore` yalnızca test APK'ları içindir; sabit olduğu için
     yeni APK eskisinin üzerine kurulur. Play Store'a çıkarken yeni bir anahtar üretilip GitHub secret olarak saklanmalı.
 26. **Sunucu adresi:** Web sürümü kendisini sunan sunucuya bağlanır. APK varsayılan olarak internete bağlanmaz (karar 28);
     ayarlardan bir internet sunucusu adresi girilirse o da kullanılabilir.
@@ -143,4 +143,8 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
     her görüntüde taşmayı denetler ve taşma varsa CI'ı düşürür.
 63. **Final sayfalı:** önce otobüsün hikâyesi durak durak, en son sonuç; ileri geri düğmeyle. 40 kişide de sığsın
     diye sonuçta ilk beş ve oyuncunun kendi sırası gösterilir.
-
+64. **Depo herkese açık, anahtar secret'ta.** Ekrem Actions bütçesi bitince depoyu herkese açmayı seçti (2026-12-15).
+    Eski `yol-test.keystore` ve şifresi git geçmişinde görünür kalır; o anahtar artık hiçbir APK'yı imzalamaz.
+    Yeni anahtar depoda değil, `ANDROID_KEYSTORE_B64` (base64 PKCS12, takma ad `yol`) ve `ANDROID_KEYSTORE_SIFRE`
+    Actions secret'larındadır; CI onu geçici dosyaya açar, derleme bitince siler. Secret yoksa APK işi açık bir hatayla durur.
+    Anahtar değiştiği için eski APK'yı (apk-10 ve öncesi) bir kez silip yenisini kurmak gerekir.
