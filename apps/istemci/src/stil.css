@@ -1805,6 +1805,9 @@ input:focus {
   gap: 8px;
   min-height: 0;
   overflow: hidden;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .dilekler li {

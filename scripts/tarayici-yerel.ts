@@ -195,6 +195,8 @@ async function oyna(oyun: string) {
         continue;
       }
       const satir = ((await sayfa.locator(".sonuc .hikaye-satiri").textContent({ timeout: 3_000 }).catch(() => "")) ?? "").trim();
+      // Sahne tam o an değişiyorsa satır kaybolabilir; faz hâlâ sonuçsa ve ekran açıksa hata say.
+      if (!satir && ((await durum()).faz !== "sonuc" || (await sayfa.locator(".sonuc-ekrani.bekliyor").count()) > 0)) continue;
       if (!satir || /[{}]/.test(satir)) {
         await goruntu(`${oyun}-sonuc-bozuk`);
         const ekran = ((await sayfa.locator(".uygulama").innerText().catch(() => "")) ?? "").replace(/\s+/g, " ");
