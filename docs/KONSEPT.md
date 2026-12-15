@@ -93,3 +93,42 @@ Cemre +20.
 ## Ek oyunlar
 
 Şarkı Savaşı lobide ek oyun olarak kalır. Sıralama, tabu ve köy tipi oyunlar sonra ek seçenek olabilir.
+
+## Eksikler
+
+_2026-12-15. Ekrem: "güzel ama bi şeyler eksik gibi hissettiriyor". Oyunu 20 kişilik bir otobüste, 8 sahnelik bir
+bölüm oynanıyormuş gibi baştan sona gözden geçirdim. Aşağıdakiler bulduklarım; hangilerinin yapılacağı Ekrem'in
+cevabından sonra seçilecek._
+
+1. **Oyuncunun hikâyede kendine ait bir şeyi yok.** 20 kişiden biri için 8 sahne şöyle geçer: grup sahnesinde
+   herkesle aynı düğmeye basar, kahraman sahnesinde tahmin eder, kim sahnesinde birine oy verir. Telefonundaki iş
+   ile yanındakinin işi hep aynı. Adı anlatımda bir iki kez geçer, ama o satır onun yaptığı bir şeyden doğmaz; adı
+   "en az geçen" olduğu için seçilir. Kendi kaderi, gizli derdi ya da kazanmak istediği bir son yok. Bu yüzden
+   oyun "benim hikâyem" değil, "otobüsün hikâyesi" gibi hissettiriyor.
+2. **Kararlar sonra adıyla geri dönmüyor.** 31 sahne önceki bir karara bağlı açılıyor (ör. kestirme seçildiyse
+   traktör sahnesi), ama sahne bunu söylemiyor: "3. sahnede kestirmeyi siz seçtiniz" gibi bir hatırlatma yok.
+   Oyuncu, seçiminin hikâyeyi değiştirdiğini fark etmiyor; dallanma arka planda kalıyor. Netflix hissini veren şey
+   tam bu "bunu sen yaptın" anı. Ayrıca bazı bayrakların hiç karşılığı yok: gec-kaldik, priz-nobeti, radyo-bizde,
+   termos-bitti, yer-kavgasi hiçbir sonu etkilemiyor; prova-atlandi hiçbir sahneyi açmıyor.
+3. **Açıklanma anında gerilim yok.** Süre bitince sonuç tek seferde ekrana düşüyor: çubuklar, kazanan, satır. Kahraman
+   sahnesinde "kahraman ne seçti?" sorusunun cevabı bir saniye bile bekletilmiyor. Otobüsün birlikte "aaa" dediği an
+   bu bekleyişten çıkar; şu an çıkmıyor. Karar ekranında da kimin neye bastığı, oyların nasıl gittiği görünmüyor.
+4. **Görseller tekrar ediyor.** 86 sahneye 12 çizim düşüyor. "otobus" çizimi 27 sahnede kullanılıyor; 8 sahnelik
+   bölümde aynı resim üç dört kez gelir. Sahneler yazıda farklı, gözde aynı.
+5. **Final herkese aynı.** Son 2–3 satır ve bir sahne özeti. Oyuncuya özel bir kapanış yok ("Ayşe bu yolculukta
+   üç kez azınlıkta kaldı, haritayı iki kez kaybetti"). Ödüller puandan çıkıyor, hikâyede yaptığı şeyden değil.
+
+Yapılabilecekler, etkisine göre:
+
+- **Gizli dilek (1 ve 5):** oyun başında her oyuncunun telefonuna yalnız kendisinin gördüğü bir dilek gelir
+  ("Yolculuk sonunda şoför koroya kırgın olsun"). Karar ekranında dileğine yarayan ya da ters düşen seçenek ona
+  özel işaretlenir; kahraman olmasa da kendi derdi için oy verir, tartışır. Finalde dilekler açılır: kim neyi
+  istedi, kimin dileği oldu.
+- **"Bu karar hatırlanacak" (2):** bir seçim bayrak açınca sonuç ekranında yazar; o bayrağın açtığı sahne gelince
+  üstte "3. sahnede otobüs kestirmeyi seçti" satırı çıkar, finalde de görünür. Karşılığı olmayan bayraklara sahne
+  ya da son bağlanır.
+- **Sahneli açıklama (3):** sonuç önce "oylar sayılıyor" ile açılır, çubuklar dolar, kazanan bir buçuk saniye
+  sonra gelir; kahraman sahnesinde önce "kahraman ne seçti?" yazar.
+- **Görsel çeşitliliği (4):** çizim sayısını 12'den en az 30'a çıkarmak; aynı bölümde aynı çizimin iki kez
+  gelmemesi.
+- **Kişisel final (5):** her oyuncuya kendi telefonunda iki satırlık bir kapanış.
