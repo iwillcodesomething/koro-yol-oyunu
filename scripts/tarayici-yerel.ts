@@ -244,11 +244,11 @@ try {
   await goruntu("giris");
   await sayfa.getByPlaceholder("Adın ya da lakabın").fill("Tülay");
   await sayfa.getByRole("button", { name: "Katıl" }).click();
-  await sayfa.locator(".lobi-kisi.ben", { hasText: "Tülay" }).waitFor({ timeout: 5_000 });
+  await sayfa.locator('.lobi-kisi.ben[title="Tülay"]').waitFor({ timeout: 5_000 });
   console.log(`✓ Tarayıcı QR bağlantısıyla odaya katıldı (${host.son?.oyuncular.length} oyuncu).`);
 
   await sayfa.reload();
-  await sayfa.locator(".lobi-kisi.ben", { hasText: "Tülay" }).waitFor({ timeout: 5_000 });
+  await sayfa.locator('.lobi-kisi.ben[title="Tülay"]').waitFor({ timeout: 5_000 });
   console.log("✓ Sayfa yenilenince aynı odaya geri döndü.");
   await sayfa.waitForTimeout(600);
   await goruntu("lobi-hikaye");
