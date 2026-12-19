@@ -1,0 +1,40 @@
+{
+  "name": "koro-yol-oyunu",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @yol/sunucu --filter @yol/istemci dev",
+    "build": "pnpm --filter @yol/istemci build && pnpm --filter @yol/sunucu build",
+    "start": "node apps/sunucu/dist/sunucu.mjs",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck && tsc -p tsconfig.scripts.json --noEmit",
+    "lint": "eslint .",
+    "icerik:dogrula": "tsx scripts/icerik-dogrula.ts",
+    "agac": "tsx scripts/agac-tara.ts",
+    "yuk": "tsx scripts/yuk-testi.ts",
+    "bot": "tsx scripts/bot-oyun.ts",
+    "boyut": "node scripts/boyut-kontrol.mjs",
+    "bot:yerel": "tsx scripts/bot-oyun.ts --yerel",
+    "tarayici": "tsx scripts/tarayici-yerel.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@yol/motor": "workspace:*",
+    "@yol/oda": "workspace:*",
+    "@yol/protokol": "workspace:*",
+    "@yol/sunucu": "workspace:*",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "playwright-core": "1.63.0",
+    "socket.io-client": "^4.8.4",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

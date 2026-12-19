@@ -1,0 +1,7 @@
+{
+  "appId": "tr.koro.yolhikayesi",
+  "appName": "Yol Hikâyesi",
+  "webDir": "dist",
+  "server": { "androidScheme": "http", "cleartext": true },
+  "android": { "allowMixedContent": true }
+}

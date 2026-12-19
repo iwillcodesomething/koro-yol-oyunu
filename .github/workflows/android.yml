@@ -1,0 +1,124 @@
+name: Android APK
+
+# Telefona kurulabilen APK'yı derler ve GitHub Releases'e koyar.
+# - "v1.0.0" gibi bir etiket: tam sürüm (release derlemesi), "latest" olur.
+# - Dal itmeleri: test APK'sı, ön sürüm olarak; "latest" bağlantısını değiştirmez.
+# Sabit indirme adresi (son tam sürüm): https://github.com/<sahip>/<repo>/releases/latest/download/yol-hikayesi.apk
+on:
+  # GitHub'da "Draft a new release" ile v1.0.0 gibi bir etiketle sürüm yayınlanınca da çalışır; APK o sürüme eklenir.
+  release:
+    types: [published]
+  push:
+    branches: [main, claude/v1]
+    tags: ["v*"]
+    paths: ["apps/istemci/**", "packages/**", "content/**", ".github/workflows/android.yml", "pnpm-lock.yaml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Varsayılan olarak boş: oda, oda sahibinin telefonunda açılır (internet gerekmez).
+      # İnternet sunucusu isteyen, depo değişkeni SUNUCU_ADRESI tanımlayabilir.
+      SUNUCU_ADRESI: ${{ vars.SUNUCU_ADRESI || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: pnpm install --frozen-lockfile
+      - name: İstemciyi uygulama için derle
+        working-directory: apps/istemci
+        env:
+          VITE_UYGULAMA: android
+          VITE_SUNUCU_ADRESI: ${{ env.SUNUCU_ADRESI }}
+        run: pnpm build && pnpm exec cap sync android
+      # İmza: Ekrem'in belirlediği parola KEYSTORE_PAROLA secret'ında durur (karar 64).
+      # Depoda yalnızca bu parolayla şifrelenmiş anahtar vardır. İlk derlemede anahtar burada üretilir,
+      # şifrelenip dala eklenir; sonraki derlemeler onu çözüp aynı anahtarla imzalar.
+      - name: İmza anahtarını hazırla
+        env:
+          PAROLA: ${{ secrets.KEYSTORE_PAROLA }}
+        run: |
+          if [ -z "$PAROLA" ]; then
+            echo "::error::KEYSTORE_PAROLA secret'ı yok. Depo ayarlarında Secrets and variables > Actions altına eklenmeli (karar 64)."
+            exit 1
+          fi
+          sifreli=apps/istemci/android/imza/yol.keystore.enc
+          anahtar="$RUNNER_TEMP/yol.keystore"
+          if [ -f "$sifreli" ]; then
+            if ! openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in "$sifreli" -out "$anahtar" -pass env:PAROLA 2>/dev/null; then
+              echo "::error::Şifreli anahtar çözülemedi. KEYSTORE_PAROLA, anahtar üretilirkenki parola olmalı."
+              exit 1
+            fi
+          else
+            keytool -genkeypair -keystore "$anahtar" -storetype PKCS12 -alias yol -keyalg RSA -keysize 4096 \
+              -validity 10000 -storepass:env PAROLA -keypass:env PAROLA -dname "CN=Yol Hikayesi, O=Koro" >/dev/null
+            mkdir -p "$(dirname "$sifreli")"
+            openssl enc -aes-256-cbc -salt -pbkdf2 -iter 600000 -in "$anahtar" -out "$sifreli" -pass env:PAROLA
+            # Anahtar APK'dan önce dala yazılır: yazılamazsa derleme durur, yoksa kaybolan bir anahtarla imzalanmış APK çıkardı.
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$sifreli"
+            git commit -m "İmza: parolayla şifrelenmiş APK anahtarı eklendi"
+            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          fi
+          echo "YOL_KEYSTORE=$anahtar" >> "$GITHUB_ENV"
+      - name: APK'yı derle
+        working-directory: apps/istemci/android
+        env:
+          YOL_KEYSTORE_SIFRE: ${{ secrets.KEYSTORE_PAROLA }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon testDebugUnitTest
+          # Test APK'ları da release derlemesi: tam sürümle aynı yol her itmede denenmiş olur.
+          if [ "${{ github.ref_type }}" = "tag" ]; then surum="${GITHUB_REF_NAME#v}"; else surum="0.1.${{ github.run_number }}"; fi
+          ./gradlew --no-daemon assembleRelease -PsurumKodu=${{ github.run_number }} -PsurumAdi="$surum"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/yol-hikayesi.apk"
+          rm -f "$YOL_KEYSTORE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yol-hikayesi-apk
+          path: yol-hikayesi.apk
+      - name: Release'e koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            notlar="docs/surumler/${GITHUB_REF_NAME}.md"
+            [ -f "$notlar" ] || { echo "Sürüm notu yok: $notlar"; exit 1; }
+            if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+              # Sürüm GitHub'da elle açıldıysa: APK'yı ekle, notu ve "latest"i düzelt.
+              gh release upload "$GITHUB_REF_NAME" yol-hikayesi.apk --clobber
+              gh release edit "$GITHUB_REF_NAME" --title "Yol Hikâyesi ${GITHUB_REF_NAME#v}" --notes-file "$notlar" \
+                --prerelease=false --draft=false --latest
+            else
+              gh release create "$GITHUB_REF_NAME" yol-hikayesi.apk \
+                --verify-tag \
+                --title "Yol Hikâyesi ${GITHUB_REF_NAME#v}" \
+                --notes-file "$notlar" \
+                --latest
+            fi
+          else
+            etiket="apk-${{ github.run_number }}"
+            gh release create "$etiket" yol-hikayesi.apk \
+              --target "${{ github.sha }}" \
+              --title "Test APK ${{ github.run_number }} (${{ github.ref_name }})" \
+              --notes "Dal: ${{ github.ref_name }} · İnternet sunucusu: ${SUNUCU_ADRESI:-yok (oda telefonda açılır)}. Ön sürüm; son tam sürüm için latest bağlantısını kullanın." \
+              --prerelease --latest=false
+          fi
