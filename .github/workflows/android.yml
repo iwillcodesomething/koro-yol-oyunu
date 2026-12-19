@@ -5,6 +5,9 @@ name: Android APK
 # - Dal itmeleri: test APK'sı, ön sürüm olarak; "latest" bağlantısını değiştirmez.
 # Sabit indirme adresi (son tam sürüm): https://github.com/<sahip>/<repo>/releases/latest/download/yol-hikayesi.apk
 on:
+  # GitHub'da "Draft a new release" ile v1.0.0 gibi bir etiketle sürüm yayınlanınca da çalışır; APK o sürüme eklenir.
+  release:
+    types: [published]
   push:
     branches: [main, claude/v1]
     tags: ["v*"]
@@ -83,14 +86,10 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon testDebugUnitTest
-          if [ "${{ github.ref_type }}" = "tag" ]; then
-            surum="${GITHUB_REF_NAME#v}"
-            ./gradlew --no-daemon assembleRelease -PsurumKodu=${{ github.run_number }} -PsurumAdi="$surum"
-            cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/yol-hikayesi.apk"
-          else
-            ./gradlew --no-daemon assembleDebug -PsurumKodu=${{ github.run_number }} -PsurumAdi=0.1.${{ github.run_number }}
-            cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/yol-hikayesi.apk"
-          fi
+          # Test APK'ları da release derlemesi: tam sürümle aynı yol her itmede denenmiş olur.
+          if [ "${{ github.ref_type }}" = "tag" ]; then surum="${GITHUB_REF_NAME#v}"; else surum="0.1.${{ github.run_number }}"; fi
+          ./gradlew --no-daemon assembleRelease -PsurumKodu=${{ github.run_number }} -PsurumAdi="$surum"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/yol-hikayesi.apk"
           rm -f "$YOL_KEYSTORE"
       - uses: actions/upload-artifact@v4
         with:
@@ -103,11 +102,18 @@ jobs:
           if [ "${{ github.ref_type }}" = "tag" ]; then
             notlar="docs/surumler/${GITHUB_REF_NAME}.md"
             [ -f "$notlar" ] || { echo "Sürüm notu yok: $notlar"; exit 1; }
-            gh release create "$GITHUB_REF_NAME" yol-hikayesi.apk \
-              --verify-tag \
-              --title "Yol Hikâyesi ${GITHUB_REF_NAME#v}" \
-              --notes-file "$notlar" \
-              --latest
+            if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+              # Sürüm GitHub'da elle açıldıysa: APK'yı ekle, notu ve "latest"i düzelt.
+              gh release upload "$GITHUB_REF_NAME" yol-hikayesi.apk --clobber
+              gh release edit "$GITHUB_REF_NAME" --title "Yol Hikâyesi ${GITHUB_REF_NAME#v}" --notes-file "$notlar" \
+                --prerelease=false --draft=false --latest
+            else
+              gh release create "$GITHUB_REF_NAME" yol-hikayesi.apk \
+                --verify-tag \
+                --title "Yol Hikâyesi ${GITHUB_REF_NAME#v}" \
+                --notes-file "$notlar" \
+                --latest
+            fi
           else
             etiket="apk-${{ github.run_number }}"
             gh release create "$etiket" yol-hikayesi.apk \

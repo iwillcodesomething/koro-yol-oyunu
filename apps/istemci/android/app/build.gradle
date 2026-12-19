@@ -34,6 +34,10 @@ android {
             }
         }
     }
+    lint {
+        // Release derlemesinde lint'in uyarılarla derlemeyi durdurmasını istemiyoruz; denetim CI'da ayrı.
+        checkReleaseBuilds = false
+    }
     buildTypes {
         debug {
             if (anahtarDosyasi) {
