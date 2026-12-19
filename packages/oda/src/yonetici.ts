@@ -25,6 +25,8 @@ export class OdaYoneticisi {
   readonly sureler: Sureler;
   private readonly odalar = new Map<string, Oda>();
   private readonly uyeler = new Map<string, Set<Gonderici>>();
+  /** Oda → son yayın zamanı ve bekleyen yayın (yayın aralığı için). */
+  private readonly yayinlar = new Map<string, { son: number; faz?: string; zaman?: ReturnType<typeof setTimeout> }>();
 
   constructor(
     private readonly icerik: Icerik,
@@ -58,7 +60,25 @@ export class OdaYoneticisi {
     }
   }
 
+  /** Süresi geçmiş zamanlayıcıları çalıştırır (telefonda arka planda yavaşlayan zamanlayıcılar için). */
+  zamanKontrol(): void {
+    const simdi = Date.now();
+    for (const oda of this.odalar.values()) oda.zamanKontrol(simdi);
+    for (const [kod, y] of this.yayinlar) {
+      const oda = this.odalar.get(kod);
+      if (y.zaman && oda && simdi - y.son >= (this.sureler.yayinAraligiMs ?? 0)) {
+        clearTimeout(y.zaman);
+        y.zaman = undefined;
+        y.son = simdi;
+        y.faz = oda.fazAnahtari();
+        this.hemenYayinla(oda);
+      }
+    }
+  }
+
   kapat(): void {
+    for (const y of this.yayinlar.values()) clearTimeout(y.zaman);
+    this.yayinlar.clear();
     for (const oda of this.odalar.values()) oda.kapat();
     this.odalar.clear();
     this.uyeler.clear();
@@ -103,6 +123,24 @@ export class OdaYoneticisi {
   }
 
   private yayinla(oda: Oda): void {
+    const aralik = this.sureler.yayinAraligiMs ?? 0;
+    if (aralik <= 0) return this.hemenYayinla(oda);
+    const y = this.yayinlar.get(oda.kod) ?? { son: 0 };
+    this.yayinlar.set(oda.kod, y);
+    const faz = oda.fazAnahtari();
+    const gonder = () => {
+      clearTimeout(y.zaman);
+      y.zaman = undefined;
+      y.son = Date.now();
+      y.faz = oda.fazAnahtari();
+      if (this.odalar.get(oda.kod) === oda) this.hemenYayinla(oda);
+    };
+    // Faz değişikliği hiç bekletilmez: kısa bir faz yayında atlanmasın.
+    if (faz !== y.faz || y.son + aralik <= Date.now()) return gonder();
+    y.zaman ??= setTimeout(gonder, y.son + aralik - Date.now());
+  }
+
+  private hemenYayinla(oda: Oda): void {
     for (const id of oda.oyuncuKimlikleri()) {
       const kume = this.uyeler.get(`${oda.kod}:${id}`);
       if (!kume?.size) continue;

@@ -38,6 +38,8 @@ jobs:
         run: pnpm bot
       - name: Bot oyunu, telefondaki yerel sunucu protokolüyle
         run: pnpm bot:yerel
+      - name: Yük testi (40 telefon, kötü hotspot, kopmalar)
+        run: pnpm yuk --hizli
       - name: Tarayıcıyla telefondaki odaya katılma (uçtan uca)
         run: pnpm tarayici
       - name: Ekran görüntülerini sakla

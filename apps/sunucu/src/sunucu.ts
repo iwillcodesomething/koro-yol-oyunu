@@ -71,7 +71,7 @@ function statikSunucu(dizin: string | undefined) {
 }
 
 export function sunucuBaslat(secenekler: SunucuSecenekleri): Promise<CalisanSunucu> {
-  const yonetici = new OdaYoneticisi(secenekler.icerik, secenekler.sureler);
+  const yonetici = new OdaYoneticisi(secenekler.icerik, { yayinAraligiMs: 120, ...secenekler.sureler });
   const http = createServer(statikSunucu(secenekler.istemciDizini));
   const io = new Server(http, {
     cors: { origin: true },

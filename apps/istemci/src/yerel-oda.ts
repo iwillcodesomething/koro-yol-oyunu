@@ -32,6 +32,8 @@ interface YerelSunucuEklentisi {
   addListener(ad: "baglanti", f: (o: { id: string; adres: string }) => void): Promise<unknown>;
   addListener(ad: "mesaj", f: (o: { id: string; metin: string }) => void): Promise<unknown>;
   addListener(ad: "kopma", f: (o: { id: string }) => void): Promise<unknown>;
+  /** Android tarafı oda açıkken saniyede bir gönderir (arka planda bile). */
+  addListener(ad: "tik", f: () => void): Promise<unknown>;
 }
 
 const YerelSunucu = registerPlugin<YerelSunucuEklentisi>("YerelSunucu");
@@ -62,7 +64,7 @@ async function kur(): Promise<void> {
     },
     yaz: (kayitlar) => localStorage.setItem(DEFTER_ANAHTARI, JSON.stringify(kayitlar)),
   });
-  const yonetici = new OdaYoneticisi(icerikOlustur(), {}, defter);
+  const yonetici = new OdaYoneticisi(icerikOlustur(), { yayinAraligiMs: 120 }, defter);
   const kopruler = new Map<string, ReturnType<typeof metinKoprusu>>();
   await YerelSunucu.addListener("baglanti", ({ id }) => {
     kopruler.set(
@@ -75,6 +77,9 @@ async function kur(): Promise<void> {
     kopruler.get(id)?.kapandi();
     kopruler.delete(id);
   });
+  // Uygulama arka plandayken WebView zamanlayıcıları yavaşlayabilir; Android'in saniyelik "tik"i
+  // süresi geçen fazları yürütür, oyun ev sahibinin ekranı kapalıyken de akar.
+  await YerelSunucu.addListener("tik", () => yonetici.zamanKontrol());
   const a = await YerelSunucu.baslat({ port: 8080 });
   yerelOdaGuncelle({ port: a.port, adresler: a.adresler });
   // Hotspot oda açıldıktan sonra açılabilir: adresleri ara ara yenile.

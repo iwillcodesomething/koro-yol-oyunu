@@ -15,6 +15,7 @@
     "lint": "eslint .",
     "icerik:dogrula": "tsx scripts/icerik-dogrula.ts",
     "agac": "tsx scripts/agac-tara.ts",
+    "yuk": "tsx scripts/yuk-testi.ts",
     "bot": "tsx scripts/bot-oyun.ts",
     "boyut": "node scripts/boyut-kontrol.mjs",
     "bot:yerel": "tsx scripts/bot-oyun.ts --yerel",

@@ -26,8 +26,8 @@ await sunucuBaslat({
   port: sayi("PORT") ?? 3000,
   istemciDizini: istemciDizininiBul(),
   sureler: {
-    ...(sayi("IPUCU_SURESI_MS") ? { ipucuMs: sayi("IPUCU_SURESI_MS") } : {}),
-    ...(sayi("OY_SURESI_MS") ? { oyMs: sayi("OY_SURESI_MS") } : {}),
+    ...(sayi("SECIM_SURESI_MS") ? { secimMs: sayi("SECIM_SURESI_MS") } : {}),
+    ...(sayi("SONUC_SURESI_MS") ? { sonucMs: sayi("SONUC_SURESI_MS") } : {}),
     ...(sayi("BOT_GECIKME_MS") ? { botGecikmeMs: sayi("BOT_GECIKME_MS") } : {}),
   },
 });

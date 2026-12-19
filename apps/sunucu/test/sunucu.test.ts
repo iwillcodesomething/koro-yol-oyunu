@@ -99,9 +99,11 @@ describe("oda", () => {
     expect(final.siralama).toHaveLength(4);
     for (const s of sonlar) expect(s.final!.siralama).toEqual(final.siralama);
     for (const o of [host, ...digerleri]) expect(o.bildirimler.filter((b) => b.includes("reddedildi"))).toEqual([]);
-    expect(host.acilislar.size).toBe(5);
+    // 5 sahne; doruktaki kararın devamı varsa bir "bis" sahnesi daha.
+    const sayfa = final.hikaye!.sayfalar.length;
+    expect([5, 6]).toContain(sayfa);
+    expect(host.acilislar.size).toBe(sayfa);
     for (const a of host.acilislar.values()) expect(a.hikaye?.sonuc?.satir.length).toBeGreaterThan(0);
-    expect(final.hikaye?.sayfalar).toHaveLength(5);
     expect(final.hikaye?.son.satirlar.length).toBeGreaterThanOrEqual(2);
   });
 

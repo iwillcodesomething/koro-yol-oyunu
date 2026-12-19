@@ -1,10 +1,13 @@
 name: Android APK
 
-# Telefona kurulabilen test APK'sını derler ve GitHub Releases'e koyar.
-# Sabit indirme adresi: https://github.com/<sahip>/<repo>/releases/latest/download/yol-hikayesi.apk
+# Telefona kurulabilen APK'yı derler ve GitHub Releases'e koyar.
+# - "v1.0.0" gibi bir etiket: tam sürüm (release derlemesi), "latest" olur.
+# - Dal itmeleri: test APK'sı, ön sürüm olarak; "latest" bağlantısını değiştirmez.
+# Sabit indirme adresi (son tam sürüm): https://github.com/<sahip>/<repo>/releases/latest/download/yol-hikayesi.apk
 on:
   push:
     branches: [main, claude/v1]
+    tags: ["v*"]
     paths: ["apps/istemci/**", "packages/**", "content/**", ".github/workflows/android.yml", "pnpm-lock.yaml"]
   workflow_dispatch:
 
@@ -80,8 +83,14 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon testDebugUnitTest
-          ./gradlew --no-daemon assembleDebug -PsurumKodu=${{ github.run_number }} -PsurumAdi=0.1.${{ github.run_number }}
-          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/yol-hikayesi.apk"
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            surum="${GITHUB_REF_NAME#v}"
+            ./gradlew --no-daemon assembleRelease -PsurumKodu=${{ github.run_number }} -PsurumAdi="$surum"
+            cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/yol-hikayesi.apk"
+          else
+            ./gradlew --no-daemon assembleDebug -PsurumKodu=${{ github.run_number }} -PsurumAdi=0.1.${{ github.run_number }}
+            cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/yol-hikayesi.apk"
+          fi
           rm -f "$YOL_KEYSTORE"
       - uses: actions/upload-artifact@v4
         with:
@@ -91,9 +100,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          etiket="apk-${{ github.run_number }}"
-          gh release create "$etiket" yol-hikayesi.apk \
-            --target "${{ github.sha }}" \
-            --title "Test APK ${{ github.run_number }} (${{ github.ref_name }})" \
-            --notes "Dal: ${{ github.ref_name }} · İnternet sunucusu: ${SUNUCU_ADRESI:-yok (oda telefonda açılır)}. Telefona kurmak için yol-hikayesi.apk dosyasını indirip açın." \
-            --latest
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            notlar="docs/surumler/${GITHUB_REF_NAME}.md"
+            [ -f "$notlar" ] || { echo "Sürüm notu yok: $notlar"; exit 1; }
+            gh release create "$GITHUB_REF_NAME" yol-hikayesi.apk \
+              --verify-tag \
+              --title "Yol Hikâyesi ${GITHUB_REF_NAME#v}" \
+              --notes-file "$notlar" \
+              --latest
+          else
+            etiket="apk-${{ github.run_number }}"
+            gh release create "$etiket" yol-hikayesi.apk \
+              --target "${{ github.sha }}" \
+              --title "Test APK ${{ github.run_number }} (${{ github.ref_name }})" \
+              --notes "Dal: ${{ github.ref_name }} · İnternet sunucusu: ${SUNUCU_ADRESI:-yok (oda telefonda açılır)}. Ön sürüm; son tam sürüm için latest bağlantısını kullanın." \
+              --prerelease --latest=false
+          fi

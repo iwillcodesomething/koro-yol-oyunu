@@ -86,6 +86,11 @@ export interface Sureler {
   botGecikmeMs: number;
   /** Mırıldanırken iki "Bildik" arası en az bu kadar geçmeli; arka arkaya basıp puan toplanmasın. */
   bildikAraMs?: number;
+  /**
+   * Durum yayınları en sık bu aralıkla gider: aynı anda gelen 40 oy, 40 × 40 görünüm yerine birkaç yayında toplanır.
+   * İlk değişiklik hemen gider, aralık içindekiler aralığın sonunda tek yayında. 0 ya da yoksa her değişiklik hemen gider.
+   */
+  yayinAraligiMs?: number;
 }
 
 export const VARSAYILAN_SURELER: Sureler = {
@@ -243,6 +248,8 @@ export class Oda {
   private bitis?: number;
   private sure?: number;
   private zamanlayici?: ReturnType<typeof setTimeout>;
+  /** Faz zamanlayıcısının işi: zamanKontrol() gecikmiş zamanlayıcıyı elle çalıştırabilsin. */
+  private zamanlayiciIsi?: () => void;
   private botZamanlayicilari: ReturnType<typeof setTimeout>[] = [];
   private oyunSayaci = 0;
   private katilmaSayaci = 0;
@@ -1301,12 +1308,28 @@ export class Oda {
     this.zamanlayiciTemizle();
     this.sure = ms;
     this.bitis = Date.now() + ms;
-    this.zamanlayici = setTimeout(is, ms);
+    const calis = () => {
+      if (this.zamanlayiciIsi !== calis) return;
+      this.zamanlayici = undefined;
+      this.zamanlayiciIsi = undefined;
+      is();
+    };
+    this.zamanlayiciIsi = calis;
+    this.zamanlayici = setTimeout(calis, ms);
+  }
+
+  /**
+   * Süresi geçmiş faz zamanlayıcısını hemen çalıştırır. Telefonda uygulama arka plana geçince WebView
+   * zamanlayıcıları yavaşlatabilir; Android tarafı saniyede bir bunu çağırır, oyun takılmaz.
+   */
+  zamanKontrol(simdi = Date.now()): void {
+    if (this.zamanlayiciIsi && this.bitis !== undefined && simdi >= this.bitis) this.zamanlayiciIsi();
   }
 
   private zamanlayiciTemizle(): void {
     if (this.zamanlayici) clearTimeout(this.zamanlayici);
     this.zamanlayici = undefined;
+    this.zamanlayiciIsi = undefined;
     this.bitis = undefined;
     this.sure = undefined;
   }
@@ -1314,6 +1337,11 @@ export class Oda {
   kapat(): void {
     this.zamanlayiciTemizle();
     this.botlariDurdur();
+  }
+
+  /** Faz ya da el değiştiğinde değişen anahtar: yayın aralığı bu değişiklikleri bekletmez. */
+  fazAnahtari(): string {
+    return `${this.faz}:${this.sahneDurumu?.no ?? ""}:${this.elNo}`;
   }
 
   private dokun(): void {

@@ -1,7 +1,16 @@
 package tr.koro.yolhikayesi;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.content.res.AssetManager;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.WindowManager;
+import android.webkit.WebView;
+
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -26,6 +35,16 @@ public class YerelSunucuPlugin extends Plugin {
 
     private YerelSunucu sunucu;
     private int port;
+    private final Handler saat = new Handler(Looper.getMainLooper());
+    /** Oda açıkken saniyede bir: WebView arka planda zamanlayıcıları yavaşlatsa da oyun akar (yerel-oda.ts). */
+    private final Runnable tik = new Runnable() {
+        @Override
+        public void run() {
+            if (sunucu == null) return;
+            notifyListeners("tik", new JSObject());
+            saat.postDelayed(this, 1000);
+        }
+    };
 
     @PluginMethod
     public void baslat(PluginCall call) {
@@ -73,6 +92,7 @@ public class YerelSunucuPlugin extends Plugin {
                 s.baslat();
                 sunucu = s;
                 port = p;
+                arkaPlandaAyaktaTut();
                 call.resolve(sonuc());
                 return;
             } catch (IOException e) {
@@ -148,10 +168,37 @@ public class YerelSunucuPlugin extends Plugin {
         return hepsi;
     }
 
+    /**
+     * Ev sahibi ana ekrana dönerse ya da ekranı kapatırsa oda kapanmasın: ön plan servisi (süreç donmaz,
+     * Wi-Fi uyumaz), WebView'in görünmezken de önemli sayılması ve saniyelik tik.
+     */
+    private void arkaPlandaAyaktaTut() {
+        try {
+            if (Build.VERSION.SDK_INT >= 33
+                    && ContextCompat.checkSelfPermission(getContext(), Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(getActivity(), new String[] {Manifest.permission.POST_NOTIFICATIONS}, 41);
+            }
+            OdaServisi.baslat(getContext());
+        } catch (Exception ignored) {
+            // Servis açılamazsa oda yine çalışır; yalnızca arka planda kapanabilir.
+        }
+        getActivity().runOnUiThread(() -> {
+            WebView w = getBridge().getWebView();
+            if (w != null && Build.VERSION.SDK_INT >= 26) w.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
+        });
+        saat.removeCallbacks(tik);
+        saat.postDelayed(tik, 1000);
+    }
+
     private void kapat() {
+        saat.removeCallbacks(tik);
         if (sunucu != null) {
             sunucu.durdur();
             sunucu = null;
+            try {
+                OdaServisi.durdur(getContext());
+            } catch (Exception ignored) {
+            }
         }
     }
 

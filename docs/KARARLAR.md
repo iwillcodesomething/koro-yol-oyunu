@@ -191,3 +191,12 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
     yol devamı doruğa taşınamaz; benzetimde kaybolan devam oranı %35'ten %0'a indi.
 78. **"Herkes Yerinde" sonu:** "Her Şey Yolunda" ile aynı koşulu aldı (dört kötü bayrağın hiçbiri açık değil);
     ikisi eşit öncelikte, kurayla biri gelir. Önceden koşulsuz olduğu için hiç seçilemiyordu.
+79. **Yayın toplama:** oda durum değişikliklerini en sık 120 ms'de bir yayınlar (`yayinAraligiMs`, telefonda ve
+    internet sunucusunda); faz ya da sahne değişikliği beklemeden gider. 40 kişi aynı anda bastığında 40 × 40 görünüm
+    yerine birkaç yayın gider: yük testinde telefon başına veri 2,7 MB'tan 1,3 MB'a, onay p50'si 1 sn'den 0,4 sn'ye indi.
+80. **Yük testi (`pnpm yuk`, CI'da 40 kişi):** yerel sunucu protokolü, gecikmeli ve kopan WebSocket'lerle
+    20/40/48 kişi; kabul edilip sayılmayan oy ya da telefonlar arasında farklı sonuç CI'ı durdurur. Sonuçlar docs/YUK-TESTI.md.
+81. **Arka planda oda:** oda açılınca ön plan servisi (kalıcı bildirim, kısmi uyanıklık ve Wi-Fi kilidi), WebView'in
+    görünmezken de "önemli" sayılması ve saniyelik "tik". Tik, süresi geçmiş faz zamanlayıcısını çalıştırır
+    (`OdaYoneticisi.zamanKontrol`), WebView arka planda zamanlayıcıları yavaşlatsa da oyun akar. Gerçek telefonda denenmedi.
+82. **Tam sürüm:** `v*` etiketi imzalı release APK'sı derler ve latest olarak yayınlar; dal itmeleri ön sürüm.

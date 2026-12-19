@@ -9,7 +9,7 @@
 
 Hesap, internet ya da bilgisayar gerekmez. Oyun sunucusu oda açan telefonun içinde çalışır.
 
-1. **APK'yı indir (bir kez, internet varken):** GitHub'a giriş yapmış tarayıcıda
+1. **APK'yı indir (bir kez, internet varken):** telefonun tarayıcısında
    https://github.com/iwillcodesomething/koro-yol-oyunu/releases/latest/download/yol-hikayesi.apk adresini aç.
    İnen dosyayı açınca Android "bilinmeyen kaynak" izni ister; tarayıcıya bir kez izin ver.
    Yalnızca oda açacak telefona kurmak yeterli.
@@ -71,9 +71,9 @@ GitHub'da depo değişkeni `SUNUCU_ADRESI` tanımlanırsa Actions onu kullanır.
 | Değişken | Varsayılan | Ne işe yarar |
 | --- | --- | --- |
 | `PORT` | 3000 | Dinlenen port |
-| `SECIM_SURESI_MS` | 30000 | Kart seçme süresi |
-| `TANISMA_SURESI_MS` | 45000 | Karakter kartını okuma süresi |
-| `BOT_GECIKME_MS` | 1500 | Botların seçim yapmadan önce bekleme süresi (üst sınır) |
+| `SECIM_SURESI_MS` | 35000 | Bir sahnede oy verme süresi |
+| `SONUC_SURESI_MS` | 14000 | Sonucun ekranda kalma süresi |
+| `BOT_GECIKME_MS` | 2500 | Botların seçim yapmadan önce bekleme süresi (ortalama) |
 | `ICERIK_DIZINI` | otomatik | `content/` başka yerdeyse yolu |
 | `ISTEMCI_DIZINI` | otomatik | Derlenmiş istemci başka yerdeyse yolu |
 

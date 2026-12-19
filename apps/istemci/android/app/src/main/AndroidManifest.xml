@@ -25,6 +25,16 @@
 
         </activity>
 
+        <!-- Oda açıkken uygulamayı arka planda ayakta tutar (OdaServisi.java). -->
+        <service
+            android:name=".OdaServisi"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Yerel ağdaki telefonlara oyun odası sunan sunucu; oyun sürerken açık kalır." />
+        </service>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -39,4 +49,10 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Oda açıkken: ön plan servisi, bildirim, ekran kapalıyken uyanık kalma ve Wi-Fi'ın uyumaması. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
 </manifest>
