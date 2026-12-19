@@ -313,14 +313,16 @@ try {
   const hikaye = await oyna("hikaye");
   if (hikaye.secim < 4 || hikaye.sonuc < 4) hata(`Tarayıcı Yol Hikâyesi oynayamadı: ${JSON.stringify(hikaye)}`);
   const noktalar = await sayfa.locator(".sayfa-noktalari span").count();
-  if (noktalar !== 9) hata(`Finalde ${noktalar} sayfa var, 9 bekleniyordu (son, 5 sahne, dilekler, benim yolculuğum ve puanlar)`);
+  // Son, 5 sahne (doruğun devamı varsa 6), dilekler, benim yolculuğum ve puanlar.
+  if (noktalar !== 9 && noktalar !== 10) hata(`Finalde ${noktalar} sayfa var, 9 ya da 10 bekleniyordu`);
+  const sahneSayfasi = noktalar - 4;
   const sonBaslik = ((await sayfa.locator(".son-baslik").textContent()) ?? "").trim();
   const sonSatirlar = await sayfa.locator(".son-sayfa .hikaye-satiri").allTextContents();
   if (!sonBaslik || !sonSatirlar.length || sonSatirlar.some((x) => /[{}]/.test(x))) hata(`Son sayfası bozuk: ${sonBaslik} ${JSON.stringify(sonSatirlar)}`);
   await sayfa.getByRole("button", { name: "Yolculuğu oku", exact: true }).click();
   await sayfa.waitForTimeout(250);
   const ileri = () => sayfa.getByRole("button", { name: /^(İleri|Puanlar|Dilekleri aç)$/ }).click();
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= sahneSayfasi; i++) {
     const satirlar = await sayfa.locator(".sayfa .hikaye-satiri").allTextContents();
     const karar = ((await sayfa.locator(".sayfa .karar").textContent().catch(() => "")) ?? "").trim();
     if (satirlar.length < 2 || satirlar.some((x) => /[{}]/.test(x)) || !karar) hata(`Final sayfası ${i}: ${JSON.stringify(satirlar)} karar: ${karar}`);

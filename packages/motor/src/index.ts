@@ -6,3 +6,4 @@ export * from "./sarki";
 export * from "./oduller";
 export * from "./kisilik";
 export * from "./koro";
+export * from "./agac";

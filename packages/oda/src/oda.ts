@@ -122,6 +122,8 @@ interface HikayeOyunu {
   sayfalar: HikayeSayfasi[];
   /** Bir seçeneğin gönderdiği devam sahnesi. */
   sonraki?: string;
+  /** Doruktan sonra devam sahnesiyle bir sahne uzatıldı mı. */
+  bisYapildi?: boolean;
   uyeler: Set<string>;
   /** Oyuncunun yol tipi; test çözülmediyse kurayla. */
   tipler: Map<string, { tip: YolTipi; kurayla: boolean }>;
@@ -684,6 +686,7 @@ export class Oda {
       gecmis: h.gecmis,
       dilekBayraklari,
       resimler: h.resimler,
+      devamsiz: bolum === "yol" && no === h.toplam - 2,
     });
   }
 
@@ -691,7 +694,13 @@ export class Oda {
     const h = this.hikaye;
     this.botlariDurdur();
     if (!h) return;
-    if (no >= h.toplam) return this.bitir();
+    if (no >= h.toplam) {
+      // Doruktaki kararın devam sahnesi varsa oyun bir sahne uzar ("bis"); yoksa karar boşa düşerdi.
+      const devam = h.sonraki && !h.bisYapildi ? this.icerik.dizi.sahneler.find((s) => s.id === h.sonraki) : undefined;
+      if (!devam || devam.bolum !== "doruk" || h.kullanilan.has(devam.id)) return this.bitir();
+      h.bisYapildi = true;
+      h.toplam = no + 1;
+    }
     const rng = Rng.tohumdan(`${this.tohum}/sahne${no}`);
     let sahne = this.sahneBul(rng.catal("sahne"), no);
     // Bölümün ortasında, koronun defterinde söz ya da anı varsa bir kez: herkesin birini seçtiği koro sahnesi.

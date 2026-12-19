@@ -182,3 +182,12 @@ Belirsiz kalan yerlerde seçilen varsayımlar. Yeni karar en alta, tarihiyle.
 75. **Sonuç bekletmesi ve çizimler:** sonuç istemcide 1,7 sn "oylar sayılıyor" ile bekletilir (hareket azaltma açıksa
     hemen). 31 çizim; bir önceki sahneyle aynı çizimdeki sahnenin ağırlığı ×0,1, bölümde kullanılmış çizim ×0,4,
     dileğe dokunan sahne ×2,5.
+76. **Hikâye ağacı taraması (`pnpm agac`, CI'da):** 5–9 sahnelik oyunlar için açık bayrak kümeleri bit maskesiyle
+    kesin taranır ("gelmiş sahne gelmez" kuralı gevşetilir, yani erişilemez bulunan dal gerçekten erişilemez); 10–12
+    sahne ve gerçek ağırlıklar 8 uzunluk × 2000 oyunluk benzetimle denenir. Erişilemeyen sahne/seçenek/son, kırık
+    devam geçişi, çıkmaz durum, işe yaramayan bayrak ve hiç tutamayan dilek CI'ı durdurur.
+77. **Bis sahnesi:** doruktaki bir seçeneğin devamı varsa oyun bir sahne uzar (toplam +1, en çok bir kez). Önceden
+    bu 4 devam sahnesi hiç oynanamıyordu. Son yol adımında devamı olan sahne seçilmez (başka sahne varsa), çünkü
+    yol devamı doruğa taşınamaz; benzetimde kaybolan devam oranı %35'ten %0'a indi.
+78. **"Herkes Yerinde" sonu:** "Her Şey Yolunda" ile aynı koşulu aldı (dört kötü bayrağın hiçbiri açık değil);
+    ikisi eşit öncelikte, kurayla biri gelir. Önceden koşulsuz olduğu için hiç seçilemiyordu.

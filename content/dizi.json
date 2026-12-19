@@ -3213,7 +3213,15 @@
         "Otobüs konser şehrinden döndü. Şoför son kez saydı: kırk. Gidişte otuz dokuz saymıştı.",
         "{k} eve vardığında kıyafet torbasını açtı. İçinde kendi gömleği, bir paket kraker ve sahibi belli olmayan bir termos kapağı vardı.",
         "Koronun mesaj grubuna ilk mesaj gece yarısı geldi: 'Gelecek yıl nereye?'"
-      ]
+      ],
+      "kosul": {
+        "yok": [
+          "gec-kaldik",
+          "sofor-kizgin",
+          "termos-bitti",
+          "yer-kavgasi"
+        ]
+      }
     }
   ]
 }

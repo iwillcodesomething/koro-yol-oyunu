@@ -186,7 +186,8 @@ describe("Yol Hikâyesi", () => {
     const final = host.durum.final!;
     expect(final.mod).toBe("hikaye");
     expect(final.siralama).toHaveLength(5);
-    expect(final.hikaye?.sayfalar).toHaveLength(8);
+    // Doruktaki kararın devamı varsa bir "bis" sahnesi eklenir.
+    expect([8, 9]).toContain(final.hikaye?.sayfalar.length);
     expect(final.hikaye!.sayfalar.every((p) => p.satirlar.length === 2 && p.satirlar.every((x) => !/[{}]/.test(x)) && p.karar)).toBe(true);
     expect(final.hikaye!.son.satirlar.every((x) => !/[{}]/.test(x))).toBe(true);
     expect(final.oduller.length).toBeGreaterThan(0);
@@ -216,7 +217,7 @@ describe("Yol Hikâyesi", () => {
       await bekleMs(3);
     }
     const sayfalar = host.durum.final!.hikaye!.sayfalar;
-    expect(sayfalar).toHaveLength(12);
+    expect([12, 13]).toContain(sayfalar.length);
     const metin = sayfalar.flatMap((p) => p.satirlar).join(" ");
     const gecen = host.durum.oyuncular.filter((o) => metin.includes(o.ad)).length;
     expect(gecen).toBeGreaterThanOrEqual(12);

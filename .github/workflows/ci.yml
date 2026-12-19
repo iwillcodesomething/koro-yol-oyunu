@@ -26,6 +26,8 @@ jobs:
         run: pnpm typecheck
       - name: İçerik doğrulama
         run: pnpm icerik:dogrula --rapor
+      - name: Hikâye ağacı taraması
+        run: pnpm agac --benzetim 2000
       - name: Birim ve sunucu testleri
         run: pnpm test
       - name: Derleme

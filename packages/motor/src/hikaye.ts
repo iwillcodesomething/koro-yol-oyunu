@@ -79,6 +79,11 @@ export interface SahneSecimi {
   dilekBayraklari?: ReadonlySet<string>;
   /** Bu oyunda gelmiş çizimler: aynı çizim üst üste gelmesin. */
   resimler?: readonly string[];
+  /**
+   * Son yol adımı: sıradaki sahne doruk olduğu için bir yol devam sahnesi oynanamaz.
+   * Devamı olan sahneler (başka seçenek varsa) seçilmez, verilen karar boşa düşmesin.
+   */
+  devamsiz?: boolean;
 }
 
 /**
@@ -91,7 +96,9 @@ export function sahneSec(rng: Rng, dizi: Dizi, s: SahneSecimi): Sahne {
   const uygun = bolumde.filter((x) => !s.kullanilan.has(x.id) && kosulTutar(x.kosul, s.bayraklar));
   const taze = uygun.filter((x) => !s.eskiler?.has(x.id));
   const havuz = taze.length ? taze : uygun.length ? uygun : bolumde.filter((x) => !s.kullanilan.has(x.id));
-  const son = havuz.length ? havuz : bolumde;
+  const tum = havuz.length ? havuz : bolumde;
+  const devamsizlar = s.devamsiz ? tum.filter((x) => x.secim.tur === "kim" || !x.secim.secenekler.some((c) => c.sonraki)) : [];
+  const son = devamsizlar.length ? devamsizlar : tum;
   return rng.agirlikliSec(son, (x) => {
     let a = 1;
     if (x.kosul?.var?.length) a *= 12;
